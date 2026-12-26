@@ -19,7 +19,8 @@ void main() {
     var ready = false;
     Future<void> settle([int ms = 1800]) async {
       final end = DateTime.now().add(Duration(milliseconds: ms));
-      while (DateTime.now().isBefore(end)) {
+      // An emulator can draw slowly, so ask for some frames as well as time.
+      for (var n = 0; n < 10 || DateTime.now().isBefore(end); n++) {
         await t.pump(const Duration(milliseconds: 16));
       }
     }
@@ -34,6 +35,11 @@ void main() {
     }
 
     Future<void> tap(Finder f) async {
+      // The screen before stays until its move has ended.
+      final limit = DateTime.now().add(const Duration(seconds: 40));
+      while (f.evaluate().length != 1 && DateTime.now().isBefore(limit)) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
       await t.ensureVisible(f);
       await t.tap(f);
       await settle();

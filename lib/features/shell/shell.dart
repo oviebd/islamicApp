@@ -25,7 +25,15 @@ class Shell extends StatelessWidget {
     final c = Layl.of(context);
     final step = onboardingPaths.indexOf(path);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: c.isDay ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+      value: (c.isDay ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light)
+          .copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarContrastEnforced: false,
+            systemNavigationBarIconBrightness: c.isDay
+                ? Brightness.dark
+                : Brightness.light,
+          ),
       child: Scaffold(
         backgroundColor: c.bg,
         resizeToAvoidBottomInset: true,
