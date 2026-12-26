@@ -4,7 +4,10 @@ pip download geonamescache==3.0.2 --no-deps, unzip it, then:
 python3 tool/cities.py <folder>/geonamescache/data
 """
 import json, re, sys
+from fontTools.ttLib import TTFont
 from unidecode import unidecode
+
+HAS = set(TTFont('assets/fonts/Figtree-400.ttf').getBestCmap())
 
 src = sys.argv[1]
 load = lambda n: json.load(open(f'{src}/{n}.json', encoding='utf8'))
@@ -27,6 +30,8 @@ for c in sorted(cities.values(), key=lambda c: -c['population']):
     seen.add((name, cc))
     if first and name == 'New York City': name = 'New York'
     old, name = name, NAME.get(name, name) if cc == 'SA' else name
+    # A letter that the app's font lacks would show as another font.
+    if any(ord(x) not in HAS for x in name): old, name = name.lower(), unidecode(name)
     region = states[c['admin1code']]['name'] if cc == 'US' and c['admin1code'] in states else ''
     if first: region = ''
     # Jerusalem's country is disputed. The app names the city and leaves it there.

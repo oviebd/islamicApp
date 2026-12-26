@@ -41,7 +41,7 @@ void main() {
       expect(first('mecca'), 'Makkah');
       expect(first('makkah'), 'Makkah');
       expect(first('medina'), 'Madinah');
-      expect(first('munchen'), 'Munich');
+      expect(first('muenchen'), 'Munich');
       expect(first('köln'), 'Köln');
       expect(first('koln'), 'Köln');
       expect(first('sao paulo'), 'São Paulo');
