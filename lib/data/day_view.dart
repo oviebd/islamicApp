@@ -97,7 +97,12 @@ class DayView extends Equatable {
     // The to-do day turns at Fajr, so witr after midnight is still for tonight.
     var today = dayOf(now);
     if (now.isBefore(today.fajr)) today = dayOf(plus(today.date, -1));
-    final tomorrow = dayOf(plus(today.date, 1));
+    var tomorrow = dayOf(plus(today.date, 1));
+    // On the shortest nights Fajr can come before midnight.
+    if (!now.isBefore(tomorrow.fajr)) {
+      today = tomorrow;
+      tomorrow = dayOf(plus(today.date, 1));
+    }
 
     final fasts = s.three.any((id) => amolById(id).kind == AmolKind.fast);
     DayFacts factsOf(PrayerDay d) => DayFacts(

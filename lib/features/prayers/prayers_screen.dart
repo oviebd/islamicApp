@@ -92,6 +92,15 @@ class _Day extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 16),
+        if (d.borrowed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              'The sun does not rise and set here today. These times follow the '
+              'closest latitude where it does. Your mosque may use another rule.',
+              style: T.body(14, color: c.soft),
+            ),
+          ),
         Stack(
           children: [
             Positioned(

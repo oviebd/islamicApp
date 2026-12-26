@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../data/cities.dart';
 import '../../data/settings.dart';
 
 sealed class SettingsEvent {
@@ -7,8 +8,8 @@ sealed class SettingsEvent {
 }
 
 class CityChosen extends SettingsEvent {
-  const CityChosen(this.id);
-  final String id;
+  const CityChosen(this.city);
+  final City city;
 }
 
 class MethodChosen extends SettingsEvent {
@@ -73,7 +74,7 @@ class OnboardingFinished extends SettingsEvent {
 
 class SettingsBloc extends Bloc<SettingsEvent, Settings> {
   SettingsBloc(this._repo) : super(_repo.load()) {
-    on<CityChosen>((e, emit) => _set(emit, state.copyWith(cityId: e.id)));
+    on<CityChosen>((e, emit) => _set(emit, state.copyWith(city: e.city)));
     on<MethodChosen>((e, emit) => _set(emit, state.copyWith(method: e.method)));
     on<SchoolChosen>(
       (e, emit) => _set(

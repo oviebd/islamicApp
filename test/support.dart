@@ -8,11 +8,25 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sunnah/app.dart';
 import 'package:sunnah/core/app_clock.dart';
 import 'package:sunnah/core/widgets/moon_disc.dart';
+import 'package:sunnah/data/city_repository.dart';
+import 'package:sunnah/data/location_repository.dart';
 import 'package:sunnah/data/settings.dart';
 
 final afternoon = DateTime.utc(2027, 1, 21, 15, 5);
 final evening = DateTime.utc(2027, 1, 21, 20, 30);
 const shotKey = Key('shot');
+
+final cityIndex = CityIndex.parse(
+  File('assets/data/cities.txt').readAsStringSync(),
+);
+
+class FakeLocation implements LocationRepository {
+  const FakeLocation(this.place);
+  final Place place;
+
+  @override
+  Future<Place> find() async => place;
+}
 
 Future<void> loadFonts() async {
   for (final (family, files) in [
@@ -39,6 +53,7 @@ Future<void> openApp(
   Size size = const Size(390, 844),
   double textScale = 1,
   Store? store,
+  Place place = const PlaceFound(23.7461, 90.3742),
 }) async {
   t.view.devicePixelRatio = 2;
   t.view.physicalSize = size * 2;
@@ -54,7 +69,13 @@ Future<void> openApp(
   await t.pumpWidget(
     RepaintBoundary(
       key: shotKey,
-      child: SunnahApp(store: s, clock: AppClock(now ?? afternoon), start: start),
+      child: SunnahApp(
+        store: s,
+        clock: AppClock(now ?? afternoon),
+        start: start,
+        cities: CityRepository.ready(cityIndex),
+        location: FakeLocation(place),
+      ),
     ),
   );
   await t.runAsync(() async {

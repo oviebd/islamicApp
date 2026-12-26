@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sunnah/data/location_repository.dart';
 import 'package:sunnah/data/settings.dart';
 
 import 'support.dart';
@@ -88,7 +89,28 @@ void main() {
     expect(find.byKey(const Key('amol-witr')), findsNothing);
     final saved = SettingsRepository(store).load();
     expect(saved.onboarded, isTrue);
-    expect(saved.cityId, 'dhaka');
+    expect(saved.city.id, 'dhaka');
+  });
+
+  testWidgets('location: found', (t) async {
+    await openApp(t, settings: first, start: '/location');
+    await t.tap(find.byKey(const Key('locate')));
+    await t.pumpAndSettle();
+    expect(find.textContaining('You are near'), findsOneWidget);
+    await shoot(t, 'day-location-found');
+  });
+
+  testWidgets('location: refused', (t) async {
+    await openApp(
+      t,
+      settings: first,
+      start: '/location',
+      place: const PlaceRefused(),
+    );
+    await t.tap(find.byKey(const Key('locate')));
+    await t.pumpAndSettle();
+    expect(find.text('No problem. Pick your city below.'), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('Today: tick, alarm, look, prayer times, adjust, back', (t) async {

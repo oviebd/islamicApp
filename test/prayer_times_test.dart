@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/prayer_repository.dart';
 import 'package:sunnah/data/settings.dart';
 
@@ -20,7 +21,10 @@ void main() {
         final rows = (table[city] as Map)[method.name] as List;
         for (var i = 0; i < 30; i++) {
           final r = (rows[i] as List).cast<int>();
-          final s = Settings(cityId: city, method: method);
+          final s = Settings(
+            city: cities.firstWhere((c) => c.id == city),
+            method: method,
+          );
           final a = repo.day(s, 2027, 1, 9 + i);
           final b = repo.day(s.copyWith(laterAsr: true), 2027, 1, 9 + i);
           expect(

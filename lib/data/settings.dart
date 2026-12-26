@@ -45,7 +45,7 @@ enum Look { auto, day, night }
 class Settings extends Equatable {
   const Settings({
     this.onboarded = false,
-    this.cityId = 'london',
+    this.city = london,
     this.method = Method.moonsighting,
     this.school = School.shafii,
     this.laterAsr = false,
@@ -70,7 +70,7 @@ class Settings extends Equatable {
   };
 
   final bool onboarded, laterAsr, suhoorAlarm;
-  final String cityId;
+  final City city;
   final Method method;
   final School school;
 
@@ -84,12 +84,11 @@ class Settings extends Equatable {
   final Set<String> reminders;
   final int suhoorLead, hijriShift;
 
-  City get city => cityById(cityId);
   int adjustOf(Prayer p) => adjust[p] ?? 0;
 
   Settings copyWith({
     bool? onboarded,
-    String? cityId,
+    City? city,
     Method? method,
     School? school,
     bool? laterAsr,
@@ -103,7 +102,7 @@ class Settings extends Equatable {
     int? hijriShift,
   }) => Settings(
     onboarded: onboarded ?? this.onboarded,
-    cityId: cityId ?? this.cityId,
+    city: city ?? this.city,
     method: method ?? this.method,
     school: school ?? this.school,
     laterAsr: laterAsr ?? this.laterAsr,
@@ -119,7 +118,7 @@ class Settings extends Equatable {
 
   Map<String, dynamic> toJson() => {
     'onboarded': onboarded,
-    'city': cityId,
+    'city': city.toJson(),
     'method': method.name,
     'school': school.name,
     'laterAsr': laterAsr,
@@ -145,7 +144,7 @@ class Settings extends Equatable {
         : or;
     return Settings(
       onboarded: j['onboarded'] as bool? ?? d.onboarded,
-      cityId: j['city'] as String? ?? d.cityId,
+      city: City.fromJson(j['city']) ?? d.city,
       method: pick(Method.values, j['method'], d.method),
       school: pick(School.values, j['school'], d.school),
       laterAsr: j['laterAsr'] as bool? ?? d.laterAsr,
@@ -162,7 +161,7 @@ class Settings extends Equatable {
 
   @override
   List<Object?> get props => [
-    onboarded, cityId, method, school, laterAsr, adjust, jamaah, three, look, //
+    onboarded, city, method, school, laterAsr, adjust, jamaah, three, look, //
     reminders, suhoorAlarm, suhoorLead, hijriShift,
   ];
 }

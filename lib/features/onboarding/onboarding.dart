@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_clock.dart';
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
@@ -11,13 +12,15 @@ import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
-import '../../data/cities.dart';
+import '../../data/city_repository.dart';
 import '../../data/day_view.dart';
+import '../../data/location_repository.dart';
 import '../../data/prayer_repository.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../prayers/adjust_screen.dart';
 import '../settings/settings_bloc.dart';
+import 'place_bloc.dart';
 
 /// The six steps, in order.
 const onboardingPaths = [
@@ -241,15 +244,48 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   }
 }
 
-class LocationScreen extends StatefulWidget {
+class LocationScreen extends StatelessWidget {
   const LocationScreen({super.key});
 
   @override
-  State<LocationScreen> createState() => _LocationScreenState();
+  Widget build(BuildContext context) => BlocProvider(
+    create: (x) => PlaceBloc(
+      x.read<CityRepository>(),
+      x.read<LocationRepository>(),
+      x.read<AppClock>(),
+    ),
+    child: BlocConsumer<PlaceBloc, PlaceState>(
+      listenWhen: (a, b) => b.here != null && a.here != b.here,
+      listener: (x, p) => x.read<SettingsBloc>().add(CityChosen(p.here!)),
+      builder: (x, p) => _Location(p),
+    ),
+  );
 }
 
-class _LocationScreenState extends State<LocationScreen> {
-  String _q = '';
+class _Location extends StatefulWidget {
+  const _Location(this.place);
+  final PlaceState place;
+
+  @override
+  State<_Location> createState() => _LocationState();
+}
+
+class _LocationState extends State<_Location> {
+  final _text = TextEditingController();
+
+  @override
+  void didUpdateWidget(_Location old) {
+    super.didUpdateWidget(old);
+    if (widget.place.here != old.place.here && widget.place.query.isEmpty) {
+      _text.clear();
+    }
+  }
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -257,10 +293,19 @@ class _LocationScreenState extends State<LocationScreen> {
     final repo = context.read<PrayerRepository>();
     final s = context.watch<SettingsBloc>().state;
     final d = context.watch<DayCubit>().state.today.date;
-    final q = _q.trim().toLowerCase();
-    final found = cities.where(
-      (x) => '${x.name} ${x.country}'.toLowerCase().contains(q),
-    );
+    final p = widget.place;
+    // The chosen city stays in sight when it is not one of the first six.
+    final list = [
+      if (p.query.trim().isEmpty && !p.found.any((x) => x.id == s.city.id)) s.city,
+      ...p.found,
+    ];
+    final help = switch (p.finding) {
+      Finding.refused => 'No problem. Pick your city below.',
+      Finding.refusedForGood =>
+        'Location is off for this app. Pick your city below, or allow it in the phone settings.',
+      Finding.failed => 'Your phone could not find itself. Pick your city below.',
+      _ => null,
+    };
     return ScreenBody(
       bottom: GoldButton('Continue', onTap: () => _next(context, '/times-check')),
       children: [
@@ -272,6 +317,23 @@ class _LocationScreenState extends State<LocationScreen> {
           style: T.body(15, color: c.soft),
         ),
         const SizedBox(height: 16),
+        OutlineButton(
+          key: const Key('locate'),
+          switch (p.finding) {
+            Finding.looking => 'Finding you',
+            Finding.found => 'You are near ${p.here!.name}',
+            _ => 'Use my location',
+          },
+          icon: LaylIcons.pin,
+          onTap: () => context.read<PlaceBloc>().add(const LocationAsked()),
+        ),
+        if (help != null) ...[
+          const SizedBox(height: 10),
+          Text(help, style: T.body(14, color: c.soft)),
+        ],
+        const SizedBox(height: 12),
+        Text('Or find a city', style: T.body(13, color: c.soft)),
+        const SizedBox(height: 6),
         Container(
           height: 46,
           padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -283,18 +345,22 @@ class _LocationScreenState extends State<LocationScreen> {
           alignment: Alignment.center,
           child: TextField(
             key: const Key('city-search'),
-            onChanged: (v) => setState(() => _q = v),
+            controller: _text,
+            onChanged: (v) => context.read<PlaceBloc>().add(CitySearched(v)),
+            textInputAction: TextInputAction.search,
+            autocorrect: false,
             style: T.body(16, color: c.ink),
             cursorColor: c.gold,
             decoration: InputDecoration.collapsed(
-              hintText: 'Find a city',
+              hintText: 'City',
               hintStyle: T.body(16, color: c.muted),
             ),
           ),
         ),
         const SizedBox(height: 10),
-        for (final (i, x) in found.indexed)
+        for (final (i, x) in list.indexed)
           Padding(
+            key: ValueKey(x.id),
             padding: const EdgeInsets.only(bottom: 6),
             child: Rise(
               order: i,
@@ -303,25 +369,24 @@ class _LocationScreenState extends State<LocationScreen> {
                 minHeight: 54,
                 title: x.name,
                 sub: x.country,
-                on: s.cityId == x.id,
-                onTap: () => context.read<SettingsBloc>().add(CityChosen(x.id)),
+                on: s.city.id == x.id,
+                onTap: () {
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  context.read<SettingsBloc>().add(CityChosen(x));
+                },
                 trailing: Text(
-                  hm(
-                    repo
-                        .day(s.copyWith(cityId: x.id), d.year, d.month, d.day)
-                        .maghrib,
-                  ),
+                  hm(repo.day(s.copyWith(city: x), d.year, d.month, d.day).maghrib),
                   semanticsLabel: 'Maghrib today',
                   style: T.display(18, color: c.ink, height: 1.4),
                 ),
               ),
             ),
           ),
-        if (found.isEmpty)
+        if (list.isEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Text(
-              'No city by that name yet.',
+              'No place by that name. Try the nearest larger town.',
               style: T.body(15, color: c.muted),
             ),
           ),

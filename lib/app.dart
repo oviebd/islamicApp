@@ -6,7 +6,9 @@ import 'core/app_clock.dart';
 import 'core/router.dart';
 import 'core/theme/layl.dart';
 import 'core/widgets/moon_disc.dart';
+import 'data/city_repository.dart';
 import 'data/day_view.dart';
+import 'data/location_repository.dart';
 import 'data/prayer_repository.dart';
 import 'data/settings.dart';
 import 'features/clock/day_cubit.dart';
@@ -19,10 +21,14 @@ class SunnahApp extends StatefulWidget {
     required this.store,
     this.clock = const AppClock(),
     this.start,
+    this.cities,
+    this.location = const PhoneLocation(),
   });
 
   final Store store;
   final AppClock clock;
+  final CityRepository? cities;
+  final LocationRepository location;
 
   /// Opens a given screen first. For tests and screenshots.
   final String? start;
@@ -33,6 +39,7 @@ class SunnahApp extends StatefulWidget {
 
 class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
   late final PrayerRepository _prayers = PrayerRepository();
+  late final CityRepository _cities = widget.cities ?? CityRepository();
   late final SettingsBloc _settings = SettingsBloc(
     SettingsRepository(widget.store),
   );
@@ -70,8 +77,13 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
   }
 
   @override
-  Widget build(BuildContext context) => RepositoryProvider.value(
-    value: _prayers,
+  Widget build(BuildContext context) => MultiRepositoryProvider(
+    providers: [
+      RepositoryProvider.value(value: _prayers),
+      RepositoryProvider.value(value: _cities),
+      RepositoryProvider.value(value: widget.location),
+      RepositoryProvider.value(value: widget.clock),
+    ],
     child: MultiBlocProvider(
       providers: [
         BlocProvider.value(value: _settings),
