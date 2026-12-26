@@ -1,0 +1,127 @@
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/layl.dart';
+import '../../core/widgets/line_icon.dart';
+import '../../core/widgets/sky.dart';
+import '../onboarding/onboarding.dart';
+
+const tabPaths = ['/today', '/calendar', '/zikr', '/you'];
+
+/// The still parts of the app: sky, first-open header and tab bar. Screens pass
+/// between them.
+class Shell extends StatelessWidget {
+  const Shell({super.key, required this.path, required this.onboarded, required this.child});
+
+  final String path;
+  final bool onboarded;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final step = onboardingPaths.indexOf(path);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: c.isDay ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: c.bg,
+        resizeToAvoidBottomInset: true,
+        body: Stack(
+          children: [
+            Positioned.fill(child: Sky(deep: path == '/welcome')),
+            Positioned.fill(child: child),
+            if (step > 0)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                child: OnboardingHeader(step: step, arc: !onboarded),
+              ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: AnimatedSlide(
+                duration: const Duration(milliseconds: 400),
+                curve: const Cubic(.2, .8, .2, 1),
+                offset: Offset(0, tabPaths.contains(path) ? 0 : 1.1),
+                child: _TabBar(path: path),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TabBar extends StatelessWidget {
+  const _TabBar({required this.path});
+  final String path;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final tabs = [
+      ('Today', LaylIcons.today),
+      ('Calendar', LaylIcons.calendar),
+      ('Zikr', LaylIcons.zikr),
+      ('You', LaylIcons.you),
+    ];
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        10,
+        8,
+        10,
+        math.max(17, MediaQuery.paddingOf(context).bottom),
+      ),
+      decoration: BoxDecoration(
+        color: c.nav,
+        border: Border(top: BorderSide(color: c.line)),
+      ),
+      child: Row(
+        children: [
+          for (final (i, (name, icon)) in tabs.indexed)
+            Expanded(
+              child: Builder(
+                builder: (context) {
+                  final on = tabPaths[i] == path;
+                  final color = on ? c.gold : c.muted;
+                  return Semantics(
+                    button: true,
+                    selected: on,
+                    child: GestureDetector(
+                      key: Key('tab-${tabPaths[i]}'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => context.go(tabPaths[i]),
+                      child: SizedBox(
+                        height: 52,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            LineIcon(icon, size: 24, color: color),
+                            const SizedBox(height: 4),
+                            Text(
+                              name,
+                              style: T.body(
+                                12,
+                                color: color,
+                                weight: on ? FontWeight.w600 : FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

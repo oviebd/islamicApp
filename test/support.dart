@@ -1,0 +1,74 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sunnah/app.dart';
+import 'package:sunnah/core/app_clock.dart';
+import 'package:sunnah/core/widgets/moon_disc.dart';
+import 'package:sunnah/data/settings.dart';
+
+final afternoon = DateTime.utc(2027, 1, 21, 15, 5);
+final evening = DateTime.utc(2027, 1, 21, 20, 30);
+const shotKey = Key('shot');
+
+Future<void> loadFonts() async {
+  for (final (family, files) in [
+    ('Marcellus', ['Marcellus']),
+    ('Amiri', ['Amiri']),
+    ('Figtree', ['Figtree-400', 'Figtree-500', 'Figtree-600']),
+  ]) {
+    final l = FontLoader(family);
+    for (final f in files) {
+      l.addFont(
+        File('assets/fonts/$f.ttf').readAsBytes().then(ByteData.sublistView),
+      );
+    }
+    await l.load();
+  }
+}
+
+/// Opens the whole app at the size of the design, with nothing moving.
+Future<void> openApp(
+  WidgetTester t, {
+  String? start,
+  DateTime? now,
+  Settings settings = const Settings(onboarded: true),
+  Size size = const Size(390, 844),
+  double textScale = 1,
+  Store? store,
+}) async {
+  t.view.devicePixelRatio = 2;
+  t.view.physicalSize = size * 2;
+  addTearDown(t.view.reset);
+  t.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  t.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(t.platformDispatcher.clearAllTestValues);
+  final s = store ?? MemoryStore();
+  await SettingsRepository(s).save(settings);
+  await t.pumpWidget(
+    RepaintBoundary(
+      key: shotKey,
+      child: SunnahApp(store: s, clock: AppClock(now ?? afternoon), start: start),
+    ),
+  );
+  await t.runAsync(() async {
+    final e = t.element(find.byType(MaterialApp));
+    await precacheImage(moonNight, e);
+    await precacheImage(moonDay, e);
+  });
+  await t.pumpAndSettle();
+}
+
+Future<void> shoot(WidgetTester t, String name) async {
+  final box = t.renderObject<RenderRepaintBoundary>(find.byKey(shotKey));
+  await t.runAsync(() async {
+    final image = await box.toImage(pixelRatio: 2);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    final f = File('build/shots/$name.png')..createSync(recursive: true);
+    f.writeAsBytesSync(data!.buffer.asUint8List());
+  });
+}

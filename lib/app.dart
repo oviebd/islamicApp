@@ -1,0 +1,104 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/app_clock.dart';
+import 'core/router.dart';
+import 'core/theme/layl.dart';
+import 'core/widgets/moon_disc.dart';
+import 'data/day_view.dart';
+import 'data/prayer_repository.dart';
+import 'data/settings.dart';
+import 'features/clock/day_cubit.dart';
+import 'features/settings/settings_bloc.dart';
+import 'features/today/today_bloc.dart';
+
+class SunnahApp extends StatefulWidget {
+  const SunnahApp({
+    super.key,
+    required this.store,
+    this.clock = const AppClock(),
+    this.start,
+  });
+
+  final Store store;
+  final AppClock clock;
+
+  /// Opens a given screen first. For tests and screenshots.
+  final String? start;
+
+  @override
+  State<SunnahApp> createState() => _SunnahAppState();
+}
+
+class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
+  late final PrayerRepository _prayers = PrayerRepository();
+  late final SettingsBloc _settings = SettingsBloc(
+    SettingsRepository(widget.store),
+  );
+  late final DayCubit _day = DayCubit(widget.clock, _prayers, _settings);
+  late final TodayBloc _today = TodayBloc(widget.store)
+    ..add(DayOpened(_day.state.dayKey));
+  late final GoRouter _router = buildRouter(_settings, start: widget.start);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(moonNight, context);
+    precacheImage(moonDay, context);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _day.refresh();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _router.dispose();
+    _today.close();
+    _day.close();
+    _settings.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepositoryProvider.value(
+    value: _prayers,
+    child: MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: _settings),
+        BlocProvider.value(value: _day),
+        BlocProvider.value(value: _today),
+      ],
+      child: BlocListener<DayCubit, DayView>(
+        listenWhen: (a, b) => a.dayKey != b.dayKey,
+        listener: (_, v) => _today.add(DayOpened(v.dayKey)),
+        child: BlocBuilder<SettingsBloc, Settings>(
+          buildWhen: (a, b) => a.look != b.look,
+          builder: (_, s) => BlocSelector<DayCubit, DayView, bool>(
+            selector: (v) => switch (s.look) {
+              Look.auto => v.isDaylight,
+              Look.day => true,
+              Look.night => false,
+            },
+            builder: (_, day) => MaterialApp.router(
+              title: 'Sunnah',
+              debugShowCheckedModeBanner: false,
+              routerConfig: _router,
+              theme: (day ? Layl.day : Layl.night).theme,
+              themeAnimationDuration: const Duration(milliseconds: 700),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}

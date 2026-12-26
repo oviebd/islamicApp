@@ -1,0 +1,134 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../data/settings.dart';
+
+sealed class SettingsEvent {
+  const SettingsEvent();
+}
+
+class CityChosen extends SettingsEvent {
+  const CityChosen(this.id);
+  final String id;
+}
+
+class MethodChosen extends SettingsEvent {
+  const MethodChosen(this.method);
+  final Method method;
+}
+
+class SchoolChosen extends SettingsEvent {
+  const SchoolChosen(this.school);
+  final School school;
+}
+
+class AsrChosen extends SettingsEvent {
+  const AsrChosen({required this.later});
+  final bool later;
+}
+
+class PrayerAdjusted extends SettingsEvent {
+  const PrayerAdjusted(this.prayer, this.by);
+  final Prayer prayer;
+  final int by;
+}
+
+class JamaahAdjusted extends SettingsEvent {
+  const JamaahAdjusted(this.prayer, this.by);
+  final Prayer prayer;
+  final int by;
+}
+
+class TimesReset extends SettingsEvent {
+  const TimesReset();
+}
+
+/// Adds or drops an amol. A fourth is not added.
+class AmolToggled extends SettingsEvent {
+  const AmolToggled(this.id);
+  final String id;
+}
+
+class LookChosen extends SettingsEvent {
+  const LookChosen(this.look);
+  final Look look;
+}
+
+class ReminderToggled extends SettingsEvent {
+  const ReminderToggled(this.id);
+  final String id;
+}
+
+class AllPrayerRemindersSet extends SettingsEvent {
+  const AllPrayerRemindersSet({required this.on});
+  final bool on;
+}
+
+class SuhoorAlarmToggled extends SettingsEvent {
+  const SuhoorAlarmToggled();
+}
+
+class OnboardingFinished extends SettingsEvent {
+  const OnboardingFinished();
+}
+
+class SettingsBloc extends Bloc<SettingsEvent, Settings> {
+  SettingsBloc(this._repo) : super(_repo.load()) {
+    on<CityChosen>((e, emit) => _set(emit, state.copyWith(cityId: e.id)));
+    on<MethodChosen>((e, emit) => _set(emit, state.copyWith(method: e.method)));
+    on<SchoolChosen>(
+      (e, emit) => _set(
+        emit,
+        state.copyWith(school: e.school, laterAsr: e.school == School.hanafi),
+      ),
+    );
+    on<AsrChosen>((e, emit) => _set(emit, state.copyWith(laterAsr: e.later)));
+    on<PrayerAdjusted>((e, emit) {
+      final v = (state.adjustOf(e.prayer) + e.by).clamp(-30, 30);
+      return _set(emit, state.copyWith(adjust: {...state.adjust, e.prayer: v}));
+    });
+    on<JamaahAdjusted>((e, emit) {
+      final v = ((state.jamaah[e.prayer] ?? 0) + e.by).clamp(0, 60);
+      return _set(emit, state.copyWith(jamaah: {...state.jamaah, e.prayer: v}));
+    });
+    on<TimesReset>(
+      (e, emit) => _set(
+        emit,
+        state.copyWith(adjust: const {}, jamaah: Settings.defaultJamaah),
+      ),
+    );
+    on<AmolToggled>((e, emit) {
+      final t = state.three;
+      if (t.contains(e.id)) {
+        return _set(emit, state.copyWith(three: [...t]..remove(e.id)));
+      }
+      if (t.length < 3) {
+        return _set(emit, state.copyWith(three: [...t, e.id]));
+      }
+    });
+    on<LookChosen>((e, emit) => _set(emit, state.copyWith(look: e.look)));
+    on<ReminderToggled>((e, emit) {
+      final r = {...state.reminders};
+      if (!r.remove(e.id)) r.add(e.id);
+      return _set(emit, state.copyWith(reminders: r));
+    });
+    on<AllPrayerRemindersSet>((e, emit) {
+      final all = Prayer.values.map((p) => p.name);
+      final r = {...state.reminders};
+      e.on ? r.addAll(all) : r.removeAll(all);
+      return _set(emit, state.copyWith(reminders: r));
+    });
+    on<SuhoorAlarmToggled>(
+      (e, emit) => _set(emit, state.copyWith(suhoorAlarm: !state.suhoorAlarm)),
+    );
+    on<OnboardingFinished>(
+      (e, emit) => _set(emit, state.copyWith(onboarded: true)),
+    );
+  }
+
+  final SettingsRepository _repo;
+
+  Future<void> _set(Emitter<Settings> emit, Settings s) {
+    emit(s);
+    return _repo.save(s);
+  }
+}

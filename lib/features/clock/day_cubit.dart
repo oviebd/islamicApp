@@ -1,0 +1,44 @@
+import 'dart:async';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../core/app_clock.dart';
+import '../../data/day_view.dart';
+import '../../data/prayer_repository.dart';
+import '../../data/settings.dart';
+import '../settings/settings_bloc.dart';
+
+/// Rebuilds the [DayView] every minute, and at once when a setting changes.
+class DayCubit extends Cubit<DayView> {
+  DayCubit(this._clock, this._repo, this._settings)
+    : super(DayView.at(_clock.now(), _settings.state, _repo)) {
+    _sub = _settings.stream.listen((_) => refresh());
+    if (!_clock.isFixed) _wait();
+  }
+
+  final AppClock _clock;
+  final PrayerRepository _repo;
+  final SettingsBloc _settings;
+  late final StreamSubscription<Settings> _sub;
+  Timer? _timer;
+
+  void refresh() => emit(DayView.at(_clock.now(), _settings.state, _repo));
+
+  void _wait() {
+    final n = _clock.now();
+    _timer = Timer(
+      Duration(milliseconds: 60000 - n.second * 1000 - n.millisecond + 20),
+      () {
+        refresh();
+        _wait();
+      },
+    );
+  }
+
+  @override
+  Future<void> close() {
+    _timer?.cancel();
+    _sub.cancel();
+    return super.close();
+  }
+}
