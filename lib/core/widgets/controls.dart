@@ -108,14 +108,16 @@ class GoldButton extends StatelessWidget {
     onTap: onTap,
     child: Container(
       constraints: const BoxConstraints(minHeight: 52, minWidth: double.infinity),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Layl.of(context).fill,
         borderRadius: BorderRadius.circular(26),
       ),
-      child: Text(
-        text,
-        style: T.body(16, color: Layl.onFill, weight: FontWeight.w600),
+      child: Center(
+        heightFactor: 1,
+        child: Text(
+          text,
+          style: T.body(16, color: Layl.onFill, weight: FontWeight.w600),
+        ),
       ),
     ),
   );
@@ -135,7 +137,6 @@ class OutlineButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 52),
-        alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
           color: c.card,
@@ -143,7 +144,7 @@ class OutlineButton extends StatelessWidget {
           border: Border.all(color: c.edge),
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
               LineIcon(icon!, color: c.ink),
@@ -170,13 +171,16 @@ class TextLink extends StatelessWidget {
     child: Container(
       constraints: const BoxConstraints(minHeight: 44),
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      alignment: Alignment.center,
-      child: Text(
-        text,
-        style: T.body(
-          size,
-          color: Layl.of(context).gold,
-          weight: FontWeight.w600,
+      child: Center(
+        heightFactor: 1,
+        widthFactor: 1,
+        child: Text(
+          text,
+          style: T.body(
+            size,
+            color: Layl.of(context).gold,
+            weight: FontWeight.w600,
+          ),
         ),
       ),
     ),

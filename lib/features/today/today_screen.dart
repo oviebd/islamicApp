@@ -133,10 +133,14 @@ String amolLine(String id, DayView v, {required bool done}) {
         return 'Next on ${f.weekday < 4 ? 'Thursday' : 'Monday'}';
       }
       final two = f.isWhiteDay;
-      if (done) return two ? 'Kept today, both days counted' : 'Kept today';
+      if (done) {
+        return two ? 'Kept today, both days counted' : 'Kept today';
+      }
       return two ? 'One fast, both days counted' : 'Iftar at ${hm(v.today.maghrib)}';
     case 'white-days':
-      if (f.isWhiteDay) return done ? 'Kept today' : '${f.whiteDayName} White Day';
+      if (f.isWhiteDay) {
+        return done ? 'Kept today' : '${f.whiteDayName} White Day';
+      }
       return '13, 14 and 15 of each lunar month';
     case 'evening':
       if (done) return 'Said for today';

@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/moon.dart';
 import 'package:sunnah/data/prayer_repository.dart';
-import 'package:sunnah/data/settings.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// Reference: Astronomy Engine 2.1.19, evening of 21 January 2027.

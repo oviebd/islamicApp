@@ -61,7 +61,8 @@ class OnboardingHeader extends StatelessWidget {
           ),
           const SizedBox(width: 20),
           if (arc)
-            Semantics(
+            Flexible(
+              child: Semantics(
               label: 'Step $step of 5',
               child: TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: step / 6),
@@ -72,6 +73,7 @@ class OnboardingHeader extends StatelessWidget {
                   painter: _ArcPainter(t, c),
                 ),
               ),
+            ),
             ),
         ],
       ),
@@ -86,6 +88,7 @@ class _ArcPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 250, 1);
     final path = Path()
       ..moveTo(6, 40)
       ..quadraticBezierTo(118, -16, 230, 40);

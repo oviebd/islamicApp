@@ -47,6 +47,8 @@ Future<void> openApp(
       const FakeAccessibilityFeatures(disableAnimations: true);
   t.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(t.platformDispatcher.clearAllTestValues);
+  // Tests draw shadows as solid blocks unless told not to.
+  debugDisableShadows = false;
   final s = store ?? MemoryStore();
   await SettingsRepository(s).save(settings);
   await t.pumpWidget(
@@ -61,6 +63,7 @@ Future<void> openApp(
     await precacheImage(moonDay, e);
   });
   await t.pumpAndSettle();
+  debugDisableShadows = true;
 }
 
 Future<void> shoot(WidgetTester t, String name) async {

@@ -1,6 +1,6 @@
 import 'package:adhan/adhan.dart' as adhan;
 import 'package:equatable/equatable.dart';
-import 'package:timezone/data/latest_10y.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'settings.dart';
