@@ -36,6 +36,10 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // Shrinking can drop what the notification plugin needs. Turn it on
+            // with its rules, and test, before the store.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }

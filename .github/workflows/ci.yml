@@ -75,6 +75,27 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: sunnah-debug-apk, path: sunnah-debug.apk }
+  apk:
+    # A small APK for a real phone: put [apk] in the commit message.
+    if: ${{ contains(github.event.head_commit.message, '[apk]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
+      - run: flutter pub get
+      - name: Build
+        shell: bash
+        run: |
+          mkdir -p out && set -o pipefail
+          flutter build apk --release --target-platform android-arm64 2>&1 | tee out/build.txt
+          cp build/app/outputs/flutter-apk/app-release.apk out/Sunnah.apk
+      - name: Save results
+        if: always()
+        run: .github/publish.sh apk out
   ios:
     # Not on a push: the iPhone is tested outside GitHub. Kept for a manual start.
     if: ${{ github.event_name == 'workflow_dispatch' }}
