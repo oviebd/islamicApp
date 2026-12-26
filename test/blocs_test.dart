@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/settings.dart';
 import 'package:sunnah/features/settings/settings_bloc.dart';
 import 'package:sunnah/features/today/today_bloc.dart';
@@ -60,7 +61,7 @@ void main() {
     test('choices survive a restart', () async {
       final store = MemoryStore();
       final a = settings(store)
-        ..add(const CityChosen('dhaka'))
+        ..add(CityChosen(cities.firstWhere((c) => c.id == 'dhaka')))
         ..add(const PrayerAdjusted(Prayer.asr, -4))
         ..add(const LookChosen(Look.night))
         ..add(const OnboardingFinished());

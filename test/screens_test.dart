@@ -61,6 +61,7 @@ void main() {
     await tap(find.text('Begin'));
     await t.enterText(find.byKey(const Key('city-search')), 'dha');
     await t.pumpAndSettle();
+    await shoot(t, 'day-location-search');
     expect(find.text('London'), findsNothing);
     await tap(find.byKey(const Key('city-dhaka')));
     await tap(find.text('Continue'));

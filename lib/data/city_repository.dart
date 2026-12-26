@@ -46,13 +46,13 @@ class CityIndex {
         City(f[0], f[1], where, double.parse(f[4]), double.parse(f[5]), zones[int.parse(f[6])]),
       );
       names.add(f[1].toLowerCase());
-      keys.add(',${f[7]}');
+      keys.add(',${f[7]},');
     }
     return CityIndex._(all, names, keys);
   }
 
-  /// Names that start with [query] first, then other spellings, then names that
-  /// hold it. A comma narrows by country or state: "Springfield, ill".
+  /// Names that start with [query] or have it as another spelling come first,
+  /// then spellings that start with it, then names that hold it. A comma narrows by country or state: "Springfield, ill".
   List<City> search(String query, {int limit = 20}) {
     final parts = query.toLowerCase().split(',').map((x) => x.trim()).toList();
     final q = parts.first;
@@ -62,7 +62,7 @@ class CityIndex {
     for (var i = 0; i < _all.length; i++) {
       final n = _names[i];
       final int rank;
-      if (n.startsWith(q)) {
+      if (n.startsWith(q) || _keys[i].contains(',$q,')) {
         rank = 0;
       } else if (_keys[i].contains(',$q')) {
         rank = 1;
@@ -71,7 +71,9 @@ class CityIndex {
       } else {
         continue;
       }
-      if (where.isNotEmpty && !_all[i].country.toLowerCase().contains(where)) continue;
+      if (!_all[i].country.toLowerCase().contains(where)) {
+        continue;
+      }
       if (ranks[rank].length < limit) ranks[rank].add(_all[i]);
     }
     return ranks.expand((x) => x).take(limit).toList();

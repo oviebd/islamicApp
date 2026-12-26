@@ -81,19 +81,28 @@ class PrayerRepository {
       }
     }
 
+    int daysOff(adhan.PrayerTimes p) {
+      final n = tz.TZDateTime.from(_utc(p.dhuhr), loc);
+      return DateTime.utc(n.year, n.month, n.day)
+          .difference(DateTime.utc(date.year, date.month, date.day))
+          .inDays;
+    }
+
+    var shift = Duration.zero;
     adhan.PrayerTimes find() {
       final utc = DateTime.utc(y, m, d);
       while (true) {
         final p = on(utc);
         if (p != null) {
           // Beside the date line, noon can fall on the day before or after.
-          final n = tz.TZDateTime.from(_utc(p.dhuhr), loc);
-          final off = DateTime.utc(n.year, n.month, n.day)
-              .difference(DateTime.utc(date.year, date.month, date.day))
-              .inDays;
+          final off = daysOff(p);
           if (off == 0) return p;
           final q = on(utc.subtract(Duration(days: off)));
-          if (q != null) return q;
+          if (q != null && daysOff(q) == 0) return q;
+          // Once in a while neither day lands on this date. Noon moves by
+          // seconds a day, so a shift of whole days is close enough.
+          shift = Duration(days: -off);
+          return p;
         }
         lat -= .5 * lat.sign;
       }
@@ -101,7 +110,7 @@ class PrayerRepository {
 
     final p = find();
     tz.TZDateTime at(DateTime u, [int minutes = 0]) => tz.TZDateTime.from(
-      _utc(u).add(Duration(minutes: minutes)),
+      _utc(u).add(shift + Duration(minutes: minutes)),
       loc,
     );
     int a(Prayer x) => adjusted ? s.adjustOf(x) : 0;

@@ -40,9 +40,10 @@ void main() {
       expect(first('ঢাকা'), 'Dhaka');
       expect(first('mecca'), 'Makkah');
       expect(first('makkah'), 'Makkah');
-      expect(first('medina'), isNotEmpty);
-      expect(cityIndex.search('medina').map((c) => c.name), contains('Madinah'));
-      expect(first('munchen'), 'München');
+      expect(first('medina'), 'Madinah');
+      expect(first('munchen'), 'Munich');
+      expect(first('köln'), 'Köln');
+      expect(first('koln'), 'Köln');
       expect(first('sao paulo'), 'São Paulo');
     });
     test('a comma narrows it', () {

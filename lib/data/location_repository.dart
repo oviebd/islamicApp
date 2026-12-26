@@ -31,11 +31,19 @@ class PhoneLocation implements LocationRepository {
   @override
   Future<Place> find() async {
     try {
-      if (!await Geolocator.isLocationServiceEnabled()) return const PlaceUnknown();
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        return const PlaceUnknown();
+      }
       var p = await Geolocator.checkPermission();
-      if (p == LocationPermission.denied) p = await Geolocator.requestPermission();
-      if (p == LocationPermission.denied) return const PlaceRefused();
-      if (p == LocationPermission.deniedForever) return const PlaceRefused(forGood: true);
+      if (p == LocationPermission.denied) {
+        p = await Geolocator.requestPermission();
+      }
+      if (p == LocationPermission.denied) {
+        return const PlaceRefused();
+      }
+      if (p == LocationPermission.deniedForever) {
+        return const PlaceRefused(forGood: true);
+      }
       final at =
           await Geolocator.getLastKnownPosition() ??
           await Geolocator.getCurrentPosition(
