@@ -57,7 +57,7 @@ class CalendarScreen extends StatelessWidget {
     final d = v.today.date;
     final today = DateTime.utc(d.year, d.month, d.day);
     final day = state.day ?? today;
-    final month = HijriMonth.of(day, shift: s.hijriShift);
+    final month = HijriMonth.of(state.list ? today : day, shift: s.hijriShift);
 
     var ramadan = month;
     while (ramadan.month != 9) {

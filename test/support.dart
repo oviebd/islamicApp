@@ -14,6 +14,7 @@ import 'package:sunnah/data/reminder_repository.dart';
 import 'package:sunnah/data/reminders.dart';
 import 'package:sunnah/data/settings.dart';
 import 'package:sunnah/data/share_repository.dart';
+import 'package:sunnah/data/widget_repository.dart';
 
 final afternoon = DateTime.utc(2027, 1, 21, 15, 5);
 final evening = DateTime.utc(2027, 1, 21, 20, 30);
@@ -71,6 +72,22 @@ class FakeShare implements ShareRepository {
   }
 }
 
+class FakeWidgets implements WidgetRepository {
+  FakeWidgets([this.taps = const []]);
+  List<WidgetTap> taps;
+  String? saved;
+
+  @override
+  Future<void> save(String json) async => saved = json;
+
+  @override
+  Future<List<WidgetTap>> takeTaps() async {
+    final t = taps;
+    taps = const [];
+    return t;
+  }
+}
+
 class FakeLocation implements LocationRepository {
   const FakeLocation(this.place);
   final Place place;
@@ -106,6 +123,7 @@ Future<void> openApp(
   Store? store,
   FakeReminders? reminders,
   FakeShare? share,
+  FakeWidgets? widgets,
   Place place = const PlaceFound(23.7461, 90.3742),
 }) async {
   t.view.devicePixelRatio = 2;
@@ -119,6 +137,8 @@ Future<void> openApp(
   debugDisableShadows = false;
   final s = store ?? MemoryStore();
   await SettingsRepository(s).save(settings);
+  // A second opening in one test starts from nothing, as a restart does.
+  await t.pumpWidget(const SizedBox());
   await t.pumpWidget(
     RepaintBoundary(
       key: shotKey,
@@ -130,6 +150,7 @@ Future<void> openApp(
         location: FakeLocation(place),
         reminders: reminders ?? FakeReminders(allow: true),
         share: share ?? FakeShare(),
+        widgets: widgets ?? FakeWidgets(),
       ),
     ),
   );

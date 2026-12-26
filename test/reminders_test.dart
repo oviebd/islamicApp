@@ -14,6 +14,9 @@ void main() {
   final repo = PrayerRepository();
   List<Reminder> plan(Settings s, [DateTime? now]) =>
       planReminders(now ?? afternoon, s, repo);
+  // Friday morning has a reminder of its own; these tests are about evenings.
+  List<Reminder> eves(Settings s, [DateTime? now]) =>
+      plan(s, now).where((r) => r.title != 'Friday bath').toList();
   const only = Settings(onboarded: true, reminders: {
       'evening-before', 'fasting', 'white-days', 'friday', 'shaban', 'ten', //
       'ashura', 'arafah', 'dhul', 'shawwal',
@@ -46,7 +49,7 @@ void main() {
   });
 
   test('the evening before: 30 minutes after Maghrib, special days only', () {
-    final p = plan(only);
+    final p = eves(only);
     // Thursday 21 January is the 13th, Friday the 14th, Saturday the 15th.
     expect(
       [for (final r in p.take(4)) (r.at.day, hm(r.at), r.title)],
@@ -63,7 +66,7 @@ void main() {
   });
 
   test('without a fasting amol, Friday is still announced', () {
-    final p = plan(only.copyWith(three: ['witr']));
+    final p = eves(only.copyWith(three: ['witr']));
     expect(p.first.title, 'Tomorrow is Friday');
     expect(
       {for (final r in p.take(4)) r.title},
@@ -93,7 +96,7 @@ void main() {
   });
 
   test('one day can be asked for, or silenced', () {
-    final p = plan(
+    final p = eves(
       only.copyWith(days: {'2027-01-22': false, '2027-01-26': true}),
     );
     expect([for (final r in p.take(3)) r.at.day], [22, 24, 25]);

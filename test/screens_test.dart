@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sunnah/data/location_repository.dart';
@@ -438,6 +440,34 @@ void main() {
     expect(find.text('Thank you'), findsOneWidget);
     expect(share.sent.single, contains('About: Witr'));
     expect(share.sent.single, contains('Bukhari 998'));
+  });
+
+  testWidgets('home widget: a tapped star arrives, and new data goes out', (t) async {
+    final store = MemoryStore();
+    await store.write('done:2027-01-20', '["witr"]');
+    final w = FakeWidgets([
+      (day: '2027-01-21', id: 'witr'),
+      (day: '2027-01-20', id: 'evening'),
+    ]);
+    await openApp(t, store: store, widgets: w);
+    expect(find.text('Prayed. Sleep well'), findsOneWidget);
+    expect(store.read('done:2027-01-20'), '["witr","evening"]');
+    Map<String, dynamic> data() => jsonDecode(w.saved!) as Map<String, dynamic>;
+    final events = (data()['events'] as List).cast<Map<String, dynamic>>();
+    expect(events, hasLength(24));
+    expect(
+      [for (final e in events.take(4)) (e['lead'], e['name'], e['hijri'], e['light'])],
+      [
+        ('Iftar in', 'Maghrib 16:33', '13 Sha’ban', true),
+        ('Isha in', 'Isha 18:02', '14 Sha’ban', false),
+        ('Suhoor ends in', 'Fajr 06:14', '14 Sha’ban', false),
+        ('Sunrise in', 'Sunrise 07:53', '14 Sha’ban', false),
+      ],
+    );
+    expect([for (final a in data()['amols'] as List) (a as Map)['done']], [false, false, true]);
+    await t.tap(find.bySemanticsLabel('Mark Evening adhkar done'));
+    await t.pumpAndSettle();
+    expect([for (final a in data()['amols'] as List) (a as Map)['done']], [false, true, true]);
   });
 
   testWidgets('Today: tick, alarm, look, prayer times, adjust, back', (t) async {

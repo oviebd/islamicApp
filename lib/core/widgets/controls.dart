@@ -410,7 +410,7 @@ class LinkRow extends StatelessWidget {
             ),
           ),
           if (value != null)
-            Flexible(
+            Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(left: 12, right: 6),
                 child: Text(

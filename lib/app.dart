@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +15,7 @@ import 'data/prayer_repository.dart';
 import 'data/reminder_repository.dart';
 import 'data/settings.dart';
 import 'data/share_repository.dart';
+import 'data/widget_repository.dart';
 import 'features/calendar/calendar_cubit.dart';
 import 'features/clock/day_cubit.dart';
 import 'features/reminders/reminder_cubit.dart';
@@ -30,6 +33,7 @@ class SunnahApp extends StatefulWidget {
     this.location = const PhoneLocation(),
     this.reminders,
     this.share = const PhoneShare(),
+    this.widgets = const PhoneWidgets(),
   });
 
   final Store store;
@@ -38,6 +42,7 @@ class SunnahApp extends StatefulWidget {
   final LocationRepository location;
   final ReminderRepository? reminders;
   final ShareRepository share;
+  final WidgetRepository widgets;
 
   /// Opens a given screen first. For tests and screenshots.
   final String? start;
@@ -63,16 +68,35 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     _settings,
     widget.clock,
   );
+  late final List<StreamSubscription<Object?>> _subs;
   late final GoRouter _router = buildRouter(_settings, start: widget.start);
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _syncWidgets();
+    _subs = [
+      _settings.stream.listen((_) => _syncWidgets()),
+      _today.stream.listen((_) => _syncWidgets()),
+    ];
     _reminders.open((path) {
       if (_settings.state.onboarded) _router.go('/today');
       if (_settings.state.onboarded && path != '/today') _router.push(path);
     });
+  }
+
+  /// Stars tapped on the home screen first, then what the widgets show next.
+  Future<void> _syncWidgets() async {
+    for (final t in await widget.widgets.takeTaps()) {
+      _today.add(DayTicked(t.day, t.id));
+    }
+    // Let the ticks above land.
+    await Future<void>.delayed(Duration.zero);
+    if (!mounted) return;
+    await widget.widgets.save(
+      widgetData(_day.state, _settings.state, _today.state.done, _prayers),
+    );
   }
 
   @override
@@ -87,12 +111,16 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       _day.refresh();
       _reminders.sync();
+      _syncWidgets();
     }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    for (final s in _subs) {
+      s.cancel();
+    }
     _router.dispose();
     _today.close();
     _zikr.close();

@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,7 +10,9 @@ import 'package:sunnah/core/app_clock.dart';
 import 'package:sunnah/data/prayer_repository.dart';
 import 'package:sunnah/data/reminder_repository.dart';
 import 'package:sunnah/data/reminders.dart';
+import 'package:sunnah/data/day_view.dart';
 import 'package:sunnah/data/settings.dart';
+import 'package:sunnah/data/widget_repository.dart';
 
 /// Answers for the phone, so no system question covers the walk.
 class _Quiet implements ReminderRepository {
@@ -116,11 +122,59 @@ void main() {
     }
     await shot('15-free');
     await back();
+    await tap(find.text('Calendar'));
+    await shot('18-calendar');
+    await tap(find.text('Open this day'));
+    await shot('19-day');
+    await back();
+    await tap(find.byKey(const Key('to-moon')));
+    await shot('20-moon');
+    await tap(find.byKey(const Key('play')));
+    await settle(3000);
+    await shot('21-moon-moving');
+    await back();
+    await tap(find.byKey(const Key('all-amols')));
+    await shot('22-all-amols');
+    await tap(find.byKey(const Key('open-white-days')));
+    await shot('23-amol');
+    await tap(find.bySemanticsLabel('Share'));
+    await shot('24-share');
+    await back();
+    await tap(find.text('Your school'));
+    await tap(find.text('Asr time'));
+    await shot('25-schools');
+    await back();
+    await back();
+    await back();
     await tap(find.text('You'));
+    await shot('26-you');
+    await tap(find.text('Settings'));
+    await shot('27-settings');
+    await back();
+    await tap(find.text('Reminders'));
+    await shot('28-reminders');
+    await back();
     await tap(find.text('Pause'));
     await shot('16-pause');
     await tap(find.text('Start pause'));
     await shot('17-paused');
+  });
+
+  testWidgets('home widgets draw themselves', (t) async {
+    if (!Platform.isAndroid) return;
+    const phone = PhoneWidgets();
+    final repo = PrayerRepository();
+    const s = Settings(onboarded: true);
+    final v = DayView.at(DateTime.now(), s, repo);
+    await phone.save(widgetData(v, s, {'witr'}, repo));
+    final pictures = <String, String>{};
+    for (final name in ['small', 'wide']) {
+      final png = await PhoneWidgets.channel.invokeMethod<Uint8List>('preview', name);
+      expect(png!.length, greaterThan(2000));
+      pictures[name] = base64Encode(png);
+    }
+    binding.reportData = {...?binding.reportData, 'widgets': pictures};
+    expect(await phone.takeTaps(), isEmpty);
   });
 
   testWidgets('the phone takes the whole plan of reminders', (t) async {

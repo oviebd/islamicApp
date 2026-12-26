@@ -33,6 +33,12 @@ class AmolsMarked extends TodayEvent {
   final bool done;
 }
 
+/// A tap that may belong to another day, from a widget on the home screen.
+class DayTicked extends TodayEvent {
+  const DayTicked(this.day, this.id);
+  final String day, id;
+}
+
 class TodayState extends Equatable {
   const TodayState({this.day = '', this.done = const {}});
 
@@ -58,21 +64,30 @@ class TodayBloc extends Bloc<TodayEvent, TodayState> {
         ),
       );
     });
-    on<AmolTicked>((e, emit) {
-      final d = {...state.done};
-      if (!d.remove(e.id)) d.add(e.id);
-      return _save(emit, d);
-    });
+    on<AmolTicked>((e, emit) => _flip(emit, e.id));
     on<AmolsMarked>(
       (e, emit) => _save(
         emit,
         e.done ? {...state.done, ...e.ids} : state.done.difference(e.ids),
       ),
     );
+    on<DayTicked>((e, emit) {
+      if (e.day == state.day) return _flip(emit, e.id);
+      final s = _store.read(_key(e.day));
+      final d = s == null ? <String>{} : (jsonDecode(s) as List).cast<String>().toSet();
+      if (!d.remove(e.id)) d.add(e.id);
+      return _store.write(_key(e.day), jsonEncode(d.toList()));
+    });
     on<AmolDone>((e, emit) => _save(emit, {...state.done, e.id}));
   }
 
   final Store _store;
+
+  Future<void> _flip(Emitter<TodayState> emit, String id) {
+    final d = {...state.done};
+    if (!d.remove(id)) d.add(id);
+    return _save(emit, d);
+  }
 
   Future<void> _save(Emitter<TodayState> emit, Set<String> done) {
     emit(TodayState(day: state.day, done: done));

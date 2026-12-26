@@ -188,11 +188,8 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
                                       shape: BoxShape.circle,
                                       border: Border.all(color: c.edge),
                                     ),
-                                    child: Icon(
-                                      _at.isAnimating
-                                          ? Icons.pause_rounded
-                                          : Icons.play_arrow_rounded,
-                                      color: c.ink,
+                                    child: CustomPaint(
+                                      painter: _PlayPainter(_at.isAnimating, c.ink),
                                     ),
                                   ),
                                 ),
@@ -251,6 +248,38 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
       },
     );
   }
+}
+
+class _PlayPainter extends CustomPainter {
+  const _PlayPainter(this.playing, this.color);
+  final bool playing;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..translate(size.width / 2, size.height / 2)
+      ..scale(.75);
+    final p = Paint()..color = color;
+    if (playing) {
+      canvas
+        ..drawRect(const Rect.fromLTWH(-5, -7, 4, 14), p)
+        ..drawRect(const Rect.fromLTWH(1, -7, 4, 14), p);
+    } else {
+      canvas.drawPath(
+        Path()
+          ..moveTo(-4, -7)
+          ..lineTo(7, 0)
+          ..lineTo(-4, 7)
+          ..close(),
+        p,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PlayPainter old) =>
+      old.playing != playing || old.color != color;
 }
 
 class _CrescentCard extends StatelessWidget {
