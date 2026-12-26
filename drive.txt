@@ -1,0 +1,310 @@
+Resolving dependencies...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.1 available)
+  dbus 0.7.15 (0.8.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+Got dependencies!
+7 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                             50.9s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...           3.1s
+D/FlutterGeolocator( 5197): Attaching Geolocator to activity
+D/FlutterRenderer( 5197): Width is zero. 0,0
+D/FlutterRenderer( 5197): Width is zero. 0,0
+D/FlutterJNI( 5197): Sending viewport metrics to the engine.
+D/FlutterGeolocator( 5197): Creating service.
+D/FlutterGeolocator( 5197): Binding to location service.
+D/FlutterGeolocator( 5197): Geolocator foreground service connected
+D/FlutterGeolocator( 5197): Initializing Geolocator services
+D/FlutterGeolocator( 5197): Flutter engine connected. Connected engine count 1
+D/FlutterJNI( 5197): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:46209/kGgh4wI5k0I=/
+VMServiceFlutterDriver: Isolate found with number: 5223049682830643
+VMServiceFlutterDriver: Isolate 5223049682830643 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 5197): 00:00 +0: from first open to prayer times
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller( 5197): Installing profile for com.ashtoy.sunnah
+I/Choreographer( 5197): Skipped 114 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 5197): Sending viewport metrics to the engine.
+I/OpenGLRenderer( 5197): Davey! duration=1234ms; Flags=1, FrameTimelineVsyncId=11069, IntendedVsync=136281046925, Vsync=136631046911, InputEventId=0, HandleInputStart=136635213450, AnimationStart=136635217237, PerformTraversalsStart=136635218929, DrawStart=136688507363, FrameDeadline=136297713591, FrameInterval=136631522834, FrameStartTime=16666666, SyncQueued=136689190638, SyncStart=136690646554, IssueDrawCommandsStart=136697169804, SwapBuffers=137251160070, FrameCompleted=137517266608, DequeueBufferDuration=60168046, QueueBufferDuration=16832363, GpuCompleted=137457033561, SwapBuffersCompleted=137517266608, DisplayPresentTime=0, CommandSubmissionCompleted=137251160070, 
+I/Choreographer( 5197): Skipped 59 frames!  The application may be doing too much work on its main thread.
+D/EGL_emulation( 5197): app_time_stats: avg=1146.19ms min=469.73ms max=2395.53ms count=3
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/EGL_emulation( 5197): app_time_stats: avg=322.69ms min=259.02ms max=421.80ms count=4
+D/CompatibilityChangeReporter( 5197): Compat change id reported: 236825255; UID 10192; state: ENABLED
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 23328(1561KB) AllocSpace objects, 7(268KB) LOS objects, 49% free, 2826KB/5653KB, paused 32us,10us total 360.804ms
+D/EGL_emulation( 5197): app_time_stats: avg=322.34ms min=177.02ms max=436.84ms count=4
+D/EGL_emulation( 5197): app_time_stats: avg=209.40ms min=136.58ms max=326.39ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=2820.49ms min=2184.71ms max=3456.28ms count=2
+D/EGL_emulation( 5197): app_time_stats: avg=659.42ms min=150.07ms max=2179.04ms count=4
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=1756.50ms min=1756.50ms max=1756.50ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=201.75ms min=166.70ms max=272.23ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=212.55ms min=161.15ms max=258.47ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=207.29ms min=156.78ms max=248.90ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=7527.55ms min=7527.55ms max=7527.55ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=203.78ms min=174.13ms max=284.40ms count=5
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 1758(181KB) AllocSpace objects, 9(2112KB) LOS objects, 49% free, 3094KB/6188KB, paused 48us,10us total 457.724ms
+D/EGL_emulation( 5197): app_time_stats: avg=1151.32ms min=1151.32ms max=1151.32ms count=1
+I/ImeTracker( 5197): com.ashtoy.sunnah:feba811d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+I/ImeTracker( 5197): com.ashtoy.sunnah:feba811d: onFailed at PHASE_CLIENT_VIEW_SERVED
+W/InputMethodManager( 5197): Ignoring showSoftInput() as view=io.flutter.embedding.android.FlutterView{4ec6692 VFE...... .F....ID 0,0-1080,2337 #1} is not served.
+I/ImeTracker( 5197): com.ashtoy.sunnah:1b8c0756: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+I/ImeTracker( 5197): com.ashtoy.sunnah:1b8c0756: onFailed at PHASE_CLIENT_VIEW_SERVED
+W/InputMethodManager( 5197): Ignoring showSoftInput() as view=io.flutter.embedding.android.FlutterView{4ec6692 VFE...... .F....ID 0,0-1080,2337 #1} is not served.
+I/Choreographer( 5197): Skipped 35 frames!  The application may be doing too much work on its main thread.
+D/EGL_emulation( 5197): app_time_stats: avg=2396.83ms min=2396.83ms max=2396.83ms count=1
+I/AssistStructure( 5197): Flattened final assist data: 436 bytes, containing 1 windows, 3 views
+D/EGL_emulation( 5197): app_time_stats: avg=529.04ms min=277.07ms max=781.01ms count=2
+D/EGL_emulation( 5197): app_time_stats: avg=169.57ms min=148.20ms max=194.00ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=152.46ms min=130.45ms max=203.86ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=2979.27ms min=2979.27ms max=2979.27ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=205.38ms min=149.96ms max=449.65ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=217.87ms min=181.81ms max=315.32ms count=5
+I/ImeTracker( 5197): com.ashtoy.sunnah:8947fa59: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+I/ImeTracker( 5197): com.ashtoy.sunnah:8947fa59: onFailed at PHASE_CLIENT_VIEW_SERVED
+D/EGL_emulation( 5197): app_time_stats: avg=168.46ms min=149.54ms max=212.01ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=158.57ms min=139.87ms max=194.08ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=170.56ms min=142.96ms max=209.90ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=157.10ms min=126.89ms max=206.90ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=141.64ms min=124.37ms max=171.59ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=7760.11ms min=7760.11ms max=7760.11ms count=1
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 5089(301KB) AllocSpace objects, 16(2216KB) LOS objects, 49% free, 2873KB/5747KB, paused 43us,10us total 220.717ms
+D/EGL_emulation( 5197): app_time_stats: avg=183.41ms min=132.79ms max=306.25ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=184.77ms min=162.56ms max=210.42ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=154.07ms min=145.21ms max=169.77ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=141.34ms min=129.86ms max=167.12ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=3944.00ms min=3944.00ms max=3944.00ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=376.02ms min=186.33ms max=602.82ms count=4
+D/EGL_emulation( 5197): app_time_stats: avg=195.68ms min=156.04ms max=235.83ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=194.86ms min=179.95ms max=208.96ms count=6
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 3323(211KB) AllocSpace objects, 16(2012KB) LOS objects, 49% free, 2855KB/5710KB, paused 40us,10us total 218.125ms
+D/EGL_emulation( 5197): app_time_stats: avg=175.25ms min=150.50ms max=196.14ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=4884.54ms min=4884.54ms max=4884.54ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=497.60ms min=212.29ms max=722.12ms count=3
+D/EGL_emulation( 5197): app_time_stats: avg=149.24ms min=138.05ms max=163.49ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=154.79ms min=142.05ms max=177.03ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=4084.47ms min=4084.47ms max=4084.47ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=263.74ms min=150.02ms max=647.82ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=209.03ms min=120.80ms max=463.86ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=120.39ms min=104.41ms max=132.52ms count=9
+D/EGL_emulation( 5197): app_time_stats: avg=3600.55ms min=3600.55ms max=3600.55ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=172.05ms min=109.36ms max=374.70ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=139.68ms min=115.19ms max=181.21ms count=8
+D/FlutterJNI( 5197): Sending viewport metrics to the engine.
+D/EGL_emulation( 5197): app_time_stats: avg=144.10ms min=120.85ms max=194.78ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=251.83ms min=79.45ms max=553.66ms count=4
+D/EGL_emulation( 5197): app_time_stats: avg=75.90ms min=66.04ms max=98.34ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=4936.71ms min=4936.71ms max=4936.71ms count=1
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=228.38ms min=117.73ms max=599.18ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=104.67ms min=93.23ms max=123.47ms count=10
+D/EGL_emulation( 5197): app_time_stats: avg=107.03ms min=93.68ms max=136.14ms count=10
+D/EGL_emulation( 5197): app_time_stats: avg=3566.13ms min=3566.13ms max=3566.13ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=239.38ms min=94.64ms max=781.47ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=157.95ms min=112.32ms max=214.45ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=128.02ms min=112.79ms max=175.24ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=3926.68ms min=3926.68ms max=3926.68ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=130.87ms min=113.62ms max=156.61ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=205.11ms min=111.34ms max=478.99ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=100.01ms min=88.15ms max=109.09ms count=10
+D/EGL_emulation( 5197): app_time_stats: avg=116.98ms min=76.90ms max=158.98ms count=9
+D/EGL_emulation( 5197): app_time_stats: avg=86.61ms min=71.72ms max=113.08ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=5168.05ms min=5168.05ms max=5168.05ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=97.31ms min=76.41ms max=167.08ms count=11
+I/m.ashtoy.sunnah( 5197): Background young concurrent copying GC freed 4530(227KB) AllocSpace objects, 12(2844KB) LOS objects, 40% free, 3767KB/6297KB, paused 31us,11us total 530.064ms
+D/EGL_emulation( 5197): app_time_stats: avg=357.86ms min=173.07ms max=665.03ms count=3
+D/EGL_emulation( 5197): app_time_stats: avg=119.23ms min=94.08ms max=141.66ms count=9
+D/EGL_emulation( 5197): app_time_stats: avg=104.46ms min=69.16ms max=214.90ms count=10
+D/EGL_emulation( 5197): app_time_stats: avg=79.19ms min=68.46ms max=100.01ms count=13
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=96.42ms min=60.26ms max=163.87ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=71.16ms min=56.48ms max=130.34ms count=15
+D/EGL_emulation( 5197): app_time_stats: avg=7050.36ms min=7050.36ms max=7050.36ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=112.27ms min=64.16ms max=340.92ms count=10
+D/EGL_emulation( 5197): app_time_stats: avg=84.01ms min=65.62ms max=152.08ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=92.55ms min=62.68ms max=159.21ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=104.86ms min=80.82ms max=170.91ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=86.46ms min=69.50ms max=120.32ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=5000.31ms min=5000.31ms max=5000.31ms count=1
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/EGL_emulation( 5197): app_time_stats: avg=280.30ms min=84.54ms max=856.77ms count=6
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/EGL_emulation( 5197): app_time_stats: avg=169.61ms min=141.41ms max=220.26ms count=6
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/EGL_emulation( 5197): app_time_stats: avg=146.06ms min=123.47ms max=198.30ms count=7
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/EGL_emulation( 5197): app_time_stats: avg=131.49ms min=122.59ms max=162.06ms count=8
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/EGL_emulation( 5197): app_time_stats: avg=129.94ms min=121.75ms max=142.66ms count=8
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/EGL_emulation( 5197): app_time_stats: avg=126.33ms min=113.86ms max=150.85ms count=8
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 3134(183KB) AllocSpace objects, 9(2232KB) LOS objects, 49% free, 2861KB/5723KB, paused 53us,8us total 118.803ms
+D/EGL_emulation( 5197): app_time_stats: avg=139.82ms min=121.86ms max=168.78ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=7778.60ms min=7778.60ms max=7778.60ms count=1
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+E/flutter ( 5197): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/EGL_emulation( 5197): app_time_stats: avg=252.60ms min=152.09ms max=428.96ms count=4
+D/EGL_emulation( 5197): app_time_stats: avg=92.18ms min=65.48ms max=174.66ms count=11
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=102.38ms min=62.93ms max=230.61ms count=10
+D/EGL_emulation( 5197): app_time_stats: avg=143.73ms min=125.19ms max=186.93ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=132.25ms min=119.87ms max=149.74ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=131.55ms min=123.51ms max=136.41ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=136.77ms min=125.74ms max=157.30ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=131.96ms min=122.95ms max=164.72ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=129.68ms min=121.95ms max=146.16ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=132.53ms min=121.24ms max=162.72ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=134.69ms min=125.02ms max=161.02ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=228.77ms min=169.43ms max=327.42ms count=5
+D/EGL_emulation( 5197): app_time_stats: avg=160.37ms min=125.75ms max=206.53ms count=7
+D/EGL_emulation( 5197): app_time_stats: avg=134.37ms min=120.97ms max=161.37ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=15270.62ms min=15270.62ms max=15270.62ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=201.06ms min=132.06ms max=371.27ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=91.87ms min=61.10ms max=172.87ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=90.26ms min=63.20ms max=177.23ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=73.61ms min=67.24ms max=93.80ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=4723.14ms min=4723.14ms max=4723.14ms count=1
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 5479(263KB) AllocSpace objects, 9(2040KB) LOS objects, 49% free, 2885KB/5770KB, paused 27us,9us total 155.696ms
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=97.08ms min=65.12ms max=331.13ms count=13
+D/EGL_emulation( 5197): app_time_stats: avg=116.36ms min=84.86ms max=174.01ms count=9
+D/EGL_emulation( 5197): app_time_stats: avg=89.80ms min=82.66ms max=102.67ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=3071.91ms min=3071.91ms max=3071.91ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=124.21ms min=80.98ms max=292.46ms count=9
+D/EGL_emulation( 5197): app_time_stats: avg=87.00ms min=68.18ms max=178.18ms count=12
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=109.68ms min=69.25ms max=359.93ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=80.90ms min=72.76ms max=112.09ms count=13
+D/EGL_emulation( 5197): app_time_stats: avg=4840.89ms min=4840.89ms max=4840.89ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=98.94ms min=71.57ms max=311.79ms count=13
+D/EGL_emulation( 5197): app_time_stats: avg=85.71ms min=74.36ms max=120.44ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=80.54ms min=72.43ms max=109.50ms count=13
+D/EGL_emulation( 5197): app_time_stats: avg=87.26ms min=75.93ms max=124.12ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=83.50ms min=73.08ms max=99.91ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=79.69ms min=73.54ms max=98.38ms count=13
+D/EGL_emulation( 5197): app_time_stats: avg=6145.31ms min=6145.31ms max=6145.31ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=116.11ms min=73.55ms max=263.40ms count=9
+D/EGL_emulation( 5197): app_time_stats: avg=87.04ms min=69.26ms max=172.69ms count=12
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=86.45ms min=68.46ms max=137.45ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=66.23ms min=54.15ms max=89.71ms count=16
+D/EGL_emulation( 5197): app_time_stats: avg=61.72ms min=54.45ms max=77.01ms count=17
+D/EGL_emulation( 5197): app_time_stats: avg=4723.31ms min=4723.31ms max=4723.31ms count=1
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 18148(704KB) AllocSpace objects, 13(2272KB) LOS objects, 49% free, 2886KB/5773KB, paused 49us,12us total 165.388ms
+D/EGL_emulation( 5197): app_time_stats: avg=131.79ms min=77.84ms max=270.86ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=86.63ms min=78.52ms max=96.84ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=84.78ms min=77.82ms max=103.43ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=3108.92ms min=3108.92ms max=3108.92ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=251.38ms min=116.02ms max=432.90ms count=4
+D/EGL_emulation( 5197): app_time_stats: avg=133.06ms min=104.89ms max=214.58ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=111.50ms min=101.81ms max=128.91ms count=9
+D/EGL_emulation( 5197): app_time_stats: avg=3418.17ms min=3418.17ms max=3418.17ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=172.54ms min=109.36ms max=373.35ms count=6
+D/EGL_emulation( 5197): app_time_stats: avg=97.35ms min=74.98ms max=188.57ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=91.88ms min=77.98ms max=143.37ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=57.80ms min=52.31ms max=67.09ms count=18
+D/EGL_emulation( 5197): app_time_stats: avg=62.83ms min=53.22ms max=71.13ms count=16
+D/EGL_emulation( 5197): app_time_stats: avg=64.24ms min=56.03ms max=76.40ms count=16
+D/EGL_emulation( 5197): app_time_stats: avg=6628.21ms min=6628.21ms max=6628.21ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=82.43ms min=57.82ms max=286.95ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=93.04ms min=77.66ms max=126.08ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=85.95ms min=75.98ms max=103.97ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=70.25ms min=55.02ms max=115.03ms count=15
+D/EGL_emulation( 5197): app_time_stats: avg=74.44ms min=58.34ms max=175.67ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=75.77ms min=62.15ms max=123.57ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=77.14ms min=57.97ms max=124.67ms count=13
+D/EGL_emulation( 5197): app_time_stats: avg=61.08ms min=53.74ms max=95.27ms count=17
+D/EGL_emulation( 5197): app_time_stats: avg=8361.57ms min=8361.57ms max=8361.57ms count=1
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=78.95ms min=50.26ms max=259.41ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=71.71ms min=56.20ms max=173.20ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=60.92ms min=53.55ms max=76.42ms count=17
+D/EGL_emulation( 5197): app_time_stats: avg=2760.20ms min=2760.20ms max=2760.20ms count=1
+I/m.ashtoy.sunnah( 5197): NativeAlloc concurrent copying GC freed 10886(474KB) AllocSpace objects, 9(1872KB) LOS objects, 49% free, 2868KB/5737KB, paused 30us,10us total 127.988ms
+D/EGL_emulation( 5197): app_time_stats: avg=92.55ms min=57.22ms max=302.35ms count=11
+D/EGL_emulation( 5197): app_time_stats: avg=61.97ms min=52.86ms max=84.21ms count=17
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=72.91ms min=56.14ms max=137.42ms count=14
+D/EGL_emulation( 5197): app_time_stats: avg=61.95ms min=54.53ms max=76.08ms count=17
+D/EGL_emulation( 5197): app_time_stats: avg=4708.59ms min=4708.59ms max=4708.59ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=77.75ms min=55.22ms max=335.97ms count=16
+D/EGL_emulation( 5197): app_time_stats: avg=72.35ms min=57.44ms max=100.04ms count=14
+W/WindowOnBackDispatcher( 5197): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5197): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5197): app_time_stats: avg=67.50ms min=53.77ms max=166.68ms count=17
+D/EGL_emulation( 5197): app_time_stats: avg=87.30ms min=81.31ms max=118.17ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=86.36ms min=80.98ms max=102.24ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=4873.48ms min=4873.48ms max=4873.48ms count=1
+D/EGL_emulation( 5197): app_time_stats: avg=135.56ms min=85.16ms max=331.44ms count=8
+D/EGL_emulation( 5197): app_time_stats: avg=80.64ms min=65.68ms max=96.21ms count=13
+D/EGL_emulation( 5197): app_time_stats: avg=88.75ms min=73.25ms max=120.98ms count=12
+D/EGL_emulation( 5197): app_time_stats: avg=3180.28ms min=3180.28ms max=3180.28ms count=1
+I/flutter ( 5197): 02:39 +1: home widgets draw themselves
+D/CompatibilityChangeReporter( 5197): Compat change id reported: 160794467; UID 10192; state: ENABLED
+D/CompatibilityChangeReporter( 5197): Compat change id reported: 210923482; UID 10192; state: ENABLED
+I/flutter ( 5197): 02:40 +2: the phone takes the whole plan of reminders
+I/flutter ( 5197): 02:42 +3: (tearDownAll)
+D/EGL_emulation( 5197): app_time_stats: avg=1206.38ms min=212.66ms max=2200.09ms count=2
+I/flutter ( 5197): 02:43 +4: All tests passed!
+All tests passed.
