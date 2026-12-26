@@ -130,7 +130,9 @@ List<Reminder> planReminders(
   if (h.isRamadan && h.day == 1) return ('Ramadan starts tomorrow', sighting);
   if (h.isRamadan) return null;
   if (d.isFastDay) {
-    if (h.day == 13) return ('White Days start tomorrow', suhoor);
+    if (h.day == 13) {
+      return ('White Days start tomorrow', suhoor);
+    }
     return ('Tomorrow: ${d.fastName} fast', suhoor);
   }
   if (d.isFriday) return ('Tomorrow is Friday', 'Bathe, go early, more salawat.');

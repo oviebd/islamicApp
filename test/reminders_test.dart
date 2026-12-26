@@ -121,7 +121,8 @@ void main() {
     final phone = FakeReminders();
     final c = ReminderCubit(phone, repo, settings, AppClock(afternoon));
     await c.open((_) {});
-    expect((c.state, phone.planned), (false, isEmpty));
+    expect(c.state, isFalse);
+    expect(phone.planned, isEmpty);
     await c.ask();
     expect(c.state, isTrue);
     expect(phone.planned, isEmpty, reason: 'first open is not finished');
@@ -133,7 +134,8 @@ void main() {
     expect(phone.planned.any((r) => r.kind == ReminderKind.prayer), isFalse);
     phone.allow = false;
     await c.sync();
-    expect((c.state, phone.planned), (false, isEmpty));
+    expect(c.state, isFalse);
+    expect(phone.planned, isEmpty);
     await c.close();
   });
 }
