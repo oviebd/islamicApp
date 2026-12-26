@@ -1,0 +1,284 @@
+00:00 +0: loading /home/runner/work/islamicApp/islamicApp/test/moon_test.dart
+00:00 +0: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: London: height, direction and moonrise
+00:00 +1: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: New York: height, direction and moonrise
+00:00 +2: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Istanbul: height, direction and moonrise
+00:00 +3: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Dhaka: height, direction and moonrise
+00:00 +4: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Kuala Lumpur: height, direction and moonrise
+00:00 +5: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Cape Town: height, direction and moonrise
+00:00 +6: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: new and full moon of January 2027
+00:00 +7: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: London: the night, and the crescent of Ramadan
+00:00 +8: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: New York: the night, and the crescent of Ramadan
+00:00 +9: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Istanbul: the night, and the crescent of Ramadan
+00:00 +10: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Dhaka: the night, and the crescent of Ramadan
+00:00 +11: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Kuala Lumpur: the night, and the crescent of Ramadan
+00:00 +12: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: Cape Town: the night, and the crescent of Ramadan
+00:00 +13: /home/runner/work/islamicApp/islamicApp/test/moon_test.dart: the shadow at Asr is one, and two, sticks longer than at noon
+00:09 +14: /home/runner/work/islamicApp/islamicApp/test/zikr_test.dart: every letter equals the source
+00:09 +15: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: every place has a time zone that the app knows
+00:09 +16: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: every place has a time zone that the app knows
+00:09 +17: /home/runner/work/islamicApp/islamicApp/test/zikr_test.dart: ZikrBloc a count survives a restart, and a new day starts empty
+00:09 +18: /home/runner/work/islamicApp/islamicApp/test/zikr_test.dart: ZikrBloc a count survives a restart, and a new day starts empty
+00:09 +19: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: search by name, other spelling, own script, and without accents
+00:09 +20: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: search by name, other spelling, own script, and without accents
+00:09 +21: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: search by name, other spelling, own script, and without accents
+00:10 +22: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: search by name, other spelling, own script, and without accents
+00:10 +23: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: search by name, other spelling, own script, and without accents
+00:10 +24: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: search a comma narrows it
+00:10 +25: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: search nothing for nonsense, and never more than twenty
+00:10 +26: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: nearest keeps the exact position
+00:10 +27: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: nearest beside a border, the clock of the phone decides
+00:10 +28: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +29: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +30: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +31: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +32: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +33: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +34: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +35: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +36: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +37: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +38: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +39: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +40: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +41: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +42: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +43: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +44: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +45: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +46: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +47: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +48: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +49: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +50: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +51: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +52: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +53: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:10 +54: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +55: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +56: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +57: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +58: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +59: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +60: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +61: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +62: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +63: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +64: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +65: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +66: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: times come in order, on the right date, all over the world
+00:11 +67: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +68: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +69: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +70: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +71: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +72: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +73: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +74: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:12 +75: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +76: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +77: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +78: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +79: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +80: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +81: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +82: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +83: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +84: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +85: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +86: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:13 +87: /home/runner/work/islamicApp/islamicApp/test/cities_test.dart: Today can always say what comes next
+00:14 +88: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:14 +89: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:14 +90: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:14 +91: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:14 +92: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +93: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +94: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +95: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +96: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +97: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +98: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +99: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:15 +100: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, day
+00:16 +101: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design welcome, night
+00:16 +102: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design location, day
+00:16 +103: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design location, night
+00:17 +104: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design timecheck, day
+00:17 +105: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design timecheck, night
+00:17 +106: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design school, day
+00:17 +107: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design school, night
+00:18 +108: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design pick, day
+00:18 +109: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design pick, night
+00:18 +110: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design reminders, day
+00:18 +111: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design reminders, night
+00:19 +112: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design today, day
+00:19 +113: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design today, night
+00:19 +114: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design prayers, day
+00:19 +115: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design prayers, night
+00:20 +116: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design adjust, day
+00:20 +117: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design adjust, night
+00:20 +118: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design fasting, day
+00:21 +119: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design fasting, night
+00:21 +120: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design voluntary, day
+00:21 +121: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design voluntary, night
+00:21 +122: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design pause, day
+00:22 +123: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design pause, night
+00:22 +124: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design paused, day
+00:22 +125: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design paused, night
+00:22 +126: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design calendar, day
+00:23 +127: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design calendar, night
+00:23 +128: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design day, day
+00:23 +129: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design day, night
+00:24 +130: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design amol, day
+00:24 +131: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design amol, night
+00:24 +132: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design amol-long, day
+00:24 +133: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design amol-long, night
+00:24 +134: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design schools, day
+00:25 +135: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design schools, night
+00:25 +136: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design schools-amol, day
+00:25 +137: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design schools-amol, night
+00:25 +138: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design all, day
+00:26 +139: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design all, night
+00:26 +140: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design moon, day
+00:26 +141: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design moon, night
+00:26 +142: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design you, day
+00:27 +143: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design you, night
+00:27 +144: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design my-amols, day
+00:27 +145: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design my-amols, night
+00:27 +146: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design centre, day
+00:28 +147: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design centre, night
+00:28 +148: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design settings, day
+00:28 +149: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design settings, night
+00:28 +150: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design sources, day
+00:29 +151: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design sources, night
+00:29 +152: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design report, day
+00:29 +153: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design report, night
+00:29 +154: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design share, day
+00:30 +155: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design share, night
+00:30 +156: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design sets, day
+00:30 +157: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design sets, night
+00:30 +158: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design counter, day
+00:30 +159: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design counter, night
+00:31 +160: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design counter-long, day
+00:31 +161: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design counter-long, night
+00:31 +162: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design said, day
+00:32 +163: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design said, night
+00:32 +164: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design free, day
+00:32 +165: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pictures at the size of the design free, night
+00:33 +166: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows welcome on a small phone
+00:33 +167: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows welcome on a large phone
+00:33 +168: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows welcome on a large text
+00:33 +169: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows location on a small phone
+00:33 +170: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows location on a large phone
+00:33 +171: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows location on a large text
+00:33 +172: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows timecheck on a small phone
+00:33 +173: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows timecheck on a large phone
+00:33 +174: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows timecheck on a large text
+00:33 +175: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows school on a small phone
+00:33 +176: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows school on a large phone
+00:33 +177: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows school on a large text
+00:33 +178: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows pick on a small phone
+00:33 +179: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows pick on a large phone
+00:34 +180: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows pick on a large text
+00:34 +181: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows reminders on a small phone
+00:34 +182: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows reminders on a large phone
+00:34 +183: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows reminders on a large text
+00:34 +184: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows today on a small phone
+00:34 +185: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows today on a large phone
+00:34 +186: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows today on a large text
+00:34 +187: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows prayers on a small phone
+00:34 +188: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows prayers on a large phone
+00:34 +189: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows prayers on a large text
+00:34 +190: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows adjust on a small phone
+00:34 +191: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows adjust on a large phone
+00:34 +192: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows adjust on a large text
+00:34 +193: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows fasting on a small phone
+00:34 +194: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows fasting on a large phone
+00:35 +195: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows fasting on a large text
+00:35 +196: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows voluntary on a small phone
+00:35 +197: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows voluntary on a large phone
+00:35 +198: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows voluntary on a large text
+00:35 +199: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows pause on a small phone
+00:35 +200: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows pause on a large phone
+00:35 +201: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows pause on a large text
+00:35 +202: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows paused on a small phone
+00:35 +203: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows paused on a large phone
+00:35 +204: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows paused on a large text
+00:35 +205: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows calendar on a small phone
+00:35 +206: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows calendar on a large phone
+00:35 +207: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows calendar on a large text
+00:35 +208: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows day on a small phone
+00:36 +209: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows day on a large phone
+00:36 +210: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows day on a large text
+00:36 +211: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows amol on a small phone
+00:36 +212: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows amol on a large phone
+00:36 +213: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows amol on a large text
+00:36 +214: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows amol-long on a small phone
+00:36 +215: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows amol-long on a large phone
+00:36 +216: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows amol-long on a large text
+00:36 +217: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows schools on a small phone
+00:36 +218: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows schools on a large phone
+00:36 +219: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows schools on a large text
+00:36 +220: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows schools-amol on a small phone
+00:36 +221: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows schools-amol on a large phone
+00:36 +222: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows schools-amol on a large text
+00:36 +223: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows all on a small phone
+00:36 +224: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows all on a large phone
+00:37 +225: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows all on a large text
+00:37 +226: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows moon on a small phone
+00:37 +227: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows moon on a large phone
+00:37 +228: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows moon on a large text
+00:37 +229: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows you on a small phone
+00:37 +230: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows you on a large phone
+00:37 +231: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows you on a large text
+00:37 +232: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows my-amols on a small phone
+00:37 +233: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows my-amols on a large phone
+00:37 +234: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows my-amols on a large text
+00:37 +235: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows centre on a small phone
+00:37 +236: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows centre on a large phone
+00:37 +237: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows centre on a large text
+00:37 +238: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows settings on a small phone
+00:37 +239: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows settings on a large phone
+00:37 +240: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows settings on a large text
+00:38 +241: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows sources on a small phone
+00:38 +242: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows sources on a large phone
+00:38 +243: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows sources on a large text
+00:38 +244: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows report on a small phone
+00:38 +245: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows report on a large phone
+00:38 +246: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows report on a large text
+00:38 +247: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows share on a small phone
+00:38 +248: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows share on a large phone
+00:38 +249: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows share on a large text
+00:38 +250: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows sets on a small phone
+00:38 +251: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows sets on a large phone
+00:38 +252: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows sets on a large text
+00:38 +253: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows counter on a small phone
+00:38 +254: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows counter on a large phone
+00:38 +255: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows counter on a large text
+00:38 +256: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows counter-long on a small phone
+00:39 +257: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows counter-long on a large phone
+00:39 +258: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows counter-long on a large text
+00:39 +259: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows said on a small phone
+00:39 +260: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows said on a large phone
+00:39 +261: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows said on a large text
+00:39 +262: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows free on a small phone
+00:39 +263: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows free on a large phone
+00:39 +264: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: nothing overflows free on a large text
+00:39 +265: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: first open leads to Today and is not shown again
+00:40 +266: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: location: found
+00:40 +267: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: location: refused
+00:40 +268: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: zikr: count, undo, move on, finish, marked on Today
+00:41 +269: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: fasting: keep it, alarm, and the reminders follow
+00:41 +270: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: pause: fasts and prayers rest, zikr stays, one tap ends it
+00:42 +271: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: calendar: choose, silence, open, walk the days
+00:42 +272: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: amols: find one, swap it in, reorder, retire
+00:43 +273: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: settings change what they should
+00:43 +274: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: week: stars of past days can be corrected
+00:43 +275: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: reminder centre: next one, test, and a phone that refuses
+00:44 +276: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: schools: the shadow lights the times one by one
+00:44 +277: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: moon: move the night, and play it
+00:44 +278: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: report and share go to the phone
+00:44 +279: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: home widget: a tapped star arrives, and new data goes out
+00:44 +280: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: Today: tick, alarm, look, prayer times, adjust, back
+00:45 +281: /home/runner/work/islamicApp/islamicApp/test/screens_test.dart: (tearDownAll)
+00:45 +281: All tests passed!
