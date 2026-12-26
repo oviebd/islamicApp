@@ -59,7 +59,7 @@ void main() {
     bool fast(int m, int d) => DayFacts(
       1,
       HijriDate(1448, m, d),
-      wantsFasts: true,
+      fasts: const {'fasting'},
     ).isFastDay;
     expect(fast(10, 1), isFalse);
     expect(fast(12, 10), isFalse);

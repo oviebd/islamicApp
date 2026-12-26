@@ -9,6 +9,7 @@ import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/zikr.dart';
+import '../settings/settings_bloc.dart';
 import 'zikr_bloc.dart';
 
 /// A string of 33 beads for any phrase.
@@ -95,9 +96,11 @@ class FreeScreen extends StatelessWidget {
                   key: const Key('beads'),
                   onTap: () {
                     if (z.freeFull) return;
-                    z.free + 1 == z.target
-                        ? HapticFeedback.mediumImpact()
-                        : HapticFeedback.selectionClick();
+                    if (context.read<SettingsBloc>().state.vibrate) {
+                      z.free + 1 == z.target
+                          ? HapticFeedback.mediumImpact()
+                          : HapticFeedback.selectionClick();
+                    }
                     bloc.add(const FreeCounted());
                   },
                   child: TweenAnimationBuilder<double>(

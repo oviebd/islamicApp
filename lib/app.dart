@@ -12,6 +12,8 @@ import 'data/location_repository.dart';
 import 'data/prayer_repository.dart';
 import 'data/reminder_repository.dart';
 import 'data/settings.dart';
+import 'data/share_repository.dart';
+import 'features/calendar/calendar_cubit.dart';
 import 'features/clock/day_cubit.dart';
 import 'features/reminders/reminder_cubit.dart';
 import 'features/settings/settings_bloc.dart';
@@ -27,6 +29,7 @@ class SunnahApp extends StatefulWidget {
     this.cities,
     this.location = const PhoneLocation(),
     this.reminders,
+    this.share = const PhoneShare(),
   });
 
   final Store store;
@@ -34,6 +37,7 @@ class SunnahApp extends StatefulWidget {
   final CityRepository? cities;
   final LocationRepository location;
   final ReminderRepository? reminders;
+  final ShareRepository share;
 
   /// Opens a given screen first. For tests and screenshots.
   final String? start;
@@ -105,6 +109,8 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
       RepositoryProvider.value(value: _cities),
       RepositoryProvider.value(value: widget.location),
       RepositoryProvider.value(value: widget.clock),
+      RepositoryProvider.value(value: widget.store),
+      RepositoryProvider.value(value: widget.share),
     ],
     child: MultiBlocProvider(
       providers: [
@@ -113,6 +119,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
         BlocProvider.value(value: _today),
         BlocProvider.value(value: _zikr),
         BlocProvider.value(value: _reminders),
+        BlocProvider(create: (_) => CalendarCubit()),
       ],
       child: BlocListener<DayCubit, DayView>(
         listenWhen: (a, b) => a.dayKey != b.dayKey,

@@ -12,6 +12,9 @@ abstract interface class ReminderRepository {
   Future<bool> ask();
   Future<bool> allowed();
 
+  /// Shows one reminder now.
+  Future<void> test();
+
   /// Drops what was planned and plans [list].
   Future<void> replace(List<Reminder> list);
 }
@@ -64,6 +67,15 @@ class PhoneReminders implements ReminderRepository {
       await _android?.areNotificationsEnabled() ??
       (await _ios?.checkPermissions())?.isEnabled ??
       false;
+
+  @override
+  Future<void> test() => _plugin.show(
+    id: 9999,
+    title: 'Reminders work',
+    body: 'This is how Sunnah will speak to you.',
+    notificationDetails: _details[ReminderKind.quiet],
+    payload: '/today',
+  );
 
   @override
   Future<void> replace(List<Reminder> list) async {

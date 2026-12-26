@@ -32,14 +32,17 @@ class DayFacts extends Equatable {
   const DayFacts(
     this.weekday,
     this.hijri, {
-    required this.wantsFasts,
+    this.fasts = const {},
     this.resting = false,
   });
 
   factory DayFacts.of(DateTime date, Settings s) => DayFacts(
     date.weekday,
     HijriDate.of(date.year, date.month, date.day, shift: s.hijriShift),
-    wantsFasts: s.three.any((id) => amolById(id).kind == AmolKind.fast),
+    fasts: {
+      for (final id in s.three)
+        if (amolById(id).kind == AmolKind.fast) id,
+    },
     resting: s.pause?.covers(dayKeyOf(date)) ?? false,
   );
 
@@ -47,8 +50,8 @@ class DayFacts extends Equatable {
   final int weekday;
   final HijriDate hijri;
 
-  /// The person has chosen a fasting amol.
-  final bool wantsFasts;
+  /// The fasting amols this person has chosen.
+  final Set<String> fasts;
 
   /// Inside a pause: nothing to fast and nothing to miss.
   final bool resting;
@@ -57,29 +60,89 @@ class DayFacts extends Equatable {
   bool get isMondayOrThursday => weekday == 1 || weekday == 4;
   bool get isFriday => weekday == 5;
 
+  // Someone who fasts through the year is told of the great days as well.
+  bool get _regular => fasts.contains('fasting') || fasts.contains('white-days');
+
+  /// Why this person would fast on this day, by amol. Sha’ban and the six of
+  /// Shawwal have no fixed days, so they never decide it.
+  List<String> get fastReasons => [
+    if (!resting && !hijri.noFasting)
+      if (hijri.isRamadan)
+        'ramadan'
+      else ...[
+        if (_regular && isMondayOrThursday) 'fasting',
+        if (_regular && isWhiteDay) 'white-days',
+        if (hijri.isAshura && (_regular || fasts.contains('ashura'))) 'ashura',
+        if (hijri.isArafah &&
+            (_regular || fasts.contains('arafah') || fasts.contains('dhul')))
+          'arafah',
+        if (hijri.month == 12 && hijri.day < 9 && fasts.contains('dhul')) 'dhul',
+      ],
+  ];
+
   /// A day this person is likely to fast.
-  bool get isFastDay =>
-      !resting &&
-      !hijri.noFasting &&
-      (hijri.isRamadan || (wantsFasts && (isWhiteDay || isMondayOrThursday)));
+  bool get isFastDay => fastReasons.isNotEmpty;
 
   /// "Thursday and White Day", or nothing when no fast is planned.
   String? get fastName {
-    if (!isFastDay) return null;
-    if (hijri.isRamadan) return 'Ramadan, day ${hijri.day}';
-    final day = weekdays[weekday - 1];
-    if (isWhiteDay) {
-      return isMondayOrThursday ? '$day and White Day' : '$whiteDayName White Day';
+    final why = fastReasons;
+    if (why.isEmpty) return null;
+    if (why.length == 1 && why.first == 'white-days') {
+      return '$whiteDayName White Day';
     }
-    return day;
+    return [
+      for (final id in why)
+        switch (id) {
+          'ramadan' => 'Ramadan, day ${hijri.day}',
+          'fasting' => weekdays[weekday - 1],
+          'white-days' => 'White Day',
+          'ashura' => hijri.day == 10 ? 'Ashura' : 'the 9th of Muharram',
+          'arafah' => 'the Day of Arafah',
+          _ => 'Dhul Hijjah, day ${hijri.day}',
+        },
+    ].join(' and ');
   }
 
   String get whiteDayName =>
       const {13: 'First', 14: 'Second', 15: 'Third'}[hijri.day] ?? '';
 
+  /// Whether an amol belongs to this day.
+  bool has(String id) => switch (id) {
+    'fasting' => isMondayOrThursday && !hijri.noFasting,
+    'friday' || 'salawat' || 'hour' => isFriday,
+    'white-days' => isWhiteDay,
+    'ashura' => hijri.isAshura,
+    'shaban' => hijri.month == 8,
+    'ten' || 'qdua' => hijri.isRamadan && hijri.day > 20,
+    'shawwal' => hijri.month == 10 && hijri.day > 1,
+    'dhul' => hijri.month == 12 && hijri.day <= 10,
+    'arafah' => hijri.isArafah,
+    _ => true,
+  };
+
   @override
-  List<Object?> get props => [weekday, hijri, wantsFasts, resting];
+  List<Object?> get props => [weekday, hijri, fasts, resting];
 }
+
+final _nextDays = <String, DateTime?>{};
+
+/// The next day after [from] that an amol belongs to, within thirteen months.
+DateTime? nextDayOf(String id, DateTime from, Settings s) =>
+    _nextDays.putIfAbsent('$id ${dayKeyOf(from)} ${s.hijriShift}', () {
+      for (var n = 1; n < 390; n++) {
+        final d = DateTime.utc(from.year, from.month, from.day + n);
+        final f = DayFacts(
+          d.weekday,
+          HijriDate.of(d.year, d.month, d.day, shift: s.hijriShift),
+        );
+        if (f.has(id)) return d;
+      }
+      return null;
+    });
+
+/// "Thursday 21 January".
+String longDate(DateTime d) =>
+    '${weekdays[d.weekday - 1]} ${d.day} ${monthNames[d.month - 1]}';
 
 enum EventKind { fajr, sunrise, dhuhr, asr, maghrib, isha }
 

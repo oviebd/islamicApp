@@ -285,20 +285,25 @@ class _PrayerCard extends StatelessWidget {
                           ),
                           style: T.body(14, color: c.soft),
                         ),
-                        if (reminds case final on?)
-                          Row(
+                        Row(
                             children: [
-                              Expanded(
-                                child: Text(
-                                  'Remind me',
-                                  style: T.body(14, color: c.ink),
+                              Transform.translate(
+                                offset: const Offset(-12, 0),
+                                child: TextLink(
+                                  'Full detail',
+                                  onTap: () => context.push('/amol/${p.id}'),
                                 ),
                               ),
+                              const Spacer(),
+                              if (reminds case final on?) ...[
+                              Text('Remind me', style: T.body(14, color: c.ink)),
+                              const SizedBox(width: 8),
                               LaylSwitch(
                                 on: on,
                                 label: 'Remind me of ${p.name}',
                                 onTap: onRemind,
                               ),
+                              ],
                             ],
                           ),
                       ],

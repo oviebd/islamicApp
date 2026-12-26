@@ -34,6 +34,8 @@ class ReminderCubit extends Cubit<bool?> {
     await sync();
   }
 
+  Future<void> test() => _phone.test();
+
   /// Plans again. Calls that come while it works lead to one more round.
   Future<void> sync() async {
     if (_busy) {

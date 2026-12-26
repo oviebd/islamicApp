@@ -17,12 +17,16 @@ class MoonDisc extends StatelessWidget {
     this.pale = false,
     this.shadow,
     this.blur = 0,
+    this.limb,
   });
 
   final double size, phase, tilt;
 
   /// Softens the edge of the shadow, for the large counting moon.
   final double blur;
+
+  /// Turn of the shadow alone, when it differs from [tilt].
+  final double? limb;
 
   /// The daytime moon, for the large moons on a blue sky.
   final bool pale;
@@ -44,12 +48,15 @@ class MoonDisc extends StatelessWidget {
                 filterQuality: FilterQuality.medium,
               ),
               if ((phase - 180).abs() > .5)
-                CustomPaint(
+                Transform.rotate(
+                  angle: ((limb ?? tilt) - tilt) * math.pi / 180,
+                  child: CustomPaint(
                   painter: _ShadowPainter(
                     phase,
                     shadow ?? Layl.of(context).dark,
                     blur,
                   ),
+                ),
                 ),
             ],
           ),

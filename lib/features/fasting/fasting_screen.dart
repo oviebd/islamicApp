@@ -16,11 +16,16 @@ import '../settings/settings_bloc.dart';
 import '../today/today_bloc.dart';
 
 /// What a kept fast of this day counts for.
-Set<String> fastIds(DayFacts f, Settings s) => {
-  if (f.isMondayOrThursday && s.three.contains('fasting')) 'fasting',
-  if (f.isWhiteDay && s.three.contains('white-days')) 'white-days',
-  if (f.hijri.isRamadan) 'ramadan',
-};
+Set<String> fastIds(DayFacts f, Settings s) {
+  final why = f.fastReasons;
+  if (why.isEmpty) return const {};
+  if (why.first == 'ramadan') return const {'ramadan'};
+  final chosen = {
+    for (final id in why)
+      if (s.three.contains(id)) id,
+  };
+  return chosen.isEmpty ? {why.first} : chosen;
+}
 
 /// The next [count] days this person would fast, after [from].
 List<(DateTime, DayFacts)> nextFasts(DateTime from, Settings s, {int count = 3}) => [
@@ -33,7 +38,9 @@ List<(DateTime, DayFacts)> nextFasts(DateTime from, Settings s, {int count = 3})
 String? fridayNote(DateTime d, Settings s) {
   DayFacts at(int n) => DayFacts.of(DateTime.utc(d.year, d.month, d.day + n), s);
   final f = at(0);
-  if (!f.isFriday || !f.isFastDay || f.hijri.isRamadan) return null;
+  if (!f.isFriday || f.fastReasons.isEmpty) return null;
+  // Ramadan, Ashura and Arafah are fasted for themselves, on whatever day.
+  if (!f.fastReasons.contains('white-days')) return null;
   if (at(-1).isFastDay) {
     return 'You fast on Thursday too, so Friday is not fasted alone. Bukhari 1985';
   }
@@ -177,7 +184,7 @@ class FastingScreen extends StatelessWidget {
                   done: kept,
                   label: keepLine,
                   onTap: () {
-                    HapticFeedback.lightImpact();
+                    if (s.vibrate) HapticFeedback.lightImpact();
                     context.read<TodayBloc>().add(AmolsMarked(ids, done: !kept));
                   },
                 ),
@@ -240,25 +247,10 @@ class FastingScreen extends StatelessWidget {
         ],
         const SizedBox(height: 12),
         for (final (d, x) in list)
-          Container(
-            constraints: const BoxConstraints(minHeight: 56),
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: c.line)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  x.fastName!,
-                  style: T.body(15, color: c.ink, weight: FontWeight.w600),
-                ),
-                Text(
-                  '${weekdays[d.weekday - 1]} ${d.day} ${monthNames[d.month - 1]}, ${x.hijri.day} ${x.hijri.monthName}',
-                  style: T.body(13, color: c.muted),
-                ),
-              ],
-            ),
+          LinkRow(
+            title: x.fastName!,
+            sub: '${longDate(d)}, ${x.hijri.day} ${x.hijri.monthName}',
+            onTap: () => context.push('/day/${dayKeyOf(d)}'),
           ),
         if (note != null) ...[
           const SizedBox(height: 8),

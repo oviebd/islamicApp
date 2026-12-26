@@ -89,13 +89,17 @@ class Settings extends Equatable {
     this.three = const ['fasting', 'evening', 'witr'],
     this.look = Look.auto,
     this.reminders = const {
-      'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'evening-before', 'zikr', //
+      'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'evening-before', //
+      'morning', 'evening', 'fasting', 'white-days', 'friday', 'hour', //
+      'ashura', 'shaban', 'ten', 'shawwal', 'dhul', 'arafah',
     },
     this.suhoorAlarm = false,
     this.suhoorLead = 45,
     this.hijriShift = 0,
     this.arabicSize = 2,
     this.pause,
+    this.days = const {},
+    this.vibrate = true,
   });
 
   static const defaultJamaah = {
@@ -106,7 +110,7 @@ class Settings extends Equatable {
     Prayer.isha: 15,
   };
 
-  final bool onboarded, laterAsr, suhoorAlarm;
+  final bool onboarded, laterAsr, suhoorAlarm, vibrate;
   final City city;
   final Method method;
   final School school;
@@ -124,6 +128,9 @@ class Settings extends Equatable {
   /// 0 smallest, 2 normal, 4 largest.
   final int arabicSize;
   final Pause? pause;
+
+  /// Single days the person asked to hear about, or not to, by day key.
+  final Map<String, bool> days;
 
   int adjustOf(Prayer p) => adjust[p] ?? 0;
 
@@ -143,6 +150,8 @@ class Settings extends Equatable {
     int? hijriShift,
     int? arabicSize,
     Pause? Function()? pause,
+    Map<String, bool>? days,
+    bool? vibrate,
   }) => Settings(
     onboarded: onboarded ?? this.onboarded,
     city: city ?? this.city,
@@ -159,6 +168,8 @@ class Settings extends Equatable {
     hijriShift: hijriShift ?? this.hijriShift,
     arabicSize: arabicSize ?? this.arabicSize,
     pause: pause == null ? this.pause : pause(),
+    days: days ?? this.days,
+    vibrate: vibrate ?? this.vibrate,
   );
 
   Map<String, dynamic> toJson() => {
@@ -177,6 +188,8 @@ class Settings extends Equatable {
     'hijriShift': hijriShift,
     'arabicSize': arabicSize,
     'pause': pause?.toJson(),
+    'days': days,
+    'vibrate': vibrate,
   };
 
   factory Settings.fromJson(Map<String, dynamic> j) {
@@ -205,13 +218,15 @@ class Settings extends Equatable {
       hijriShift: j['hijriShift'] as int? ?? d.hijriShift,
       arabicSize: j['arabicSize'] as int? ?? d.arabicSize,
       pause: Pause.fromJson(j['pause']),
+      days: (j['days'] as Map?)?.cast<String, bool>() ?? d.days,
+      vibrate: j['vibrate'] as bool? ?? d.vibrate,
     );
   }
 
   @override
   List<Object?> get props => [
     onboarded, city, method, school, laterAsr, adjust, jamaah, three, look, //
-    reminders, suhoorAlarm, suhoorLead, hijriShift, arabicSize, pause,
+    reminders, suhoorAlarm, suhoorLead, hijriShift, arabicSize, pause, days, vibrate,
   ];
 }
 

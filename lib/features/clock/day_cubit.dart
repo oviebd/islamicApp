@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/app_clock.dart';
 import '../../data/day_view.dart';
@@ -21,6 +22,8 @@ class DayCubit extends Cubit<DayView> {
   final SettingsBloc _settings;
   late final StreamSubscription<Settings> _sub;
   Timer? _timer;
+
+  tz.TZDateTime inCity(DateTime t) => _repo.inCity(_settings.state, t);
 
   PrayerDay dayOf(DateTime d) =>
       _repo.day(_settings.state, d.year, d.month, d.day);

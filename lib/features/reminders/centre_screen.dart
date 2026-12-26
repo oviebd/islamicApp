@@ -1,0 +1,151 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/layl.dart';
+import '../../core/widgets/controls.dart';
+import '../../core/widgets/say.dart';
+import '../../core/widgets/screen.dart';
+import '../../data/day_view.dart';
+import '../../data/prayer_repository.dart';
+import '../../data/reminders.dart';
+import '../../data/settings.dart';
+import '../clock/day_cubit.dart';
+import '../settings/settings_bloc.dart';
+import 'reminder_cubit.dart';
+
+/// Every reminder in one list. Nothing hidden.
+class CentreScreen extends StatelessWidget {
+  const CentreScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final v = context.watch<DayCubit>().state;
+    final s = context.watch<SettingsBloc>().state;
+    final allowed = context.watch<ReminderCubit>().state;
+    final bloc = context.read<SettingsBloc>();
+    final plan = planReminders(v.now, s, context.read<PrayerRepository>(), limit: 1);
+    final next = plan.firstOrNull;
+    final d = v.today;
+    String at(DateTime t, [int minutes = 0]) => hm(t.add(Duration(minutes: minutes)));
+
+    Widget row(String id, String title, String sub) => LinkRow(
+      title: title,
+      sub: sub,
+      trailing: LaylSwitch(
+        key: Key('remind-$id'),
+        on: s.reminders.contains(id),
+        label: title,
+        onTap: () => bloc.add(ReminderToggled(id)),
+      ),
+    );
+    Widget head(String text) => Padding(
+      padding: const EdgeInsets.only(top: 22, bottom: 6),
+      child: Text(text, style: T.body(14, color: c.gold, weight: FontWeight.w600)),
+    );
+
+    return ScreenBody(
+      children: [
+        PageHeader(
+          title: 'Reminders',
+          sub: 'Everything the app may say to you',
+          onBack: () => context.pop(),
+        ),
+        const SizedBox(height: 20),
+        if (allowed == false)
+          LaylCard(
+            color: c.cardOn,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Your phone does not allow reminders yet',
+                  style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Allow them here. If nothing happens, open the phone settings, '
+                  'find Sunnah, and turn on notifications.',
+                  style: T.body(14, color: c.soft),
+                ),
+                const SizedBox(height: 10),
+                ChoiceChipButton(
+                  'Allow reminders',
+                  on: true,
+                  onTap: () => context.read<ReminderCubit>().ask(),
+                ),
+              ],
+            ),
+          )
+        else
+          LaylCard(
+            color: c.cardOn,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Next', style: T.body(13, color: c.muted)),
+                      Text(
+                        next == null
+                            ? 'Nothing is planned'
+                            : next.kind == ReminderKind.prayer
+                            ? next.title
+                            : '${next.title}, ${hm(next.at)}',
+                        key: const Key('next-reminder'),
+                        style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                ChoiceChipButton(
+                  'Send a test',
+                  on: false,
+                  onTap: () {
+                    context.read<ReminderCubit>().test();
+                    say(context, 'It should arrive now');
+                  },
+                ),
+              ],
+            ),
+          ),
+        head('Special days'),
+        row(
+          'evening-before',
+          'The evening before',
+          'Half an hour after Maghrib, ${at(d.maghrib, 30)}',
+        ),
+        LinkRow(
+          title: 'Suhoor alarm',
+          sub: '${s.suhoorLead} minutes before Fajr, on days you fast',
+          trailing: LaylSwitch(
+            on: s.suhoorAlarm,
+            label: 'Suhoor alarm',
+            onTap: () => bloc.add(const SuhoorAlarmToggled()),
+          ),
+        ),
+        row('friday', 'Friday bath', 'Two hours before Dhuhr on Friday'),
+        row('hour', 'Friday, the hour of dua', 'One hour before Maghrib'),
+        row('salawat', 'More salawat on Friday', 'Friday morning'),
+        head('Prayers'),
+        for (final p in Prayer.values) row(p.name, p.label, hm(d.of(p))),
+        head('Adhkar'),
+        row('morning', 'Morning', 'After Fajr, ${at(d.fajr, 20)}'),
+        row('evening', 'Evening', 'After Asr, ${at(d.asr, 20)}'),
+        row('sleep', 'Sleep', 'After Isha, ${at(d.isha, 60)}'),
+        head('Voluntary prayers'),
+        row('duha', 'Duha', 'Two hours after sunrise, ${at(d.sunrise, 120)}'),
+        row('witr', 'Witr', 'After Isha, ${at(d.isha, 30)}'),
+        row('tahajjud', 'Tahajjud', 'The last third of the night, ${hm(v.lastThird)}'),
+        const SizedBox(height: 16),
+        Text(
+          'A phone keeps the next 60 reminders of an app. Opening Sunnah once a week fills them up again.',
+          style: T.body(13, color: c.muted),
+        ),
+      ],
+    );
+  }
+}

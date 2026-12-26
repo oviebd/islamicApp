@@ -13,6 +13,7 @@ import 'package:sunnah/data/location_repository.dart';
 import 'package:sunnah/data/reminder_repository.dart';
 import 'package:sunnah/data/reminders.dart';
 import 'package:sunnah/data/settings.dart';
+import 'package:sunnah/data/share_repository.dart';
 
 final afternoon = DateTime.utc(2027, 1, 21, 15, 5);
 final evening = DateTime.utc(2027, 1, 21, 20, 30);
@@ -40,8 +41,34 @@ class FakeReminders implements ReminderRepository {
   @override
   Future<void> open(void Function(String path) onOpen) async => tapped = onOpen;
 
+  int tests = 0;
+  @override
+  Future<void> test() async => tests++;
+
   @override
   Future<void> replace(List<Reminder> list) async => planned = list;
+}
+
+class FakeShare implements ShareRepository {
+  final sent = <String>[];
+  int bytes = 0;
+
+  @override
+  Future<bool> text(String text, {String? subject}) async {
+    sent.add(text);
+    return true;
+  }
+
+  @override
+  Future<bool> picture(
+    Uint8List png, {
+    required String name,
+    required String text,
+  }) async {
+    sent.add(name);
+    bytes = png.length;
+    return true;
+  }
 }
 
 class FakeLocation implements LocationRepository {
@@ -78,6 +105,7 @@ Future<void> openApp(
   double textScale = 1,
   Store? store,
   FakeReminders? reminders,
+  FakeShare? share,
   Place place = const PlaceFound(23.7461, 90.3742),
 }) async {
   t.view.devicePixelRatio = 2;
@@ -100,7 +128,8 @@ Future<void> openApp(
         start: start,
         cities: CityRepository.ready(cityIndex),
         location: FakeLocation(place),
-        reminders: reminders ?? FakeReminders(),
+        reminders: reminders ?? FakeReminders(allow: true),
+        share: share ?? FakeShare(),
       ),
     ),
   );

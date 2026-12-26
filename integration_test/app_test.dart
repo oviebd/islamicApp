@@ -18,6 +18,8 @@ class _Quiet implements ReminderRepository {
   Future<void> open(void Function(String path) onOpen) async {}
   @override
   Future<void> replace(List<Reminder> list) async {}
+  @override
+  Future<void> test() async {}
 }
 
 /// Runs on a real Android emulator and iPhone simulator, and takes pictures.

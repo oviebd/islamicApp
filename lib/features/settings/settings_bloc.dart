@@ -68,6 +68,45 @@ class SuhoorAlarmToggled extends SettingsEvent {
   const SuhoorAlarmToggled();
 }
 
+/// Morning and evening adhkar together, as the first open asks it.
+class ZikrRemindersSet extends SettingsEvent {
+  const ZikrRemindersSet({required this.on});
+  final bool on;
+}
+
+/// The evening before one day, whatever the rule for such days is.
+class DayReminderSet extends SettingsEvent {
+  const DayReminderSet(this.day, {required this.on});
+  final String day;
+  final bool on;
+}
+
+/// [add] takes the place of [out] among the three.
+class AmolSwapped extends SettingsEvent {
+  const AmolSwapped({required this.out, required this.add});
+  final String out, add;
+}
+
+class AmolMovedUp extends SettingsEvent {
+  const AmolMovedUp(this.id);
+  final String id;
+}
+
+class ArabicSizeChosen extends SettingsEvent {
+  const ArabicSizeChosen(this.size);
+  final int size;
+}
+
+/// Follows the local sighting, by at most one day either way.
+class HijriShifted extends SettingsEvent {
+  const HijriShifted(this.days);
+  final int days;
+}
+
+class VibrateToggled extends SettingsEvent {
+  const VibrateToggled();
+}
+
 class SuhoorLeadChosen extends SettingsEvent {
   const SuhoorLeadChosen(this.minutes);
   final int minutes;
@@ -135,6 +174,42 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
     });
     on<SuhoorAlarmToggled>(
       (e, emit) => _set(emit, state.copyWith(suhoorAlarm: !state.suhoorAlarm)),
+    );
+    on<ZikrRemindersSet>((e, emit) {
+      const both = {'morning', 'evening'};
+      final r = state.reminders;
+      return _set(
+        emit,
+        state.copyWith(reminders: e.on ? {...r, ...both} : r.difference(both)),
+      );
+    });
+    on<DayReminderSet>(
+      (e, emit) => _set(emit, state.copyWith(days: {...state.days, e.day: e.on})),
+    );
+    on<AmolSwapped>(
+      (e, emit) => _set(
+        emit,
+        state.copyWith(
+          three: [for (final id in state.three) id == e.out ? e.add : id],
+        ),
+      ),
+    );
+    on<AmolMovedUp>((e, emit) {
+      final t = [...state.three], i = t.indexOf(e.id);
+      if (i < 1) return null;
+      t
+        ..removeAt(i)
+        ..insert(i - 1, e.id);
+      return _set(emit, state.copyWith(three: t));
+    });
+    on<ArabicSizeChosen>(
+      (e, emit) => _set(emit, state.copyWith(arabicSize: e.size.clamp(0, 4))),
+    );
+    on<HijriShifted>(
+      (e, emit) => _set(emit, state.copyWith(hijriShift: e.days.clamp(-1, 1))),
+    );
+    on<VibrateToggled>(
+      (e, emit) => _set(emit, state.copyWith(vibrate: !state.vibrate)),
     );
     on<SuhoorLeadChosen>(
       (e, emit) => _set(emit, state.copyWith(suhoorLead: e.minutes)),

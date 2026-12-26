@@ -55,7 +55,9 @@ class _CounterScreenState extends State<CounterScreen>
     final times = _set.duas[n.dua].times;
     if (n.said >= times) return;
     final full = n.said + 1 == times;
-    full ? HapticFeedback.mediumImpact() : HapticFeedback.selectionClick();
+    if (context.read<SettingsBloc>().state.vibrate) {
+      full ? HapticFeedback.mediumImpact() : HapticFeedback.selectionClick();
+    }
     if (!MediaQuery.disableAnimationsOf(context)) _ring.forward(from: 0);
     _zikr.add(Counted(widget.slot));
     if (full) _auto = Timer(const Duration(milliseconds: 900), _next);

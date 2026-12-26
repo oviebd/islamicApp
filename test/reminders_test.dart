@@ -14,14 +14,17 @@ void main() {
   final repo = PrayerRepository();
   List<Reminder> plan(Settings s, [DateTime? now]) =>
       planReminders(now ?? afternoon, s, repo);
-  const only = Settings(onboarded: true, reminders: {'evening-before'});
+  const only = Settings(onboarded: true, reminders: {
+      'evening-before', 'fasting', 'white-days', 'friday', 'shaban', 'ten', //
+      'ashura', 'arafah', 'dhul', 'shawwal',
+    });
 
   test('soonest first, all in the future, no more than sixty', () {
     final p = plan(
       const Settings(
         suhoorAlarm: true,
         reminders: {
-          'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'evening-before', 'zikr', //
+          'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'evening-before', 'morning', 'evening', //
           'duha', 'witr', 'tahajjud',
         },
       ),
@@ -62,10 +65,10 @@ void main() {
   test('without a fasting amol, Friday is still announced', () {
     final p = plan(only.copyWith(three: ['witr']));
     expect(p.first.title, 'Tomorrow is Friday');
-    expect({for (final r in p) r.title}, {
-      'Tomorrow is Friday',
-      'Ramadan starts tomorrow',
-    });
+    expect(
+      {for (final r in p.take(4)) r.title},
+      {'Tomorrow is Friday', 'Ramadan starts tomorrow'},
+    );
   });
 
   test('both Eids are announced and never as a fast', () {
@@ -81,9 +84,25 @@ void main() {
     expect(hm(p.first.at), '05:29');
   });
 
+  test('the great days of the year are told the evening before', () {
+    String on(DateTime eve) => plan(only, eve).first.title;
+    expect(on(DateTime.utc(2027, 5, 13, 12)), 'The Day of Arafah is in two days');
+    expect(on(DateTime.utc(2027, 5, 14, 12)), 'Tomorrow is the Day of Arafah');
+    expect(on(DateTime.utc(2027, 6, 14, 12)), 'Tomorrow is Ashura');
+    expect(on(DateTime.utc(2027, 2, 27, 12)), 'Tonight is the night of the 21st');
+  });
+
+  test('one day can be asked for, or silenced', () {
+    final p = plan(
+      only.copyWith(days: {'2027-01-22': false, '2027-01-26': true}),
+    );
+    expect([for (final r in p.take(3)) r.at.day], [22, 24, 25]);
+    expect(p[2].title, 'Tomorrow is Tuesday 26 January');
+  });
+
   test('a pause silences fasts and prayer amols, and ends by itself', () {
     const s = Settings(
-      reminders: {'witr', 'zikr'},
+      reminders: {'witr', 'morning', 'evening'},
       suhoorAlarm: true,
       pause: Pause(from: '2027-01-21', days: 3),
     );

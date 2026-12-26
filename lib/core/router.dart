@@ -1,19 +1,31 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/amol/all_screen.dart';
+import '../features/amol/amol_screen.dart';
+import '../features/calendar/calendar_screen.dart';
+import '../features/calendar/day_screen.dart';
 import '../features/fasting/fasting_screen.dart';
+import '../features/moon/moon_screen.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/pause/pause_screen.dart';
 import '../features/prayers/adjust_screen.dart';
 import '../features/prayers/prayers_screen.dart';
+import '../features/reminders/centre_screen.dart';
+import '../features/schools/schools_screen.dart';
 import '../features/settings/settings_bloc.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/shell/shell.dart';
-import '../features/soon/soon_screen.dart';
+import '../features/share/share_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/voluntary/voluntary_screen.dart';
 import '../features/zikr/counter_screen.dart';
 import '../features/zikr/free_screen.dart';
 import '../features/zikr/said_screen.dart';
+import '../features/you/my_amols_screen.dart';
+import '../features/you/report_screen.dart';
+import '../features/you/sources_screen.dart';
+import '../features/you/you_screen.dart';
 import '../features/zikr/sets_screen.dart';
 
 /// Content slides 28 px and fades. The sky behind it stays still.
@@ -68,6 +80,8 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
       GoRoute(path: path, pageBuilder: (_, s) => _page(s, child));
   GoRoute tab(String path, Widget child) =>
       GoRoute(path: path, pageBuilder: (_, s) => _page(s, child, tab: true));
+  GoRoute with_(String path, Widget Function(GoRouterState s) child) =>
+      GoRoute(path: path, pageBuilder: (_, s) => _page(s, child(s)));
   return GoRouter(
     initialLocation: start ?? (settings.state.onboarded ? '/today' : '/welcome'),
     routes: [
@@ -85,9 +99,9 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           page('/pick', const PickScreen()),
           page('/reminders', const RemindersScreen()),
           tab('/today', const TodayScreen()),
-          tab('/calendar', const SoonScreen(name: 'Calendar', tab: true)),
+          tab('/calendar', const CalendarScreen()),
           tab('/zikr', const SetsScreen()),
-          tab('/you', const SoonScreen(name: 'You', tab: true)),
+          tab('/you', const YouScreen()),
           GoRoute(
             path: '/count/:slot',
             pageBuilder: (_, s) =>
@@ -101,6 +115,17 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           page('/free', const FreeScreen()),
           page('/fasting', const FastingScreen()),
           page('/pause', const PauseScreen()),
+          page('/moon', const MoonScreen()),
+          page('/all', const AllScreen()),
+          page('/my-amols', const MyAmolsScreen()),
+          page('/centre', const CentreScreen()),
+          page('/settings', const SettingsScreen()),
+          page('/sources', const SourcesScreen()),
+          with_('/day/:id', (s) => DayScreen(day: s.pathParameters['id']!)),
+          with_('/amol/:id', (s) => AmolScreen(id: s.pathParameters['id']!)),
+          with_('/share/:id', (s) => ShareScreen(id: s.pathParameters['id']!)),
+          with_('/schools', (s) => SchoolsScreen(amol: s.uri.queryParameters['amol'])),
+          with_('/report', (s) => ReportScreen(amol: s.uri.queryParameters['amol'])),
           GoRoute(
             path: '/voluntary',
             pageBuilder: (_, s) => _page(
@@ -110,11 +135,6 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           ),
           page('/prayers', const PrayersScreen()),
           page('/adjust', const AdjustScreen()),
-          GoRoute(
-            path: '/soon/:name',
-            pageBuilder: (_, s) =>
-                _page(s, SoonScreen(name: s.pathParameters['name'] ?? '')),
-          ),
         ],
       ),
     ],

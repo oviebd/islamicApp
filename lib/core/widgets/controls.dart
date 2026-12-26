@@ -173,7 +173,15 @@ class OutlineButton extends StatelessWidget {
 }
 
 class TextLink extends StatelessWidget {
-  const TextLink(this.text, {super.key, required this.onTap, this.size = 15});
+  const TextLink(
+    this.text, {
+    super.key,
+    required this.onTap,
+    this.size = 15,
+    this.color,
+  });
+
+  final Color? color;
 
   final String text;
   final VoidCallback onTap;
@@ -192,7 +200,7 @@ class TextLink extends StatelessWidget {
           text,
           style: T.body(
             size,
-            color: Layl.of(context).gold,
+            color: color ?? Layl.of(context).gold,
             weight: FontWeight.w600,
           ),
         ),
@@ -350,6 +358,176 @@ class LaylSwitch extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// A line that opens something, with a hairline under it.
+class LinkRow extends StatelessWidget {
+  const LinkRow({
+    super.key,
+    required this.title,
+    this.sub,
+    this.value,
+    this.onTap,
+    this.trailing,
+    this.bold = true,
+  });
+
+  final String title;
+  final String? sub, value;
+  final VoidCallback? onTap;
+
+  /// Takes the place of the arrow.
+  final Widget? trailing;
+  final bool bold;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final row = Container(
+      constraints: const BoxConstraints(minHeight: 56),
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.line))),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: T.body(
+                    15,
+                    color: c.ink,
+                    weight: bold ? FontWeight.w600 : FontWeight.w400,
+                  ),
+                ),
+                if (sub != null) Text(sub!, style: T.body(13, color: c.muted)),
+              ],
+            ),
+          ),
+          if (value != null)
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 12, right: 6),
+                child: Text(
+                  value!,
+                  textAlign: TextAlign.right,
+                  style: T.body(14, color: c.muted),
+                ),
+              ),
+            ),
+          trailing ??
+              (onTap == null
+                  ? const SizedBox()
+                  : LineIcon(LaylIcons.next, size: 18, color: c.ink)),
+        ],
+      ),
+    );
+    return onTap == null ? row : Press(onTap: onTap, child: row);
+  }
+}
+
+/// A field to search or write in.
+class LaylField extends StatelessWidget {
+  const LaylField({
+    super.key,
+    required this.hint,
+    required this.onChanged,
+    this.controller,
+    this.icon,
+    this.lines = 1,
+    this.label,
+  });
+
+  final String hint;
+  final String? icon, label;
+  final TextEditingController? controller;
+  final ValueChanged<String> onChanged;
+  final int lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return Container(
+      constraints: const BoxConstraints(minHeight: 46),
+      padding: EdgeInsets.symmetric(horizontal: 15, vertical: lines > 1 ? 13 : 0),
+      decoration: BoxDecoration(
+        color: c.card,
+        borderRadius: BorderRadius.circular(lines > 1 ? 18 : 23),
+        border: Border.all(color: c.edge),
+      ),
+      child: Row(
+        children: [
+          if (icon != null) ...[
+            LineIcon(icon!, color: c.ink),
+            const SizedBox(width: 11),
+          ],
+          Expanded(
+            child: Semantics(
+              label: label,
+              child: TextField(
+                controller: controller,
+                onChanged: onChanged,
+                minLines: lines,
+                maxLines: lines,
+                autocorrect: lines > 1,
+                style: T.body(16, color: c.ink),
+                cursorColor: c.gold,
+                decoration: InputDecoration.collapsed(
+                  hintText: hint,
+                  hintStyle: T.body(16, color: c.muted),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class LaylSlider extends StatelessWidget {
+  const LaylSlider({
+    super.key,
+    required this.value,
+    required this.max,
+    required this.label,
+    required this.onChanged,
+    this.min = 0,
+    this.divisions,
+  });
+
+  final double value, min, max;
+  final int? divisions;
+  final String label;
+  final ValueChanged<double> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return SliderTheme(
+      data: SliderThemeData(
+        trackHeight: 4,
+        activeTrackColor: c.fill,
+        inactiveTrackColor: c.ring,
+        thumbColor: c.fill,
+        overlayColor: c.fill.withValues(alpha: .16),
+        activeTickMarkColor: Colors.transparent,
+        inactiveTickMarkColor: Colors.transparent,
+        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12, elevation: 0),
+        overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
+      ),
+      child: Slider(
+        value: value.clamp(min, max),
+        min: min,
+        max: max,
+        divisions: divisions,
+        semanticFormatterCallback: (_) => label,
+        onChanged: onChanged,
       ),
     );
   }

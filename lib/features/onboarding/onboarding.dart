@@ -623,9 +623,9 @@ class _PickScreenState extends State<PickScreen>
           ),
         ),
         const SizedBox(height: 14),
-        for (final (i, a) in amols.indexed)
+        for (final (i, a) in firstAmols.indexed)
           Padding(
-            padding: EdgeInsets.only(bottom: i == amols.length - 1 ? 0 : 8),
+            padding: EdgeInsets.only(bottom: i == firstAmols.length - 1 ? 0 : 8),
             child: Rise(
               order: i,
               child: PickTile(
@@ -660,6 +660,7 @@ class RemindersScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final v = context.watch<DayCubit>().state;
     final prayers = Prayer.values.any((p) => s.reminders.contains(p.name));
+    final zikr = s.reminders.contains('morning') || s.reminders.contains('evening');
     void finish() {
       bloc.add(const OnboardingFinished());
       context.go('/today');
@@ -755,8 +756,8 @@ class RemindersScreen extends StatelessWidget {
         _Switch(
           title: 'Morning and evening zikr',
           sub: 'After Fajr and after Asr',
-          on: s.reminders.contains('zikr'),
-          onTap: () => bloc.add(const ReminderToggled('zikr')),
+          on: zikr,
+          onTap: () => bloc.add(ZikrRemindersSet(on: !zikr)),
         ),
       ],
     );
