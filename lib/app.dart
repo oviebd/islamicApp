@@ -10,8 +10,10 @@ import 'data/city_repository.dart';
 import 'data/day_view.dart';
 import 'data/location_repository.dart';
 import 'data/prayer_repository.dart';
+import 'data/reminder_repository.dart';
 import 'data/settings.dart';
 import 'features/clock/day_cubit.dart';
+import 'features/reminders/reminder_cubit.dart';
 import 'features/settings/settings_bloc.dart';
 import 'features/today/today_bloc.dart';
 import 'features/zikr/zikr_bloc.dart';
@@ -24,12 +26,14 @@ class SunnahApp extends StatefulWidget {
     this.start,
     this.cities,
     this.location = const PhoneLocation(),
+    this.reminders,
   });
 
   final Store store;
   final AppClock clock;
   final CityRepository? cities;
   final LocationRepository location;
+  final ReminderRepository? reminders;
 
   /// Opens a given screen first. For tests and screenshots.
   final String? start;
@@ -49,12 +53,22 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     ..add(DayOpened(_day.state.dayKey));
   late final ZikrBloc _zikr = ZikrBloc(widget.store)
     ..add(ZikrDayOpened(_day.state.dayKey));
+  late final ReminderCubit _reminders = ReminderCubit(
+    widget.reminders ?? PhoneReminders(),
+    _prayers,
+    _settings,
+    widget.clock,
+  );
   late final GoRouter _router = buildRouter(_settings, start: widget.start);
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _reminders.open((path) {
+      if (_settings.state.onboarded) _router.go('/today');
+      if (_settings.state.onboarded && path != '/today') _router.push(path);
+    });
   }
 
   @override
@@ -66,7 +80,10 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _day.refresh();
+    if (state == AppLifecycleState.resumed) {
+      _day.refresh();
+      _reminders.sync();
+    }
   }
 
   @override
@@ -75,6 +92,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     _router.dispose();
     _today.close();
     _zikr.close();
+    _reminders.close();
     _day.close();
     _settings.close();
     super.dispose();
@@ -94,6 +112,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
         BlocProvider.value(value: _day),
         BlocProvider.value(value: _today),
         BlocProvider.value(value: _zikr),
+        BlocProvider.value(value: _reminders),
       ],
       child: BlocListener<DayCubit, DayView>(
         listenWhen: (a, b) => a.dayKey != b.dayKey,

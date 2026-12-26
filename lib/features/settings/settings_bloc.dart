@@ -68,6 +68,21 @@ class SuhoorAlarmToggled extends SettingsEvent {
   const SuhoorAlarmToggled();
 }
 
+class SuhoorLeadChosen extends SettingsEvent {
+  const SuhoorLeadChosen(this.minutes);
+  final int minutes;
+}
+
+/// Fasting and prayer amols step back, and the suhoor alarm goes off duty.
+class PauseStarted extends SettingsEvent {
+  const PauseStarted(this.pause);
+  final Pause pause;
+}
+
+class PauseEnded extends SettingsEvent {
+  const PauseEnded();
+}
+
 class OnboardingFinished extends SettingsEvent {
   const OnboardingFinished();
 }
@@ -121,6 +136,16 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
     on<SuhoorAlarmToggled>(
       (e, emit) => _set(emit, state.copyWith(suhoorAlarm: !state.suhoorAlarm)),
     );
+    on<SuhoorLeadChosen>(
+      (e, emit) => _set(emit, state.copyWith(suhoorLead: e.minutes)),
+    );
+    on<PauseStarted>(
+      (e, emit) => _set(
+        emit,
+        state.copyWith(pause: () => e.pause, suhoorAlarm: false),
+      ),
+    );
+    on<PauseEnded>((e, emit) => _set(emit, state.copyWith(pause: () => null)));
     on<OnboardingFinished>(
       (e, emit) => _set(emit, state.copyWith(onboarded: true)),
     );

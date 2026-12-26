@@ -19,6 +19,13 @@ void main() {
     'today': ('/today', Settings(onboarded: true)),
     'prayers': ('/prayers', Settings(onboarded: true)),
     'adjust': ('/adjust', Settings(onboarded: true)),
+    'fasting': ('/fasting', Settings(onboarded: true)),
+    'voluntary': ('/voluntary', Settings(onboarded: true)),
+    'pause': ('/pause', Settings(onboarded: true)),
+    'paused': (
+      '/today',
+      Settings(onboarded: true, pause: Pause(from: '2027-01-21')),
+    ),
     'sets': ('/zikr', Settings(onboarded: true)),
     'counter': ('/count/evening', Settings(onboarded: true)),
     'counter-long': ('/count/sleep', Settings(onboarded: true)),
@@ -175,6 +182,62 @@ void main() {
     expect(find.text('12 today'), findsOneWidget);
     await shoot(t, 'day-free-12');
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('fasting: keep it, alarm, and the reminders follow', (t) async {
+    final phone = FakeReminders(allow: true);
+    final store = MemoryStore();
+    await openApp(t, store: store, reminders: phone);
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    expect(phone.planned.first.title, 'Maghrib, 16:33');
+    expect(phone.planned.first.body, 'Time to break your fast');
+    expect(phone.planned.any((r) => r.title == 'Suhoor'), isFalse);
+    await tap(find.text('Thursday and White Day fast'));
+    expect(find.text('Thursday and White Day'), findsOneWidget);
+    await tap(find.byKey(const Key('keep')));
+    await tap(find.byKey(const Key('suhoor')));
+    await tap(find.text('60'));
+    final suhoor = phone.planned.firstWhere((r) => r.title == 'Suhoor');
+    expect((suhoor.at.day, suhoor.at.hour, suhoor.at.minute), (22, 5, 14));
+    await tap(find.bySemanticsLabel('Back'));
+    expect(find.text('Kept today, both days counted'), findsOneWidget);
+    // A tapped reminder opens its screen, with Today behind it.
+    phone.tapped!('/count/evening');
+    await t.pumpAndSettle();
+    expect(find.text('1 of 6'), findsOneWidget);
+    await tap(find.bySemanticsLabel('Back'));
+    expect(find.text('Your three for today'), findsOneWidget);
+  });
+
+  testWidgets('pause: fasts and prayers rest, zikr stays, one tap ends it', (t) async {
+    final phone = FakeReminders(allow: true);
+    await openApp(t, reminders: phone);
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap(find.text('You'));
+    await tap(find.text('Pause'));
+    await tap(find.text('Travel'));
+    await tap(find.text('3 days'));
+    await tap(find.text('Start pause'));
+    expect(find.text('Resting while you are paused'), findsNWidgets(2));
+    expect(find.text('Maghrib in'), findsOneWidget);
+    await tap(find.bySemanticsLabel('Mark Witr done'));
+    expect(find.text('Resting while you are paused'), findsNWidgets(2));
+    expect(
+      phone.planned.where((r) => r.at.day == 21 && r.body.contains('fast')),
+      isEmpty,
+    );
+    await tap(find.text('End pause'));
+    expect(find.text('Iftar in'), findsOneWidget);
   });
 
   testWidgets('Today: tick, alarm, look, prayer times, adjust, back', (t) async {

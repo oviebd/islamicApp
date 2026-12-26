@@ -61,6 +61,36 @@ class TodayScreen extends StatelessWidget {
           onTimes: () => context.push('/prayers'),
           onMoon: () => context.push('/soon/Moon tonight'),
         ),
+        if (v.facts.resting) ...[
+          const SizedBox(height: 12),
+          LaylCard(
+            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Paused. ',
+                          style: T.body(14, color: c.ink, weight: FontWeight.w600),
+                        ),
+                        const TextSpan(text: 'Zikr and dua stay with you.'),
+                      ],
+                    ),
+                    style: T.body(14, color: c.soft),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                ChoiceChipButton(
+                  'End pause',
+                  on: false,
+                  onTap: () => context.read<SettingsBloc>().add(const PauseEnded()),
+                ),
+              ],
+            ),
+          ),
+        ],
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 6),
           child: SizedBox(
@@ -99,13 +129,16 @@ class TodayScreen extends StatelessWidget {
                 said: amolById(id).kind == AmolKind.zikr ? zikr.of(id).dua : 0,
               ),
               done: done.contains(id),
+              resting: v.facts.resting && amolById(id).kind != AmolKind.zikr,
               onTick: () {
                 HapticFeedback.lightImpact();
                 context.read<TodayBloc>().add(AmolTicked(id));
               },
-              onOpen: () => amolById(id).kind == AmolKind.zikr
-                  ? context.push('/count/$id')
-                  : context.push('/soon/${amolById(id).name}'),
+              onOpen: () => context.push(switch (amolById(id).kind) {
+                AmolKind.zikr => '/count/$id',
+                AmolKind.fast => '/fasting',
+                AmolKind.prayer => '/voluntary?open=$id',
+              }),
             ),
           ),
         ],
@@ -175,16 +208,21 @@ class _AmolRow extends StatelessWidget {
     required this.done,
     required this.onTick,
     required this.onOpen,
+    this.resting = false,
   });
 
   final String title, sub;
-  final bool done;
+  final bool done, resting;
   final VoidCallback onTick, onOpen;
 
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
-    return AnimatedContainer(
+    final done = this.done && !resting;
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 350),
+      opacity: resting ? .55 : 1,
+      child: AnimatedContainer(
       duration: const Duration(milliseconds: 350),
       constraints: const BoxConstraints(minHeight: 62),
       padding: const EdgeInsets.only(left: 6, right: 14),
@@ -195,7 +233,11 @@ class _AmolRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          StarButton(done: done, label: 'Mark $title done', onTap: onTick),
+          StarButton(
+            done: done,
+            label: 'Mark $title done',
+            onTap: resting ? null : onTick,
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: Press(
@@ -210,13 +252,17 @@ class _AmolRow extends StatelessWidget {
                       style: T.body(16, color: c.ink, weight: FontWeight.w600),
                     ),
                     const SizedBox(height: 2),
-                    Text(sub, style: T.body(13, color: c.muted)),
+                    Text(
+                      resting ? 'Resting while you are paused' : sub,
+                      style: T.body(13, color: c.muted),
+                    ),
                   ],
                 ),
               ),
             ),
           ),
         ],
+      ),
       ),
     );
   }

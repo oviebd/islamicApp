@@ -22,6 +22,9 @@ class DayCubit extends Cubit<DayView> {
   late final StreamSubscription<Settings> _sub;
   Timer? _timer;
 
+  PrayerDay dayOf(DateTime d) =>
+      _repo.day(_settings.state, d.year, d.month, d.day);
+
   void refresh() => emit(DayView.at(_clock.now(), _settings.state, _repo));
 
   void _wait() {

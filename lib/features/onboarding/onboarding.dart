@@ -19,6 +19,7 @@ import '../../data/prayer_repository.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../prayers/adjust_screen.dart';
+import '../reminders/reminder_cubit.dart';
 import '../settings/settings_bloc.dart';
 import 'place_bloc.dart';
 
@@ -668,7 +669,13 @@ class RemindersScreen extends StatelessWidget {
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GoldButton('Allow reminders', onTap: finish),
+          GoldButton(
+            'Allow reminders',
+            onTap: () async {
+              await context.read<ReminderCubit>().ask();
+              if (context.mounted) finish();
+            },
+          ),
           const SizedBox(height: 10),
           TextLink('Not now', onTap: finish),
         ],

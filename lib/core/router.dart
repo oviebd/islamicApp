@@ -1,13 +1,16 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/fasting/fasting_screen.dart';
 import '../features/onboarding/onboarding.dart';
+import '../features/pause/pause_screen.dart';
 import '../features/prayers/adjust_screen.dart';
 import '../features/prayers/prayers_screen.dart';
 import '../features/settings/settings_bloc.dart';
 import '../features/shell/shell.dart';
 import '../features/soon/soon_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/voluntary/voluntary_screen.dart';
 import '../features/zikr/counter_screen.dart';
 import '../features/zikr/free_screen.dart';
 import '../features/zikr/said_screen.dart';
@@ -96,6 +99,15 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
                 _page(s, SaidScreen(slot: s.pathParameters['slot']!)),
           ),
           page('/free', const FreeScreen()),
+          page('/fasting', const FastingScreen()),
+          page('/pause', const PauseScreen()),
+          GoRoute(
+            path: '/voluntary',
+            pageBuilder: (_, s) => _page(
+              s,
+              VoluntaryScreen(open: s.uri.queryParameters['open'] ?? 'tahajjud'),
+            ),
+          ),
           page('/prayers', const PrayersScreen()),
           page('/adjust', const AdjustScreen()),
           GoRoute(

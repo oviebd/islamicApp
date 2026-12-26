@@ -26,6 +26,13 @@ class AmolDone extends TodayEvent {
   final String id;
 }
 
+/// Marks or clears several at once: one fast can count for two reasons.
+class AmolsMarked extends TodayEvent {
+  const AmolsMarked(this.ids, {required this.done});
+  final Set<String> ids;
+  final bool done;
+}
+
 class TodayState extends Equatable {
   const TodayState({this.day = '', this.done = const {}});
 
@@ -56,6 +63,12 @@ class TodayBloc extends Bloc<TodayEvent, TodayState> {
       if (!d.remove(e.id)) d.add(e.id);
       return _save(emit, d);
     });
+    on<AmolsMarked>(
+      (e, emit) => _save(
+        emit,
+        e.done ? {...state.done, ...e.ids} : state.done.difference(e.ids),
+      ),
+    );
     on<AmolDone>((e, emit) => _save(emit, {...state.done, e.id}));
   }
 

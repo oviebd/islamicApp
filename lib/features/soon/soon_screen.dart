@@ -26,6 +26,11 @@ class SoonScreen extends StatelessWidget {
             Text(name, style: T.display(26, color: c.ink)),
             const SizedBox(height: 8),
             Text('Being built', style: T.body(15, color: c.soft)),
+            // You holds the way to Pause. The rest of it comes later.
+            if (name == 'You') ...[
+              const SizedBox(height: 24),
+              OutlineButton('Pause', onTap: () => context.push('/pause')),
+            ],
             if (!tab) ...[
               const SizedBox(height: 24),
               OutlineButton('Back', onTap: () => context.pop()),

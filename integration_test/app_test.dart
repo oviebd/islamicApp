@@ -3,7 +3,22 @@ import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sunnah/app.dart';
 import 'package:sunnah/core/app_clock.dart';
+import 'package:sunnah/data/prayer_repository.dart';
+import 'package:sunnah/data/reminder_repository.dart';
+import 'package:sunnah/data/reminders.dart';
 import 'package:sunnah/data/settings.dart';
+
+/// Answers for the phone, so no system question covers the walk.
+class _Quiet implements ReminderRepository {
+  @override
+  Future<bool> allowed() async => false;
+  @override
+  Future<bool> ask() async => false;
+  @override
+  Future<void> open(void Function(String path) onOpen) async {}
+  @override
+  Future<void> replace(List<Reminder> list) async {}
+}
 
 /// Runs on a real Android emulator and iPhone simulator, and takes pictures.
 void main() {
@@ -14,6 +29,7 @@ void main() {
       SunnahApp(
         store: MemoryStore(),
         clock: AppClock(DateTime.utc(2027, 1, 21, 15, 5)),
+        reminders: _Quiet(),
       ),
     );
     var ready = false;
@@ -74,5 +90,50 @@ void main() {
     await tap(find.text('Adjust'));
     await shot('10-adjust');
     expect(find.text('As calculated'), findsNWidgets(5));
+
+    Future<void> back() => tap(find.bySemanticsLabel('Back'));
+    await back();
+    await tap(find.text('Voluntary'));
+    await shot('11-voluntary');
+    await back();
+    await back();
+    await tap(find.text('Thursday and White Day fast'));
+    await shot('12-fasting');
+    await back();
+    await tap(find.text('Zikr'));
+    await shot('13-zikr');
+    await tap(find.byKey(const Key('set-after')));
+    for (var i = 0; i < 2; i++) {
+      await tap(find.byKey(const Key('moon')));
+    }
+    await shot('14-counter');
+    await back();
+    await tap(find.byKey(const Key('free')));
+    for (var i = 0; i < 5; i++) {
+      await tap(find.byKey(const Key('beads')));
+    }
+    await shot('15-free');
+    await back();
+    await tap(find.text('You'));
+    await tap(find.text('Pause'));
+    await shot('16-pause');
+    await tap(find.text('Start pause'));
+    await shot('17-paused');
+  });
+
+  testWidgets('the phone takes the whole plan of reminders', (t) async {
+    final phone = PhoneReminders();
+    await phone.open((_) {});
+    final plan = planReminders(
+      DateTime.now(),
+      const Settings(onboarded: true, suhoorAlarm: true),
+      PrayerRepository(),
+    );
+    expect(plan, hasLength(60));
+    await phone.replace(plan);
+    expect(await phone.planned(), 60);
+    await phone.replace(plan.take(3).toList());
+    expect(await phone.planned(), 3);
+    await phone.replace(const []);
   });
 }

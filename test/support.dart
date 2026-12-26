@@ -10,6 +10,8 @@ import 'package:sunnah/core/app_clock.dart';
 import 'package:sunnah/core/widgets/moon_disc.dart';
 import 'package:sunnah/data/city_repository.dart';
 import 'package:sunnah/data/location_repository.dart';
+import 'package:sunnah/data/reminder_repository.dart';
+import 'package:sunnah/data/reminders.dart';
 import 'package:sunnah/data/settings.dart';
 
 final afternoon = DateTime.utc(2027, 1, 21, 15, 5);
@@ -19,6 +21,28 @@ const shotKey = Key('shot');
 final cityIndex = CityIndex.parse(
   File('assets/data/cities.txt').readAsStringSync(),
 );
+
+class FakeReminders implements ReminderRepository {
+  FakeReminders({this.says = true, this.allow = false});
+
+  /// What the person answers when asked.
+  final bool says;
+  bool allow;
+  List<Reminder> planned = [];
+  void Function(String path)? tapped;
+
+  @override
+  Future<bool> allowed() async => allow;
+
+  @override
+  Future<bool> ask() async => allow = says;
+
+  @override
+  Future<void> open(void Function(String path) onOpen) async => tapped = onOpen;
+
+  @override
+  Future<void> replace(List<Reminder> list) async => planned = list;
+}
 
 class FakeLocation implements LocationRepository {
   const FakeLocation(this.place);
@@ -53,6 +77,7 @@ Future<void> openApp(
   Size size = const Size(390, 844),
   double textScale = 1,
   Store? store,
+  FakeReminders? reminders,
   Place place = const PlaceFound(23.7461, 90.3742),
 }) async {
   t.view.devicePixelRatio = 2;
@@ -75,6 +100,7 @@ Future<void> openApp(
         start: start,
         cities: CityRepository.ready(cityIndex),
         location: FakeLocation(place),
+        reminders: reminders ?? FakeReminders(),
       ),
     ),
   );

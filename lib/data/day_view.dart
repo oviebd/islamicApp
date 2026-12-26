@@ -25,9 +25,23 @@ String countdown(Duration d) {
   return '${m ~/ 60}h ${(m % 60).toString().padLeft(2, '0')}m';
 }
 
+String dayKeyOf(DateTime d) => d.toIso8601String().substring(0, 10);
+
 /// What is special about one day of daylight.
 class DayFacts extends Equatable {
-  const DayFacts(this.weekday, this.hijri, {required this.wantsFasts});
+  const DayFacts(
+    this.weekday,
+    this.hijri, {
+    required this.wantsFasts,
+    this.resting = false,
+  });
+
+  factory DayFacts.of(DateTime date, Settings s) => DayFacts(
+    date.weekday,
+    HijriDate.of(date.year, date.month, date.day, shift: s.hijriShift),
+    wantsFasts: s.three.any((id) => amolById(id).kind == AmolKind.fast),
+    resting: s.pause?.covers(dayKeyOf(date)) ?? false,
+  );
 
   /// 1 is Monday.
   final int weekday;
@@ -36,20 +50,35 @@ class DayFacts extends Equatable {
   /// The person has chosen a fasting amol.
   final bool wantsFasts;
 
+  /// Inside a pause: nothing to fast and nothing to miss.
+  final bool resting;
+
   bool get isWhiteDay => hijri.isWhiteDay;
   bool get isMondayOrThursday => weekday == 1 || weekday == 4;
   bool get isFriday => weekday == 5;
 
   /// A day this person is likely to fast.
   bool get isFastDay =>
+      !resting &&
       !hijri.noFasting &&
       (hijri.isRamadan || (wantsFasts && (isWhiteDay || isMondayOrThursday)));
+
+  /// "Thursday and White Day", or nothing when no fast is planned.
+  String? get fastName {
+    if (!isFastDay) return null;
+    if (hijri.isRamadan) return 'Ramadan, day ${hijri.day}';
+    final day = weekdays[weekday - 1];
+    if (isWhiteDay) {
+      return isMondayOrThursday ? '$day and White Day' : '$whiteDayName White Day';
+    }
+    return day;
+  }
 
   String get whiteDayName =>
       const {13: 'First', 14: 'Second', 15: 'Third'}[hijri.day] ?? '';
 
   @override
-  List<Object?> get props => [weekday, hijri, wantsFasts];
+  List<Object?> get props => [weekday, hijri, wantsFasts, resting];
 }
 
 enum EventKind { fajr, sunrise, dhuhr, asr, maghrib, isha }
@@ -104,13 +133,8 @@ class DayView extends Equatable {
       tomorrow = dayOf(plus(today.date, 1));
     }
 
-    final fasts = s.three.any((id) => amolById(id).kind == AmolKind.fast);
-    DayFacts factsOf(PrayerDay d) => DayFacts(
-      d.date.weekday,
-      HijriDate.of(d.date.year, d.date.month, d.date.day, shift: s.hijriShift),
-      wantsFasts: fasts,
-    );
-    final facts = factsOf(today), next = factsOf(tomorrow);
+    final facts = DayFacts.of(today.date, s);
+    final next = DayFacts.of(tomorrow.date, s);
 
     NextEvent event() {
       final e = [
@@ -189,7 +213,7 @@ class DayView extends Equatable {
   }
 
   /// A key for this to-do day, for example 2027-01-21.
-  String get dayKey => today.date.toIso8601String().substring(0, 10);
+  String get dayKey => dayKeyOf(today.date);
 
   String get dateLine {
     String d(tz.TZDateTime t, [String night = '']) =>

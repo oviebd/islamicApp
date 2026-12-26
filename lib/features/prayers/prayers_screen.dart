@@ -35,7 +35,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
           Expanded(
             child: OutlineButton(
               'Voluntary',
-              onTap: () => context.push('/soon/Voluntary prayers'),
+              onTap: () => context.push('/voluntary'),
             ),
           ),
         ],

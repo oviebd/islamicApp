@@ -41,6 +41,41 @@ enum School {
 
 enum Look { auto, day, night }
 
+/// Time off, for a reason that stays on the phone and may be left out.
+class Pause extends Equatable {
+  const Pause({required this.from, this.days = 0, this.why = ''});
+
+  /// The first to-do day of the pause, for example 2027-01-21.
+  final String from;
+
+  /// 0 means until the person ends it.
+  final int days;
+  final String why;
+
+  bool covers(String day) {
+    final n = DateTime.parse('${day}T00:00:00Z')
+        .difference(DateTime.parse('${from}T00:00:00Z'))
+        .inDays;
+    return n >= 0 && (days == 0 || n < days);
+  }
+
+  Map<String, dynamic> toJson() => {'from': from, 'days': days, 'why': why};
+
+  static Pause? fromJson(Object? j) {
+    if (j case {
+      'from': final String from,
+      'days': final int days,
+      'why': final String why,
+    } when DateTime.tryParse(from) != null) {
+      return Pause(from: from, days: days, why: why);
+    }
+    return null;
+  }
+
+  @override
+  List<Object?> get props => [from, days, why];
+}
+
 /// Everything the person has chosen. Kept on the phone only.
 class Settings extends Equatable {
   const Settings({
@@ -60,6 +95,7 @@ class Settings extends Equatable {
     this.suhoorLead = 45,
     this.hijriShift = 0,
     this.arabicSize = 2,
+    this.pause,
   });
 
   static const defaultJamaah = {
@@ -87,6 +123,7 @@ class Settings extends Equatable {
 
   /// 0 smallest, 2 normal, 4 largest.
   final int arabicSize;
+  final Pause? pause;
 
   int adjustOf(Prayer p) => adjust[p] ?? 0;
 
@@ -105,6 +142,7 @@ class Settings extends Equatable {
     int? suhoorLead,
     int? hijriShift,
     int? arabicSize,
+    Pause? Function()? pause,
   }) => Settings(
     onboarded: onboarded ?? this.onboarded,
     city: city ?? this.city,
@@ -120,6 +158,7 @@ class Settings extends Equatable {
     suhoorLead: suhoorLead ?? this.suhoorLead,
     hijriShift: hijriShift ?? this.hijriShift,
     arabicSize: arabicSize ?? this.arabicSize,
+    pause: pause == null ? this.pause : pause(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -137,6 +176,7 @@ class Settings extends Equatable {
     'suhoorLead': suhoorLead,
     'hijriShift': hijriShift,
     'arabicSize': arabicSize,
+    'pause': pause?.toJson(),
   };
 
   factory Settings.fromJson(Map<String, dynamic> j) {
@@ -164,13 +204,14 @@ class Settings extends Equatable {
       suhoorLead: j['suhoorLead'] as int? ?? d.suhoorLead,
       hijriShift: j['hijriShift'] as int? ?? d.hijriShift,
       arabicSize: j['arabicSize'] as int? ?? d.arabicSize,
+      pause: Pause.fromJson(j['pause']),
     );
   }
 
   @override
   List<Object?> get props => [
     onboarded, city, method, school, laterAsr, adjust, jamaah, three, look, //
-    reminders, suhoorAlarm, suhoorLead, hijriShift, arabicSize,
+    reminders, suhoorAlarm, suhoorLead, hijriShift, arabicSize, pause,
   ];
 }
 
