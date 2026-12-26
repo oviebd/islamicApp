@@ -135,6 +135,8 @@ List<Reminder> planReminders(
     }
     return ('Tomorrow: ${d.fastName} fast', suhoor);
   }
-  if (d.isFriday) return ('Tomorrow is Friday', 'Bathe, go early, more salawat.');
+  if (d.isFriday) {
+    return ('Tomorrow is Friday', 'Bathe, go early, more salawat.');
+  }
   return null;
 }
