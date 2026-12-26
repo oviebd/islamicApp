@@ -39,8 +39,8 @@ jobs:
       - if: steps.analyse.outcome == 'failure' || steps.test.outcome == 'failure'
         run: exit 1
   android:
-    # A quick try runs the tests only.
-    if: ${{ !startsWith(github.ref_name, 'build/try') }}
+    # About ten minutes, so only at the end of a phase: put [android] in the commit message.
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
