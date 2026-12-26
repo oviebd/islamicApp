@@ -1,0 +1,95 @@
+name: ci
+on:
+  push:
+    branches: ['build/**']
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  FLUTTER: 3.50.4
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
+      - run: flutter pub get
+      - name: Format
+        run: dart format lib test integration_test test_driver
+      - name: Analyse
+        id: analyse
+        continue-on-error: true
+        shell: bash
+        run: mkdir -p out && set -o pipefail && flutter analyze 2>&1 | tee out/analyze.txt
+      - name: Test
+        id: test
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail && flutter test --reporter expanded 2>&1 | tee out/test.txt
+      - name: Save results
+        run: |
+          cp -R build/shots out/shots || true
+          cp pubspec.lock out/ && git diff > out/format.patch
+          .github/publish.sh checks out
+      - if: steps.analyse.outcome == 'failure' || steps.test.outcome == 'failure'
+        run: exit 1
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
+      - run: flutter pub get
+      - name: Build APK
+        shell: bash
+        run: mkdir -p out && set -o pipefail && flutter build apk --debug 2>&1 | tee out/build.txt
+      - name: Keep the APK
+        run: cp build/app/outputs/flutter-apk/app-debug.apk sunnah-debug.apk
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: false
+          script: |
+            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d emulator-5554 2>&1 | tee out/drive.txt
+            grep -q "All tests passed" out/drive.txt
+      - name: Save results
+        if: always()
+        run: cp -R build/device out/shots || true; .github/publish.sh android out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sunnah-debug-apk, path: sunnah-debug.apk }
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
+      - run: flutter pub get
+      - name: Run on the simulator
+        shell: bash
+        run: |
+          mkdir -p out && set -o pipefail
+          id=$(python3 .github/pick_iphone.py)
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+          flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d "$id" 2>&1 | tee out/drive.txt
+          grep -q "All tests passed" out/drive.txt
+      - name: Save results
+        if: always()
+        run: cp -R build/device out/shots || true; .github/publish.sh ios out
