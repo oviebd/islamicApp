@@ -105,7 +105,7 @@ class AmolScreen extends StatelessWidget {
         const SizedBox(height: 16),
         LinkRow(
           title: 'Your school',
-          sub: s.school == School.unsure
+          sub: s.school == School.notSure
               ? 'All four. Waiting for reviewers'
               : '${s.school.label}. Waiting for a reviewer',
           onTap: () => context.push('/schools?amol=$id'),

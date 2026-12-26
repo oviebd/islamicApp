@@ -63,9 +63,9 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
     final at = noon.add(Duration(minutes: minute.round()));
     final short = shadow(noon), long = shadow(at);
     final order = [
-      if (s.school != School.unsure) s.school,
+      if (s.school != School.notSure) s.school,
       for (final x in School.values)
-        if (x != s.school && x != School.unsure) x,
+        if (x != s.school && x != School.notSure) x,
     ];
     final long1 = '${long.toStringAsFixed(1)} times the stick';
     return ScreenBody(

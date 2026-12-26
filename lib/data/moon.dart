@@ -27,7 +27,7 @@ MoonPosition _place(
   double lon,
 ) {
   final e = (23.439291 - .0130042 * t) * _rad;
-  final l = longitude * _rad, b = latitude * _rad, f = lat * _rad;
+  final l = longitude * _rad, b = latitude * _rad;
   final ra = math.atan2(
     math.sin(l) * math.cos(e) - math.tan(b) * math.sin(e),
     math.cos(l),

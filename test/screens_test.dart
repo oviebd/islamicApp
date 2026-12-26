@@ -255,6 +255,191 @@ void main() {
     expect(find.text('Iftar in'), findsOneWidget);
   });
 
+  testWidgets('calendar: choose, silence, open, walk the days', (t) async {
+    final phone = FakeReminders(allow: true);
+    await openApp(t, start: '/calendar', reminders: phone);
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    expect(find.text('Sha’ban 1448'), findsOneWidget);
+    expect(find.text('Ramadan from 8 February'), findsOneWidget);
+    expect(find.text('Thursday and White Day fast'), findsOneWidget);
+    await tap(find.byKey(const Key('day-14')));
+    expect(find.text('White Day fast and Friday'), findsOneWidget);
+    bool eve() => phone.planned.any((r) => r.at.day == 21 && r.at.hour == 17);
+    expect(eve(), isTrue);
+    await tap(find.byKey(const Key('day-remind')));
+    expect(eve(), isFalse);
+    await tap(find.bySemanticsLabel('Next month'));
+    expect(find.text('Ramadan 1448'), findsOneWidget);
+    expect(find.text('Ramadan, day 1'), findsOneWidget);
+    await shoot(t, 'day-calendar-ramadan');
+    await tap(find.bySemanticsLabel('Next month'));
+    expect(find.text('Eid al-Fitr'), findsOneWidget);
+    await tap(find.text('Open this day'));
+    expect(find.text('Iftar'), findsNothing);
+    await shoot(t, 'day-day-eid');
+    await tap(find.bySemanticsLabel('Previous day'));
+    expect(find.text('Iftar'), findsOneWidget);
+    await tap(find.bySemanticsLabel('Back'));
+    expect(find.text('Ramadan 1448'), findsOneWidget);
+    await tap(find.text('Coming up'));
+    expect(find.text('Thursday and White Day fast'), findsOneWidget);
+    await shoot(t, 'day-coming-up');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('amols: find one, swap it in, reorder, retire', (t) async {
+    final store = MemoryStore();
+    await openApp(t, store: store, start: '/all');
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    List<String> three() => SettingsRepository(store).load().three;
+    await t.enterText(find.byKey(const Key('amol-search')), 'arafah');
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('open-witr')), findsNothing);
+    await tap(find.byKey(const Key('open-arafah')));
+    await tap(find.text('Add to my three'));
+    expect(find.text('Which one rests?'), findsOneWidget);
+    await shoot(t, 'day-swap');
+    await tap(find.byKey(const Key('rest-witr')));
+    expect(three(), ['fasting', 'evening', 'arafah']);
+    expect(find.text('In your three. Take out'), findsOneWidget);
+    await tap(find.bySemanticsLabel('Back'));
+    await t.enterText(find.byKey(const Key('amol-search')), 'zzz');
+    await t.pumpAndSettle();
+    await tap(find.text('Clear the search'));
+    expect(find.byKey(const Key('open-evening')), findsOneWidget);
+
+    await openApp(
+      t,
+      store: store,
+      settings: SettingsRepository(store).load(),
+      start: '/my-amols',
+    );
+    await tap(find.byKey(const Key('up-arafah')));
+    expect(three(), ['fasting', 'arafah', 'evening']);
+    await tap(find.text('Retire').first);
+    expect(three(), ['arafah', 'evening']);
+    expect(find.text('Add an amol'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('settings change what they should', (t) async {
+    final store = MemoryStore();
+    await openApp(t, store: store, start: '/settings');
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    expect(find.text('Today is 13 Sha’ban'), findsOneWidget);
+    await tap(find.byKey(const Key('hijri-less')));
+    expect(find.text('Today is 12 Sha’ban'), findsOneWidget);
+    await tap(find.byKey(const Key('hijri-less')));
+    expect(find.text('−1'), findsOneWidget);
+    await tap(find.byKey(const Key('vibrate')));
+    await tap(find.text('Night'));
+    final s = SettingsRepository(store).load();
+    expect((s.hijriShift, s.vibrate, s.look), (-1, false, Look.night));
+    await tap(find.text('City'));
+    await tap(find.byKey(const Key('city-dhaka')));
+    await tap(find.text('Continue'));
+    expect(find.text('Dhaka'), findsOneWidget);
+  });
+
+  testWidgets('week: stars of past days can be corrected', (t) async {
+    final store = MemoryStore();
+    await openApp(t, store: store, start: '/you');
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    expect(find.text('18 to 24 January'), findsOneWidget);
+    expect(find.text('A new week. One small thing is enough.'), findsOneWidget);
+    for (final i in [0, 1, 3]) {
+      await tap(find.byKey(Key('week-witr-$i')));
+    }
+    // Friday has not come yet, and Tuesday is no fasting day.
+    await tap(find.byKey(const Key('week-witr-4')));
+    await tap(find.byKey(const Key('week-fasting-1')));
+    expect(store.read('done:2027-01-22'), isNull);
+    expect(store.read('done:2027-01-18'), '["witr"]');
+    expect(store.read('done:2027-01-21'), '["witr"]');
+    expect(
+      find.text('Witr, 3 of 4 days so far. Small and regular.'),
+      findsOneWidget,
+    );
+    await shoot(t, 'day-you-3');
+    await tap(find.byKey(const Key('week-witr-0')));
+    expect(store.read('done:2027-01-18'), '[]');
+  });
+
+  testWidgets('reminder centre: next one, test, and a phone that refuses', (t) async {
+    final phone = FakeReminders(allow: true);
+    await openApp(t, start: '/centre', reminders: phone);
+    expect(find.text('Maghrib, 16:33'), findsOneWidget);
+    await t.tap(find.text('Send a test'));
+    await t.pumpAndSettle();
+    expect(phone.tests, 1);
+    await openApp(t, start: '/centre', reminders: FakeReminders());
+    expect(find.text('Your phone does not allow reminders yet'), findsOneWidget);
+    await t.tap(find.text('Allow reminders'));
+    await t.pumpAndSettle();
+    expect(find.text('Send a test'), findsOneWidget);
+  });
+
+  testWidgets('schools: the shadow lights the times one by one', (t) async {
+    await openApp(t, start: '/schools');
+    expect(find.text('14:10'), findsNWidgets(4));
+    final slider = find.byType(Slider);
+    await t.drag(slider, const Offset(-300, 0));
+    await t.pumpAndSettle();
+    expect(find.text('14:10'), findsNWidgets(3));
+    await t.drag(slider, const Offset(400, 0));
+    await t.pumpAndSettle();
+    await shoot(t, 'day-schools-late');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('moon: move the night, and play it', (t) async {
+    await openApp(t, start: '/moon', now: evening);
+    expect(t.widget<Text>(find.byKey(const Key('moon-clock'))).data, '20:30');
+    await t.drag(find.byType(Slider), const Offset(300, 0));
+    await t.pumpAndSettle();
+    await shoot(t, 'night-moon-late');
+    final late = t.widget<Text>(find.byKey(const Key('moon-clock'))).data;
+    expect(late, isNot('20:30'));
+    await t.tap(find.byKey(const Key('play')));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('report and share go to the phone', (t) async {
+    final share = FakeShare();
+    await openApp(t, start: '/report?amol=witr', share: share);
+    await t.tap(find.text('Send'));
+    await t.pumpAndSettle();
+    expect(share.sent, isEmpty, reason: 'nothing chosen yet');
+    await t.tap(find.text('The time'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Send'));
+    await t.pumpAndSettle();
+    expect(find.text('Thank you'), findsOneWidget);
+    expect(share.sent.single, contains('About: Witr'));
+    expect(share.sent.single, contains('Bukhari 998'));
+  });
+
   testWidgets('Today: tick, alarm, look, prayer times, adjust, back', (t) async {
     await openApp(t);
     Future<void> tap(Finder f) async {

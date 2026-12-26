@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
-import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../data/cities.dart';
 import '../../data/day_view.dart';

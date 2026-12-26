@@ -195,9 +195,13 @@ String amolLine(
       }
       return '13, 14 and 15 of each lunar month';
     case 'evening' || 'morning' || 'sleep' || 'after':
-      if (done) return id == 'after' ? 'Said after ${v.latest.label}' : 'Said for today';
+      if (done) {
+        return id == 'after' ? 'Said after ${v.latest.label}' : 'Said for today';
+      }
       final all = zikrSet(id).duas.length;
-      if (id == 'after' && said == 0) return 'After ${v.latest.label}, $all steps';
+      if (id == 'after' && said == 0) {
+        return 'After ${v.latest.label}, $all steps';
+      }
       final opens = switch (id) {
         'evening' => v.today.asr,
         'sleep' => v.today.isha,
@@ -224,7 +228,9 @@ String amolLine(
       if (done) return 'Prayed';
       return 'Last third from ${hm(v.lastThird)}';
   }
-  if (done) return amolById(id).kind == AmolKind.fast ? 'Kept today' : 'Done today';
+  if (done) {
+    return amolById(id).kind == AmolKind.fast ? 'Kept today' : 'Done today';
+  }
   if (!f.has(id)) {
     return next == null ? amolById(id).when : 'Next on ${longDate(next)}';
   }

@@ -28,7 +28,9 @@ String weekLine(WeekState w, Settings s, DateTime today) {
     for (var i = 0; i <= now; i++) {
       final done = w.has(id, i);
       // Today counts once it is done, and never against anyone.
-      if (facts[i].resting || !facts[i].has(id) || (i == now && !done)) continue;
+      if (facts[i].resting || !facts[i].has(id) || (i == now && !done)) {
+        continue;
+      }
       all++;
       if (done) kept++;
     }
@@ -39,7 +41,9 @@ String weekLine(WeekState w, Settings s, DateTime today) {
       best = (id, kept, all);
     }
   }
-  if (best == null || best.$2 == 0) return 'A new week. One small thing is enough.';
+  if (best == null || best.$2 == 0) {
+    return 'A new week. One small thing is enough.';
+  }
   return '${amolById(best.$1).short}, ${best.$2} of ${best.$3} '
       '${best.$3 == 1 ? 'day' : 'days'} so far. Small and regular.';
 }

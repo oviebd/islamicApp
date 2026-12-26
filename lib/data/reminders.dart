@@ -162,7 +162,9 @@ List<Reminder> planReminders(
   final opens = d.isFastDay ? '/fasting' : '/today';
   const sighting = 'By the calendar. Follow the sighting where you live.';
 
-  if (h.isEid) return (title: 'Tomorrow is Eid', body: sighting, opens: '/today');
+  if (h.isEid) {
+    return (title: 'Tomorrow is Eid', body: sighting, opens: '/today');
+  }
   if (h.isRamadan && h.day == 1) {
     return (title: 'Ramadan starts tomorrow', body: sighting, opens: '/fasting');
   }
