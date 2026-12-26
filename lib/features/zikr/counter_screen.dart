@@ -1,0 +1,341 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/layl.dart';
+import '../../core/widgets/controls.dart';
+import '../../core/widgets/moon_disc.dart';
+import '../../data/zikr.dart';
+import '../settings/look_button.dart';
+import '../settings/settings_bloc.dart';
+import '../today/today_bloc.dart';
+import 'zikr_bloc.dart';
+
+/// One dua at a time. The moon fills as the count goes up.
+class CounterScreen extends StatefulWidget {
+  const CounterScreen({super.key, required this.slot});
+
+  final String slot;
+
+  @override
+  State<CounterScreen> createState() => _CounterScreenState();
+}
+
+class _CounterScreenState extends State<CounterScreen>
+    with SingleTickerProviderStateMixin {
+  late final _ring = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+  late final _zikr = context.read<ZikrBloc>();
+  late final _set = ZikrState.setOf(widget.slot);
+  Timer? _auto;
+
+  @override
+  void initState() {
+    super.initState();
+    final done = context.read<TodayBloc>().state.done.contains(widget.slot);
+    _zikr.add(SetOpened(widget.slot, done: done));
+  }
+
+  @override
+  void dispose() {
+    _auto?.cancel();
+    _ring.dispose();
+    super.dispose();
+  }
+
+  void _tap() {
+    final n = _zikr.state.of(widget.slot);
+    if (n.dua >= _set.duas.length) return;
+    final times = _set.duas[n.dua].times;
+    if (n.said >= times) return;
+    final full = n.said + 1 == times;
+    if (context.read<SettingsBloc>().state.vibrate) {
+      full ? HapticFeedback.mediumImpact() : HapticFeedback.selectionClick();
+    }
+    if (!MediaQuery.disableAnimationsOf(context)) _ring.forward(from: 0);
+    _zikr.add(Counted(widget.slot));
+    if (full) _auto = Timer(const Duration(milliseconds: 900), _next);
+  }
+
+  void _undo() {
+    _auto?.cancel();
+    _zikr.add(CountUndone(widget.slot));
+  }
+
+  void _next() {
+    _auto?.cancel();
+    if (!mounted) return;
+    final last = _zikr.state.of(widget.slot).dua + 1 >= _set.duas.length;
+    _zikr.add(DuaPassed(widget.slot));
+    if (!last) return;
+    context.read<TodayBloc>().add(AmolDone(widget.slot));
+    context.pushReplacement('/said/${widget.slot}');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final n = context.watch<ZikrBloc>().state.of(widget.slot);
+    final still = MediaQuery.disableAnimationsOf(context);
+    final i = math.min(n.dua, _set.duas.length - 1);
+    final d = _set.duas[i];
+    // After the last dua the full moon stays while the screen leaves.
+    final said = n.dua > i ? d.times : n.said;
+    final full = said >= d.times, part = said / d.times;
+    final step = context.select<SettingsBloc, int>((b) => b.state.arabicSize);
+    final len = d.arabic.length;
+    final size =
+        (len < 60
+            ? 40.0
+            : len < 130
+            ? 31.0
+            : len < 330
+            ? 25.0
+            : 21.0) +
+        (step - 2) * 3;
+    final safe = MediaQuery.paddingOf(context);
+    final high = MediaQuery.sizeOf(context).height;
+    final moon = math.min(d.times >= 33 ? 236.0 : 158.0, high * .28);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        24,
+        math.max(54, safe.top + 8),
+        24,
+        math.max(32, safe.bottom + 12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PageHeader(
+            title: _set.name,
+            sub: '${i + 1} of ${_set.duas.length}',
+            onBack: () => context.pop(),
+            action: const LookButton(),
+          ),
+          const SizedBox(height: 14),
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                for (var j = 0; j < _set.duas.length; j++) ...[
+                  if (j > 0) const SizedBox(width: 5),
+                  Expanded(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 500),
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: j < i || (j == i && full)
+                            ? c.fill
+                            : j == i
+                            ? c.gold
+                            : c.ring,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: Duration(milliseconds: still ? 0 : 450),
+              switchInCurve: const Interval(.3, 1, curve: Curves.easeOut),
+              switchOutCurve: const Interval(.6, 1),
+              child: _Words(key: ValueKey(i), dua: d, size: math.max(18, size)),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Center(
+            child: Semantics(
+              button: true,
+              label: 'Count one',
+              value: '$said of ${d.times}',
+              child: Press(
+                key: const Key('moon'),
+                onTap: _tap,
+                child: AnimatedContainer(
+                  duration: Duration(milliseconds: still ? 0 : 500),
+                  curve: Curves.easeInOut,
+                  width: moon,
+                  height: moon,
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(end: part),
+                    duration: Duration(milliseconds: still ? 0 : 420),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, p, _) => _CountingMoon(part: p, ring: _ring),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            '$said',
+            key: const Key('count'),
+            textAlign: TextAlign.center,
+            style: T.display(52, color: c.ink, height: 1),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            full
+                ? 'Full'
+                : said > 0
+                ? '${d.times - said} more'
+                : d.times == 1
+                ? '1 time. Tap when said'
+                : '${d.times} times',
+            textAlign: TextAlign.center,
+            style: T.body(15, color: c.soft),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(child: OutlineButton('Undo one', onTap: _undo, pad: 8)),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 2,
+                child: GoldButton(
+                  i + 1 < _set.duas.length ? 'Next' : 'Finish',
+                  onTap: _next,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Words extends StatelessWidget {
+  const _Words({super.key, required this.dua, required this.size});
+  final Dua dua;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return LayoutBuilder(
+      builder: (_, box) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: box.maxHeight,
+            minWidth: box.maxWidth,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                dua.arabic,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.rtl,
+                locale: const Locale('ar'),
+                style: T.arabic(size, color: c.ink),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                dua.said,
+                textAlign: TextAlign.center,
+                style: T.body(15, color: c.ink, weight: FontWeight.w600),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                dua.meaning,
+                textAlign: TextAlign.center,
+                style: T.body(14, color: c.soft),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                dua.source,
+                textAlign: TextAlign.center,
+                style: T.body(13, color: c.muted),
+              ),
+              const SizedBox(height: 6),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The large moon: a glow that grows, the shadow that leaves, and a ring that
+/// runs out at each tap.
+class _CountingMoon extends StatelessWidget {
+  const _CountingMoon({required this.part, required this.ring});
+  final double part;
+  final Animation<double> ring;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return LayoutBuilder(
+      builder: (_, box) {
+        final size = box.maxWidth;
+        return Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.center,
+          children: [
+            Positioned.fill(
+              child: Opacity(
+                opacity: .15 + part.clamp(0, 1) * .75,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [BoxShadow(color: c.glow, blurRadius: 40)],
+                  ),
+                ),
+              ),
+            ),
+            AnimatedBuilder(
+              animation: ring,
+              builder: (_, _) => ring.isAnimating
+                  ? Transform.scale(
+                      scale: 1 + .3 * Curves.easeOut.transform(ring.value),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            width: 2,
+                            color: c.fill.withValues(
+                              alpha:
+                                  .8 *
+                                  (1 - Curves.easeOut.transform(ring.value)),
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  : const SizedBox(),
+            ),
+            MoonDisc(
+              size: size - 8,
+              phase: part * 180,
+              pale: c.isDay,
+              shadow: c.shade.withValues(alpha: .95),
+              blur: size * .02,
+            ),
+            Container(
+              width: size - 8,
+              height: size - 8,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  width: 1.5,
+                  color: c.ring.withValues(alpha: .7),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,207 @@
+// The Arabic is copied letter by letter from the source files. Do not edit it
+// by hand: a test compares it with test/fixtures/zikr.json.
+
+/// One dua of a set.
+class Dua {
+  const Dua(this.arabic, this.said, this.meaning, this.source, this.times);
+
+  final String arabic, said, meaning, source;
+  final int times;
+}
+
+class ZikrSet {
+  const ZikrSet(this.id, this.name, this.when, this.duas);
+
+  final String id, name, when;
+  final List<Dua> duas;
+}
+
+const zikrSets = [
+  ZikrSet('after', 'After prayer', 'Any prayer', [
+    Dua(
+      'أَسْتَغْفِرُ اللَّهَ',
+      'Astaghfirullah',
+      'I ask Allah to forgive me.',
+      'Muslim 591',
+      3,
+    ),
+    Dua(
+      'اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ',
+      'Allahumma antas-salam',
+      'O Allah, You are Peace and peace comes from You. Blessed are You, Lord of majesty and honour.',
+      'Muslim 591',
+      1,
+    ),
+    Dua(
+      'سُبْحَانَ اللَّهِ',
+      'Subhan Allah',
+      'Glory be to Allah.',
+      'Muslim 597',
+      33,
+    ),
+    Dua(
+      'الْحَمْدُ لِلَّهِ',
+      'Alhamdu lillah',
+      'Praise be to Allah.',
+      'Muslim 597',
+      33,
+    ),
+    Dua(
+      'اللَّهُ أَكْبَرُ',
+      'Allahu akbar',
+      'Allah is the greatest.',
+      'Muslim 597',
+      33,
+    ),
+    Dua(
+      'لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ',
+      'La ilaha illallahu wahdahu',
+      'No god but Allah, alone, without partner. His is the kingdom and the praise, and He can do all things.',
+      'Muslim 597',
+      1,
+    ),
+  ]),
+  ZikrSet('morning', 'Morning adhkar', 'After Fajr', [
+    Dua(
+      'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ',
+      'Asbahna wa asbahal-mulku lillah',
+      'We have reached the morning, and the kingdom belongs to Allah.',
+      'Muslim 2723',
+      1,
+    ),
+    Dua(
+      'اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ',
+      'Sayyid al-Istighfar',
+      'The best way to ask forgiveness: You are my Lord, You made me, I admit Your favour and my sin, so forgive me.',
+      'Bukhari 6306',
+      1,
+    ),
+    Dua(
+      'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ\nقُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ\nقُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ',
+      'Al-Ikhlas, al-Falaq and an-Nas',
+      'Read all three surahs, then tap once.',
+      'Abu Dawud 5082',
+      3,
+    ),
+    Dua(
+      'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+      'Bismillahilladhi la yadurru',
+      'In the name of Allah, with whose name nothing on earth or in heaven can harm.',
+      'Tirmidhi 3388',
+      3,
+    ),
+    Dua(
+      'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+      'Subhan Allahi wa bihamdihi',
+      'Glory and praise belong to Allah.',
+      'Muslim 2692',
+      100,
+    ),
+  ]),
+  ZikrSet('evening', 'Evening adhkar', 'After Asr', [
+    Dua(
+      'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',
+      'Amsayna wa amsal-mulku lillah',
+      'We have reached the evening, and the kingdom belongs to Allah. I ask You for the good of this night, and seek refuge from its harm, from laziness and from the grave.',
+      'Muslim 2723',
+      1,
+    ),
+    Dua(
+      'اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ',
+      'Sayyid al-Istighfar',
+      'The best way to ask forgiveness: You are my Lord, You made me, I admit Your favour and my sin, so forgive me.',
+      'Bukhari 6306',
+      1,
+    ),
+    Dua(
+      'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ\nقُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ\nقُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ',
+      'Al-Ikhlas, al-Falaq and an-Nas',
+      'Read all three surahs, then tap once.',
+      'Abu Dawud 5082',
+      3,
+    ),
+    Dua(
+      'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+      'Bismillahilladhi la yadurru',
+      'In the name of Allah, with whose name nothing on earth or in heaven can harm.',
+      'Tirmidhi 3388',
+      3,
+    ),
+    Dua(
+      'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+      'A’udhu bi kalimatillahit-tammat',
+      'I seek refuge in the perfect words of Allah from the evil of what He made.',
+      'Muslim 2709',
+      1,
+    ),
+    Dua(
+      'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+      'Subhan Allahi wa bihamdihi',
+      'Glory and praise belong to Allah.',
+      'Muslim 2692',
+      100,
+    ),
+  ]),
+  ZikrSet('sleep', 'Sleep adhkar', 'After Isha', [
+    Dua(
+      'ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءٖ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ',
+      'Ayat al-Kursi',
+      'Allah! There is no deity save Him, the Alive, the Eternal. Neither slumber nor sleep overtaketh Him. Unto Him belongeth whatsoever is in the heavens and whatsoever is in the earth. Who is he that intercedeth with Him save by His leave? He knoweth that which is in front of them and that which is behind them, while they encompass nothing of His knowledge save what He will. His throne includeth the heavens and the earth, and He is never weary of preserving them. He is the Sublime, the Tremendous. Pickthall',
+      'Quran 2:255, Bukhari 2311',
+      1,
+    ),
+    Dua(
+      'ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدٖ مِّن رُّسُلِهِۦۚ وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ',
+      'The last two verses of al-Baqarah',
+      'Enough for you tonight.',
+      'Quran 2:285-286, Bukhari 5009',
+      1,
+    ),
+    Dua(
+      'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ\nقُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ\nقُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ',
+      'Al-Ikhlas, al-Falaq and an-Nas',
+      'Read all three surahs, then tap once.',
+      'Bukhari 5017',
+      3,
+    ),
+    Dua(
+      'سُبْحَانَ اللَّهِ',
+      'Subhan Allah',
+      'Glory be to Allah.',
+      'Bukhari 5362',
+      33,
+    ),
+    Dua(
+      'الْحَمْدُ لِلَّهِ',
+      'Alhamdu lillah',
+      'Praise be to Allah.',
+      'Bukhari 5362',
+      33,
+    ),
+    Dua(
+      'اللَّهُ أَكْبَرُ',
+      'Allahu akbar',
+      'Allah is the greatest.',
+      'Bukhari 5362',
+      34,
+    ),
+    Dua(
+      'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
+      'Bismika Allahumma amutu wa ahya',
+      'In Your name, O Allah, I die and I live.',
+      'Bukhari 6324',
+      1,
+    ),
+  ]),
+];
+
+ZikrSet zikrSet(String id) => zikrSets.firstWhere((s) => s.id == id);
+
+/// Phrases of the free counter: name and Arabic.
+const freePhrases = [
+  ('Subhan Allah', 'سُبْحَانَ اللَّهِ'),
+  ('Alhamdu lillah', 'الْحَمْدُ لِلَّهِ'),
+  ('Allahu akbar', 'اللَّهُ أَكْبَرُ'),
+  ('Astaghfirullah', 'أَسْتَغْفِرُ اللَّهَ'),
+  ('Salawat', 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ'),
+];
