@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with: { distribution: temurin, java-version: '17', cache: gradle }
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
       - run: flutter pub get
@@ -68,8 +68,7 @@ jobs:
           profile: pixel_6
           disable-animations: false
           script: |
-            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d emulator-5554 2>&1 | tee out/drive.txt
-            grep -q "All tests passed" out/drive.txt
+            bash .github/drive_android.sh
       - name: Save results
         if: always()
         run: cp -R build/device out/shots || true; .github/publish.sh android out
