@@ -12,7 +12,8 @@ class WeekState extends Equatable {
   final DateTime monday;
   final List<Set<String>> done;
 
-  DateTime day(int i) => DateTime.utc(monday.year, monday.month, monday.day + i);
+  DateTime day(int i) =>
+      DateTime.utc(monday.year, monday.month, monday.day + i);
 
   /// The set after prayer is marked once for each prayer.
   bool has(String id, int i) => id == 'after'
@@ -53,7 +54,9 @@ class WeekCubit extends Cubit<WeekState> {
   Future<void> correct(String id, int i) {
     final set = {...state.done[i]};
     if (state.has(id, i)) {
-      set.removeWhere((x) => x == id || (id == 'after' && x.startsWith('after-')));
+      set.removeWhere(
+        (x) => x == id || (id == 'after' && x.startsWith('after-')),
+      );
     } else {
       set.add(id == 'after' ? 'after-isha' : id);
     }
@@ -62,7 +65,10 @@ class WeekCubit extends Cubit<WeekState> {
         for (var n = 0; n < 7; n++) n == i ? set : state.done[n],
       ]),
     );
-    return _store.write('done:${dayKeyOf(state.day(i))}', jsonEncode(set.toList()));
+    return _store.write(
+      'done:${dayKeyOf(state.day(i))}',
+      jsonEncode(set.toList()),
+    );
   }
 
   void refresh(DateTime today) => emit(_read(_store, today));

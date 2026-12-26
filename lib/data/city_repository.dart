@@ -12,7 +12,9 @@ class CityRepository {
   CityRepository({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
 
   /// With the list already read. For tests.
-  CityRepository.ready(CityIndex index) : _bundle = rootBundle, _index = Future.value(index);
+  CityRepository.ready(CityIndex index)
+    : _bundle = rootBundle,
+      _index = Future.value(index);
 
   final AssetBundle _bundle;
   Future<CityIndex>? _index;
@@ -43,7 +45,14 @@ class CityIndex {
       final country = countries[int.parse(f[3])];
       final where = [f[2], country].where((x) => x.isNotEmpty).join(', ');
       all.add(
-        City(f[0], f[1], where, double.parse(f[4]), double.parse(f[5]), zones[int.parse(f[6])]),
+        City(
+          f[0],
+          f[1],
+          where,
+          double.parse(f[4]),
+          double.parse(f[5]),
+          zones[int.parse(f[6])],
+        ),
       );
       names.add(f[1].toLowerCase());
       keys.add(',${f[7]},');
@@ -90,7 +99,10 @@ class CityIndex {
       final km = distanceKm(lat, lon, c.lat, c.lon);
       if (km < bestKm) (best, bestKm) = (c, km);
       if (offset != null && km < sameKm) {
-        final at = tz.TZDateTime.from(now ?? DateTime.now(), tz.getLocation(c.zone));
+        final at = tz.TZDateTime.from(
+          now ?? DateTime.now(),
+          tz.getLocation(c.zone),
+        );
         if (at.timeZoneOffset == offset) (same, sameKm) = (c, km);
       }
     }
@@ -102,6 +114,8 @@ double distanceKm(double lat1, double lon1, double lat2, double lon2) {
   const r = math.pi / 180;
   final a =
       math.pow(math.sin((lat2 - lat1) * r / 2), 2) +
-      math.cos(lat1 * r) * math.cos(lat2 * r) * math.pow(math.sin((lon2 - lon1) * r / 2), 2);
+      math.cos(lat1 * r) *
+          math.cos(lat2 * r) *
+          math.pow(math.sin((lon2 - lon1) * r / 2), 2);
   return 2 * 6371 * math.asin(math.sqrt(a));
 }

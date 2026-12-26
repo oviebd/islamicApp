@@ -148,7 +148,9 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
       DayLine(
         before.maghrib,
         'The night of the ${h.day}',
-        h.day.isOdd ? 'An odd night. Pray, and ask for pardon' : 'Pray more, and wake the family',
+        h.day.isOdd
+            ? 'An odd night. Pray, and ask for pardon'
+            : 'Pray more, and wake the family',
         amol: 'ten',
         big: h.day.isOdd,
       )
@@ -163,7 +165,9 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
       DayLine(
         d.fajr,
         'Suhoor ends',
-        h.isWhiteDay && week && !h.isRamadan ? 'One fast for two reasons' : plan.title,
+        h.isWhiteDay && week && !h.isRamadan
+            ? 'One fast for two reasons'
+            : plan.title,
         amol: amol,
         big: true,
       )
@@ -184,7 +188,13 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
         amol: 'friday',
         big: true,
       ),
-      DayLine(d.dhuhr, 'Jumuah', 'More salawat through the day', amol: 'salawat', big: true),
+      DayLine(
+        d.dhuhr,
+        'Jumuah',
+        'More salawat through the day',
+        amol: 'salawat',
+        big: true,
+      ),
     ] else
       DayLine(
         d.sunrise.add(const Duration(hours: 2)),

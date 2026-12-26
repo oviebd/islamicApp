@@ -44,7 +44,12 @@ class PhoneWidgets implements WidgetRepository {
 }
 
 /// Everything the widgets show for the next days, so they need no app running.
-String widgetData(DayView v, Settings s, Set<String> done, PrayerRepository repo) {
+String widgetData(
+  DayView v,
+  Settings s,
+  Set<String> done,
+  PrayerRepository repo,
+) {
   final events = <Map<String, Object>>[];
   // Each step asks what comes after the event before it.
   var at = v;

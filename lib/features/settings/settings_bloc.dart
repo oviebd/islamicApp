@@ -184,7 +184,8 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
       );
     });
     on<DayReminderSet>(
-      (e, emit) => _set(emit, state.copyWith(days: {...state.days, e.day: e.on})),
+      (e, emit) =>
+          _set(emit, state.copyWith(days: {...state.days, e.day: e.on})),
     );
     on<AmolSwapped>(
       (e, emit) => _set(
@@ -215,10 +216,8 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
       (e, emit) => _set(emit, state.copyWith(suhoorLead: e.minutes)),
     );
     on<PauseStarted>(
-      (e, emit) => _set(
-        emit,
-        state.copyWith(pause: () => e.pause, suhoorAlarm: false),
-      ),
+      (e, emit) =>
+          _set(emit, state.copyWith(pause: () => e.pause, suhoorAlarm: false)),
     );
     on<PauseEnded>((e, emit) => _set(emit, state.copyWith(pause: () => null)));
     on<OnboardingFinished>(

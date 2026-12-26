@@ -9,9 +9,9 @@ import 'package:sunnah/data/settings.dart';
 /// Reference: adhan-js 4.4.6, 9 January to 7 February 2027, six cities and six
 /// methods. Columns: Fajr, sunrise, Dhuhr, Asr, Asr (Hanafi), Maghrib, Isha.
 void main() {
-  final table =
-      jsonDecode(File('test/fixtures/prayer_times.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final table = jsonDecode(
+    File('test/fixtures/prayer_times.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final repo = PrayerRepository();
   int min(DateTime t) => t.hour * 60 + t.minute;
 
@@ -28,7 +28,15 @@ void main() {
           final a = repo.day(s, 2027, 1, 9 + i);
           final b = repo.day(s.copyWith(laterAsr: true), 2027, 1, 9 + i);
           expect(
-            [a.fajr, a.sunrise, a.dhuhr, a.asr, b.asr, a.maghrib, a.isha].map(min),
+            [
+              a.fajr,
+              a.sunrise,
+              a.dhuhr,
+              a.asr,
+              b.asr,
+              a.maghrib,
+              a.isha,
+            ].map(min),
             r,
             reason: 'day ${9 + i} January',
           );
@@ -39,7 +47,8 @@ void main() {
 
   test('an adjustment moves one prayer only', () {
     const s = Settings(adjust: {Prayer.fajr: 2, Prayer.isha: -5});
-    final a = repo.day(s, 2027, 1, 21), b = repo.day(s, 2027, 1, 21, adjusted: false);
+    final a = repo.day(s, 2027, 1, 21),
+        b = repo.day(s, 2027, 1, 21, adjusted: false);
     expect(a.fajr.difference(b.fajr).inMinutes, 2);
     expect(a.isha.difference(b.isha).inMinutes, -5);
     expect(a.maghrib, b.maghrib);
@@ -51,6 +60,9 @@ void main() {
     final before = repo.day(s, 2027, 3, 27), after = repo.day(s, 2027, 3, 28);
     final jump = min(after.maghrib) - min(before.maghrib);
     expect(jump, inInclusiveRange(60, 63));
-    expect(after.maghrib.difference(before.maghrib).inMinutes, closeTo(1442, 2));
+    expect(
+      after.maghrib.difference(before.maghrib).inMinutes,
+      closeTo(1442, 2),
+    );
   });
 }

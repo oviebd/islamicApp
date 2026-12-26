@@ -60,14 +60,14 @@ Page<void> _page(GoRouterState state, Widget child, {bool tab = false}) =>
             child: IgnorePointer(
               ignoring: out.value > 0,
               child: Opacity(
-              opacity: (enter.value * (1 - leave.value)).clamp(0, 1),
-              child: Transform.translate(
-                offset: tab
-                    ? Offset(0, 12 * (1 - enter.value))
-                    : Offset(28 * (1 - enter.value) - 28 * leave.value, 0),
-                child: child,
+                opacity: (enter.value * (1 - leave.value)).clamp(0, 1),
+                child: Transform.translate(
+                  offset: tab
+                      ? Offset(0, 12 * (1 - enter.value))
+                      : Offset(28 * (1 - enter.value) - 28 * leave.value, 0),
+                  child: child,
+                ),
               ),
-            ),
             ),
           ),
           child: child,
@@ -83,7 +83,8 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
   GoRoute with_(String path, Widget Function(GoRouterState s) child) =>
       GoRoute(path: path, pageBuilder: (_, s) => _page(s, child(s)));
   return GoRouter(
-    initialLocation: start ?? (settings.state.onboarded ? '/today' : '/welcome'),
+    initialLocation:
+        start ?? (settings.state.onboarded ? '/today' : '/welcome'),
     routes: [
       ShellRoute(
         builder: (_, state, child) => Shell(
@@ -124,13 +125,21 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           with_('/day/:id', (s) => DayScreen(day: s.pathParameters['id']!)),
           with_('/amol/:id', (s) => AmolScreen(id: s.pathParameters['id']!)),
           with_('/share/:id', (s) => ShareScreen(id: s.pathParameters['id']!)),
-          with_('/schools', (s) => SchoolsScreen(amol: s.uri.queryParameters['amol'])),
-          with_('/report', (s) => ReportScreen(amol: s.uri.queryParameters['amol'])),
+          with_(
+            '/schools',
+            (s) => SchoolsScreen(amol: s.uri.queryParameters['amol']),
+          ),
+          with_(
+            '/report',
+            (s) => ReportScreen(amol: s.uri.queryParameters['amol']),
+          ),
           GoRoute(
             path: '/voluntary',
             pageBuilder: (_, s) => _page(
               s,
-              VoluntaryScreen(open: s.uri.queryParameters['open'] ?? 'tahajjud'),
+              VoluntaryScreen(
+                open: s.uri.queryParameters['open'] ?? 'tahajjud',
+              ),
             ),
           ),
           page('/prayers', const PrayersScreen()),

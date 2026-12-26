@@ -29,8 +29,7 @@ class DayScreen extends StatefulWidget {
 
 class _DayScreenState extends State<DayScreen> {
   late DateTime _day =
-      DateTime.tryParse('${widget.day}T00:00:00Z') ??
-      DateTime.now().toUtc();
+      DateTime.tryParse('${widget.day}T00:00:00Z') ?? DateTime.now().toUtc();
 
   void _move(int n) {
     setState(() => _day = DateTime.utc(_day.year, _day.month, _day.day + n));
@@ -43,7 +42,12 @@ class _DayScreenState extends State<DayScreen> {
     context.watch<DayCubit>();
     final days = context.read<DayCubit>();
     final s = context.watch<SettingsBloc>().state;
-    final h = HijriDate.of(_day.year, _day.month, _day.day, shift: s.hijriShift);
+    final h = HijriDate.of(
+      _day.year,
+      _day.month,
+      _day.day,
+      shift: s.hijriShift,
+    );
     final plan = DayPlan.of(h, _day.weekday);
     final p = days.dayOf(_day);
     final lines = timeline(
@@ -53,10 +57,14 @@ class _DayScreenState extends State<DayScreen> {
     );
     final reminds = dayReminds(_day, plan, s);
     void remind() {
-      context.read<SettingsBloc>().add(DayReminderSet(dayKeyOf(_day), on: !reminds));
+      context.read<SettingsBloc>().add(
+        DayReminderSet(dayKeyOf(_day), on: !reminds),
+      );
       say(
         context,
-        reminds ? 'No reminder for this day' : 'You will hear the evening before',
+        reminds
+            ? 'No reminder for this day'
+            : 'You will hear the evening before',
       );
     }
 
@@ -94,7 +102,9 @@ class _DayScreenState extends State<DayScreen> {
             Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                boxShadow: [BoxShadow(color: c.glow, blurRadius: 22, spreadRadius: 2)],
+                boxShadow: [
+                  BoxShadow(color: c.glow, blurRadius: 22, spreadRadius: 2),
+                ],
               ),
               child: MoonDisc(size: 74, phase: Moon.phase(p.maghrib)),
             ),
@@ -103,7 +113,10 @@ class _DayScreenState extends State<DayScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(plan.title, style: T.display(22, color: c.ink, height: 1.2)),
+                  Text(
+                    plan.title,
+                    style: T.display(22, color: c.ink, height: 1.2),
+                  ),
                   const SizedBox(height: 4),
                   Text(plan.sub, style: T.body(14, color: c.soft)),
                   if (plan.source != null)
@@ -148,7 +161,10 @@ class _Line extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: l.big ? c.fill : c.bg,
                     shape: BoxShape.circle,
-                    border: Border.all(width: 2, color: l.big ? c.fill : c.ring),
+                    border: Border.all(
+                      width: 2,
+                      color: l.big ? c.fill : c.ring,
+                    ),
                   ),
                 ),
                 if (!last) ...[
@@ -170,7 +186,10 @@ class _Line extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.title, style: T.body(15, color: c.ink, weight: FontWeight.w600)),
+                  Text(
+                    l.title,
+                    style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                  ),
                   Text(l.sub, style: T.body(13, color: c.muted)),
                   const SizedBox(height: 12),
                 ],

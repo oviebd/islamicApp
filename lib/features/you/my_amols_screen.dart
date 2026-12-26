@@ -44,7 +44,11 @@ class MyAmolsScreen extends StatelessWidget {
                             children: [
                               Text(
                                 amolById(id).name,
-                                style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                                style: T.body(
+                                  16,
+                                  color: c.ink,
+                                  weight: FontWeight.w600,
+                                ),
                               ),
                               Text(
                                 amolById(id).when,

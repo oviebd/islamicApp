@@ -73,7 +73,11 @@ class TodayScreen extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: 'Paused. ',
-                          style: T.body(14, color: c.ink, weight: FontWeight.w600),
+                          style: T.body(
+                            14,
+                            color: c.ink,
+                            weight: FontWeight.w600,
+                          ),
                         ),
                         const TextSpan(text: 'Zikr and dua stay with you.'),
                       ],
@@ -85,7 +89,8 @@ class TodayScreen extends StatelessWidget {
                 ChoiceChipButton(
                   'End pause',
                   on: false,
-                  onTap: () => context.read<SettingsBloc>().add(const PauseEnded()),
+                  onTap: () =>
+                      context.read<SettingsBloc>().add(const PauseEnded()),
                 ),
               ],
             ),
@@ -127,7 +132,9 @@ class TodayScreen extends StatelessWidget {
                 v,
                 done: done.contains(v.slotOf(id)),
                 next: nextDayOf(id, v.today.date, s),
-                said: amolById(id).kind == AmolKind.zikr ? zikr.of(v.slotOf(id)).dua : 0,
+                said: amolById(id).kind == AmolKind.zikr
+                    ? zikr.of(v.slotOf(id)).dua
+                    : 0,
               ),
               done: done.contains(v.slotOf(id)),
               resting: v.facts.resting && amolById(id).kind != AmolKind.zikr,
@@ -138,7 +145,8 @@ class TodayScreen extends StatelessWidget {
               onOpen: () => context.push(switch (amolById(id).kind) {
                 AmolKind.zikr => '/count/${v.slotOf(id)}',
                 AmolKind.deed => '/amol/$id',
-                AmolKind.fast when const {'fasting', 'white-days'}.contains(id) =>
+                AmolKind.fast
+                    when const {'fasting', 'white-days'}.contains(id) =>
                   '/fasting',
                 AmolKind.fast => '/amol/$id',
                 AmolKind.prayer => '/voluntary?open=$id',
@@ -188,7 +196,9 @@ String amolLine(
       if (done) {
         return two ? 'Kept today, both days counted' : 'Kept today';
       }
-      return two ? 'One fast, both days counted' : 'Iftar at ${hm(v.today.maghrib)}';
+      return two
+          ? 'One fast, both days counted'
+          : 'Iftar at ${hm(v.today.maghrib)}';
     case 'white-days':
       if (f.isWhiteDay) {
         return done ? 'Kept today' : '${f.whiteDayName} White Day';
@@ -196,7 +206,9 @@ String amolLine(
       return '13, 14 and 15 of each lunar month';
     case 'evening' || 'morning' || 'sleep' || 'after':
       if (done) {
-        return id == 'after' ? 'Said after ${v.latest.label}' : 'Said for today';
+        return id == 'after'
+            ? 'Said after ${v.latest.label}'
+            : 'Said for today';
       }
       final all = zikrSet(id).duas.length;
       if (id == 'after' && said == 0) {
@@ -264,46 +276,50 @@ class _AmolRow extends StatelessWidget {
       duration: const Duration(milliseconds: 350),
       opacity: resting ? .55 : 1,
       child: AnimatedContainer(
-      duration: const Duration(milliseconds: 350),
-      constraints: const BoxConstraints(minHeight: 62),
-      padding: const EdgeInsets.only(left: 6, right: 14),
-      decoration: BoxDecoration(
-        color: done ? c.cardOn : c.card,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: done ? c.fill : c.line),
-      ),
-      child: Row(
-        children: [
-          StarButton(
-            done: done,
-            label: 'Mark $title done',
-            onTap: resting ? null : onTick,
-          ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Press(
-              onTap: onOpen,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: T.body(16, color: c.ink, weight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      resting ? 'Resting while you are paused' : sub,
-                      style: T.body(13, color: c.muted),
-                    ),
-                  ],
+        duration: const Duration(milliseconds: 350),
+        constraints: const BoxConstraints(minHeight: 62),
+        padding: const EdgeInsets.only(left: 6, right: 14),
+        decoration: BoxDecoration(
+          color: done ? c.cardOn : c.card,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: done ? c.fill : c.line),
+        ),
+        child: Row(
+          children: [
+            StarButton(
+              done: done,
+              label: 'Mark $title done',
+              onTap: resting ? null : onTick,
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Press(
+                onTap: onOpen,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: T.body(
+                          16,
+                          color: c.ink,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        resting ? 'Resting while you are paused' : sub,
+                        style: T.body(13, color: c.muted),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -336,22 +352,24 @@ class _Tomorrow extends StatelessWidget {
         : 'Fajr at ${hm(fajr)}.';
     return Container(
       padding: const EdgeInsets.only(top: 10),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: c.line))),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: c.line)),
+      ),
       child: Row(
         children: [
           Expanded(
             child: Press(
               onTap: () => context.push('/day/${dayKeyOf(view.tomorrow.date)}'),
               child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: T.body(14, color: c.ink, weight: FontWeight.w600),
-                ),
-                Text(line, style: T.body(13, color: c.muted)),
-              ],
-            ),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: T.body(14, color: c.ink, weight: FontWeight.w600),
+                  ),
+                  Text(line, style: T.body(13, color: c.muted)),
+                ],
+              ),
             ),
           ),
           if (f.isFastDay) ...[

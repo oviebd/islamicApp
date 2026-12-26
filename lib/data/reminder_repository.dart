@@ -50,12 +50,12 @@ class PhoneReminders implements ReminderRepository {
     ),
   );
 
-  AndroidFlutterLocalNotificationsPlugin? get _android =>
-      _plugin.resolvePlatformSpecificImplementation<
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin
       >();
-  IOSFlutterLocalNotificationsPlugin? get _ios =>
-      _plugin.resolvePlatformSpecificImplementation<
+  IOSFlutterLocalNotificationsPlugin? get _ios => _plugin
+      .resolvePlatformSpecificImplementation<
         IOSFlutterLocalNotificationsPlugin
       >();
 
@@ -149,7 +149,9 @@ class PhoneReminders implements ReminderRepository {
         priority: Priority.max,
         category: AndroidNotificationCategory.alarm,
         audioAttributesUsage: AudioAttributesUsage.alarm,
-        sound: const UriAndroidNotificationSound('content://settings/system/alarm_alert'),
+        sound: const UriAndroidNotificationSound(
+          'content://settings/system/alarm_alert',
+        ),
         // FLAG_INSISTENT: it rings until the person answers it.
         additionalFlags: Int32List.fromList([4]),
         actions: const [

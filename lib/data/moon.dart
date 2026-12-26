@@ -42,7 +42,8 @@ MoonPosition _place(
 double siderealTime(double jd) =>
     (280.46061837 + 360.98564736629 * (jd - 2451545)) % 360;
 
-double julianDay(DateTime at) => at.millisecondsSinceEpoch / 86400000 + 2440587.5;
+double julianDay(DateTime at) =>
+    at.millisecondsSinceEpoch / 86400000 + 2440587.5;
 
 /// Height and direction of a point of the sky. All in degrees; [local] is the
 /// sidereal time of the place.
@@ -151,7 +152,13 @@ abstract final class Moon {
       final a = x[0] * d + x[1] * m + x[2] * mm + x[3] * f;
       b += (x[1] == 0 ? 1.0 : e) * x[4] * math.sin(a);
     }
-    return (lon: l0 + l / 1e6, lat: b / 1e6, km: 385000.56 + r / 1000, jd: jd, t: t);
+    return (
+      lon: l0 + l / 1e6,
+      lat: b / 1e6,
+      km: 385000.56 + r / 1000,
+      jd: jd,
+      t: t,
+    );
   }
 
   static double _sunLongitude(double t) {
@@ -205,19 +212,19 @@ DateTime? crossing(
   DateTime from, {
   required bool up,
 }) {
-    const step = Duration(minutes: 10);
-    double h(DateTime t) => altitude(t) + .833;
-    var a = h(from);
-    for (var i = 1; i <= 144; i++) {
-      final t = from.add(step * i);
-      final c = h(t);
-      if (up ? a < 0 && c >= 0 : a >= 0 && c < 0) {
-        return t.subtract(step * (1 - (-a) / (c - a)));
-      }
-      a = c;
+  const step = Duration(minutes: 10);
+  double h(DateTime t) => altitude(t) + .833;
+  var a = h(from);
+  for (var i = 1; i <= 144; i++) {
+    final t = from.add(step * i);
+    final c = h(t);
+    if (up ? a < 0 && c >= 0 : a >= 0 && c < 0) {
+      return t.subtract(step * (1 - (-a) / (c - a)));
     }
-    return null;
+    a = c;
   }
+  return null;
+}
 
 /// The night of one place: when the moon rises, stands highest and sets.
 class MoonNight {
@@ -235,7 +242,11 @@ class MoonNight {
     DateTime? top;
     if (rise != null && set != null) {
       var best = -90.0;
-      for (var t = rise; t.isBefore(set); t = t.add(const Duration(minutes: 2))) {
+      for (
+        var t = rise;
+        t.isBefore(set);
+        t = t.add(const Duration(minutes: 2))
+      ) {
         final h = Moon.position(t, lat, lon).altitude;
         if (h > best) (best, top) = (h, t);
       }
@@ -276,8 +287,12 @@ class Crescent {
       t = n;
     }
     // Local noon of the day, then the evenings after it.
-    final noon = DateTime.utc(t.year, t.month, t.day, 12)
-        .subtract(Duration(minutes: (lon * 4).round()));
+    final noon = DateTime.utc(
+      t.year,
+      t.month,
+      t.day,
+      12,
+    ).subtract(Duration(minutes: (lon * 4).round()));
     for (var d = 0; d < 5; d++) {
       final sunset = Sun.set(noon.add(Duration(days: d)), lat, lon);
       if (sunset == null || part(sunset) > 180) continue;
@@ -304,7 +319,8 @@ class Crescent {
     final sun = Sun.position(at, lat, lon);
     final arcv = moon.altitude - sun.altitude;
     final arcl = math.acos(
-      math.cos(m.lat * _rad) * math.cos((m.lon - Moon._sunLongitude(m.t)) * _rad),
+      math.cos(m.lat * _rad) *
+          math.cos((m.lon - Moon._sunLongitude(m.t)) * _rad),
     );
     final parallax = math.asin(6378.14 / m.km);
     final sd =
@@ -314,6 +330,7 @@ class Crescent {
         60 *
         (1 + math.sin(moon.altitude * _rad) * math.sin(parallax));
     final w = sd * (1 - math.cos(arcl));
-    return (arcv - (11.8371 - 6.3226 * w + .7319 * w * w - .1018 * w * w * w)) / 10;
+    return (arcv - (11.8371 - 6.3226 * w + .7319 * w * w - .1018 * w * w * w)) /
+        10;
   }
 }

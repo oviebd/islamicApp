@@ -10,7 +10,8 @@ import 'package:sunnah/features/zikr/zikr_bloc.dart';
 
 void main() {
   test('every letter equals the source', () {
-    final j = jsonDecode(File('test/fixtures/zikr.json').readAsStringSync()) as Map;
+    final j =
+        jsonDecode(File('test/fixtures/zikr.json').readAsStringSync()) as Map;
     final sets = j['sets'] as Map;
     expect([for (final s in zikrSets) s.id], sets.keys);
     for (final s in zikrSets) {
@@ -22,10 +23,16 @@ void main() {
         expect(d.meaning, src[i]['e']);
         expect(d.source, src[i]['r']);
         expect(d.times, src[i]['x']);
-        expect(d.source, matches(RegExp(r'\d')), reason: 'a source with a number');
+        expect(
+          d.source,
+          matches(RegExp(r'\d')),
+          reason: 'a source with a number',
+        );
       }
     }
-    expect([for (final f in freePhrases) [f.$1, f.$2]], j['free']);
+    expect([
+      for (final f in freePhrases) [f.$1, f.$2],
+    ], j['free']);
   });
 
   group('ZikrBloc', () {
@@ -97,18 +104,21 @@ void main() {
       expect(b.state.of('evening'), const ZikrCount());
     });
 
-    test('free counter: stops at the target, keeps the total of the day', () async {
-      final b = await open(MemoryStore());
-      for (var i = 0; i < 40; i++) {
-        b.add(const FreeCounted());
-      }
-      b
-        ..add(const FreeReset())
-        ..add(const FreeCounted());
-      await pumpEventQueue();
-      expect(b.state.free, 1);
-      expect(b.state.totals, {0: 34});
-    });
+    test(
+      'free counter: stops at the target, keeps the total of the day',
+      () async {
+        final b = await open(MemoryStore());
+        for (var i = 0; i < 40; i++) {
+          b.add(const FreeCounted());
+        }
+        b
+          ..add(const FreeReset())
+          ..add(const FreeCounted());
+        await pumpEventQueue();
+        expect(b.state.free, 1);
+        expect(b.state.totals, {0: 34});
+      },
+    );
 
     test('broken storage opens empty', () async {
       final s = MemoryStore();

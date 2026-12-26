@@ -224,7 +224,9 @@ class _You extends StatelessWidget {
               child: TweenAnimationBuilder<double>(
                 tween: Tween(end: on ? 1 : 0),
                 duration: Duration(
-                  milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 350,
+                  milliseconds: MediaQuery.disableAnimationsOf(context)
+                      ? 0
+                      : 350,
                 ),
                 builder: (_, x, _) =>
                     StarMark(value: x, size: 25, tick: false, stroke: 1.5),

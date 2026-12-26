@@ -62,11 +62,13 @@ class Pause extends Equatable {
   Map<String, dynamic> toJson() => {'from': from, 'days': days, 'why': why};
 
   static Pause? fromJson(Object? j) {
-    if (j case {
-      'from': final String from,
-      'days': final int days,
-      'why': final String why,
-    } when DateTime.tryParse(from) != null) {
+    if (j
+        case {
+          'from': final String from,
+          'days': final int days,
+          'why': final String why,
+        }
+        when DateTime.tryParse(from) != null) {
       return Pause(from: from, days: days, why: why);
     }
     return null;
@@ -212,7 +214,8 @@ class Settings extends Equatable {
       jamaah: times(j['jamaah'], d.jamaah),
       three: (j['three'] as List?)?.cast<String>() ?? d.three,
       look: pick(Look.values, j['look'], d.look),
-      reminders: (j['reminders'] as List?)?.cast<String>().toSet() ?? d.reminders,
+      reminders:
+          (j['reminders'] as List?)?.cast<String>().toSet() ?? d.reminders,
       suhoorAlarm: j['suhoorAlarm'] as bool? ?? d.suhoorAlarm,
       suhoorLead: j['suhoorLead'] as int? ?? d.suhoorLead,
       hijriShift: j['hijriShift'] as int? ?? d.hijriShift,
@@ -226,7 +229,14 @@ class Settings extends Equatable {
   @override
   List<Object?> get props => [
     onboarded, city, method, school, laterAsr, adjust, jamaah, three, look, //
-    reminders, suhoorAlarm, suhoorLead, hijriShift, arabicSize, pause, days, vibrate,
+    reminders,
+    suhoorAlarm,
+    suhoorLead,
+    hijriShift,
+    arabicSize,
+    pause,
+    days,
+    vibrate,
   ];
 }
 

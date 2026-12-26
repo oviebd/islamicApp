@@ -67,17 +67,17 @@ class OnboardingHeader extends StatelessWidget {
           if (arc)
             Flexible(
               child: Semantics(
-              label: 'Step $step of 5',
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: step / 6),
-                duration: Duration(milliseconds: still ? 0 : 800),
-                curve: const Cubic(.4, 0, .2, 1),
-                builder: (_, t, _) => CustomPaint(
-                  size: const Size(250, 44),
-                  painter: _ArcPainter(t, c),
+                label: 'Step $step of 5',
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: step / 6),
+                  duration: Duration(milliseconds: still ? 0 : 800),
+                  curve: const Cubic(.4, 0, .2, 1),
+                  builder: (_, t, _) => CustomPaint(
+                    size: const Size(250, 44),
+                    painter: _ArcPainter(t, c),
+                  ),
                 ),
               ),
-            ),
             ),
         ],
       ),
@@ -108,7 +108,11 @@ class _ArcPainter extends CustomPainter {
     canvas.clipRect(Rect.fromLTRB(-4, -10, x, 60));
     canvas.drawPath(path, p(c.fill, 3));
     canvas.restore();
-    canvas.drawCircle(Offset(x, y), 9, Paint()..color = const Color(0xFFF2AE2E));
+    canvas.drawCircle(
+      Offset(x, y),
+      9,
+      Paint()..color = const Color(0xFFF2AE2E),
+    );
     canvas.drawCircle(Offset(x, y), 9, p(Colors.white, 3));
   }
 
@@ -193,7 +197,10 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                                   shape: BoxShape.circle,
                                   gradient: RadialGradient(
                                     radius: .707,
-                                    colors: [c.glow, c.glow.withValues(alpha: 0)],
+                                    colors: [
+                                      c.glow,
+                                      c.glow.withValues(alpha: 0),
+                                    ],
                                     stops: const [.4, .7],
                                   ),
                                 ),
@@ -228,7 +235,10 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           const SizedBox(height: 30),
           Rise(
             order: 2,
-            child: GoldButton('Begin', onTap: () => _next(context, '/location')),
+            child: GoldButton(
+              'Begin',
+              onTap: () => _next(context, '/location'),
+            ),
           ),
           const SizedBox(height: 14),
           Rise(
@@ -297,18 +307,22 @@ class _LocationState extends State<_Location> {
     final p = widget.place;
     // The chosen city stays in sight when it is not one of the first six.
     final list = [
-      if (p.query.trim().isEmpty && !p.found.any((x) => x.id == s.city.id)) s.city,
+      if (p.query.trim().isEmpty && !p.found.any((x) => x.id == s.city.id))
+        s.city,
       ...p.found,
     ];
     final help = switch (p.finding) {
       Finding.refused => 'No problem. Pick your city below.',
-      Finding.refusedForGood =>
-        'Location is off for this app. Pick your city below, or allow it in the phone settings.',
-      Finding.failed => 'Your phone could not find itself. Pick your city below.',
+      Finding.refusedForGood => 'Location is off for this app. Pick your city below, or allow it in the phone settings.',
+      Finding.failed =>
+        'Your phone could not find itself. Pick your city below.',
       _ => null,
     };
     return ScreenBody(
-      bottom: GoldButton('Continue', onTap: () => _next(context, '/times-check')),
+      bottom: GoldButton(
+        'Continue',
+        onTap: () => _next(context, '/times-check'),
+      ),
       children: [
         _headerSpace,
         Text('Where do you pray?', style: T.display(26, color: c.ink)),
@@ -376,7 +390,11 @@ class _LocationState extends State<_Location> {
                   context.read<SettingsBloc>().add(CityChosen(x));
                 },
                 trailing: Text(
-                  hm(repo.day(s.copyWith(city: x), d.year, d.month, d.day).maghrib),
+                  hm(
+                    repo
+                        .day(s.copyWith(city: x), d.year, d.month, d.day)
+                        .maghrib,
+                  ),
                   semanticsLabel: 'Maghrib today',
                   style: T.display(18, color: c.ink, height: 1.4),
                 ),
@@ -582,9 +600,13 @@ class _PickScreenState extends State<PickScreen>
         const SizedBox(height: 8),
         Text.rich(
           TextSpan(
-            text: 'One is enough. The most beloved deeds are the regular ones. ',
+            text:
+                'One is enough. The most beloved deeds are the regular ones. ',
             children: [
-              TextSpan(text: 'Bukhari 6464', style: TextStyle(color: c.muted)),
+              TextSpan(
+                text: 'Bukhari 6464',
+                style: TextStyle(color: c.muted),
+              ),
             ],
           ),
           style: T.body(15, color: c.soft),
@@ -625,7 +647,9 @@ class _PickScreenState extends State<PickScreen>
         const SizedBox(height: 14),
         for (final (i, a) in firstAmols.indexed)
           Padding(
-            padding: EdgeInsets.only(bottom: i == firstAmols.length - 1 ? 0 : 8),
+            padding: EdgeInsets.only(
+              bottom: i == firstAmols.length - 1 ? 0 : 8,
+            ),
             child: Rise(
               order: i,
               child: PickTile(
@@ -660,7 +684,8 @@ class RemindersScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final v = context.watch<DayCubit>().state;
     final prayers = Prayer.values.any((p) => s.reminders.contains(p.name));
-    final zikr = s.reminders.contains('morning') || s.reminders.contains('evening');
+    final zikr =
+        s.reminders.contains('morning') || s.reminders.contains('evening');
     void finish() {
       bloc.add(const OnboardingFinished());
       context.go('/today');
@@ -781,7 +806,9 @@ class _Switch extends StatelessWidget {
     final c = Layl.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: c.line))),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: c.line)),
+      ),
       child: Row(
         children: [
           Expanded(

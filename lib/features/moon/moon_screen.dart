@@ -33,7 +33,8 @@ class MoonScreen extends StatefulWidget {
   State<MoonScreen> createState() => _MoonScreenState();
 }
 
-class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateMixin {
+class _MoonScreenState extends State<MoonScreen>
+    with SingleTickerProviderStateMixin {
   /// Where in the night the picture stands, from 0 to 1.
   late final _at = AnimationController(vsync: this);
   MoonNight? _night;
@@ -122,9 +123,13 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
                           children: [
                             Positioned.fill(
                               child: Semantics(
-                                label:
-                                    'Sky over ${s.city.name} at ${time(t)}',
-                                child: _SkyView(at: t, night: n, moon: m, city: s.city),
+                                label: 'Sky over ${s.city.name} at ${time(t)}',
+                                child: _SkyView(
+                                  at: t,
+                                  night: n,
+                                  moon: m,
+                                  city: s.city,
+                                ),
                               ),
                             ),
                             Positioned(
@@ -133,7 +138,8 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
                               top: math.max(54, safe.top + 8),
                               child: PageHeader(
                                 title: 'Moon tonight',
-                                sub: '${longDate(v.today.date)}, ${s.city.name}',
+                                sub:
+                                    '${longDate(v.today.date)}, ${s.city.name}',
                                 onBack: () => context.pop(),
                                 action: const LookButton(),
                               ),
@@ -158,7 +164,11 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
                                 Text(
                                   time(t),
                                   key: const Key('moon-clock'),
-                                  style: T.display(34, color: c.ink, height: 1.1),
+                                  style: T.display(
+                                    34,
+                                    color: c.ink,
+                                    height: 1.1,
+                                  ),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
@@ -178,7 +188,9 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
                                 Press(
                                   key: const Key('play'),
                                   onTap: _play,
-                                  label: _at.isAnimating ? 'Pause' : 'Play the night',
+                                  label: _at.isAnimating
+                                      ? 'Pause'
+                                      : 'Play the night',
                                   excludeChild: true,
                                   child: Container(
                                     width: 44,
@@ -189,7 +201,10 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
                                       border: Border.all(color: c.edge),
                                     ),
                                     child: CustomPaint(
-                                      painter: _PlayPainter(_at.isAnimating, c.ink),
+                                      painter: _PlayPainter(
+                                        _at.isAnimating,
+                                        c.ink,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -221,9 +236,13 @@ class _MoonScreenState extends State<MoonScreen> with SingleTickerProviderStateM
                                   ])
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Text(name, style: T.body(13, color: c.muted)),
+                                          Text(
+                                            name,
+                                            style: T.body(13, color: c.muted),
+                                          ),
                                           Text(
                                             time(x),
                                             style: T.display(22, color: c.ink),
@@ -293,7 +312,12 @@ class _CrescentCard extends StatelessWidget {
     final s = context.read<SettingsBloc>().state;
     final from = days.inCity(x.from), to = days.inCity(x.to);
     // Three days on is surely inside the month this crescent opens.
-    final month = HijriDate.of(from.year, from.month, from.day + 3, shift: s.hijriShift);
+    final month = HijriDate.of(
+      from.year,
+      from.month,
+      from.day + 3,
+      shift: s.hijriShift,
+    );
     return LaylCard(
       padding: const EdgeInsets.all(14),
       child: Row(
@@ -410,7 +434,10 @@ class _SkyView extends StatelessWidget {
         final y = math.min(box.maxHeight + 40, p.dy);
         final sun = Sun.position(at, city.lat, city.lon);
         // The texture stands with the pole of the sky; the shadow with the sun.
-        final pole = bearing(moon, MoonPosition(city.lat.abs(), city.lat < 0 ? 180 : 0));
+        final pole = bearing(
+          moon,
+          MoonPosition(city.lat.abs(), city.lat < 0 ? 180 : 0),
+        );
         final phase = Moon.phase(at);
         final limb = bearing(moon, sun) - (phase < 180 ? 90 : 270);
         return Stack(
@@ -424,15 +451,30 @@ class _SkyView extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     stops: const [0, .6, 1],
                     colors: c.isDay
-                        ? const [Color(0xFF93BEEE), Color(0xFFBFDAF5), Color(0xFFEDF4FC)]
-                        : const [Color(0xFF0B1026), Color(0xFF1A2558), Color(0xFF33458C)],
+                        ? const [
+                            Color(0xFF93BEEE),
+                            Color(0xFFBFDAF5),
+                            Color(0xFFEDF4FC),
+                          ]
+                        : const [
+                            Color(0xFF0B1026),
+                            Color(0xFF1A2558),
+                            Color(0xFF33458C),
+                          ],
                   ),
                 ),
               ),
             ),
             Positioned.fill(
               child: CustomPaint(
-                painter: _StarsPainter(view, at, night, city, c, Offset(p.dx, y)),
+                painter: _StarsPainter(
+                  view,
+                  at,
+                  night,
+                  city,
+                  c,
+                  Offset(p.dx, y),
+                ),
               ),
             ),
             Positioned(
@@ -600,5 +642,7 @@ class _GroundPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GroundPainter old) =>
-      old.view.middle != view.middle || old.view.size != view.size || old.c != c;
+      old.view.middle != view.middle ||
+      old.view.size != view.size ||
+      old.c != c;
 }

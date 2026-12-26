@@ -49,7 +49,8 @@ class _SaidScreenState extends State<SaidScreen>
     final next = switch (set.id) {
       'morning' => 'The evening set opens at Asr, ${hm(v.today.asr)}.',
       'evening' => 'The sleep set opens after Isha, ${hm(v.today.isha)}.',
-      'sleep' => 'Sleep in peace. Morning opens at Fajr, ${hm(v.tomorrow.fajr)}.',
+      'sleep' =>
+        'Sleep in peace. Morning opens at Fajr, ${hm(v.tomorrow.fajr)}.',
       _ => 'It waits for you after the next prayer.',
     };
     final grow = CurvedAnimation(
@@ -84,7 +85,13 @@ class _SaidScreenState extends State<SaidScreen>
                     child: Container(
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        boxShadow: [BoxShadow(color: c.glow, blurRadius: 60, spreadRadius: 4)],
+                        boxShadow: [
+                          BoxShadow(
+                            color: c.glow,
+                            blurRadius: 60,
+                            spreadRadius: 4,
+                          ),
+                        ],
                       ),
                       child: MoonDisc(size: side / 2, pale: c.isDay),
                     ),
@@ -101,7 +108,11 @@ class _SaidScreenState extends State<SaidScreen>
           style: T.display(32, color: c.ink),
         ),
         const SizedBox(height: 10),
-        Text(next, textAlign: TextAlign.center, style: T.body(16, color: c.soft)),
+        Text(
+          next,
+          textAlign: TextAlign.center,
+          style: T.body(16, color: c.soft),
+        ),
       ],
     );
   }
@@ -131,7 +142,8 @@ class _SquaresPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round
         ..color = color.withValues(alpha: .8 - .22 * j);
       for (final r in [turn, turn + 45]) {
-        final square = Path()..addRect(Rect.fromCircle(center: Offset.zero, radius: a));
+        final square = Path()
+          ..addRect(Rect.fromCircle(center: Offset.zero, radius: a));
         final m = square.computeMetrics().first;
         canvas
           ..save()

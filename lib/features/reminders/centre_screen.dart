@@ -25,10 +25,16 @@ class CentreScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final allowed = context.watch<ReminderCubit>().state;
     final bloc = context.read<SettingsBloc>();
-    final plan = planReminders(v.now, s, context.read<PrayerRepository>(), limit: 1);
+    final plan = planReminders(
+      v.now,
+      s,
+      context.read<PrayerRepository>(),
+      limit: 1,
+    );
     final next = plan.firstOrNull;
     final d = v.today;
-    String at(DateTime t, [int minutes = 0]) => hm(t.add(Duration(minutes: minutes)));
+    String at(DateTime t, [int minutes = 0]) =>
+        hm(t.add(Duration(minutes: minutes)));
 
     Widget row(String id, String title, String sub) => LinkRow(
       title: title,
@@ -42,7 +48,10 @@ class CentreScreen extends StatelessWidget {
     );
     Widget head(String text) => Padding(
       padding: const EdgeInsets.only(top: 22, bottom: 6),
-      child: Text(text, style: T.body(14, color: c.gold, weight: FontWeight.w600)),
+      child: Text(
+        text,
+        style: T.body(14, color: c.gold, weight: FontWeight.w600),
+      ),
     );
 
     return ScreenBody(
@@ -95,7 +104,11 @@ class CentreScreen extends StatelessWidget {
                             ? next.title
                             : '${next.title}, ${hm(next.at)}',
                         key: const Key('next-reminder'),
-                        style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                        style: T.body(
+                          16,
+                          color: c.ink,
+                          weight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),
@@ -139,7 +152,11 @@ class CentreScreen extends StatelessWidget {
         head('Voluntary prayers'),
         row('duha', 'Duha', 'Two hours after sunrise, ${at(d.sunrise, 120)}'),
         row('witr', 'Witr', 'After Isha, ${at(d.isha, 30)}'),
-        row('tahajjud', 'Tahajjud', 'The last third of the night, ${hm(v.lastThird)}'),
+        row(
+          'tahajjud',
+          'Tahajjud',
+          'The last third of the night, ${hm(v.lastThird)}',
+        ),
         const SizedBox(height: 16),
         Text(
           'A phone keeps the next 60 reminders of an app. Opening Sunnah once a week fills them up again.',

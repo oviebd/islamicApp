@@ -40,7 +40,10 @@ class SourcesScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(s.label, style: T.body(15, color: c.ink, weight: FontWeight.w600)),
+            Text(
+              s.label,
+              style: T.body(15, color: c.ink, weight: FontWeight.w600),
+            ),
             const SizedBox(height: 2),
             Text('Reviewer needed', style: T.body(13, color: c.muted)),
           ],
@@ -62,11 +65,20 @@ class SourcesScreen extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         for (final n in [0, 2]) ...[
-          Row(children: [seat(four[n]), const SizedBox(width: 8), seat(four[n + 1])]),
+          Row(
+            children: [
+              seat(four[n]),
+              const SizedBox(width: 8),
+              seat(four[n + 1]),
+            ],
+          ),
           const SizedBox(height: 8),
         ],
         const SizedBox(height: 14),
-        Text('How an amol gets in', style: T.display(18, color: c.ink, height: 1.2)),
+        Text(
+          'How an amol gets in',
+          style: T.display(18, color: c.ink, height: 1.2),
+        ),
         const SizedBox(height: 8),
         for (final (i, t) in _steps.indexed)
           Padding(
@@ -76,14 +88,22 @@ class SourcesScreen extends StatelessWidget {
               children: [
                 SizedBox(
                   width: 32,
-                  child: Text('${i + 1}', style: T.display(22, color: c.gold, height: 1.1)),
+                  child: Text(
+                    '${i + 1}',
+                    style: T.display(22, color: c.gold, height: 1.1),
+                  ),
                 ),
-                Expanded(child: Text(t, style: T.body(15, color: c.soft))),
+                Expanded(
+                  child: Text(t, style: T.body(15, color: c.soft)),
+                ),
               ],
             ),
           ),
         const SizedBox(height: 16),
-        Text('Data and licences', style: T.display(18, color: c.ink, height: 1.2)),
+        Text(
+          'Data and licences',
+          style: T.display(18, color: c.ink, height: 1.2),
+        ),
         const SizedBox(height: 8),
         for (final (name, from) in _data)
           LinkRow(title: name, value: from, bold: false),

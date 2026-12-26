@@ -70,7 +70,13 @@ void main() {
         ('large text', const Size(390, 844), 1.3),
       ]) {
         testWidgets('$name on a $label', (t) async {
-          await openApp(t, start: path, settings: s, size: size, textScale: scale);
+          await openApp(
+            t,
+            start: path,
+            settings: s,
+            size: size,
+            textScale: scale,
+          );
           expect(t.takeException(), isNull);
         });
       }
@@ -231,7 +237,9 @@ void main() {
     expect(find.text('Your three for today'), findsOneWidget);
   });
 
-  testWidgets('pause: fasts and prayers rest, zikr stays, one tap ends it', (t) async {
+  testWidgets('pause: fasts and prayers rest, zikr stays, one tap ends it', (
+    t,
+  ) async {
     final phone = FakeReminders(allow: true);
     await openApp(t, reminders: phone);
     Future<void> tap(Finder f) async {
@@ -387,7 +395,9 @@ void main() {
     expect(store.read('done:2027-01-18'), '[]');
   });
 
-  testWidgets('reminder centre: next one, test, and a phone that refuses', (t) async {
+  testWidgets('reminder centre: next one, test, and a phone that refuses', (
+    t,
+  ) async {
     final phone = FakeReminders(allow: true);
     await openApp(t, start: '/centre', reminders: phone);
     expect(find.text('Maghrib, 16:33'), findsOneWidget);
@@ -395,7 +405,10 @@ void main() {
     await t.pumpAndSettle();
     expect(phone.tests, 1);
     await openApp(t, start: '/centre', reminders: FakeReminders());
-    expect(find.text('Your phone does not allow reminders yet'), findsOneWidget);
+    expect(
+      find.text('Your phone does not allow reminders yet'),
+      findsOneWidget,
+    );
     await t.tap(find.text('Allow reminders'));
     await t.pumpAndSettle();
     expect(find.text('Send a test'), findsOneWidget);
@@ -442,7 +455,9 @@ void main() {
     expect(share.sent.single, contains('Bukhari 998'));
   });
 
-  testWidgets('home widget: a tapped star arrives, and new data goes out', (t) async {
+  testWidgets('home widget: a tapped star arrives, and new data goes out', (
+    t,
+  ) async {
     final store = MemoryStore();
     await store.write('done:2027-01-20', '["witr"]');
     final w = FakeWidgets([
@@ -456,7 +471,10 @@ void main() {
     final events = (data()['events'] as List).cast<Map<String, dynamic>>();
     expect(events, hasLength(24));
     expect(
-      [for (final e in events.take(4)) (e['lead'], e['name'], e['hijri'], e['light'])],
+      [
+        for (final e in events.take(4))
+          (e['lead'], e['name'], e['hijri'], e['light']),
+      ],
       [
         ('Iftar in', 'Maghrib 16:33', '13 Sha’ban', true),
         ('Isha in', 'Isha 18:02', '14 Sha’ban', false),
@@ -464,13 +482,21 @@ void main() {
         ('Sunrise in', 'Sunrise 07:53', '14 Sha’ban', false),
       ],
     );
-    expect([for (final a in data()['amols'] as List) (a as Map)['done']], [false, false, true]);
+    expect(
+      [for (final a in data()['amols'] as List) (a as Map)['done']],
+      [false, false, true],
+    );
     await t.tap(find.bySemanticsLabel('Mark Evening adhkar done'));
     await t.pumpAndSettle();
-    expect([for (final a in data()['amols'] as List) (a as Map)['done']], [false, true, true]);
+    expect(
+      [for (final a in data()['amols'] as List) (a as Map)['done']],
+      [false, true, true],
+    );
   });
 
-  testWidgets('Today: tick, alarm, look, prayer times, adjust, back', (t) async {
+  testWidgets('Today: tick, alarm, look, prayer times, adjust, back', (
+    t,
+  ) async {
     await openApp(t);
     Future<void> tap(Finder f) async {
       await t.tap(f);

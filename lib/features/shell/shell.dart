@@ -17,7 +17,12 @@ const tabPaths = ['/today', '/calendar', '/zikr', '/you'];
 /// The still parts of the app: sky, first-open header and tab bar. Screens pass
 /// between them.
 class Shell extends StatelessWidget {
-  const Shell({super.key, required this.path, required this.onboarded, required this.child});
+  const Shell({
+    super.key,
+    required this.path,
+    required this.onboarded,
+    required this.child,
+  });
 
   final String path;
   final bool onboarded;

@@ -17,17 +17,27 @@ void main() {
   // Friday morning has a reminder of its own; these tests are about evenings.
   List<Reminder> eves(Settings s, [DateTime? now]) =>
       plan(s, now).where((r) => r.title != 'Friday bath').toList();
-  const only = Settings(onboarded: true, reminders: {
+  const only = Settings(
+    onboarded: true,
+    reminders: {
       'evening-before', 'fasting', 'white-days', 'friday', 'shaban', 'ten', //
       'ashura', 'arafah', 'dhul', 'shawwal',
-    });
+    },
+  );
 
   test('soonest first, all in the future, no more than sixty', () {
     final p = plan(
       const Settings(
         suhoorAlarm: true,
         reminders: {
-          'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'evening-before', 'morning', 'evening', //
+          'fajr',
+          'dhuhr',
+          'asr',
+          'maghrib',
+          'isha',
+          'evening-before',
+          'morning',
+          'evening', //
           'duha', 'witr', 'tahajjud',
         },
       ),
@@ -75,7 +85,10 @@ void main() {
   });
 
   test('both Eids are announced and never as a fast', () {
-    for (final eve in [DateTime.utc(2027, 3, 8, 12), DateTime.utc(2027, 5, 15, 12)]) {
+    for (final eve in [
+      DateTime.utc(2027, 3, 8, 12),
+      DateTime.utc(2027, 5, 15, 12),
+    ]) {
       final p = plan(only.copyWith(suhoorAlarm: true), eve);
       expect(p.first.title, 'Tomorrow is Eid');
     }
@@ -89,10 +102,16 @@ void main() {
 
   test('the great days of the year are told the evening before', () {
     String on(DateTime eve) => plan(only, eve).first.title;
-    expect(on(DateTime.utc(2027, 5, 13, 12)), 'The Day of Arafah is in two days');
+    expect(
+      on(DateTime.utc(2027, 5, 13, 12)),
+      'The Day of Arafah is in two days',
+    );
     expect(on(DateTime.utc(2027, 5, 14, 12)), 'Tomorrow is the Day of Arafah');
     expect(on(DateTime.utc(2027, 6, 14, 12)), 'Tomorrow is Ashura');
-    expect(on(DateTime.utc(2027, 2, 27, 12)), 'Tonight is the night of the 21st');
+    expect(
+      on(DateTime.utc(2027, 2, 27, 12)),
+      'Tonight is the night of the 21st',
+    );
   });
 
   test('one day can be asked for, or silenced', () {
@@ -111,7 +130,10 @@ void main() {
     );
     final p = plan(s);
     final during = p.where((r) => r.at.isBefore(DateTime.utc(2027, 1, 24, 5)));
-    expect({for (final r in during) r.title}, {'Morning adhkar', 'Evening adhkar'});
+    expect(
+      {for (final r in during) r.title},
+      {'Morning adhkar', 'Evening adhkar'},
+    );
     expect(p.where((r) => r.title == 'Witr').first.at.day, 24);
     expect(p.where((r) => r.title == 'Suhoor').first.at.day, 25);
   });
@@ -122,10 +144,14 @@ void main() {
     expect(open.covers('2027-12-01'), isTrue);
     const three = Pause(from: '2027-03-27', days: 3);
     expect(
-      [for (final d in ['27', '28', '29', '30']) three.covers('2027-03-$d')],
+      [
+        for (final d in ['27', '28', '29', '30']) three.covers('2027-03-$d'),
+      ],
       [true, true, true, false],
     );
-    const s = Settings(pause: Pause(from: '2027-03-27', days: 7, why: 'Travel'));
+    const s = Settings(
+      pause: Pause(from: '2027-03-27', days: 7, why: 'Travel'),
+    );
     expect(Settings.fromJson(s.toJson()).pause, s.pause);
     expect(Settings.fromJson({'pause': 'x'}).pause, isNull);
   });
@@ -138,26 +164,29 @@ void main() {
     expect(fridayNote(DateTime.utc(2027, 1, 23), s), isNull);
   });
 
-  test('ReminderCubit: asks, plans, follows settings, stops when refused', () async {
-    final settings = SettingsBloc(SettingsRepository(MemoryStore()));
-    final phone = FakeReminders();
-    final c = ReminderCubit(phone, repo, settings, AppClock(afternoon));
-    await c.open((_) {});
-    expect(c.state, isFalse);
-    expect(phone.planned, isEmpty);
-    await c.ask();
-    expect(c.state, isTrue);
-    expect(phone.planned, isEmpty, reason: 'first open is not finished');
-    settings.add(const OnboardingFinished());
-    await pumpEventQueue();
-    expect(phone.planned, hasLength(60));
-    settings.add(const AllPrayerRemindersSet(on: false));
-    await pumpEventQueue();
-    expect(phone.planned.any((r) => r.kind == ReminderKind.prayer), isFalse);
-    phone.allow = false;
-    await c.sync();
-    expect(c.state, isFalse);
-    expect(phone.planned, isEmpty);
-    await c.close();
-  });
+  test(
+    'ReminderCubit: asks, plans, follows settings, stops when refused',
+    () async {
+      final settings = SettingsBloc(SettingsRepository(MemoryStore()));
+      final phone = FakeReminders();
+      final c = ReminderCubit(phone, repo, settings, AppClock(afternoon));
+      await c.open((_) {});
+      expect(c.state, isFalse);
+      expect(phone.planned, isEmpty);
+      await c.ask();
+      expect(c.state, isTrue);
+      expect(phone.planned, isEmpty, reason: 'first open is not finished');
+      settings.add(const OnboardingFinished());
+      await pumpEventQueue();
+      expect(phone.planned, hasLength(60));
+      settings.add(const AllPrayerRemindersSet(on: false));
+      await pumpEventQueue();
+      expect(phone.planned.any((r) => r.kind == ReminderKind.prayer), isFalse);
+      phone.allow = false;
+      await c.sync();
+      expect(c.state, isFalse);
+      expect(phone.planned, isEmpty);
+      await c.close();
+    },
+  );
 }

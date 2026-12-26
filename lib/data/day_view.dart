@@ -8,7 +8,13 @@ import 'prayer_repository.dart';
 import 'settings.dart';
 
 const weekdays = [
-  'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', //
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday', //
 ];
 const monthNames = [
   'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', //
@@ -61,7 +67,8 @@ class DayFacts extends Equatable {
   bool get isFriday => weekday == 5;
 
   // Someone who fasts through the year is told of the great days as well.
-  bool get _regular => fasts.contains('fasting') || fasts.contains('white-days');
+  bool get _regular =>
+      fasts.contains('fasting') || fasts.contains('white-days');
 
   /// Why this person would fast on this day, by amol. Sha’ban and the six of
   /// Shawwal have no fixed days, so they never decide it.
@@ -76,7 +83,8 @@ class DayFacts extends Equatable {
         if (hijri.isArafah &&
             (_regular || fasts.contains('arafah') || fasts.contains('dhul')))
           'arafah',
-        if (hijri.month == 12 && hijri.day < 9 && fasts.contains('dhul')) 'dhul',
+        if (hijri.month == 12 && hijri.day < 9 && fasts.contains('dhul'))
+          'dhul',
       ],
   ];
 
@@ -155,8 +163,7 @@ class NextEvent extends Equatable {
   /// "Iftar in", "Suhoor ends in" or "Asr in".
   final String lead;
 
-  String get name =>
-      kind.name[0].toUpperCase() + kind.name.substring(1);
+  String get name => kind.name[0].toUpperCase() + kind.name.substring(1);
 
   @override
   List<Object?> get props => [kind, at, lead];
@@ -230,8 +237,7 @@ class DayView extends Equatable {
       // The Hijri day turns at Maghrib.
       hijri: now.isBefore(today.maghrib) ? facts.hijri : next.hijri,
       next: event(),
-      isDaylight:
-          !now.isBefore(today.sunrise) && now.isBefore(today.maghrib),
+      isDaylight: !now.isBefore(today.sunrise) && now.isBefore(today.maghrib),
       moonAltitude: moon.altitude,
       moonLit: Moon.lit(instant),
       moonPhase: Moon.phase(instant),
@@ -251,11 +257,10 @@ class DayView extends Equatable {
   Duration get left => next.at.difference(now);
 
   /// The prayer whose time began last.
-  Prayer get latest =>
-      Prayer.values.lastWhere(
-        (p) => !now.isBefore(today.of(p)),
-        orElse: () => Prayer.isha,
-      );
+  Prayer get latest => Prayer.values.lastWhere(
+    (p) => !now.isBefore(today.of(p)),
+    orElse: () => Prayer.isha,
+  );
 
   /// The zikr set for this hour.
   String get zikrNow => now.isBefore(today.asr)

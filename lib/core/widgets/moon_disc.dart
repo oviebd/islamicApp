@@ -51,12 +51,12 @@ class MoonDisc extends StatelessWidget {
                 Transform.rotate(
                   angle: ((limb ?? tilt) - tilt) * math.pi / 180,
                   child: CustomPaint(
-                  painter: _ShadowPainter(
-                    phase,
-                    shadow ?? Layl.of(context).dark,
-                    blur,
+                    painter: _ShadowPainter(
+                      phase,
+                      shadow ?? Layl.of(context).dark,
+                      blur,
+                    ),
                   ),
-                ),
                 ),
             ],
           ),

@@ -39,7 +39,8 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
     final isha = v.today.isha, fajr = v.tomorrow.fajr, last = v.lastThird;
-    bool between(DateTime a, DateTime b) => !v.now.isBefore(a) && v.now.isBefore(b);
+    bool between(DateTime a, DateTime b) =>
+        !v.now.isBefore(a) && v.now.isBefore(b);
     // On the shortest nights the last third starts before Isha.
     final span = fajr.difference(isha).inSeconds;
     double at(DateTime t) => (t.difference(isha).inSeconds / span).clamp(0, 1);
@@ -190,7 +191,10 @@ class _NightBar extends StatelessWidget {
                 top: -8,
                 child: Container(
                   padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(color: c.sheet, shape: BoxShape.circle),
+                  decoration: BoxDecoration(
+                    color: c.sheet,
+                    shape: BoxShape.circle,
+                  ),
                   child: const MoonDisc(size: 26),
                 ),
               ),
@@ -243,17 +247,28 @@ class _PrayerCard extends StatelessWidget {
                         children: [
                           Text(
                             p.name,
-                            style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                            style: T.body(
+                              16,
+                              color: c.ink,
+                              weight: FontWeight.w600,
+                            ),
                           ),
                           Text(p.when, style: T.body(13, color: c.muted)),
                         ],
                       ),
                     ),
-                    if (p.now) ...[const Tag('Open now'), const SizedBox(width: 12)],
+                    if (p.now) ...[
+                      const Tag('Open now'),
+                      const SizedBox(width: 12),
+                    ],
                     AnimatedRotation(
                       turns: open ? .5 : 0,
                       duration: time,
-                      child: LineIcon('M6 9l6 6 6-6', stroke: 1.8, color: c.ink),
+                      child: LineIcon(
+                        'M6 9l6 6 6-6',
+                        stroke: 1.8,
+                        color: c.ink,
+                      ),
                     ),
                   ],
                 ),
@@ -286,26 +301,29 @@ class _PrayerCard extends StatelessWidget {
                           style: T.body(14, color: c.soft),
                         ),
                         Row(
-                            children: [
-                              Transform.translate(
-                                offset: const Offset(-12, 0),
-                                child: TextLink(
-                                  'Full detail',
-                                  onTap: () => context.push('/amol/${p.id}'),
-                                ),
+                          children: [
+                            Transform.translate(
+                              offset: const Offset(-12, 0),
+                              child: TextLink(
+                                'Full detail',
+                                onTap: () => context.push('/amol/${p.id}'),
                               ),
-                              const Spacer(),
-                              if (reminds case final on?) ...[
-                              Text('Remind me', style: T.body(14, color: c.ink)),
+                            ),
+                            const Spacer(),
+                            if (reminds case final on?) ...[
+                              Text(
+                                'Remind me',
+                                style: T.body(14, color: c.ink),
+                              ),
                               const SizedBox(width: 8),
                               LaylSwitch(
                                 on: on,
                                 label: 'Remind me of ${p.name}',
                                 onTap: onRemind,
                               ),
-                              ],
                             ],
-                          ),
+                          ],
+                        ),
                       ],
                     ),
                   ),

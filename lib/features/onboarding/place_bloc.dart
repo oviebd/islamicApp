@@ -41,7 +41,8 @@ class PlaceState extends Equatable {
 }
 
 class PlaceBloc extends Bloc<PlaceEvent, PlaceState> {
-  PlaceBloc(this._cities, this._location, this._clock) : super(const PlaceState()) {
+  PlaceBloc(this._cities, this._location, this._clock)
+    : super(const PlaceState()) {
     _cities.open().ignore();
     on<CitySearched>((e, emit) async {
       _latest = e.query;
@@ -59,7 +60,13 @@ class PlaceBloc extends Bloc<PlaceEvent, PlaceState> {
     });
     on<LocationAsked>((e, emit) async {
       if (state.finding == Finding.looking) return;
-      emit(PlaceState(query: state.query, found: state.found, finding: Finding.looking));
+      emit(
+        PlaceState(
+          query: state.query,
+          found: state.found,
+          finding: Finding.looking,
+        ),
+      );
       final place = await _location.find();
       final index = await _cities.open();
       emit(switch (place) {

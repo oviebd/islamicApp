@@ -55,7 +55,10 @@ Future<void> toggleAmol(BuildContext context, String id) async {
               const SizedBox(height: 8),
             ],
             Center(
-              child: TextLink('Keep my three', onTap: () => Navigator.of(x).pop()),
+              child: TextLink(
+                'Keep my three',
+                onTap: () => Navigator.of(x).pop(),
+              ),
             ),
           ],
         ),

@@ -104,7 +104,11 @@ class _AllScreenState extends State<AllScreen> {
                         children: [
                           Text(
                             a.name,
-                            style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                            style: T.body(
+                              15,
+                              color: c.ink,
+                              weight: FontWeight.w600,
+                            ),
                           ),
                           Text(a.when, style: T.body(13, color: c.muted)),
                         ],

@@ -15,7 +15,15 @@ import '../../data/share_repository.dart';
 import '../clock/day_cubit.dart';
 
 class _Look {
-  const _Look(this.name, this.top, this.foot, this.ink, this.line, this.dark, this.glow);
+  const _Look(
+    this.name,
+    this.top,
+    this.foot,
+    this.ink,
+    this.line,
+    this.dark,
+    this.glow,
+  );
   final String name;
   final Color top, foot, ink, line, dark, glow;
 }
@@ -67,7 +75,8 @@ class _ShareScreenState extends State<ShareScreen> {
   Future<void> _share(Amol a) async {
     setState(() => _busy = true);
     try {
-      final box = _card.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final box =
+          _card.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final share = context.read<ShareRepository>();
       final image = await box.toImage(pixelRatio: 3.6);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -179,14 +188,18 @@ class ShareCard extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            Positioned.fill(child: CustomPaint(painter: _SquaresPainter(l.line))),
+            Positioned.fill(
+              child: CustomPaint(painter: _SquaresPainter(l.line)),
+            ),
             Positioned(
               left: 85,
               top: 52,
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [BoxShadow(color: l.glow, blurRadius: 40, spreadRadius: 6)],
+                  boxShadow: [
+                    BoxShadow(color: l.glow, blurRadius: 40, spreadRadius: 6),
+                  ],
                 ),
                 child: MoonDisc(
                   size: 130,
@@ -202,7 +215,10 @@ class ShareCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(amol.name, style: T.display(29, color: l.ink, height: 1.12)),
+                  Text(
+                    amol.name,
+                    style: T.display(29, color: l.ink, height: 1.12),
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     amol.what,

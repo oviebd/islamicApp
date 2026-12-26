@@ -39,7 +39,13 @@ List<Reminder> planReminders(
   for (var n = -1; n < 45 && out.length < limit + 24; n++) {
     final d = day(n), next = day(n + 1);
     final facts = DayFacts.of(d.date, s), after = DayFacts.of(next.date, s);
-    void add(ReminderKind k, tz.TZDateTime at, String title, String body, String opens) {
+    void add(
+      ReminderKind k,
+      tz.TZDateTime at,
+      String title,
+      String body,
+      String opens,
+    ) {
       if (at.isAfter(now)) out.add(Reminder(k, at, title, body, opens));
     }
 
@@ -62,7 +68,13 @@ List<Reminder> planReminders(
     ]) {
       if (!on(id)) continue;
       final set = zikrSet(id);
-      add(ReminderKind.quiet, at, set.name, '${set.duas.length} short duas', '/count/$id');
+      add(
+        ReminderKind.quiet,
+        at,
+        set.name,
+        '${set.duas.length} short duas',
+        '/count/$id',
+      );
     }
     if (on('evening-before')) {
       if (eveningBefore(after, next, s) case final e?) {
@@ -166,12 +178,21 @@ List<Reminder> planReminders(
     return (title: 'Tomorrow is Eid', body: sighting, opens: '/today');
   }
   if (h.isRamadan && h.day == 1) {
-    return (title: 'Ramadan starts tomorrow', body: sighting, opens: '/fasting');
+    return (
+      title: 'Ramadan starts tomorrow',
+      body: sighting,
+      opens: '/fasting',
+    );
   }
   if (h.isRamadan) {
     if (h.day < 21 || h.day.isEven || !on('ten')) return null;
     return (
-      title: 'Tonight is the night of the ${h.day}${h.day == 21 ? 'st' : h.day == 23 ? 'rd' : 'th'}',
+      title:
+          'Tonight is the night of the ${h.day}${h.day == 21
+              ? 'st'
+              : h.day == 23
+              ? 'rd'
+              : 'th'}',
       body: 'An odd night of the last ten. Pray, and ask for pardon.',
       opens: '/amol/ten',
     );
@@ -201,7 +222,9 @@ List<Reminder> planReminders(
   }
   if (h.isAshura && on('ashura')) {
     return (
-      title: h.day == 10 ? 'Tomorrow is Ashura' : 'Tomorrow is the day before Ashura',
+      title: h.day == 10
+          ? 'Tomorrow is Ashura'
+          : 'Tomorrow is the day before Ashura',
       body: suhoor ?? 'Fast both days, the 9th and the 10th.',
       opens: '/amol/ashura',
     );
@@ -239,7 +262,9 @@ List<Reminder> planReminders(
   if (asked == true) {
     return (
       title: 'Tomorrow is ${longDate(p.date)}',
-      body: suhoor ?? 'You asked to hear about this day. ${h.day} ${h.monthName}.',
+      body:
+          suhoor ??
+          'You asked to hear about this day. ${h.day} ${h.monthName}.',
       opens: '/day/${dayKeyOf(p.date)}',
     );
   }

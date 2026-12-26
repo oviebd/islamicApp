@@ -29,7 +29,10 @@ class _PrayersScreenState extends State<PrayersScreen> {
       bottom: Row(
         children: [
           Expanded(
-            child: OutlineButton('Adjust', onTap: () => context.push('/adjust')),
+            child: OutlineButton(
+              'Adjust',
+              onTap: () => context.push('/adjust'),
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

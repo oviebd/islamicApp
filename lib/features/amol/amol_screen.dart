@@ -65,12 +65,17 @@ class AmolScreen extends StatelessWidget {
             child: ChoiceChipButton(
               'Open the counter',
               on: false,
-              onTap: () => context.push('/count/${context.read<DayCubit>().state.slotOf(id)}'),
+              onTap: () => context.push(
+                '/count/${context.read<DayCubit>().state.slotOf(id)}',
+              ),
             ),
           ),
         ],
         const SizedBox(height: 22),
-        Text('Sources', style: T.body(15, color: c.ink, weight: FontWeight.w600)),
+        Text(
+          'Sources',
+          style: T.body(15, color: c.ink, weight: FontWeight.w600),
+        ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
@@ -118,7 +123,8 @@ class AmolScreen extends StatelessWidget {
                   key: const Key('remind'),
                   on: s.reminders.contains(id),
                   label: 'Remind me of ${a.name}',
-                  onTap: () => context.read<SettingsBloc>().add(ReminderToggled(id)),
+                  onTap: () =>
+                      context.read<SettingsBloc>().add(ReminderToggled(id)),
                 )
               : const SizedBox(),
         ),

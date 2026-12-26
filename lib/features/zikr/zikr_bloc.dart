@@ -191,7 +191,9 @@ class ZikrBloc extends Bloc<ZikrEvent, ZikrState> {
     on<PhraseChosen>(
       (e, emit) => _save(emit, state.copyWith(phrase: e.index, free: 0)),
     );
-    on<TargetChosen>((e, emit) => _save(emit, state.copyWith(target: e.target)));
+    on<TargetChosen>(
+      (e, emit) => _save(emit, state.copyWith(target: e.target)),
+    );
     on<FreeReset>((e, emit) => _save(emit, state.copyWith(free: 0)));
   }
 
@@ -200,7 +202,11 @@ class ZikrBloc extends Bloc<ZikrEvent, ZikrState> {
 
   ZikrState _load(String day) {
     // Phrase and target stay as they were. The counts start again.
-    final fresh = ZikrState(day: day, phrase: state.phrase, target: state.target);
+    final fresh = ZikrState(
+      day: day,
+      phrase: state.phrase,
+      target: state.target,
+    );
     final s = _store.read(_key(day));
     if (s == null) return fresh;
     try {

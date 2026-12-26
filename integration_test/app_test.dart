@@ -50,7 +50,9 @@ void main() {
     }
 
     Future<void> shot(String name) async {
-      if (!ready && Theme.of(t.element(find.byType(Scaffold))).platform == TargetPlatform.android) {
+      if (!ready &&
+          Theme.of(t.element(find.byType(Scaffold))).platform ==
+              TargetPlatform.android) {
         await binding.convertFlutterSurfaceToImage();
       }
       ready = true;
@@ -169,7 +171,10 @@ void main() {
     await phone.save(widgetData(v, s, {'witr'}, repo));
     final pictures = <String, String>{};
     for (final name in ['small', 'wide']) {
-      final png = await PhoneWidgets.channel.invokeMethod<Uint8List>('preview', name);
+      final png = await PhoneWidgets.channel.invokeMethod<Uint8List>(
+        'preview',
+        name,
+      );
       expect(png!.length, greaterThan(2000));
       pictures[name] = base64Encode(png);
     }

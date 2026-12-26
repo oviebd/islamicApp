@@ -28,7 +28,11 @@ Set<String> fastIds(DayFacts f, Settings s) {
 }
 
 /// The next [count] days this person would fast, after [from].
-List<(DateTime, DayFacts)> nextFasts(DateTime from, Settings s, {int count = 3}) => [
+List<(DateTime, DayFacts)> nextFasts(
+  DateTime from,
+  Settings s, {
+  int count = 3,
+}) => [
   for (var n = 1; n < 60; n++)
     if (DateTime.utc(from.year, from.month, from.day + n) case final d)
       if (DayFacts.of(d, s) case final f when f.isFastDay) (d, f),
@@ -36,7 +40,8 @@ List<(DateTime, DayFacts)> nextFasts(DateTime from, Settings s, {int count = 3})
 
 /// Friday is not fasted alone, outside Ramadan.
 String? fridayNote(DateTime d, Settings s) {
-  DayFacts at(int n) => DayFacts.of(DateTime.utc(d.year, d.month, d.day + n), s);
+  DayFacts at(int n) =>
+      DayFacts.of(DateTime.utc(d.year, d.month, d.day + n), s);
   final f = at(0);
   if (!f.isFriday || f.fastReasons.isEmpty) return null;
   // Ramadan, Ashura and Arafah are fasted for themselves, on whatever day.
@@ -101,10 +106,10 @@ class FastingScreen extends StatelessWidget {
         ? 'I kept this fast'
         : 'I kept ${weekdays[v.facts.weekday - 1]}’s fast';
     final list = nextFasts(day.date, s);
-    final note = [day.date, for (final x in list) x.$1]
-        .map((d) => fridayNote(d, s))
-        .nonNulls
-        .firstOrNull;
+    final note = [
+      day.date,
+      for (final x in list) x.$1,
+    ].map((d) => fridayNote(d, s)).nonNulls.firstOrNull;
     // The alarm belongs to the next Fajr of a fast.
     final alarmDay = !by && f.isFastDay
         ? v.tomorrow
@@ -132,9 +137,8 @@ class FastingScreen extends StatelessWidget {
                       tween: Tween(begin: still ? part : 0, end: part),
                       duration: Duration(milliseconds: still ? 0 : 1100),
                       curve: const Cubic(.2, .8, .2, 1),
-                      builder: (_, p, _) => CustomPaint(
-                        painter: _FastArc(p, by, c),
-                      ),
+                      builder: (_, p, _) =>
+                          CustomPaint(painter: _FastArc(p, by, c)),
                     ),
                   ),
                   Align(
@@ -160,7 +164,10 @@ class FastingScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text('Fajr ${hm(day.fajr)}', style: T.body(13, color: c.muted)),
-            Text('Maghrib ${hm(day.maghrib)}', style: T.body(13, color: c.muted)),
+            Text(
+              'Maghrib ${hm(day.maghrib)}',
+              style: T.body(13, color: c.muted),
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -185,7 +192,9 @@ class FastingScreen extends StatelessWidget {
                   label: keepLine,
                   onTap: () {
                     if (s.vibrate) HapticFeedback.lightImpact();
-                    context.read<TodayBloc>().add(AmolsMarked(ids, done: !kept));
+                    context.read<TodayBloc>().add(
+                      AmolsMarked(ids, done: !kept),
+                    );
                   },
                 ),
                 const SizedBox(width: 6),
@@ -211,7 +220,11 @@ class FastingScreen extends StatelessWidget {
                     Expanded(
                       child: Text(
                         'Suhoor alarm ${hm(alarmDay.fajr.subtract(Duration(minutes: s.suhoorLead)))}',
-                        style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                        style: T.body(
+                          15,
+                          color: c.ink,
+                          weight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     LaylSwitch(

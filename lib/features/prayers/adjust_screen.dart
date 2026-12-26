@@ -78,11 +78,17 @@ class _AdjustScreenState extends State<AdjustScreen> {
             ),
           ),
         const SizedBox(height: 20),
-        Text('Method', style: T.body(15, color: c.ink, weight: FontWeight.w600)),
+        Text(
+          'Method',
+          style: T.body(15, color: c.ink, weight: FontWeight.w600),
+        ),
         const SizedBox(height: 10),
         MethodChips(selected: s.method, scroll: true),
         const SizedBox(height: 20),
-        Text('Asr', style: T.body(15, color: c.ink, weight: FontWeight.w600)),
+        Text(
+          'Asr',
+          style: T.body(15, color: c.ink, weight: FontWeight.w600),
+        ),
         const SizedBox(height: 10),
         Segments(
           labels: const ['Earlier', 'Later, Hanafi'],

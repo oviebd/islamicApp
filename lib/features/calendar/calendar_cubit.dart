@@ -19,5 +19,6 @@ class CalendarCubit extends Cubit<CalendarState> {
   CalendarCubit() : super(const CalendarState());
 
   void choose(DateTime? day) => emit(CalendarState(day: day, list: state.list));
-  void show({required bool list}) => emit(CalendarState(day: state.day, list: list));
+  void show({required bool list}) =>
+      emit(CalendarState(day: state.day, list: list));
 }

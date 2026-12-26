@@ -74,15 +74,28 @@ class _NightPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size s) {
     final m = Matrix4.identity()
-      ..translateByDouble(s.width * (deep ? .5 : .6), s.height * (deep ? .4 : .12), 0, 1)
-      ..scaleByDouble(s.width * (deep ? 1.2 : 1.3), s.height * (deep ? .8 : .6), 1, 1);
+      ..translateByDouble(
+        s.width * (deep ? .5 : .6),
+        s.height * (deep ? .4 : .12),
+        0,
+        1,
+      )
+      ..scaleByDouble(
+        s.width * (deep ? 1.2 : 1.3),
+        s.height * (deep ? .8 : .6),
+        1,
+        1,
+      );
     canvas.drawRect(
       Offset.zero & s,
       Paint()
         ..shader = ui.Gradient.radial(
           Offset.zero,
           1,
-          [deep ? const Color(0xFF2C3878) : const Color(0xFF2A3570), const Color(0xFF0B1026)],
+          [
+            deep ? const Color(0xFF2C3878) : const Color(0xFF2A3570),
+            const Color(0xFF0B1026),
+          ],
           null,
           TileMode.clamp,
           m.storage,
@@ -130,11 +143,7 @@ class _DayPainter extends CustomPainter {
                   Color(0xFFDCEAF9),
                   Color(0xFFEDF4FC),
                 ]
-              : const [
-                  Color(0xFFB9D7F5),
-                  Color(0xFFD9E9F9),
-                  Color(0xFFF1F6FC),
-                ],
+              : const [Color(0xFFB9D7F5), Color(0xFFD9E9F9), Color(0xFFF1F6FC)],
           stops: deep ? const [0, .45, .64, .84, 1] : const [0, .36, .62],
         ).createShader(rect),
     );
@@ -161,11 +170,10 @@ class _DayPainter extends CustomPainter {
       rect,
       Paint()
         ..blendMode = BlendMode.dstIn
-        ..shader = ui.Gradient.radial(
-          Offset(s.width - 60, 40),
-          330,
-          [Colors.white, Colors.white.withValues(alpha: 0)],
-        ),
+        ..shader = ui.Gradient.radial(Offset(s.width - 60, 40), 330, [
+          Colors.white,
+          Colors.white.withValues(alpha: 0),
+        ]),
     );
     canvas.restore();
   }

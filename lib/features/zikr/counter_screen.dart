@@ -225,7 +225,10 @@ class _Words extends StatelessWidget {
     return LayoutBuilder(
       builder: (_, box) => SingleChildScrollView(
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight, minWidth: box.maxWidth),
+          constraints: BoxConstraints(
+            minHeight: box.maxHeight,
+            minWidth: box.maxWidth,
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -302,7 +305,9 @@ class _CountingMoon extends StatelessWidget {
                           border: Border.all(
                             width: 2,
                             color: c.fill.withValues(
-                              alpha: .8 * (1 - Curves.easeOut.transform(ring.value)),
+                              alpha:
+                                  .8 *
+                                  (1 - Curves.easeOut.transform(ring.value)),
                             ),
                           ),
                         ),
@@ -322,7 +327,10 @@ class _CountingMoon extends StatelessWidget {
               height: size - 8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(width: 1.5, color: c.ring.withValues(alpha: .7)),
+                border: Border.all(
+                  width: 1.5,
+                  color: c.ring.withValues(alpha: .7),
+                ),
               ),
             ),
           ],

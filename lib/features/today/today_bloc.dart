@@ -74,7 +74,9 @@ class TodayBloc extends Bloc<TodayEvent, TodayState> {
     on<DayTicked>((e, emit) {
       if (e.day == state.day) return _flip(emit, e.id);
       final s = _store.read(_key(e.day));
-      final d = s == null ? <String>{} : (jsonDecode(s) as List).cast<String>().toSet();
+      final d = s == null
+          ? <String>{}
+          : (jsonDecode(s) as List).cast<String>().toSet();
       if (!d.remove(e.id)) d.add(e.id);
       return _store.write(_key(e.day), jsonEncode(d.toList()));
     });

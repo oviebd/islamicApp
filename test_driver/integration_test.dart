@@ -14,6 +14,8 @@ Future<void> main() => integrationDriver(
   },
   responseDataCallback: (data) async {
     final widgets = data?['widgets'] as Map<String, dynamic>? ?? const {};
-    widgets.forEach((name, png) => _save('widget-$name', base64Decode(png as String)));
+    widgets.forEach(
+      (name, png) => _save('widget-$name', base64Decode(png as String)),
+    );
   },
 );

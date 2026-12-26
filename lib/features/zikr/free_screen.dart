@@ -41,7 +41,10 @@ class FreeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Center(
-            child: TextLink('Start again', onTap: () => bloc.add(const FreeReset())),
+            child: TextLink(
+              'Start again',
+              onTap: () => bloc.add(const FreeReset()),
+            ),
           ),
         ],
       ),
@@ -160,7 +163,11 @@ class _BeadsPainter extends CustomPainter {
       final at = Offset(142 * math.sin(a), -142 * math.cos(a));
       final r = (i + 1) % 11 == 0 ? 11.0 : 9.0;
       canvas
-        ..drawCircle(at, r, Paint()..color = full || i < part ? c.fill : c.sheet)
+        ..drawCircle(
+          at,
+          r,
+          Paint()..color = full || i < part ? c.fill : c.sheet,
+        )
         ..drawCircle(at, r, edge);
     }
     canvas.drawPath(

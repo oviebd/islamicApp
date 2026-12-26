@@ -60,7 +60,10 @@ class SettingsScreen extends StatelessWidget {
                 child: Center(
                   child: AnimatedDefaultTextStyle(
                     duration: const Duration(milliseconds: 250),
-                    style: T.arabic(34.0 + (s.arabicSize - 2) * 4, color: c.ink),
+                    style: T.arabic(
+                      34.0 + (s.arabicSize - 2) * 4,
+                      color: c.ink,
+                    ),
                     child: const Text(
                       'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
                       textDirection: TextDirection.rtl,

@@ -107,7 +107,10 @@ class GoldButton extends StatelessWidget {
   Widget build(BuildContext context) => Press(
     onTap: onTap,
     child: Container(
-      constraints: const BoxConstraints(minHeight: 52, minWidth: double.infinity),
+      constraints: const BoxConstraints(
+        minHeight: 52,
+        minWidth: double.infinity,
+      ),
       decoration: BoxDecoration(
         color: Layl.of(context).fill,
         borderRadius: BorderRadius.circular(26),
@@ -389,7 +392,9 @@ class LinkRow extends StatelessWidget {
     final row = Container(
       constraints: const BoxConstraints(minHeight: 56),
       padding: const EdgeInsets.symmetric(vertical: 6),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.line))),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: c.line)),
+      ),
       child: Row(
         children: [
           Expanded(
@@ -454,7 +459,10 @@ class LaylField extends StatelessWidget {
     final c = Layl.of(context);
     return Container(
       constraints: const BoxConstraints(minHeight: 46),
-      padding: EdgeInsets.symmetric(horizontal: 15, vertical: lines > 1 ? 13 : 0),
+      padding: EdgeInsets.symmetric(
+        horizontal: 15,
+        vertical: lines > 1 ? 13 : 0,
+      ),
       decoration: BoxDecoration(
         color: c.card,
         borderRadius: BorderRadius.circular(lines > 1 ? 18 : 23),
@@ -518,7 +526,10 @@ class LaylSlider extends StatelessWidget {
         overlayColor: c.fill.withValues(alpha: .16),
         activeTickMarkColor: Colors.transparent,
         inactiveTickMarkColor: Colors.transparent,
-        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12, elevation: 0),
+        thumbShape: const RoundSliderThumbShape(
+          enabledThumbRadius: 12,
+          elevation: 0,
+        ),
         overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
       ),
       child: Slider(

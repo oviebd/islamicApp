@@ -56,11 +56,8 @@ void main() {
   });
 
   test('no fasting on either Eid or the days after Eid al-Adha', () {
-    bool fast(int m, int d) => DayFacts(
-      1,
-      HijriDate(1448, m, d),
-      fasts: const {'fasting'},
-    ).isFastDay;
+    bool fast(int m, int d) =>
+        DayFacts(1, HijriDate(1448, m, d), fasts: const {'fasting'}).isFastDay;
     expect(fast(10, 1), isFalse);
     expect(fast(12, 10), isFalse);
     expect(fast(12, 11), isFalse);

@@ -53,10 +53,9 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
       final t = early.dhuhr.subtract(Duration(minutes: 20 - i));
       if (shadow(t) < shadow(noon)) noon = t;
     }
-    final span = math.max(
-      60,
-      early.maghrib.difference(noon).inMinutes - 25,
-    ).toDouble();
+    final span = math
+        .max(60, early.maghrib.difference(noon).inMinutes - 25)
+        .toDouble();
     final minute = (_minute ?? early.asr.difference(noon).inMinutes.toDouble())
         .clamp(0, span)
         .toDouble();
@@ -93,7 +92,9 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
             child: Column(
               children: [
                 ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(19)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(19),
+                  ),
                   child: Semantics(
                     label: 'The shadow at ${hm(at)} is $long1.',
                     child: AspectRatio(
@@ -143,9 +144,7 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
           _SchoolCard(
             name: x.label,
             yours: x == s.school,
-            time: !asr
-                ? null
-                : hm(x == School.hanafi ? late.asr : early.asr),
+            time: !asr ? null : hm(x == School.hanafi ? late.asr : early.asr),
             line: !asr
                 ? 'Waiting for a reviewer. No ruling shown yet'
                 : x == School.hanafi
@@ -163,7 +162,10 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
         ),
         const SizedBox(height: 8),
         Center(
-          child: TextLink('Who reviews this?', onTap: () => context.push('/sources')),
+          child: TextLink(
+            'Who reviews this?',
+            onTap: () => context.push('/sources'),
+          ),
         ),
       ],
     );
@@ -208,7 +210,11 @@ class _SchoolCard extends StatelessWidget {
                       if (yours)
                         TextSpan(
                           text: '  Yours',
-                          style: T.body(12, color: c.gold, weight: FontWeight.w600),
+                          style: T.body(
+                            12,
+                            color: c.gold,
+                            weight: FontWeight.w600,
+                          ),
                         ),
                     ],
                   ),
@@ -227,7 +233,12 @@ class _SchoolCard extends StatelessWidget {
 }
 
 class _ShadowPainter extends CustomPainter {
-  _ShadowPainter(this.c, {required this.noon, required this.now, required this.fall});
+  _ShadowPainter(
+    this.c, {
+    required this.noon,
+    required this.now,
+    required this.fall,
+  });
   final Layl c;
 
   /// Shadow lengths, in heights of the stick.
@@ -247,7 +258,10 @@ class _ShadowPainter extends CustomPainter {
         13,
         Paint()..color = const Color(0xFFF2AE2E),
       )
-      ..drawRect(const Rect.fromLTRB(0, 132, 340, 170), Paint()..color = c.hill);
+      ..drawRect(
+        const Rect.fromLTRB(0, 132, 340, 170),
+        Paint()..color = c.hill,
+      );
     final end = math.min(340.0, x(now));
     canvas
       ..drawPath(

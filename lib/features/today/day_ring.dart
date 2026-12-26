@@ -60,7 +60,10 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
           curve: const Cubic(.45, .05, .2, 1),
           builder: (context, now, _) {
             final a = (now - 720) / 4 * math.pi / 180;
-            final marker = Offset(171 + 112 * math.sin(a), 150 - 112 * math.cos(a));
+            final marker = Offset(
+              171 + 112 * math.sin(a),
+              150 - 112 * math.cos(a),
+            );
             return Stack(
               clipBehavior: Clip.none,
               children: [
@@ -70,9 +73,7 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
                   width: 342,
                   height: 292,
                   child: RepaintBoundary(
-                    child: CustomPaint(
-                      painter: _RingPainter(v, c, now, _slow),
-                    ),
+                    child: CustomPaint(painter: _RingPainter(v, c, now, _slow)),
                   ),
                 ),
                 Positioned(
@@ -247,7 +248,10 @@ class _MoonPill extends StatelessWidget {
           ),
           child: Row(
             children: [
-              MoonDisc(size: 26, phase: view.moonLit > .97 ? 180 : view.moonPhase),
+              MoonDisc(
+                size: 26,
+                phase: view.moonLit > .97 ? 180 : view.moonPhase,
+              ),
               const SizedBox(width: 8),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -333,7 +337,12 @@ class _RingPainter extends CustomPainter {
 
     final last = m(v.lastThird);
     final points = [
-      ('Fajr', m(v.today.fajr), now >= m(v.today.fajr) && now < m(v.today.isha), EventKind.fajr),
+      (
+        'Fajr',
+        m(v.today.fajr),
+        now >= m(v.today.fajr) && now < m(v.today.isha),
+        EventKind.fajr,
+      ),
       ('Dhuhr', m(v.today.dhuhr), null, EventKind.dhuhr),
       ('Asr', m(v.today.asr), null, EventKind.asr),
       ('Maghrib', set, null, EventKind.maghrib),
@@ -349,7 +358,14 @@ class _RingPainter extends CustomPainter {
       canvas.drawCircle(
         p,
         r,
-        line(isNext ? c.gold : past ? c.fill : c.muted, 2),
+        line(
+          isNext
+              ? c.gold
+              : past
+              ? c.fill
+              : c.muted,
+          2,
+        ),
       );
       final t = TextPainter(
         text: TextSpan(
@@ -363,7 +379,11 @@ class _RingPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       final l = _at(at, name == 'Last third' ? 126 : 130);
-      final dx = l.dx > 188 ? 0.0 : l.dx < 154 ? -t.width : -t.width / 2;
+      final dx = l.dx > 188
+          ? 0.0
+          : l.dx < 154
+          ? -t.width
+          : -t.width / 2;
       final base = t.computeDistanceToActualBaseline(TextBaseline.alphabetic);
       t.paint(canvas, Offset(l.dx + dx, l.dy + 4 - base));
     }

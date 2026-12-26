@@ -31,7 +31,9 @@ class SetsScreen extends StatelessWidget {
       return (
         phase: said ? 180 : z.part(slot) * 180,
         line: said
-            ? (s.id == 'after' ? 'Said after ${v.latest.label}' : 'Said for today')
+            ? (s.id == 'after'
+                  ? 'Said after ${v.latest.label}'
+                  : 'Said for today')
             : n.dua > 0
             ? '${n.dua} of $all said'
             : '$all steps. ${s.when}',
@@ -50,7 +52,9 @@ class SetsScreen extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Zikr', style: T.display(28, color: c.ink))),
+            Expanded(
+              child: Text('Zikr', style: T.display(28, color: c.ink)),
+            ),
             const LookButton(),
           ],
         ),
@@ -73,7 +77,13 @@ class SetsScreen extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      boxShadow: [BoxShadow(color: c.glow, blurRadius: 26, spreadRadius: 2)],
+                      boxShadow: [
+                        BoxShadow(
+                          color: c.glow,
+                          blurRadius: 26,
+                          spreadRadius: 2,
+                        ),
+                      ],
                     ),
                     child: _FillMoon(size: 128, phase: top.phase),
                   ),
@@ -107,7 +117,11 @@ class SetsScreen extends StatelessWidget {
                             heightFactor: 1,
                             child: Text(
                               top.go,
-                              style: T.body(14, color: Layl.onFill, weight: FontWeight.w600),
+                              style: T.body(
+                                14,
+                                color: Layl.onFill,
+                                weight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -136,7 +150,10 @@ class SetsScreen extends StatelessWidget {
         const SizedBox(height: 20),
         _SetRow(
           key: const Key('free'),
-          mark: CustomPaint(size: const Size.square(42), painter: _BeadsIcon(c.fill)),
+          mark: CustomPaint(
+            size: const Size.square(42),
+            painter: _BeadsIcon(c.fill),
+          ),
           title: 'Free counter',
           sub: 'Any phrase, any number',
           onTap: () => context.push('/free'),
@@ -197,7 +214,10 @@ class _SetRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(title, style: T.body(16, color: c.ink, weight: FontWeight.w600)),
+                  Text(
+                    title,
+                    style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                  ),
                   Text(sub, style: T.body(13, color: c.muted)),
                 ],
               ),

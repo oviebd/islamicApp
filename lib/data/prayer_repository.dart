@@ -35,7 +35,16 @@ class PrayerDay extends Equatable {
   };
 
   @override
-  List<Object?> get props => [date, fajr, sunrise, dhuhr, asr, maghrib, isha, borrowed];
+  List<Object?> get props => [
+    date,
+    fajr,
+    sunrise,
+    dhuhr,
+    asr,
+    maghrib,
+    isha,
+    borrowed,
+  ];
 }
 
 /// Works out prayer times on the phone. No internet is needed.
@@ -83,9 +92,11 @@ class PrayerRepository {
 
     int daysOff(adhan.PrayerTimes p) {
       final n = tz.TZDateTime.from(_utc(p.dhuhr), loc);
-      return DateTime.utc(n.year, n.month, n.day)
-          .difference(DateTime.utc(date.year, date.month, date.day))
-          .inDays;
+      return DateTime.utc(
+        n.year,
+        n.month,
+        n.day,
+      ).difference(DateTime.utc(date.year, date.month, date.day)).inDays;
     }
 
     var shift = Duration.zero;

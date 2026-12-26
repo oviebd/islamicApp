@@ -19,7 +19,9 @@ class ScreenBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final safe = MediaQuery.paddingOf(context);
     final top = math.max(54.0, safe.top + 8);
-    final end = tab ? 82.0 + math.max(18, safe.bottom) : math.max(32.0, safe.bottom + 12);
+    final end = tab
+        ? 82.0 + math.max(18, safe.bottom)
+        : math.max(32.0, safe.bottom + 12);
     final bottom = this.bottom;
     final body = SingleChildScrollView(
       physics: const ClampingScrollPhysics(),

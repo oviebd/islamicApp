@@ -25,7 +25,12 @@ bool dayReminds(DateTime d, DayPlan plan, Settings s) =>
 
 /// The moon of an evening, at the size of a calendar cell.
 class DayMoon extends StatelessWidget {
-  const DayMoon({super.key, required this.phase, required this.size, this.white = false});
+  const DayMoon({
+    super.key,
+    required this.phase,
+    required this.size,
+    this.white = false,
+  });
   final double phase, size;
   final bool white;
 
@@ -36,7 +41,10 @@ class DayMoon extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         boxShadow: [
-          BoxShadow(color: white ? c.fill : c.ring, spreadRadius: white ? 2.5 : 1),
+          BoxShadow(
+            color: white ? c.fill : c.ring,
+            spreadRadius: white ? 2.5 : 1,
+          ),
         ],
       ),
       child: MoonDisc(size: size, phase: phase),
@@ -64,12 +72,13 @@ class CalendarScreen extends StatelessWidget {
       ramadan = ramadan.next(shift: s.hijriShift);
     }
     void move(HijriMonth m) => cubit.choose(m.date(1));
-    Widget arrow(String icon, String label, HijriMonth Function() to) => RoundButton(
-      icon: icon,
-      iconSize: 18,
-      label: label,
-      onTap: () => move(to()),
-    );
+    Widget arrow(String icon, String label, HijriMonth Function() to) =>
+        RoundButton(
+          icon: icon,
+          iconSize: 18,
+          label: label,
+          onTap: () => move(to()),
+        );
     HijriMonth next() => month.next(shift: s.hijriShift);
     HijriMonth before() => month.before(shift: s.hijriShift);
 
@@ -130,7 +139,11 @@ class CalendarScreen extends StatelessWidget {
     if (state.list) {
       return ScreenBody(
         tab: true,
-        children: [...head, const SizedBox(height: 14), _ComingUp(from: today)],
+        children: [
+          ...head,
+          const SizedBox(height: 14),
+          _ComingUp(from: today),
+        ],
       );
     }
     final safe = MediaQuery.paddingOf(context);
@@ -142,7 +155,12 @@ class CalendarScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(24, math.max(54, safe.top + 8), 24, 8),
+                padding: EdgeInsets.fromLTRB(
+                  24,
+                  math.max(54, safe.top + 8),
+                  24,
+                  8,
+                ),
                 child: Column(
                   children: [
                     ...head,
@@ -245,7 +263,11 @@ class _Month extends StatelessWidget {
         ),
         child: Column(
           children: [
-            DayMoon(phase: Moon.phase(evening), size: moon, white: h.isWhiteDay),
+            DayMoon(
+              phase: Moon.phase(evening),
+              size: moon,
+              white: h.isWhiteDay,
+            ),
             const SizedBox(height: 3),
             Text(
               '$n',
@@ -393,7 +415,10 @@ class _ComingUp extends StatelessWidget {
                 onTap: () => context.push('/day/${dayKeyOf(d)}'),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 60),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 9,
+                  ),
                   decoration: BoxDecoration(
                     color: c.card,
                     borderRadius: BorderRadius.circular(18),
@@ -413,7 +438,11 @@ class _ComingUp extends StatelessWidget {
                           children: [
                             Text(
                               plan.title,
-                              style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                              style: T.body(
+                                15,
+                                color: c.ink,
+                                weight: FontWeight.w600,
+                              ),
                             ),
                             Text(
                               '${h.day} ${h.monthName}, ${longDate(d)}',

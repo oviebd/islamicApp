@@ -8,8 +8,7 @@ String _circle(double x, double y, double r) =>
 abstract final class LaylIcons {
   static const back = 'M15 5l-7 7 7 7';
   static const next = 'M9 5l7 7-7 7';
-  static const bell =
-      'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4';
+  static const bell = 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4';
   static final search = '${_circle(11, 11, 6)}M16 16l4 4';
   static const up = 'M12 19V6M6 11l6-6 6 6';
   static const share = 'M12 15V4M8 7l4-4 4 4M6 11H5v9h14v-9h-1';
