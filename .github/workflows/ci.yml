@@ -82,13 +82,26 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
       - run: flutter pub get
-      - name: Run on the simulator
+      - name: Start the simulator
+        timeout-minutes: 10
         shell: bash
         run: |
-          mkdir -p out && set -o pipefail
-          id=$(python3 .github/pick_iphone.py)
+          mkdir -p out
+          id=$(python3 .github/pick_iphone.py) && echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep "$id" | tee out/phone.txt
           xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
-          flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d "$id" 2>&1 | tee out/drive.txt
+      - name: Build for the simulator
+        timeout-minutes: 25
+        shell: bash
+        run: set -o pipefail && flutter build ios --simulator --debug --target=integration_test/app_test.dart 2>&1 | tee out/build.txt
+      - name: Run on the simulator
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -o pipefail
+          xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          (sleep 420; xcrun simctl io "$PHONE" screenshot out/after-7-min.png) &
+          flutter drive -v --use-application-binary=build/ios/iphonesimulator/Runner.app --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d "$PHONE" 2>&1 | tee out/drive.txt
           grep -q "All tests passed" out/drive.txt
       - name: Save results
         if: always()
