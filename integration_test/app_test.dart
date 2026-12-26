@@ -49,6 +49,13 @@ void main() {
     await shot('01-welcome');
     await tap(find.text('Begin'));
     await shot('02-location');
+    await t.enterText(find.byKey(const Key('city-search')), 'birming');
+    await settle();
+    await shot('02-location-search');
+    await t.enterText(find.byKey(const Key('city-search')), '');
+    await settle();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await settle();
     await tap(find.text('Continue'));
     await shot('03-times-check');
     await tap(find.text('They match'));

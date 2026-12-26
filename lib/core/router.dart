@@ -19,7 +19,7 @@ Page<void> _page(GoRouterState state, Widget child, {bool tab = false}) =>
       child: child,
       transitionsBuilder: (context, inn, out, child) {
         if (MediaQuery.disableAnimationsOf(context)) {
-          return out.value > 0 ? const SizedBox() : child;
+          return Offstage(offstage: out.value > 0, child: child);
         }
         const ease = Cubic(.2, .8, .2, 1);
         final enter = CurvedAnimation(
@@ -34,9 +34,13 @@ Page<void> _page(GoRouterState state, Widget child, {bool tab = false}) =>
         );
         return AnimatedBuilder(
           animation: Listenable.merge([inn, out]),
-          builder: (_, child) => IgnorePointer(
-            ignoring: out.value > 0,
-            child: Opacity(
+          // The pages see through to the sky, so a covered page has to be taken
+          // off the stage here.
+          builder: (_, child) => Offstage(
+            offstage: out.value == 1,
+            child: IgnorePointer(
+              ignoring: out.value > 0,
+              child: Opacity(
               opacity: (enter.value * (1 - leave.value)).clamp(0, 1),
               child: Transform.translate(
                 offset: tab
@@ -44,6 +48,7 @@ Page<void> _page(GoRouterState state, Widget child, {bool tab = false}) =>
                     : Offset(28 * (1 - enter.value) - 28 * leave.value, 0),
                 child: child,
               ),
+            ),
             ),
           ),
           child: child,
