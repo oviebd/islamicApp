@@ -11,8 +11,11 @@ import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
 import '../../data/day_view.dart';
 import '../../data/settings.dart';
+import '../../data/zikr.dart';
 import '../clock/day_cubit.dart';
+import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
+import '../zikr/zikr_bloc.dart';
 import 'day_ring.dart';
 import 'today_bloc.dart';
 
@@ -25,6 +28,7 @@ class TodayScreen extends StatelessWidget {
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
     final done = context.watch<TodayBloc>().state.done;
+    final zikr = context.watch<ZikrBloc>().state;
     return ScreenBody(
       tab: true,
       children: [
@@ -42,15 +46,7 @@ class TodayScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            RoundButton(
-              key: const Key('look'),
-              icon: c.isDay ? LaylIcons.moon : LaylIcons.sun,
-              iconSize: 21,
-              label: c.isDay ? 'Switch to the night look' : 'Switch to the day look',
-              onTap: () => context.read<SettingsBloc>().add(
-                LookChosen(c.isDay ? Look.night : Look.day),
-              ),
-            ),
+            const LookButton(),
             const SizedBox(width: 8),
             RoundButton(
               icon: LaylIcons.bell,
@@ -96,13 +92,20 @@ class TodayScreen extends StatelessWidget {
             child: _AmolRow(
               key: Key('amol-$id'),
               title: amolTitle(id, v),
-              sub: amolLine(id, v, done: done.contains(id)),
+              sub: amolLine(
+                id,
+                v,
+                done: done.contains(id),
+                said: amolById(id).kind == AmolKind.zikr ? zikr.of(id).dua : 0,
+              ),
               done: done.contains(id),
               onTick: () {
                 HapticFeedback.lightImpact();
                 context.read<TodayBloc>().add(AmolTicked(id));
               },
-              onOpen: () => context.push('/soon/${amolById(id).name}'),
+              onOpen: () => amolById(id).kind == AmolKind.zikr
+                  ? context.push('/count/$id')
+                  : context.push('/soon/${amolById(id).name}'),
             ),
           ),
         ],
@@ -123,7 +126,7 @@ String amolTitle(String id, DayView v) {
   return f.isWhiteDay ? '$day and White Day fast' : '$day fast';
 }
 
-String amolLine(String id, DayView v, {required bool done}) {
+String amolLine(String id, DayView v, {required bool done, int said = 0}) {
   final f = v.facts;
   bool before(DateTime t) => v.now.isBefore(t);
   switch (id) {
@@ -144,9 +147,11 @@ String amolLine(String id, DayView v, {required bool done}) {
       return '13, 14 and 15 of each lunar month';
     case 'evening':
       if (done) return 'Said for today';
+      final all = zikrSet(id).duas.length;
+      if (said > 0 && said < all) return '$said of $all said, carry on';
       return before(v.today.asr)
           ? 'Opens at ${hm(v.today.asr)}'
-          : '6 short duas, open since Asr';
+          : '$all short duas, open since Asr';
     case 'witr':
       if (done) return 'Prayed. Sleep well';
       return before(v.today.isha)

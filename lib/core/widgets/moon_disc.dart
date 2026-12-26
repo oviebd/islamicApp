@@ -16,9 +16,13 @@ class MoonDisc extends StatelessWidget {
     this.tilt = 0,
     this.pale = false,
     this.shadow,
+    this.blur = 0,
   });
 
   final double size, phase, tilt;
+
+  /// Softens the edge of the shadow, for the large counting moon.
+  final double blur;
 
   /// The daytime moon, for the large moons on a blue sky.
   final bool pale;
@@ -44,6 +48,7 @@ class MoonDisc extends StatelessWidget {
                   painter: _ShadowPainter(
                     phase,
                     shadow ?? Layl.of(context).dark,
+                    blur,
                   ),
                 ),
             ],
@@ -77,15 +82,17 @@ Path moonShadow(double phase, double r) {
 }
 
 class _ShadowPainter extends CustomPainter {
-  _ShadowPainter(this.phase, this.color);
+  _ShadowPainter(this.phase, this.color, this.blur);
 
-  final double phase;
+  final double phase, blur;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.translate(size.width / 2, size.height / 2);
-    canvas.drawPath(moonShadow(phase, size.width / 2), Paint()..color = color);
+    final paint = Paint()..color = color;
+    if (blur > 0) paint.maskFilter = MaskFilter.blur(BlurStyle.normal, blur);
+    canvas.drawPath(moonShadow(phase, size.width / 2), paint);
   }
 
   @override

@@ -160,6 +160,16 @@ class T {
     decoration: TextDecoration.none,
   );
 
+  static TextStyle arabic(double size, {Color? color, double height = 1.75}) =>
+      TextStyle(
+        fontFamily: 'Amiri',
+        fontSize: size,
+        height: height,
+        color: color,
+        leadingDistribution: _even,
+        decoration: TextDecoration.none,
+      );
+
   static TextStyle display(double size, {Color? color, double height = 1.15}) =>
       TextStyle(
         fontFamily: 'Marcellus',

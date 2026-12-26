@@ -124,7 +124,15 @@ class GoldButton extends StatelessWidget {
 }
 
 class OutlineButton extends StatelessWidget {
-  const OutlineButton(this.text, {super.key, required this.onTap, this.icon});
+  const OutlineButton(
+    this.text, {
+    super.key,
+    required this.onTap,
+    this.icon,
+    this.pad = 20,
+  });
+
+  final double pad;
 
   final String text;
   final String? icon;
@@ -137,7 +145,7 @@ class OutlineButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 52),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: pad),
         decoration: BoxDecoration(
           color: c.card,
           borderRadius: BorderRadius.circular(26),
@@ -150,7 +158,13 @@ class OutlineButton extends StatelessWidget {
               LineIcon(icon!, color: c.ink),
               const SizedBox(width: 12),
             ],
-            Text(text, style: T.body(15, color: c.ink, weight: FontWeight.w600)),
+            Flexible(
+              child: Text(
+                text,
+                textAlign: TextAlign.center,
+                style: T.body(15, color: c.ink, weight: FontWeight.w600),
+              ),
+            ),
           ],
         ),
       ),
@@ -341,6 +355,28 @@ class LaylSwitch extends StatelessWidget {
   }
 }
 
+/// A small gold label, for example "Open now".
+class Tag extends StatelessWidget {
+  const Tag(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.cardOn,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        text,
+        style: T.body(12, color: c.gold, weight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
 /// A soft rounded card.
 class LaylCard extends StatelessWidget {
   const LaylCard({
@@ -443,10 +479,12 @@ class PageHeader extends StatelessWidget {
     required this.title,
     required this.sub,
     required this.onBack,
+    this.action,
   });
 
   final String title, sub;
   final VoidCallback onBack;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -469,6 +507,7 @@ class PageHeader extends StatelessWidget {
             ],
           ),
         ),
+        if (action != null) ...[const SizedBox(width: 8), action!],
       ],
     );
   }

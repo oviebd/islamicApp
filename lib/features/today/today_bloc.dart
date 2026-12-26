@@ -20,6 +20,12 @@ class AmolTicked extends TodayEvent {
   final String id;
 }
 
+/// Marks something done, and leaves it done if it already was.
+class AmolDone extends TodayEvent {
+  const AmolDone(this.id);
+  final String id;
+}
+
 class TodayState extends Equatable {
   const TodayState({this.day = '', this.done = const {}});
 
@@ -45,14 +51,20 @@ class TodayBloc extends Bloc<TodayEvent, TodayState> {
         ),
       );
     });
-    on<AmolTicked>((e, emit) async {
+    on<AmolTicked>((e, emit) {
       final d = {...state.done};
       if (!d.remove(e.id)) d.add(e.id);
-      emit(TodayState(day: state.day, done: d));
-      await _store.write(_key(state.day), jsonEncode(d.toList()));
+      return _save(emit, d);
     });
+    on<AmolDone>((e, emit) => _save(emit, {...state.done, e.id}));
   }
 
   final Store _store;
+
+  Future<void> _save(Emitter<TodayState> emit, Set<String> done) {
+    emit(TodayState(day: state.day, done: done));
+    return _store.write(_key(state.day), jsonEncode(done.toList()));
+  }
+
   static String _key(String day) => 'done:$day';
 }

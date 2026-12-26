@@ -9,6 +9,9 @@ import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/sky.dart';
 import '../onboarding/onboarding.dart';
 
+/// Screens with nothing but the sky and one thing to do.
+const _deep = ['/welcome', '/count', '/said', '/free'];
+
 const tabPaths = ['/today', '/calendar', '/zikr', '/you'];
 
 /// The still parts of the app: sky, first-open header and tab bar. Screens pass
@@ -39,7 +42,7 @@ class Shell extends StatelessWidget {
         resizeToAvoidBottomInset: true,
         body: Stack(
           children: [
-            Positioned.fill(child: Sky(deep: path == '/welcome')),
+            Positioned.fill(child: Sky(deep: _deep.any(path.startsWith))),
             Positioned.fill(child: child),
             if (step > 0)
               Positioned(

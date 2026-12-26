@@ -19,6 +19,11 @@ void main() {
     'today': ('/today', Settings(onboarded: true)),
     'prayers': ('/prayers', Settings(onboarded: true)),
     'adjust': ('/adjust', Settings(onboarded: true)),
+    'sets': ('/zikr', Settings(onboarded: true)),
+    'counter': ('/count/evening', Settings(onboarded: true)),
+    'counter-long': ('/count/sleep', Settings(onboarded: true)),
+    'said': ('/said/evening', Settings(onboarded: true)),
+    'free': ('/free', Settings(onboarded: true)),
   };
 
   group('pictures at the size of the design', () {
@@ -111,6 +116,64 @@ void main() {
     await t.tap(find.byKey(const Key('locate')));
     await t.pumpAndSettle();
     expect(find.text('No problem. Pick your city below.'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('zikr: count, undo, move on, finish, marked on Today', (t) async {
+    final store = MemoryStore();
+    await openApp(t, store: store);
+    Future<void> tap(Finder f) async {
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    String count() => t.widget<Text>(find.byKey(const Key('count'))).data!;
+
+    await tap(find.text('Evening adhkar'));
+    expect(find.text('1 of 6'), findsOneWidget);
+    await tap(find.byKey(const Key('moon')));
+    expect(find.text('Full'), findsOneWidget);
+    // Full moves on by itself.
+    await t.pump(const Duration(seconds: 1));
+    await t.pumpAndSettle();
+    expect(find.text('2 of 6'), findsOneWidget);
+    await tap(find.text('Next'));
+    await tap(find.byKey(const Key('moon')));
+    expect(count(), '1');
+    expect(find.text('2 more'), findsOneWidget);
+    await tap(find.text('Undo one'));
+    expect(count(), '0');
+    await tap(find.byKey(const Key('moon')));
+    // Leaving keeps the count.
+    await tap(find.bySemanticsLabel('Back'));
+    expect(find.text('2 of 6 said, carry on'), findsOneWidget);
+    await tap(find.text('Evening adhkar'));
+    expect(count(), '1');
+    for (var i = 0; i < 3; i++) {
+      await tap(find.text('Next'));
+    }
+    for (var i = 0; i < 42; i++) {
+      await t.tap(find.byKey(const Key('moon')));
+      await t.pump();
+    }
+    await t.pumpAndSettle();
+    expect(find.text('58 more'), findsOneWidget);
+    await shoot(t, 'day-counter-42');
+    await tap(find.text('Finish'));
+    expect(find.text('Evening adhkar, said'), findsOneWidget);
+    await tap(find.text('Back to Today'));
+    expect(find.text('Said for today'), findsOneWidget);
+    await tap(find.text('Zikr'));
+    expect(find.text('Say it again'), findsOneWidget);
+    await shoot(t, 'day-sets-done');
+    await tap(find.byKey(const Key('free')));
+    for (var i = 0; i < 12; i++) {
+      await t.tap(find.byKey(const Key('beads')));
+      await t.pump();
+    }
+    await t.pumpAndSettle();
+    expect(find.text('12 today'), findsOneWidget);
+    await shoot(t, 'day-free-12');
     expect(t.takeException(), isNull);
   });
 

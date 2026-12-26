@@ -163,6 +163,25 @@ class DayView extends Equatable {
 
   Duration get left => next.at.difference(now);
 
+  /// The prayer whose time began last.
+  Prayer get latest =>
+      Prayer.values.lastWhere(
+        (p) => !now.isBefore(today.of(p)),
+        orElse: () => Prayer.isha,
+      );
+
+  /// The zikr set for this hour.
+  String get zikrNow => now.isBefore(today.asr)
+      ? 'morning'
+      : now.isBefore(today.isha)
+      ? 'evening'
+      : 'sleep';
+
+  /// The name a set is counted and marked under. The set after prayer is new
+  /// after each prayer, the others are once a day.
+  String slotOf(String setId) =>
+      setId == 'after' ? 'after-${latest.name}' : setId;
+
   /// Start of the last third of the night.
   tz.TZDateTime get lastThird {
     final night = tomorrow.fajr.difference(today.maghrib);

@@ -14,6 +14,7 @@ import 'data/settings.dart';
 import 'features/clock/day_cubit.dart';
 import 'features/settings/settings_bloc.dart';
 import 'features/today/today_bloc.dart';
+import 'features/zikr/zikr_bloc.dart';
 
 class SunnahApp extends StatefulWidget {
   const SunnahApp({
@@ -46,6 +47,8 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
   late final DayCubit _day = DayCubit(widget.clock, _prayers, _settings);
   late final TodayBloc _today = TodayBloc(widget.store)
     ..add(DayOpened(_day.state.dayKey));
+  late final ZikrBloc _zikr = ZikrBloc(widget.store)
+    ..add(ZikrDayOpened(_day.state.dayKey));
   late final GoRouter _router = buildRouter(_settings, start: widget.start);
 
   @override
@@ -71,6 +74,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _router.dispose();
     _today.close();
+    _zikr.close();
     _day.close();
     _settings.close();
     super.dispose();
@@ -89,10 +93,14 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
         BlocProvider.value(value: _settings),
         BlocProvider.value(value: _day),
         BlocProvider.value(value: _today),
+        BlocProvider.value(value: _zikr),
       ],
       child: BlocListener<DayCubit, DayView>(
         listenWhen: (a, b) => a.dayKey != b.dayKey,
-        listener: (_, v) => _today.add(DayOpened(v.dayKey)),
+        listener: (_, v) {
+          _today.add(DayOpened(v.dayKey));
+          _zikr.add(ZikrDayOpened(v.dayKey));
+        },
         child: BlocBuilder<SettingsBloc, Settings>(
           buildWhen: (a, b) => a.look != b.look,
           builder: (_, s) => BlocSelector<DayCubit, DayView, bool>(

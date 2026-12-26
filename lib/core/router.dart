@@ -8,6 +8,10 @@ import '../features/settings/settings_bloc.dart';
 import '../features/shell/shell.dart';
 import '../features/soon/soon_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/zikr/counter_screen.dart';
+import '../features/zikr/free_screen.dart';
+import '../features/zikr/said_screen.dart';
+import '../features/zikr/sets_screen.dart';
 
 /// Content slides 28 px and fades. The sky behind it stays still.
 Page<void> _page(GoRouterState state, Widget child, {bool tab = false}) =>
@@ -79,8 +83,19 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           page('/reminders', const RemindersScreen()),
           tab('/today', const TodayScreen()),
           tab('/calendar', const SoonScreen(name: 'Calendar', tab: true)),
-          tab('/zikr', const SoonScreen(name: 'Zikr', tab: true)),
+          tab('/zikr', const SetsScreen()),
           tab('/you', const SoonScreen(name: 'You', tab: true)),
+          GoRoute(
+            path: '/count/:slot',
+            pageBuilder: (_, s) =>
+                _page(s, CounterScreen(slot: s.pathParameters['slot']!)),
+          ),
+          GoRoute(
+            path: '/said/:slot',
+            pageBuilder: (_, s) =>
+                _page(s, SaidScreen(slot: s.pathParameters['slot']!)),
+          ),
+          page('/free', const FreeScreen()),
           page('/prayers', const PrayersScreen()),
           page('/adjust', const AdjustScreen()),
           GoRoute(

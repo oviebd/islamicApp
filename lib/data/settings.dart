@@ -59,6 +59,7 @@ class Settings extends Equatable {
     this.suhoorAlarm = false,
     this.suhoorLead = 45,
     this.hijriShift = 0,
+    this.arabicSize = 2,
   });
 
   static const defaultJamaah = {
@@ -84,6 +85,9 @@ class Settings extends Equatable {
   final Set<String> reminders;
   final int suhoorLead, hijriShift;
 
+  /// 0 smallest, 2 normal, 4 largest.
+  final int arabicSize;
+
   int adjustOf(Prayer p) => adjust[p] ?? 0;
 
   Settings copyWith({
@@ -100,6 +104,7 @@ class Settings extends Equatable {
     bool? suhoorAlarm,
     int? suhoorLead,
     int? hijriShift,
+    int? arabicSize,
   }) => Settings(
     onboarded: onboarded ?? this.onboarded,
     city: city ?? this.city,
@@ -114,6 +119,7 @@ class Settings extends Equatable {
     suhoorAlarm: suhoorAlarm ?? this.suhoorAlarm,
     suhoorLead: suhoorLead ?? this.suhoorLead,
     hijriShift: hijriShift ?? this.hijriShift,
+    arabicSize: arabicSize ?? this.arabicSize,
   );
 
   Map<String, dynamic> toJson() => {
@@ -130,6 +136,7 @@ class Settings extends Equatable {
     'suhoorAlarm': suhoorAlarm,
     'suhoorLead': suhoorLead,
     'hijriShift': hijriShift,
+    'arabicSize': arabicSize,
   };
 
   factory Settings.fromJson(Map<String, dynamic> j) {
@@ -156,13 +163,14 @@ class Settings extends Equatable {
       suhoorAlarm: j['suhoorAlarm'] as bool? ?? d.suhoorAlarm,
       suhoorLead: j['suhoorLead'] as int? ?? d.suhoorLead,
       hijriShift: j['hijriShift'] as int? ?? d.hijriShift,
+      arabicSize: j['arabicSize'] as int? ?? d.arabicSize,
     );
   }
 
   @override
   List<Object?> get props => [
     onboarded, city, method, school, laterAsr, adjust, jamaah, three, look, //
-    reminders, suhoorAlarm, suhoorLead, hijriShift,
+    reminders, suhoorAlarm, suhoorLead, hijriShift, arabicSize,
   ];
 }
 
