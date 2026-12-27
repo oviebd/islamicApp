@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ufuq: Calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#244B7A}a:hover{color:#1C2540}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+.cloud{animation:drift 16s ease-in-out infinite alternate}
+.sun{transition:transform 1.4s cubic-bezier(.4,0,.2,1)}.c{transition:color .8s ease}
+.row{transition:background .35s ease,transform .2s ease}.row:active{transform:scale(.98)}.k{transition:fill .4s ease,stroke-dashoffset .5s ease}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.op{animation:op .4s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F8FAFC;color:#1C2540;font-family:Alexandria,system-ui,sans-serif">
+<div style="position:absolute;left:0;top:0;width:390px;height:232px;background:linear-gradient(#2F5686,#A87D92 62%,#F6B178);overflow:hidden"><svg aria-hidden="true" width="390" height="232" viewBox="0 0 390 232" style="position:absolute;inset:0"><circle cx="318" cy="150" r="24" fill="#FFF3D6"></circle><path d="M0 176C70 150 130 178 200 170S330 148 390 164V232H0z" fill="#46587F"></path><path d="M0 206C80 186 210 214 390 192V232H0z" fill="#2C3A5E"></path></svg></div>
+<div style="position:relative;padding:54px 24px 0;color:#FFFFFF;display:flex;justify-content:space-between;align-items:flex-start"><div><h1 style="margin:0;font:600 26px/1.2 Alexandria,system-ui,sans-serif">Sha&#8217;ban 1448</h1><div style="margin-top:4px;font-size:14px">Ramadan in 18 days</div></div>
+<div role="group" aria-label="View" style="display:flex;background:rgba(18,28,58,.55);border-radius:22px;padding:3px"><button onClick="{{ toList }}" aria-pressed="{{ isList }}" style="min-height:44px;padding:0 14px;border:0;border-radius:20px;font-size:13px;font-weight:600;background:{{ lb }};color:{{ lc }}">List</button><button onClick="{{ toMonth }}" aria-pressed="{{ isMonth }}" style="min-height:44px;padding:0 14px;border:0;border-radius:20px;font-size:13px;font-weight:600;background:{{ mb }};color:{{ mc }}">Month</button></div></div>
+<section style="position:absolute;left:0;right:0;top:196px;bottom:78px;background:#F8FAFC;border-radius:28px 28px 0 0;padding:18px 16px 0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;scrollbar-width:none">
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}"><div class="op"><sc-for list="{{ list }}" as="e" hint-placeholder-count="5">
+<button class="row" onClick="{{ e.pick }}" aria-expanded="{{ e.open }}" style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;width:100%;border:0;padding:12px 16px;border-radius:20px;background:{{ e.bg }};text-align:left;margin-bottom:6px">
+<span style="text-align:center"><span style="display:block;font-size:12px;color:#56617E">{{ e.wd }}</span><span style="display:block;font:600 24px/1.2 Alexandria,system-ui,sans-serif;color:#244B7A">{{ e.d }}</span><span style="display:block;font-size:12px;color:#56617E">{{ e.g }}</span></span>
+<span><span style="display:block;font-size:15px;font-weight:600;line-height:1.35">{{ e.title }}</span><span style="display:block;margin-top:3px;font-size:13px;line-height:1.45;color:#56617E">{{ e.sub }}</span>
+<sc-if value="{{ e.open }}" hint-placeholder-val="{{ false }}"><span class="op" style="display:block;margin-top:10px;padding-top:10px;border-top:1px solid #C9D5E2;font-size:13px;line-height:1.6"><span style="display:block">Source: <b style="font-weight:600">{{ e.ref }}</b></span><span style="display:block">School: <b style="font-weight:600;color:#244B7A">Shafi&#8217;i, compare all four</b></span><span style="display:block">Reminder: evening before, then suhoor</span></span></sc-if></span></button>
+</sc-for></div></sc-if>
+<sc-if value="{{ isMonth }}" hint-placeholder-val="{{ false }}"><div class="op"><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:12px;color:#56617E;text-align:center"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:6px;row-gap:4px"><sc-for list="{{ cells }}" as="c" hint-placeholder-count="35"><button class="row" onClick="{{ c.pick }}" aria-label="{{ c.label }}" style="height:48px;border:0;padding:0;background:none;visibility:{{ c.vis }}"><span style="display:grid;place-items:center;width:44px;height:44px;margin:0 auto;border-radius:22px;box-sizing:border-box;border:2px solid {{ c.st }};background:{{ c.fill }};color:{{ c.ink }};font-size:15px;font-weight:600">{{ c.d }}</span></button></sc-for></div>
+<div style="margin-top:14px;padding:16px;border-radius:20px;background:#E6ECF3"><div style="font-size:13px;color:#56617E">{{ s.date }}</div><div style="margin-top:3px;font-size:17px;font-weight:600">{{ s.title }}</div><div style="margin-top:4px;font-size:13px;line-height:1.45;color:#56617E">{{ s.sub }}</div><div style="margin-top:8px;font-size:13px">Source: <b style="font-weight:600">{{ s.ref }}</b></div></div></div></sc-if>
+</section>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#FFFFFF;border-top:1px solid #DFE6EE;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px 0;box-sizing:border-box;font-size:12px">
+<a href="Ufuq-Today.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#56617E;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 4v3M4.5 8.5l2 2M19.5 8.5l-2 2M8 21h8"></path></svg>Today</a>
+<a href="Ufuq-Calendar.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#244B7A;text-decoration:none;font-weight:600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 11 3.500a6.800 6.800 0 0 0 9 11z"></path></svg>Calendar</a>
+<a href="Ufuq-Zikr.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#56617E;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.500" r="2"></circle><circle cx="6" cy="7.500" r="2"></circle><circle cx="18" cy="7.500" r="2"></circle><circle cx="5.500" cy="14" r="2"></circle><circle cx="18.500" cy="14" r="2"></circle><circle cx="12" cy="18" r="2.200"></circle></svg>Zikr</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#56617E;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"></path></svg>You</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { sel: 13, m: false };
+day(d) {
+const w = (d + 4) % 7, N = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const white = d >= 13 && d <= 15, fast = w === 0 || w === 3, fri = w === 4;
+let title = 'Daily amols only', sub = 'Nothing extra today. Keep your three.', ref = 'Bukhari 6464', str = 'Bukhari';
+if (white && fast) { title = N[w] + ' and White Day fast'; sub = 'One fast covers both. Suhoor is the only change to plan.'; ref = 'Tirmidhi 761, 747'; str = 'Graded sound'; }
+else if (white && fri) { title = 'White Day fast and Friday sunnahs'; sub = 'Fast, bathe, go early and send more salawat.'; ref = 'Tirmidhi 761, Bukhari 883'; str = 'Bukhari'; }
+else if (white) { title = 'White Day fast'; sub = 'The 13th, 14th and 15th of each lunar month.'; ref = 'Tirmidhi 761'; str = 'Graded sound'; }
+else if (fast) { title = N[w] + ' fast'; sub = 'Deeds are presented on Monday and Thursday.'; ref = 'Tirmidhi 747'; str = 'Graded sound'; }
+else if (fri) { title = 'Friday sunnahs'; sub = 'Bathe, go early, and make dua before Maghrib.'; ref = 'Bukhari 883, 935'; str = 'Bukhari'; }
+const g = d + 8, date = N[w] + ' ' + (g > 31 ? (g - 31) + ' February' : g + ' January');
+return { d, w, white, fast, fri, title, sub, ref, str, date };
+}
+pick(d) { return () => this.setState({ sel: d }); }
+
+renderVals() {
+const sel = this.state.sel, m = this.state.m;
+const list = [13, 14, 15, 17, 20].map((d) => { const x = this.day(d), p = x.date.split(' '); return { ...x, wd: p[0].slice(0, 3), g: p[1] + ' ' + p[2].slice(0, 3), open: d === sel, bg: d === sel ? '#E6ECF3' : 'transparent', pick: this.pick(d) }; });
+const cells = [];
+for (let i = 0; i < 35; i++) { const d = i - 4, ok = d > 0, x = this.day(ok ? d : 1), dark = x.white || x.fast; cells.push({ d: ok ? d : '', label: ok ? x.date + ', ' + x.title : 'Empty', vis: ok ? 'visible' : 'hidden', pick: this.pick(ok ? d : 13), fill: x.white ? '#B4472F' : x.fast ? '#244B7A' : x.fri ? '#F6CFA9' : 'transparent', ink: dark ? '#FFFFFF' : '#1C2540', st: d === sel ? '#1C2540' : 'transparent' }); }
+return { list, cells, s: this.day(sel), isList: !m, isMonth: m, toList: () => this.setState({ m: false }), toMonth: () => this.setState({ m: true }), lb: m ? 'transparent' : '#FFFFFF', lc: m ? '#FFFFFF' : '#1C2540', mb: m ? '#FFFFFF' : 'transparent', mc: m ? '#1C2540' : '#FFFFFF' };
+}
+}
+</script>
+</body>
+</html>

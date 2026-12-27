@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layl day: Zikr counter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+body{margin:0}
+a{color:var(--gold)}a:hover{color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.night{--bg:#0B1026;--ink:#F3F0E6;--mut:#B7BEDD;--soft:#D5D9EC;--gold:#E9C877;--fill:#E9C877;--card:rgba(243,240,230,.05);--cardon:rgba(233,200,119,.14);--line:rgba(243,240,230,.14);--edge:rgba(243,240,230,.2);--sheet:#141B3C;--nav:#0E1430;--ring:#4A568F;--blue:#7FA8E8;--n:1;--d:0;--dark:#1B2450;--cell:rgba(233,200,119,.2);--lat:rgba(127,168,232,.2);--off:#4A568F;--knob:#0B1026;--star:#F3F0E6;--shade:#111A40;--glow:rgba(246,223,164,.5);--hill:#121A3E}
+.day{--bg:#F1F6FC;--ink:#17204A;--mut:#46527C;--soft:#2F3B68;--gold:#7A4F08;--fill:#EDBB4C;--card:rgba(255,255,255,.78);--cardon:#FFF3D2;--line:rgba(23,32,74,.15);--edge:rgba(23,32,74,.2);--sheet:#FFFFFF;--nav:#FFFFFF;--ring:#94B4DE;--blue:#2F62B8;--n:0;--d:1;--dark:#33437F;--cell:#FFEBB8;--lat:rgba(47,98,184,.17);--off:#7D8AB0;--knob:#FFFFFF;--star:#1D3272;--shade:#B4D3F2;--glow:rgba(255,255,255,.95);--hill:#C9DCF0}
+.scr,.scr *{transition:background-color .7s ease,color .7s ease,border-color .7s ease,fill .7s ease,stroke .7s ease,opacity .7s ease}
+.mn{background:#E9DFC8 url(/_blob/7d44e35ec2753fc43b12b158e97243b8) center/100% 100% no-repeat}.md{background:#EAF3FC url(/_blob/d4dde94b8e03ed1103d708f8707bb9fd) center/100% 100% no-repeat}
+.n{opacity:var(--n)}.d{opacity:var(--d)}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.tw{animation:twinkle 3.2s ease-in-out infinite alternate}
+.ib{width:44px;height:44px;flex:none;border-radius:22px;border:1px solid var(--edge);background:var(--card);display:grid;place-items:center;padding:0;color:var(--ink)}
+.ib svg{grid-area:1/1}
+.day .sunI{opacity:0;transform:rotate(-90deg) scale(.4)}.night .moonI{opacity:0;transform:rotate(90deg) scale(.4)}
+.sunI,.moonI{transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s ease!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@keyframes ra{from{transform:scale(1);opacity:.8}to{transform:scale(1.3);opacity:0}}
+@keyframes rb{from{transform:scale(1);opacity:.8}to{transform:scale(1.3);opacity:0}}
+.ra{animation:ra .9s ease-out both}.rb{animation:rb .9s ease-out both}
+.moon{transition:transform .25s cubic-bezier(.3,1.5,.5,1)!important}.moon:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="scr {{ mode }}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif">
+<div aria-hidden="true" class="n" style="position:absolute;left:0;top:0;width:390px;height:844px;background:radial-gradient(130% 90% at 60% 20%,#2A3570,#0B1026)"><svg width="390" height="844" viewBox="0 0 390 844"><g fill="#F3F0E6"><circle cx="42" cy="34" r="1.4"></circle><circle cx="21" cy="670" r="1.2"></circle><circle class="tw" style="animation-delay:0.3s" cx="382" cy="395" r="1.2"></circle><circle cx="351" cy="411" r="1"></circle><circle cx="53" cy="574" r="1.2"></circle><circle class="tw" style="animation-delay:1.7s" cx="11" cy="312" r="1.2"></circle><circle cx="31" cy="487" r="1.2"></circle><circle cx="366" cy="365" r="1"></circle><circle class="tw" style="animation-delay:2.7s" cx="42" cy="436" r="1.4"></circle><circle cx="332" cy="585" r="1"></circle><circle cx="39" cy="739" r="1"></circle><circle class="tw" style="animation-delay:0.2s" cx="190" cy="728" r="1.2"></circle><circle cx="353" cy="348" r="0.8"></circle><circle cx="325" cy="710" r="0.8"></circle><circle class="tw" style="animation-delay:0.1s" cx="12" cy="386" r="1"></circle><circle cx="217" cy="681" r="1"></circle><circle cx="135" cy="676" r="1.4"></circle><circle class="tw" style="animation-delay:0.8s" cx="26" cy="274" r="1"></circle><circle cx="67" cy="597" r="1.4"></circle><circle cx="342" cy="683" r="0.8"></circle><circle class="tw" style="animation-delay:1.4s" cx="159" cy="686" r="1.2"></circle><circle cx="118" cy="684" r="1.2"></circle><circle cx="30" cy="418" r="1"></circle><circle class="tw" style="animation-delay:2.6s" cx="145" cy="697" r="1"></circle><circle cx="360" cy="664" r="1.4"></circle><circle cx="119" cy="17" r="1"></circle><circle class="tw" style="animation-delay:1.8s" cx="88" cy="27" r="1.2"></circle><circle cx="351" cy="636" r="1.2"></circle><circle cx="233" cy="41" r="0.8"></circle><circle class="tw" style="animation-delay:1.8s" cx="25" cy="726" r="1.4"></circle><circle cx="275" cy="24" r="1.2"></circle><circle cx="51" cy="570" r="1.4"></circle><circle class="tw" style="animation-delay:2.4s" cx="66" cy="649" r="1.2"></circle><circle cx="68" cy="585" r="1"></circle><circle cx="98" cy="737" r="1"></circle><circle class="tw" style="animation-delay:2.1s" cx="285" cy="18" r="0.8"></circle><circle cx="69" cy="572" r="0.8"></circle><circle cx="374" cy="629" r="1.4"></circle><circle class="tw" style="animation-delay:0.2s" cx="8" cy="706" r="1.2"></circle><circle cx="50" cy="634" r="1"></circle></g></svg></div>
+<div aria-hidden="true" class="d" style="position:absolute;left:0;top:0;width:390px;height:844px;background:linear-gradient(#A6CBF1,#B4D3F2 40%,#B8D6F3 62%,#E6F0FA 82%,#F1F6FC)"><svg width="390" height="844" viewBox="0 0 390 844"><defs><pattern id="lt" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="9.0" y="9.0" width="46" height="46" transform="rotate(0 32.0 32.0)"></rect><rect x="9.0" y="9.0" width="46" height="46" transform="rotate(45 32.0 32.0)"></rect></g></pattern><radialGradient id="lm" gradientUnits="userSpaceOnUse" cx="320" cy="700" r="330"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient><mask id="lk"><rect width="390" height="844" fill="url(#lm)"></rect></mask></defs><rect width="390" height="844" fill="url(#lt)" mask="url(#lk)" opacity=".75"></rect></svg></div>
+<div style="position:relative;height:100%;box-sizing:border-box;padding:54px 24px 0">
+<header style="display:flex;align-items:center;gap:12px"><a class="ib" href="Layl-{{ K }}-Today.dc.html" aria-label="Back to Today"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><div style="flex:1"><h1 style="margin:0;font:400 22px/1.2 Marcellus,Georgia,serif">Evening adhkar</h1><div style="font-size:13px;color:var(--soft)">3 of 6 for this evening</div></div><button class="ib" onClick="{{ flipMode }}" aria-label="{{ modeLabel }}"><svg class="sunI" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"></path></svg><svg class="moonI" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 1 1 11 3.500a6.800 6.800 0 0 0 9 11z"></path></svg></button></header>
+<div style="margin-top:30px"><div lang="ar" dir="rtl" style="font:400 40px/1.6 Amiri,serif;color:var(--ink);text-align:center">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+<div style="text-align:center;font-size:15px;color:var(--ink);font-weight:600">Subhan Allahi wa bihamdihi</div>
+<div style="text-align:center;margin-top:3px;font-size:14px;color:var(--soft)">Glory and praise belong to Allah. Muslim 2692</div></div>
+<button class="moon" onClick="{{ tap }}" aria-label="Count one" style="display:block;margin:26px auto 0;width:290px;height:290px;border:0;border-radius:145px;background:none;padding:0;position:relative">
+<span style="position:absolute;inset:18px;border-radius:50%;background:var(--glow);filter:blur(20px);opacity:{{ glow }}"></span>
+<span class="{{ ring }}" style="position:absolute;inset:23px;border-radius:50%;border:2px solid var(--fill);opacity:0"></span>
+<span class="mn n" style="position:absolute;inset:23px;border-radius:50%"></span><span class="md d" style="position:absolute;inset:23px;border-radius:50%"></span>
+<svg aria-hidden="true" width="244" height="244" viewBox="-122 -122 244 244" style="position:absolute;left:23px;top:23px;overflow:hidden;border-radius:50%"><defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter></defs><path d="{{ moon }}" filter="url(#soft)" style="fill:var(--shade)" opacity="{{ so }}"></path><circle r="121" fill="none" stroke-width="1.5" style="stroke:var(--ring)" opacity=".7"></circle></svg>
+</button>
+<div style="text-align:center;margin-top:16px"><div style="font:400 60px/1 Marcellus,Georgia,serif">{{ n }}</div><div style="margin-top:6px;font-size:15px;color:var(--soft)">{{ left }}</div></div>
+<div style="position:absolute;left:24px;right:24px;bottom:34px;display:flex;gap:12px"><button onClick="{{ undo }}" style="flex:1;min-height:52px;border-radius:26px;border:1px solid var(--edge);background:var(--card);font-size:15px;font-weight:600">Undo one</button><button style="flex:2;min-height:52px;border-radius:26px;border:0;background:var(--fill);color:#1A1A2E;font-size:15px;font-weight:600">Next dua</button></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { m: 'day', n: 33 };
+tap() { this.setState((s) => ({ n: Math.min(100, s.n + 1) })); }
+dark(a, r, R) {
+const w = a <= 180, k = Math.cos(a * Math.PI / 180), x = Math.max(0.1, Math.abs(k) * r).toFixed(2);
+const s = k > 0 ? 1 : 0;
+return w ? 'M0 ' + -R + 'A' + R + ' ' + R + ' 0 0 0 0 ' + R + 'L0 ' + r + 'A' + x + ' ' + r + ' 0 0 ' + (s ? 0 : 1) + ' 0 ' + -r + 'z' : 'M0 ' + -R + 'A' + R + ' ' + R + ' 0 0 1 0 ' + R + 'L0 ' + r + 'A' + x + ' ' + r + ' 0 0 ' + (s ? 1 : 0) + ' 0 ' + -r + 'z';
+}
+renderVals() {
+const n = this.state.n;
+return { mode: this.state.m, K: this.state.m === 'day' ? 'Day' : 'Night', modeLabel: this.state.m === 'day' ? 'Switch to the night look' : 'Switch to the day look', flipMode: () => this.setState((s) => ({ m: s.m === 'day' ? 'night' : 'day' })), n, moon: this.dark(n * 1.8, 122, 170), so: n >= 100 ? 0 : 0.95, glow: (0.15 + n / 100 * 0.75).toFixed(3), ring: n % 2 ? 'ra' : 'rb', left: n < 100 ? (100 - n) + ' more until the moon is full' : 'The moon is full', tap: () => this.tap(), undo: () => this.setState((s) => ({ n: Math.max(0, s.n - 1) })) };
+}
+}
+</script>
+</body>
+</html>

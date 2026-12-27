@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ufuq: Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#244B7A}a:hover{color:#1C2540}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+.cloud{animation:drift 16s ease-in-out infinite alternate}
+.sun{transition:transform 1.4s cubic-bezier(.4,0,.2,1)}.c{transition:color .8s ease}
+.row{transition:background .35s ease,transform .2s ease}.row:active{transform:scale(.98)}.k{transition:fill .4s ease,stroke-dashoffset .5s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F8FAFC;color:#1C2540;font-family:Alexandria,system-ui,sans-serif">
+<div style="position:absolute;left:0;top:0;width:390px;height:420px;background:linear-gradient(#26366B,#7A6C9E 58%,#F0B08F 86%);opacity:{{ o0 }};transition:opacity 1.2s ease"></div><div style="position:absolute;left:0;top:0;width:390px;height:420px;background:linear-gradient(#5FA6DC,#A6D0EC 58%,#E3F1F8 86%);opacity:{{ o1 }};transition:opacity 1.2s ease"></div><div style="position:absolute;left:0;top:0;width:390px;height:420px;background:linear-gradient(#86B4E0,#C9DCEB 58%,#F8E2B8 86%);opacity:{{ o2 }};transition:opacity 1.2s ease"></div><div style="position:absolute;left:0;top:0;width:390px;height:420px;background:linear-gradient(#2F5686,#A87D92 58%,#F6B178 86%);opacity:{{ o3 }};transition:opacity 1.2s ease"></div><div style="position:absolute;left:0;top:0;width:390px;height:420px;background:linear-gradient(#0F1738,#1D2A57 58%,#36467F 86%);opacity:{{ o4 }};transition:opacity 1.2s ease"></div>
+<svg aria-hidden="true" width="390" height="420" viewBox="0 0 390 420" style="position:absolute;left:0;top:0"><g class="sun" style="transform:{{ sun }}"><circle r="46" fill="#FFF3D6" opacity=".28"></circle><circle r="28" fill="#FFF3D6"></circle></g>
+<g class="cloud" fill="#FFFFFF" opacity=".28"><rect x="40" y="226" width="120" height="9" rx="4.500"></rect><rect x="76" y="241" width="66" height="7" rx="3.500"></rect><rect x="268" y="150" width="92" height="8" rx="4"></rect></g><path d="M0 292C60 260 110 280 170 294S320 252 390 282V420H0z" fill="#46587F"></path>
+<g transform="translate(20 74)"><g fill="#2C3A5E"><path d="M206 262v-34h84v34z"></path><path d="M214 228c0-20 14-30 34-46 20 16 34 26 34 46z"></path><rect x="246.500" y="168" width="3" height="16"></rect><path d="M190 262V170l5-14 5 14v92zM296 262V170l5-14 5 14v92z"></path><rect x="186" y="186" width="18" height="5"></rect><rect x="292" y="186" width="18" height="5"></rect></g></g>
+<path d="M0 334C80 308 150 342 230 334S350 316 390 328V420H0z" fill="#2C3A5E"></path>
+<path d="M0 374C70 354 190 390 390 362V420H0z" fill="#1C2540"></path></svg>
+<div class="c" style="position:relative;padding:54px 24px 0;color:{{ ink }}">
+<h1 style="margin:0;font:600 21px/1.25 Alexandria,system-ui,sans-serif">13 Sha&#8217;ban 1448</h1><div style="margin-top:3px;font-size:14px">Thursday 21 January, London</div>
+<div style="margin-top:30px;font-size:15px;font-weight:500">{{ top }}</div><div style="font:500 52px/1.1 Alexandria,system-ui,sans-serif">{{ big }}</div>
+</div>
+<section style="position:absolute;left:0;right:0;top:384px;bottom:78px;background:#F8FAFC;border-radius:28px 28px 0 0;padding:16px 20px 0;box-sizing:border-box">
+<div role="group" aria-label="Prayer times" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#E6ECF3;border-radius:18px;padding:4px">
+<sc-for list="{{ pr }}" as="p" hint-placeholder-count="5"><button class="row" onClick="{{ p.go }}" aria-pressed="{{ p.on }}" style="min-height:52px;border:0;border-radius:14px;padding:6px 0;background:{{ p.bg }};color:{{ p.ink }}"><span style="display:block;font-size:12px">{{ p.n }}</span><span style="display:block;font-size:14px;font-weight:600;margin-top:2px">{{ p.t }}</span></button></sc-for>
+</div>
+<div style="margin-top:8px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+<button class="row" onClick="{{ it.toggle }}" aria-pressed="{{ it.done }}" style="display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:6px 4px;border:0;border-bottom:1px solid #DFE6EE;background:none;text-align:left">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" style="flex:none"><circle class="k" cx="17" cy="17" r="15" fill="{{ it.fill }}" stroke="#244B7A" stroke-width="1.800"></circle><path class="k" d="M10.500 17.500l4.500 4.500 9-10" fill="none" stroke="#FFFFFF" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22" stroke-dashoffset="{{ it.dash }}"></path></svg>
+<span style="flex:1"><span style="display:block;font-size:15px;font-weight:600">{{ it.name }}</span><span style="display:block;margin-top:3px;font-size:13px;color:#56617E">{{ it.sub }}</span></span></button>
+</sc-for></div>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-size:14px;font-weight:600">Tomorrow is Friday</div><div style="margin-top:2px;font-size:12px;line-height:1.35;color:#56617E">Second White Day.<br>Suhoor ends 06:14.</div></div><button class="row" style="min-height:46px;padding:0 18px;border-radius:23px;border:0;background:#244B7A;color:#FFFFFF;font-size:14px;font-weight:600">Set alarm</button></div>
+</section>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#FFFFFF;border-top:1px solid #DFE6EE;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px 0;box-sizing:border-box;font-size:12px">
+<a href="Ufuq-Today.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#244B7A;text-decoration:none;font-weight:600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 4v3M4.5 8.5l2 2M19.5 8.5l-2 2M8 21h8"></path></svg>Today</a>
+<a href="Ufuq-Calendar.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#56617E;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 11 3.500a6.800 6.800 0 0 0 9 11z"></path></svg>Calendar</a>
+<a href="Ufuq-Zikr.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#56617E;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.500" r="2"></circle><circle cx="6" cy="7.500" r="2"></circle><circle cx="18" cy="7.500" r="2"></circle><circle cx="5.500" cy="14" r="2"></circle><circle cx="18.500" cy="14" r="2"></circle><circle cx="12" cy="18" r="2.200"></circle></svg>Zikr</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#56617E;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"></path></svg>You</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { p: 3, d: [false, true, false] };
+renderVals() {
+const P = [["Fajr", "06:15", 300, 196, "#FFFFFF"], ["Dhuhr", "12:17", 196, 60, "#142040"], ["Asr", "14:10", 262, 120, "#142040"], ["Maghrib", "16:33", 300, 232, "#FFFFFF"], ["Isha", "18:02", 310, 330, "#FFFFFF"]], p = this.state.p, o = (i) => (i === p ? 1 : 0);
+const base = [['Thursday and White Day fast', 'One fast, both days counted'], ['Evening adhkar', '6 short duas, open since Asr'], ['Witr', 'After Isha, before you sleep']];
+return { o0: o(0), o1: o(1), o2: o(2), o3: o(3), o4: o(4), ink: P[p][4], sun: 'translate(' + P[p][2] + 'px,' + P[p][3] + 'px)', top: p === 3 ? 'Iftar in' : P[p][0], big: p === 3 ? '1h 28m' : P[p][1],
+pr: P.map((q, i) => ({ n: q[0], t: q[1], on: i === p, bg: i === p ? '#244B7A' : 'transparent', ink: i === p ? '#FFFFFF' : '#1C2540', go: () => this.setState({ p: i }) })),
+items: base.map((b, i) => { const on = this.state.d[i]; return { name: b[0], sub: b[1], done: on, fill: on ? '#244B7A' : 'transparent', dash: on ? 0 : 22, toggle: () => this.setState((s) => ({ d: s.d.map((v, k) => (k === i ? !v : v)) })) }; }) };
+}
+}
+</script>
+</body>
+</html>

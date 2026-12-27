@@ -1,0 +1,112 @@
+# Handoff, 26 December 2026
+
+Written by the Claude session that planned, designed and built the app in the cloud. It had no Flutter, no Mac and no real phone; everything ran in GitHub Actions. Trust the code over this file where they differ.
+
+## 1. Where things stand
+
+- `main` holds everything (merge of PR #1, commit `479b8e5`).
+- One change is **not committed**: `ios/Runner/AppDelegate.swift` sets the notification centre delegate. Without it iOS does not show a reminder while the app is open. It follows the plugin's README, but has not been compiled.
+- `flutter test`: 281 passed. A full walk of 28 screens passed on an Android emulator (API 34, debug build).
+
+| Phase | State |
+|---|---|
+| 0 Base, 1 Core | Done |
+| 2 Habit: zikr, fasting, pause, voluntary, reminders | Done |
+| 3 Calendar, Day, Amol, All amols, Four schools, Moon | Done |
+| 4 You: week, my amols, reminder centre, settings, sources, report | Done |
+| 5 Outside the app | Android: two widgets, ringing suhoor alarm. Share card: both platforms. **iPhone: nothing native yet** |
+| 6 Ready for stores | App icon and launch colours only |
+| 7 Quran, Reader, hifz, Pro | Not started. Planned after Ramadan |
+
+## 2. Never tested
+
+- **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.
+- **Any real phone:** reminders arriving on time, the alarm sound and snooze, tapping a star on the Android widget, Use my location, the share sheet, smoothness.
+- **The Android release build:** it compiles, but nobody has opened it. The emulator ran the debug build.
+
+## 3. What to do next
+
+1. Get it running on iPhone and fix what shows up. Walk every screen, day and night. Try You > Reminders > "Send a test" with the app open.
+2. iPhone native work, on the Mac with Xcode:
+   - WidgetKit: small and medium home widgets, Lock Screen widgets. Feed them the JSON from `widgetData()` in `lib/data/widget_repository.dart`, which already holds 24 coming events. It needs an App Group and an iOS handler for the `sunnah/widget` channel (`save`, `taps`). Look at the Kotlin files for the behaviour.
+   - Live Activity for the fast: suhoor countdown, then iftar.
+   - Suhoor alarm through AlarmKit where iOS has it. Today iOS gets a normal notification. It is marked time sensitive, which does nothing until the Time Sensitive Notifications capability is added.
+   - The deployment target is 15.0. The plan says 16.1, needed for Live Activities.
+3. Phase 6: speed on a real phone, VoiceOver and TalkBack, small screens, privacy text, store pictures.
+4. Phase 7.
+
+## 4. Known gaps and loose ends
+
+- Report an error opens the share sheet, because there is no address yet. Ask the owner for one, then use it in `lib/features/you/report_screen.dart`.
+- The first open does not pick a calculation method by country. It starts with Moonsighting, and the user checks the times on the next screen. The product plan has a table of defaults per country.
+- iPhone still allows landscape, but every screen was designed for portrait.
+- `pubspec.lock` is not in git, because `.gitignore` has `*.lock`. An app should commit it. The versions the tests used: `git show origin/results/checks:pubspec.lock > pubspec.lock`.
+- Android release signs with the debug key, and shrinking is off (`isMinifyEnabled = false`), because it can drop what the notification plugin needs. Add its rules and test before turning it on.
+- Android uses `USE_EXACT_ALARM`. Google Play reviews that permission.
+- A phone keeps about 64 planned notifications per app, so the app plans the next 60. Someone who does not open it for about a week stops getting reminders. The reminder centre says so.
+- The sky animates all the time. Its cost was never measured on a real phone.
+- The reminder of the evening before has no "Set alarm" button yet. The design has one.
+
+## 5. Where the app differs from `docs/screens.md`
+
+The document came first. These are deliberate:
+
+- Calendar has arrows and a swipe to change month.
+- Settings has no Language or Pro row, because neither exists yet.
+- Sleep adhkar reminds one hour after Isha, not at a chosen bedtime.
+- Far north and south, where the sun may not rise or set, times come from the closest latitude where it does, and the screen says so.
+
+## 6. How the data was made and checked
+
+| Data | Source | Check |
+|---|---|---|
+| Prayer times | `adhan` package, 6 methods | Reference tables for 6 cities, `test/fixtures/prayer_times.json`. Also order and date at places all over the world, and at the date line |
+| Moon, sun, crescent | `lib/data/moon.dart`, after Meeus and Yallop | Tables made with Astronomy Engine, `test/fixtures/moon.json` |
+| Hijri dates | Umm al-Qura, `hijri` package | The user can shift by one day for local sighting |
+| Cities | GeoNames, CC BY 4.0, 5000 people or more | Rebuilt with `tool/cities.py` |
+| Adhkar | Arabic from hadith datasets | Compared letter by letter with `test/fixtures/zikr.json` |
+| Amols | 20 in the app, from a list of 102 | Every number looked up in a public hadith text. **No scholar has reviewed any of it** |
+
+The usual test moment is London, 21 January 2027, 15:05 UTC (13 Sha'ban 1448: a Thursday and a White Day), and 20:30 UTC for night.
+
+Jerusalem is shown without a country on purpose.
+
+## 7. Tests
+
+- `test/support.dart`: `openApp()` starts the whole app with fakes for the store, reminders, share sheet, widgets and location. `shoot()` saves a picture to `build/shots`.
+- `test/screens_test.dart`: a picture of each screen in day and night, overflow checks on small phones, and the flows.
+- `integration_test/app_test.dart`: the walk on a real device or emulator, the whole reminder plan handed to the phone, and pictures of the Android widgets.
+- On a slow emulator, wait for a widget to appear rather than for a fixed time.
+
+## 8. GitHub Actions
+
+`.github/workflows/ci.yml` runs on pushes to `build/**` only, not on `main`:
+
+- every push: format, analyze, tests (about a minute)
+- `[android]` in the commit message: emulator walk, about ten minutes. Rarely, please
+- `[apk]` in the commit message: a small arm64 release APK
+- iPhone: manual start only. The owner does not want it run
+
+Results land in the branches `results/*`. They are output, not code: never merge them. `build/habit`, `build/next` and `build/try` are old, fully contained in `main`, and can be deleted.
+
+## 9. Design
+
+Everything is in `docs/design/`; its `README.md` explains the parts. For what is left to build, look at `pictures/todo-*.webp` and `prototype/screens3.html`.
+
+## 10. Other documents
+
+- `docs/screens.md`: the app spec, every screen with purpose, actions and rules.
+- `docs/ui-flow.md`: how the screens connect, with the real routes.
+- `docs/master-plan.md`: phases and tests. Its parts about cloud runs and one pull request per phase are out of date.
+- `docs/private/product-plan.md`: market, positioning, features, income, roadmap. In Bangla.
+- `docs/private/amols.csv` and `amols-weak.csv`: the full research list, and practices left out because their source is weak. The live sheet for reviewers may be newer: https://claude.ai/artifact/1qqmoMtePU3gXog27YkVFg
+
+`docs/private/` ignores itself in git, because the repository is public.
+
+## 11. Open decisions, for the owner
+
+- Which two schools launch first (Hanafi and Shafi'i were suggested), and who reviews them.
+- The final app name. "Sunnah" and `com.ashtoy.sunnah` are working names, fixed at the first store upload.
+- The address for error reports.
+- Pro price, reciter audio and translation licences.
+- The morning wording of the opening dua (Muslim 2723) needs a reviewer.

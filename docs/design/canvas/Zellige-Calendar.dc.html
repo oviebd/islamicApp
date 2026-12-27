@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zellige: Calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Reem+Kufi:wght@400;500;600&family=Scheherazade+New&display=swap">
+<style>
+body{margin:0}
+a{color:#1F3FA8}a:hover{color:#14213D}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes lay{from{opacity:0;transform:scale(.3) rotate(-45deg)}to{opacity:1;transform:none}}
+.t{animation:lay .7s cubic-bezier(.2,.9,.3,1.1) backwards;transform-box:fill-box;transform-origin:center}
+.k{transition:fill .45s ease}.b{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.b:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F3F7F9;color:#14213D;font-family:'DM Sans',system-ui,sans-serif">
+<div style="padding:54px 20px 0">
+<header style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px"><div><h1 style="margin:0;font:600 28px/1.15 'Reem Kufi',sans-serif">Sha&#8217;ban 1448</h1><div style="margin-top:3px;font-size:14px;color:#51607F">Ramadan in 18 days</div></div></header>
+<div style="display:flex;gap:16px;margin:14px 4px 0;font-size:13px;color:#51607F"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:#1F3FA8"></span>Fast</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:#0B7A7A"></span>White Day</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:#F2A81D"></span>Friday</span></div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:14px;font-size:12px;color:#51607F;text-align:center"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:6px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+<button class="b" onClick="{{ c.pick }}" aria-label="{{ c.label }}" style="height:52px;border:0;padding:0;background:none;position:relative;visibility:{{ c.vis }}">
+<svg aria-hidden="true" width="50" height="50" viewBox="0 0 50 50" style="display:block"><polygon class="k" points="25.0,0.5 32.2,7.7 42.3,7.7 42.3,17.8 49.5,25.0 42.3,32.2 42.3,42.3 32.2,42.3 25.0,49.5 17.8,42.3 7.7,42.3 7.7,32.2 0.5,25.0 7.7,17.8 7.7,7.7 17.8,7.7" fill="{{ c.fill }}" stroke="{{ c.st }}" stroke-width="{{ c.sw }}"></polygon></svg>
+<span style="position:absolute;inset:0;height:50px;width:50px;display:grid;place-items:center;font-size:15px;font-weight:600;color:{{ c.ink }}">{{ c.d }}</span></button>
+</sc-for>
+</div>
+</div>
+<section style="position:absolute;left:20px;right:20px;bottom:96px;height:282px;box-sizing:border-box;background:#FFFFFF;border:1px solid #D5DFE7;border-radius:10px;overflow:hidden">
+<svg aria-hidden="true" width="350" height="26" viewBox="0 0 350 26" style="display:block;background:#1F3FA8"><polygon points="13.0,0.0 16.8,3.8 22.2,3.8 22.2,9.2 26.0,13.0 22.2,16.8 22.2,22.2 16.8,22.2 13.0,26.0 9.2,22.2 3.8,22.2 3.8,16.8 0.0,13.0 3.8,9.2 3.8,3.8 9.2,3.8" fill="#FFFFFF"></polygon><polygon points="39.0,0.0 42.8,3.8 48.2,3.8 48.2,9.2 52.0,13.0 48.2,16.8 48.2,22.2 42.8,22.2 39.0,26.0 35.2,22.2 29.8,22.2 29.8,16.8 26.0,13.0 29.8,9.2 29.8,3.8 35.2,3.8" fill="#0B7A7A"></polygon><polygon points="65.0,0.0 68.8,3.8 74.2,3.8 74.2,9.2 78.0,13.0 74.2,16.8 74.2,22.2 68.8,22.2 65.0,26.0 61.2,22.2 55.8,22.2 55.8,16.8 52.0,13.0 55.8,9.2 55.8,3.8 61.2,3.8" fill="#F2A81D"></polygon><polygon points="91.0,0.0 94.8,3.8 100.2,3.8 100.2,9.2 104.0,13.0 100.2,16.8 100.2,22.2 94.8,22.2 91.0,26.0 87.2,22.2 81.8,22.2 81.8,16.8 78.0,13.0 81.8,9.2 81.8,3.8 87.2,3.8" fill="#0B7A7A"></polygon><polygon points="117.0,0.0 120.8,3.8 126.2,3.8 126.2,9.2 130.0,13.0 126.2,16.8 126.2,22.2 120.8,22.2 117.0,26.0 113.2,22.2 107.8,22.2 107.8,16.8 104.0,13.0 107.8,9.2 107.8,3.8 113.2,3.8" fill="#FFFFFF"></polygon><polygon points="143.0,0.0 146.8,3.8 152.2,3.8 152.2,9.2 156.0,13.0 152.2,16.8 152.2,22.2 146.8,22.2 143.0,26.0 139.2,22.2 133.8,22.2 133.8,16.8 130.0,13.0 133.8,9.2 133.8,3.8 139.2,3.8" fill="#0B7A7A"></polygon><polygon points="169.0,0.0 172.8,3.8 178.2,3.8 178.2,9.2 182.0,13.0 178.2,16.8 178.2,22.2 172.8,22.2 169.0,26.0 165.2,22.2 159.8,22.2 159.8,16.8 156.0,13.0 159.8,9.2 159.8,3.8 165.2,3.8" fill="#F2A81D"></polygon><polygon points="195.0,0.0 198.8,3.8 204.2,3.8 204.2,9.2 208.0,13.0 204.2,16.8 204.2,22.2 198.8,22.2 195.0,26.0 191.2,22.2 185.8,22.2 185.8,16.8 182.0,13.0 185.8,9.2 185.8,3.8 191.2,3.8" fill="#0B7A7A"></polygon><polygon points="221.0,0.0 224.8,3.8 230.2,3.8 230.2,9.2 234.0,13.0 230.2,16.8 230.2,22.2 224.8,22.2 221.0,26.0 217.2,22.2 211.8,22.2 211.8,16.8 208.0,13.0 211.8,9.2 211.8,3.8 217.2,3.8" fill="#FFFFFF"></polygon><polygon points="247.0,0.0 250.8,3.8 256.2,3.8 256.2,9.2 260.0,13.0 256.2,16.8 256.2,22.2 250.8,22.2 247.0,26.0 243.2,22.2 237.8,22.2 237.8,16.8 234.0,13.0 237.8,9.2 237.8,3.8 243.2,3.8" fill="#0B7A7A"></polygon><polygon points="273.0,0.0 276.8,3.8 282.2,3.8 282.2,9.2 286.0,13.0 282.2,16.8 282.2,22.2 276.8,22.2 273.0,26.0 269.2,22.2 263.8,22.2 263.8,16.8 260.0,13.0 263.8,9.2 263.8,3.8 269.2,3.8" fill="#F2A81D"></polygon><polygon points="299.0,0.0 302.8,3.8 308.2,3.8 308.2,9.2 312.0,13.0 308.2,16.8 308.2,22.2 302.8,22.2 299.0,26.0 295.2,22.2 289.8,22.2 289.8,16.8 286.0,13.0 289.8,9.2 289.8,3.8 295.2,3.8" fill="#0B7A7A"></polygon><polygon points="325.0,0.0 328.8,3.8 334.2,3.8 334.2,9.2 338.0,13.0 334.2,16.8 334.2,22.2 328.8,22.2 325.0,26.0 321.2,22.2 315.8,22.2 315.8,16.8 312.0,13.0 315.8,9.2 315.8,3.8 321.2,3.8" fill="#FFFFFF"></polygon><polygon points="351.0,0.0 354.8,3.8 360.2,3.8 360.2,9.2 364.0,13.0 360.2,16.8 360.2,22.2 354.8,22.2 351.0,26.0 347.2,22.2 341.8,22.2 341.8,16.8 338.0,13.0 341.8,9.2 341.8,3.8 347.2,3.8" fill="#0B7A7A"></polygon></svg>
+<div style="padding:13px 18px 0">
+<div style="font-size:14px;color:#0B7A7A;font-weight:600">{{ s.date }}</div>
+<h2 style="margin:3px 0 0;font:600 21px/1.2 'Reem Kufi',sans-serif">{{ s.title }}</h2>
+<p style="margin:5px 0 0;font-size:14px;line-height:1.4;color:#51607F">{{ s.sub }}</p>
+<div style="margin-top:9px;display:flex;justify-content:space-between;align-items:center;min-height:40px;border-top:1px solid #E3EAF0;font-size:14px"><span style="color:#51607F">Source</span><span style="text-align:right;font-weight:600">{{ s.ref }}</span></div>
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid #E3EAF0;font-size:14px;text-decoration:none"><span style="color:#51607F">Your school</span><span style="font-weight:600">Shafi&#8217;i, compare all four</span></a>
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid #E3EAF0;font-size:14px"><span>Remind me the evening before</span><button onClick="{{ flip }}" aria-pressed="{{ on }}" aria-label="Remind me the evening before" style="flex:none;width:56px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center"><span style="display:block;width:52px;height:30px;border-radius:15px;background:{{ tbg }};position:relative;transition:background .3s ease"><span style="position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#FFFFFF;transform:{{ tx }};transition:transform .35s cubic-bezier(.3,1.4,.5,1)"></span></span></button></div></div>
+</section>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#FFFFFF;border-top:1px solid #D5DFE7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px 0;box-sizing:border-box;font-size:12px">
+<a href="Zellige-Today.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#51607F;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 4v3M4.5 8.5l2 2M19.5 8.5l-2 2M8 21h8"></path></svg>Today</a>
+<a href="Zellige-Calendar.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#1F3FA8;text-decoration:none;font-weight:600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 11 3.500a6.800 6.800 0 0 0 9 11z"></path></svg>Calendar</a>
+<a href="Zellige-Zikr.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#51607F;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.500" r="2"></circle><circle cx="6" cy="7.500" r="2"></circle><circle cx="18" cy="7.500" r="2"></circle><circle cx="5.500" cy="14" r="2"></circle><circle cx="18.500" cy="14" r="2"></circle><circle cx="12" cy="18" r="2.200"></circle></svg>Zikr</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#51607F;text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"></path></svg>You</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { sel: 13, on: true };
+day(d) {
+const w = (d + 4) % 7, N = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const white = d >= 13 && d <= 15, fast = w === 0 || w === 3, fri = w === 4;
+let title = 'Daily amols only', sub = 'Nothing extra today. Keep your three.', ref = 'Bukhari 6464', str = 'Bukhari';
+if (white && fast) { title = N[w] + ' and White Day fast'; sub = 'One fast covers both. Suhoor is the only change to plan.'; ref = 'Tirmidhi 761, 747'; str = 'Graded sound'; }
+else if (white && fri) { title = 'White Day fast and Friday sunnahs'; sub = 'Fast, bathe, go early and send more salawat.'; ref = 'Tirmidhi 761, Bukhari 883'; str = 'Bukhari'; }
+else if (white) { title = 'White Day fast'; sub = 'The 13th, 14th and 15th of each lunar month.'; ref = 'Tirmidhi 761'; str = 'Graded sound'; }
+else if (fast) { title = N[w] + ' fast'; sub = 'Deeds are presented on Monday and Thursday.'; ref = 'Tirmidhi 747'; str = 'Graded sound'; }
+else if (fri) { title = 'Friday sunnahs'; sub = 'Bathe, go early, and make dua before Maghrib.'; ref = 'Bukhari 883, 935'; str = 'Bukhari'; }
+const g = d + 8, date = N[w] + ' ' + (g > 31 ? (g - 31) + ' February' : g + ' January');
+return { d, w, white, fast, fri, title, sub, ref, str, date };
+}
+pick(d) { return () => this.setState({ sel: d }); }
+
+renderVals() {
+const cells = [];
+for (let i = 0; i < 35; i++) {
+const d = i - 4, ok = d > 0, x = this.day(ok ? d : 1), on = d === this.state.sel;
+const fill = x.white ? '#0B7A7A' : x.fast ? '#1F3FA8' : x.fri ? '#F2A81D' : '#FFFFFF';
+cells.push({ d: ok ? d : '', label: ok ? x.date + ', ' + x.title : 'Empty', vis: ok ? 'visible' : 'hidden', pick: this.pick(ok ? d : 13), fill, st: on ? '#14213D' : fill === '#FFFFFF' ? '#C5D0DC' : fill, sw: on ? 3 : 1, ink: x.white || x.fast ? '#FFFFFF' : '#14213D' });
+}
+return { cells, s: this.day(this.state.sel), flip: () => this.setState((s) => ({ on: !s.on })), on: this.state.on, tbg: this.state.on ? '#1F3FA8' : '#9AA8BA', tx: this.state.on ? 'translateX(22px)' : 'translateX(0px)' };
+}
+}
+</script>
+</body>
+</html>
