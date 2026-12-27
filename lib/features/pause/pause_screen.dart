@@ -99,7 +99,10 @@ class _PauseScreenState extends State<PauseScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              half('Steps back', 'Fasting\nPrayer amols\nSuhoor alarm'),
+              half(
+                'Steps back',
+                'Fasting\nPrayer amols\nYour own amols\nSuhoor alarm',
+              ),
               const SizedBox(width: 12),
               half('Stays', 'Zikr sets\nDua\nMoon and dates', c.gold),
             ],

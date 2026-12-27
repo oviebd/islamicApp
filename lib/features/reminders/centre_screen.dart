@@ -25,16 +25,16 @@ class CentreScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final allowed = context.watch<ReminderCubit>().state;
     final bloc = context.read<SettingsBloc>();
-    final plan = planReminders(
-      v.now,
-      s,
-      context.read<PrayerRepository>(),
-      limit: 1,
-    );
+    final plan = planReminders(v.now, s, context.read<PrayerRepository>());
     final next = plan.firstOrNull;
     final d = v.today;
     String at(DateTime t, [int minutes = 0]) =>
         hm(t.add(Duration(minutes: minutes)));
+
+    final own = [
+      for (final o in s.own)
+        if (s.mine.contains(o.id)) o,
+    ];
 
     Widget row(String id, String title, String sub) => LinkRow(
       title: title,
@@ -149,6 +149,8 @@ class CentreScreen extends StatelessWidget {
         row('morning', 'Morning', 'After Fajr, ${at(d.fajr, 20)}'),
         row('evening', 'Evening', 'After Asr, ${at(d.asr, 20)}'),
         row('sleep', 'Sleep', 'After Isha, ${at(d.isha, 60)}'),
+        if (own.isNotEmpty) head('Yours'),
+        for (final o in own) row(o.id, o.name, '${o.when}. ${o.remindLine}'),
         head('Voluntary prayers'),
         row('duha', 'Duha', 'Two hours after sunrise, ${at(d.sunrise, 120)}'),
         row('witr', 'Witr', 'After Isha, ${at(d.isha, 30)}'),
@@ -159,7 +161,9 @@ class CentreScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          'A phone keeps the next 60 reminders of an app. Opening Sunnah once a week fills them up again.',
+          'A phone keeps the next 60 reminders of an app. '
+          '${plan.length < 60 || allowed != true ? '' : 'Yours are set until ${longDate(plan.last.at)}. '}'
+          'Opening Sunnah fills them up again.',
           style: T.body(13, color: c.muted),
         ),
       ],

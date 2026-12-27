@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import 'amols.dart';
 import 'day_view.dart';
 import 'hijri_date.dart';
 import 'prayer_repository.dart';
@@ -103,8 +104,15 @@ class DayPlan extends Equatable {
         source: 'Bukhari 883',
       );
     }
+    if (amolsOn(h).isNotEmpty) {
+      return const DayPlan(
+        'Small and regular',
+        'Your own amols, and what belongs to this day.',
+        DayMark.none,
+      );
+    }
     return const DayPlan(
-      'Your three, nothing extra',
+      'Your amols, nothing extra',
       'An ordinary day. Small and regular is the whole plan.',
       DayMark.none,
     );

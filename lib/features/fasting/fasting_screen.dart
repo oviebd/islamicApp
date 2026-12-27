@@ -16,15 +16,11 @@ import '../settings/settings_bloc.dart';
 import '../today/today_bloc.dart';
 
 /// What a kept fast of this day counts for.
-Set<String> fastIds(DayFacts f, Settings s) {
+Set<String> fastIds(DayFacts f) {
   final why = f.fastReasons;
   if (why.isEmpty) return const {};
   if (why.first == 'ramadan') return const {'ramadan'};
-  final chosen = {
-    for (final id in why)
-      if (s.three.contains(id)) id,
-  };
-  return chosen.isEmpty ? {why.first} : chosen;
+  return why.toSet();
 }
 
 /// The next [count] days this person would fast, after [from].
@@ -98,7 +94,7 @@ class FastingScreen extends StatelessWidget {
         ? 'One fast, two reasons. Both are counted.'
         : 'May it be accepted.';
 
-    final ids = fastIds(v.facts, s);
+    final ids = fastIds(v.facts);
     final canKeep =
         ids.isNotEmpty && v.facts.isFastDay && !v.now.isBefore(v.today.asr);
     final kept = ids.isNotEmpty && done.containsAll(ids);

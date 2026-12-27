@@ -9,11 +9,13 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
+import '../../data/amols.dart';
 import '../../data/day_plan.dart';
 import '../../data/day_view.dart';
 import '../../data/hijri_date.dart';
 import '../../data/moon.dart';
 import '../../data/settings.dart';
+import '../amol/amol_rows.dart';
 import '../clock/day_cubit.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
@@ -286,6 +288,9 @@ class _Month extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: switch (plan.mark) {
+                  // A single day, not a whole month, earns the dot.
+                  DayMark.none when amolsOn(h).any((a) => a.span < 28) =>
+                    c.gold,
                   DayMark.none => Colors.transparent,
                   DayMark.friday => c.blue,
                   _ => c.gold,
@@ -313,6 +318,7 @@ class _DayPanel extends StatelessWidget {
     final lit = (Moon.lit(p.maghrib) * 100).round();
     final rise = Moon.rise(p.date, s.city.lat, s.city.lon);
     final reminds = dayReminds(day, plan, s);
+    final list = amolsOn(h);
     final safe = MediaQuery.paddingOf(context).bottom;
     return Container(
       width: double.infinity,
@@ -366,6 +372,19 @@ class _DayPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
+          AmolRows(list.take(3).toList()),
+          if (list.length > 3)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Transform.translate(
+                offset: const Offset(-12, 0),
+                child: TextLink(
+                  'All ${list.length} of this day',
+                  size: 14,
+                  onTap: () => context.push('/day/${dayKeyOf(day)}'),
+                ),
+              ),
+            ),
           LinkRow(
             title: 'Remind me the evening before',
             bold: false,

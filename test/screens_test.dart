@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sunnah/data/location_repository.dart';
+import 'package:sunnah/data/amols.dart';
+import 'package:sunnah/data/own_amol.dart';
 import 'package:sunnah/data/settings.dart';
 
 import 'support.dart';
@@ -11,6 +13,26 @@ void main() {
   setUpAll(loadFonts);
 
   const first = Settings();
+  // A long list, with the longest name and an amol on some days only.
+  const many = Settings(
+    onboarded: true,
+    mine: [
+      'fasting', 'own-1', 'evening', 'witr', 'own-2', 'rawatib', 'duha', //
+      'after',
+    ],
+    retired: ['tahajjud', 'own-3'],
+    own: [
+      OwnAmol(
+        id: 'own-1',
+        name: 'Read two pages of the book my teacher gave me last spring',
+        note: 'Start again from the second chapter, slowly, with a pencil.',
+        after: null,
+      ),
+      OwnAmol(id: 'own-2', name: 'Call my mother', days: {5, 7}),
+      OwnAmol(id: 'own-3', name: 'Walk after Fajr', after: Prayer.fajr),
+    ],
+    reminders: {'own-1', 'own-2', 'maghrib'},
+  );
   const pages = <String, (String, Settings)>{
     'welcome': ('/welcome', first),
     'location': ('/location', first),
@@ -32,9 +54,25 @@ void main() {
     'day': ('/day/2027-01-22', Settings(onboarded: true)),
     'amol': ('/amol/white-days', Settings(onboarded: true)),
     'amol-long': ('/amol/salawat', Settings(onboarded: true)),
+    'amol-grades': ('/amol/a067', Settings(onboarded: true)),
+    'amol-named-source': ('/amol/a053', Settings(onboarded: true)),
+    'amol-note': ('/amol/a086', Settings(onboarded: true)),
+    'share-long': ('/share/a034', Settings(onboarded: true)),
+    'schools-long': ('/schools?amol=a034', Settings(onboarded: true)),
+    'day-ramadan': ('/day/2027-02-28', Settings(onboarded: true)),
+    'day-eid': ('/day/2027-05-16', Settings(onboarded: true)),
+    'today-dated': ('/today', Settings(onboarded: true, mine: ['witr'])),
     'schools': ('/schools', Settings(onboarded: true)),
     'schools-amol': ('/schools?amol=friday', Settings(onboarded: true)),
     'all': ('/all', Settings(onboarded: true)),
+    'own-new': ('/own/new', Settings(onboarded: true)),
+    'own-edit': ('/own/own-1', many),
+    'own-amol': ('/amol/own-1', many),
+    'amol-mine': ('/amol/witr', many),
+    'today-many': ('/today', many),
+    'you-many': ('/you', many),
+    'my-amols-many': ('/my-amols', many),
+    'centre-many': ('/centre', many),
     'moon': ('/moon', Settings(onboarded: true)),
     'you': ('/you', Settings(onboarded: true)),
     'my-amols': ('/my-amols', Settings(onboarded: true)),
@@ -115,13 +153,15 @@ void main() {
     expect(late.compareTo(early), greaterThan(0));
     await tap(find.text('Continue'));
     await tap(find.byKey(const Key('pick-duha')));
-    expect(find.text('Three is plenty. Drop one to change.'), findsOneWidget);
+    await tap(find.byKey(const Key('pick-tahajjud')));
+    expect(find.textContaining('5 chosen.'), findsOneWidget);
+    await shoot(t, 'day-pick-5');
     await tap(find.byKey(const Key('pick-witr')));
-    await tap(find.byKey(const Key('pick-duha')));
     await tap(find.text('Continue'));
     await tap(find.text('Allow reminders'));
-    expect(find.text('Your three for today'), findsOneWidget);
+    expect(find.text('Your amols for today'), findsOneWidget);
     expect(find.byKey(const Key('amol-duha')), findsOneWidget);
+    expect(find.byKey(const Key('amol-tahajjud')), findsOneWidget);
     expect(find.byKey(const Key('amol-witr')), findsNothing);
     final saved = SettingsRepository(store).load();
     expect(saved.onboarded, isTrue);
@@ -234,7 +274,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('1 of 6'), findsOneWidget);
     await tap(find.bySemanticsLabel('Back'));
-    expect(find.text('Your three for today'), findsOneWidget);
+    expect(find.text('Your amols for today'), findsOneWidget);
   });
 
   testWidgets('pause: fasts and prayers rest, zikr stays, one tap ends it', (
@@ -302,26 +342,26 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('amols: find one, swap it in, reorder, retire', (t) async {
+  testWidgets('amols: add, swap, reorder, retire, undo, put back', (t) async {
     final store = MemoryStore();
     await openApp(t, store: store, start: '/all');
     Future<void> tap(Finder f) async {
       await t.ensureVisible(f);
+      await t.pumpAndSettle();
       await t.tap(f);
       await t.pumpAndSettle();
     }
 
-    List<String> three() => SettingsRepository(store).load().three;
-    await t.enterText(find.byKey(const Key('amol-search')), 'arafah');
+    List<String> mine() => SettingsRepository(store).load().mine;
+    await t.enterText(find.byKey(const Key('amol-search')), 'siwak');
     await t.pumpAndSettle();
     expect(find.byKey(const Key('open-witr')), findsNothing);
-    await tap(find.byKey(const Key('open-arafah')));
-    await tap(find.text('Add to my three'));
-    expect(find.text('Which one rests?'), findsOneWidget);
-    await shoot(t, 'day-swap');
-    await tap(find.byKey(const Key('rest-witr')));
-    expect(three(), ['fasting', 'evening', 'arafah']);
-    expect(find.text('In your three. Take out'), findsOneWidget);
+    await tap(find.byKey(const Key('open-a017')));
+    expect(find.byKey(const Key('kept')), findsNothing);
+    await tap(find.text('Add to my amols'));
+    expect(find.byKey(const Key('kept')), findsOneWidget);
+    expect(mine(), ['fasting', 'evening', 'witr', 'a017']);
+    expect(find.text('On your list. Take out'), findsOneWidget);
     await tap(find.bySemanticsLabel('Back'));
     await t.enterText(find.byKey(const Key('amol-search')), 'zzz');
     await t.pumpAndSettle();
@@ -334,12 +374,211 @@ void main() {
       settings: SettingsRepository(store).load(),
       start: '/my-amols',
     );
-    await tap(find.byKey(const Key('up-arafah')));
-    expect(three(), ['fasting', 'arafah', 'evening']);
+    await tap(find.byKey(const Key('up-a017')));
+    await tap(find.byKey(const Key('down-fasting')));
+    expect(mine(), ['evening', 'fasting', 'a017', 'witr']);
+
+    // Going back from a swap leaves everything as it was.
+    await tap(find.text('Swap').at(1));
+    expect(
+      find.text('What takes the place of Monday and Thursday fast?'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('open-witr')), findsNothing);
+    await shoot(t, 'day-swap');
+    await tap(find.bySemanticsLabel('Back'));
+    expect(mine(), ['evening', 'fasting', 'a017', 'witr']);
+    await tap(find.text('Swap').at(1));
+    await tap(find.byKey(const Key('add-duha')));
+    expect(mine(), ['evening', 'duha', 'a017', 'witr']);
+    expect(find.text('My amols'), findsOneWidget);
+
     await tap(find.text('Retire').first);
-    expect(three(), ['arafah', 'evening']);
-    expect(find.text('Add an amol'), findsOneWidget);
+    expect(mine(), ['duha', 'a017', 'witr']);
+    await shoot(t, 'day-retired');
+    await tap(find.bySemanticsLabel('Undo'));
+    expect(mine(), ['evening', 'duha', 'a017', 'witr']);
+    await tap(find.byKey(const Key('back-fasting')));
+    expect(mine().last, 'fasting');
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('dated amols: seen in the calendar and on Today, not picked', (
+    t,
+  ) async {
+    const s = Settings(onboarded: true, mine: ['witr']);
+    final store = MemoryStore();
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await openApp(t, store: store, settings: s);
+    expect(find.text('Special today'), findsOneWidget);
+    expect(find.text('First White Day'), findsOneWidget);
+    await shoot(t, 'day-today-special');
+    await tap(find.bySemanticsLabel(RegExp('Mark White Days fast.* done')));
+    expect(store.read('done:2027-01-21'), '["white-days"]');
+    await tap(find.byKey(const Key('amol-white-days')));
+    expect(find.text('Tirmidhi 761'), findsOneWidget);
+    expect(find.textContaining('Tirmidhi 761: al-Albani'), findsOneWidget);
+    expect(find.text('Add to my amols'), findsNothing);
+    expect(find.text('Done on 1 day in these four weeks.'), findsOneWidget);
+    await tap(find.bySemanticsLabel('Back'));
+
+    await tap(find.text('Calendar'));
+    await tap(find.byKey(const Key('day-14')));
+    expect(find.text('Tirmidhi 761, Bukhari 1979'), findsOneWidget);
+    await shoot(t, 'day-calendar-special');
+    await tap(find.byKey(const Key('of-day-white-days')));
+    expect(find.text('Shows by itself on its days'), findsOneWidget);
+    await tap(find.byKey(const Key('its-day')));
+    expect(find.text('Amols of this day'), findsOneWidget);
+    expect(find.byKey(const Key('of-day-shaban')), findsOneWidget);
+
+    await openApp(t, settings: s, start: '/all');
+    expect(find.byKey(const Key('open-white-days')), findsOneWidget);
+    expect(find.byKey(const Key('add-white-days')), findsNothing);
+    expect(find.byKey(const Key('add-a058')), findsOneWidget);
+    await t.enterText(find.byKey(const Key('amol-search')), 'আশুরা');
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('open-ashura')), findsOneWidget);
+    expect(find.byKey(const Key('open-witr')), findsNothing);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('one fast with two reasons is marked for both', (t) async {
+    final store = MemoryStore();
+    await openApp(t, store: store);
+    expect(find.text('Special today'), findsNothing);
+    final star = find.bySemanticsLabel('Mark Thursday and White Day fast done');
+    await t.ensureVisible(star);
+    await t.tap(star);
+    await t.pumpAndSettle();
+    expect(store.read('done:2027-01-21'), '["fasting","white-days"]');
+    await t.tap(star);
+    await t.pumpAndSettle();
+    expect(store.read('done:2027-01-21'), '[]');
+  });
+
+  testWidgets('Today in Ramadan shows a few, and all on a tap', (t) async {
+    await openApp(t, now: DateTime.utc(2027, 2, 28, 15));
+    expect(find.text('Special today'), findsOneWidget);
+    await shoot(t, 'day-today-ramadan');
+    final more = find.textContaining('Show all');
+    await t.ensureVisible(more);
+    await t.pumpAndSettle();
+    await t.tap(more);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('amol-ramadan')), findsOneWidget);
+    await shoot(t, 'day-today-ramadan-all');
+    expect(t.takeException(), isNull);
+  });
+
+  group('every amol page fits a small phone with large text', () {
+    for (final a in amols) {
+      testWidgets(a.id, (t) async {
+        await openApp(
+          t,
+          start: '/amol/${a.id}',
+          settings: const Settings(onboarded: true),
+          size: const Size(320, 568),
+          textScale: 1.3,
+        );
+        expect(find.text(a.sources.first), findsOneWidget);
+        expect(t.takeException(), isNull);
+      });
+    }
+  });
+
+  testWidgets('own amol: write, mark, track, change, delete', (t) async {
+    final store = MemoryStore();
+    final phone = FakeReminders(allow: true);
+    await openApp(t, store: store, reminders: phone);
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    Settings saved() => SettingsRepository(store).load();
+    await tap(find.byKey(const Key('add-amol')));
+    await tap(find.text('Write your own'));
+    await tap(find.text('Add to my amols'));
+    expect(saved().own, isEmpty, reason: 'it needs a name');
+    await t.enterText(find.byKey(const Key('own-name')), '  Read two pages ');
+    await t.enterText(find.byKey(const Key('own-note')), 'Before bed');
+    await t.pumpAndSettle();
+    await tap(find.byKey(const Key('own-day-4')));
+    await tap(find.byKey(const Key('own-day-6')));
+    await tap(find.byKey(const Key('own-remind')));
+    await tap(find.text('At a time'));
+    await tap(find.byKey(const Key('hour-more')));
+    await tap(find.byKey(const Key('minute-less')));
+    expect(find.text('At 21:55'), findsOneWidget);
+    await shoot(t, 'day-own-filled');
+    await tap(find.text('Add to my amols'));
+    final o = saved().own.single;
+    expect((o.id, o.name, o.note), ('own-1', 'Read two pages', 'Before bed'));
+    expect(o.days, {4, 6});
+    expect((o.after, o.clock), (null, '21:55'));
+    expect(saved().mine.last, 'own-1');
+    expect(
+      phone.planned.where((r) => r.title == 'Read two pages').first.at.day,
+      21,
+    );
+
+    await tap(find.bySemanticsLabel('Back'));
+    await tap(find.bySemanticsLabel('Mark Read two pages done'));
+    expect(store.read('done:2027-01-21'), '["own-1"]');
+    expect(find.text('Yours. Done today'), findsOneWidget);
+    await shoot(t, 'day-today-own');
+    await tap(find.byKey(const Key('amol-own-1')));
+    expect(find.text('Done on 1 day in these four weeks.'), findsOneWidget);
+    expect(find.text('Sources'), findsNothing);
+    expect(find.text('Report an error'), findsNothing);
+    // Saturday 16 January, then Friday the 15th, which is not one of its days.
+    await tap(find.byKey(const Key('past-19')));
+    await tap(find.byKey(const Key('past-18')));
+    expect(store.read('done:2027-01-16'), '["own-1"]');
+    expect(store.read('done:2027-01-15'), isNull);
+    expect(find.text('Done on 2 days in these four weeks.'), findsOneWidget);
+    await t.ensureVisible(find.bySemanticsLabel('Back'));
+    await t.pumpAndSettle();
+    await shoot(t, 'day-own-tracked');
+
+    await tap(find.text('Edit'));
+    await t.enterText(find.byKey(const Key('own-name')), 'Read');
+    await t.pumpAndSettle();
+    await tap(find.text('Save'));
+    expect(saved().own.single.name, 'Read');
+    expect(find.text('Read'), findsOneWidget);
+    await tap(find.text('Edit'));
+    await tap(find.text('Delete this amol'));
+    await shoot(t, 'day-own-delete');
+    await tap(find.text('Keep it'));
+    expect(saved().mine, contains('own-1'));
+    await tap(find.text('Delete this amol'));
+    await tap(find.text('Delete'));
+    expect(saved().mine, ['fasting', 'evening', 'witr']);
+    expect(find.text('My amols'), findsOneWidget);
+    expect(phone.planned.any((r) => r.title == 'Read'), isFalse);
+    expect(store.read('done:2027-01-16'), '["own-1"]');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('own amol: a phone that refuses reminders is not hidden', (
+    t,
+  ) async {
+    await openApp(t, start: '/own/new', reminders: FakeReminders(says: false));
+    final s = find.byKey(const Key('own-remind'));
+    await t.ensureVisible(s);
+    await t.tap(s);
+    await t.pumpAndSettle();
+    expect(find.textContaining('this one will not come'), findsOneWidget);
   });
 
   testWidgets('settings change what they should', (t) async {
@@ -386,6 +625,7 @@ void main() {
     expect(store.read('done:2027-01-22'), isNull);
     expect(store.read('done:2027-01-18'), '["witr"]');
     expect(store.read('done:2027-01-21'), '["witr"]');
+    // Tuesday was missed after a start on Monday, so it counts.
     expect(
       find.text('Witr, 3 of 4 days so far. Small and regular.'),
       findsOneWidget,
@@ -393,6 +633,25 @@ void main() {
     await shoot(t, 'day-you-3');
     await tap(find.byKey(const Key('week-witr-0')));
     expect(store.read('done:2027-01-18'), '[]');
+    // Days before the first one are not held against anyone.
+    expect(
+      find.text('Witr, 2 of 3 days so far. Small and regular.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('home widget: a long list sends three that belong to today', (
+    t,
+  ) async {
+    final store = MemoryStore();
+    await store.write('done:2027-01-21', '["fasting"]');
+    final w = FakeWidgets();
+    await openApp(t, store: store, settings: many, widgets: w);
+    final data = jsonDecode(w.saved!) as Map<String, dynamic>;
+    expect(
+      [for (final a in data['amols'] as List) (a as Map)['id']],
+      ['own-1', 'evening', 'witr'],
+    );
   });
 
   testWidgets('reminder centre: next one, test, and a phone that refuses', (

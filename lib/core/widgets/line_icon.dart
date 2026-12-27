@@ -11,6 +11,7 @@ abstract final class LaylIcons {
   static const bell = 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4';
   static final search = '${_circle(11, 11, 6)}M16 16l4 4';
   static const up = 'M12 19V6M6 11l6-6 6 6';
+  static const down = 'M12 5v13M6 13l6 6 6-6';
   static const share = 'M12 15V4M8 7l4-4 4 4M6 11H5v9h14v-9h-1';
   static const check = 'M5 12.5l4.5 4.5L19 7.5';
   static const close = 'M7 7l10 10M17 7L7 17';

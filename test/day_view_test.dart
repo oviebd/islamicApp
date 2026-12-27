@@ -21,7 +21,10 @@ void main() {
     expect(hm(v.next.at), '16:33');
     expect(hm(v.lastThird), '01:40');
     expect(v.isDaylight, isTrue);
-    expect(amolTitle('fasting', v), 'Thursday and White Day fast');
+    expect(
+      amolTitle('fasting', v, const Settings()),
+      'Thursday and White Day fast',
+    );
   });
 
   test('the Hijri day turns at Maghrib, the to-do day at Fajr', () {
@@ -43,13 +46,13 @@ void main() {
   });
 
   test('no fasting words for someone who chose no fasting amol', () {
-    const none = Settings(three: ['witr']);
+    const none = Settings(mine: ['witr']);
     expect(at(21, 15, 5, none).next.lead, 'Maghrib in');
     expect(at(21, 20, 30, none).next.lead, 'Fajr in');
   });
 
   test('Ramadan is a fast for everyone', () {
-    const none = Settings(three: []);
+    const none = Settings(mine: []);
     final v = DayView.at(DateTime.utc(2027, 2, 10, 15), none, repo);
     expect(v.facts.hijri.isRamadan, isTrue);
     expect(v.next.lead, 'Iftar in');

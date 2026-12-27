@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/cities.dart';
+import '../../data/own_amol.dart';
 import '../../data/settings.dart';
 
 sealed class SettingsEvent {
@@ -43,7 +44,7 @@ class TimesReset extends SettingsEvent {
   const TimesReset();
 }
 
-/// Adds or drops an amol. A fourth is not added.
+/// Adds an amol to the list, or takes it off.
 class AmolToggled extends SettingsEvent {
   const AmolToggled(this.id);
   final String id;
@@ -81,7 +82,7 @@ class DayReminderSet extends SettingsEvent {
   final bool on;
 }
 
-/// [add] takes the place of [out] among the three.
+/// [add] takes the place of [out] on the list.
 class AmolSwapped extends SettingsEvent {
   const AmolSwapped({required this.out, required this.add});
   final String out, add;
@@ -89,6 +90,33 @@ class AmolSwapped extends SettingsEvent {
 
 class AmolMovedUp extends SettingsEvent {
   const AmolMovedUp(this.id);
+  final String id;
+}
+
+class AmolMovedDown extends SettingsEvent {
+  const AmolMovedDown(this.id);
+  final String id;
+}
+
+/// Back on the list where it was, after a tap that was not meant.
+class AmolPutBack extends SettingsEvent {
+  const AmolPutBack(this.id, this.place);
+  final String id;
+  final int place;
+}
+
+/// Writes down an amol of the person's own. Without an id it is a new one,
+/// and joins the list, in the place of [out] when that is given.
+class OwnAmolSaved extends SettingsEvent {
+  const OwnAmolSaved(this.amol, {required this.remind, this.out});
+  final OwnAmol amol;
+  final bool remind;
+  final String? out;
+}
+
+/// It leaves the lists and stays quiet. The days it was done stay written.
+class OwnAmolDeleted extends SettingsEvent {
+  const OwnAmolDeleted(this.id);
   final String id;
 }
 
@@ -152,13 +180,11 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
       ),
     );
     on<AmolToggled>((e, emit) {
-      final t = state.three;
-      if (t.contains(e.id)) {
-        return _set(emit, state.copyWith(three: [...t]..remove(e.id)));
-      }
-      if (t.length < 3) {
-        return _set(emit, state.copyWith(three: [...t, e.id]));
-      }
+      final m = state.mine;
+      return _list(
+        emit,
+        m.contains(e.id) ? ([...m]..remove(e.id)) : [...m, e.id],
+      );
     });
     on<LookChosen>((e, emit) => _set(emit, state.copyWith(look: e.look)));
     on<ReminderToggled>((e, emit) {
@@ -188,21 +214,53 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
           _set(emit, state.copyWith(days: {...state.days, e.day: e.on})),
     );
     on<AmolSwapped>(
+      (e, emit) => state.mine.contains(e.add)
+          ? null
+          : _list(emit, [
+              for (final id in state.mine) id == e.out ? e.add : id,
+            ]),
+    );
+    on<AmolMovedUp>((e, emit) => _move(emit, e.id, -1));
+    on<AmolMovedDown>((e, emit) => _move(emit, e.id, 1));
+    on<AmolPutBack>((e, emit) {
+      final m = [...state.mine]..remove(e.id);
+      return _list(emit, m..insert(e.place.clamp(0, m.length), e.id));
+    });
+    on<OwnAmolSaved>((e, emit) {
+      final fresh = e.amol.id.isEmpty;
+      final id = fresh ? _nextOwnId() : e.amol.id;
+      final amol = e.amol.copyWith(id: id);
+      final reminders = {...state.reminders}..remove(id);
+      final s = state.copyWith(
+        own: fresh
+            ? [...state.own, amol]
+            : [for (final o in state.own) o.id == id ? amol : o],
+        reminders: {...reminders, if (e.remind) id},
+      );
+      if (!fresh) return _set(emit, s);
+      return _list(
+        emit,
+        s.mine.contains(e.out)
+            ? [for (final m in s.mine) m == e.out ? id : m]
+            : [...s.mine, id],
+        from: s,
+      );
+    });
+    on<OwnAmolDeleted>(
       (e, emit) => _set(
         emit,
         state.copyWith(
-          three: [for (final id in state.three) id == e.out ? e.add : id],
+          own: [
+            for (final o in state.own)
+              // Only the id stays, so it is never given to another amol.
+              o.id == e.id ? OwnAmol(id: o.id, name: '', deleted: true) : o,
+          ],
+          mine: [...state.mine]..remove(e.id),
+          retired: [...state.retired]..remove(e.id),
+          reminders: {...state.reminders}..remove(e.id),
         ),
       ),
     );
-    on<AmolMovedUp>((e, emit) {
-      final t = [...state.three], i = t.indexOf(e.id);
-      if (i < 1) return null;
-      t
-        ..removeAt(i)
-        ..insert(i - 1, e.id);
-      return _set(emit, state.copyWith(three: t));
-    });
     on<ArabicSizeChosen>(
       (e, emit) => _set(emit, state.copyWith(arabicSize: e.size.clamp(0, 4))),
     );
@@ -226,6 +284,55 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
   }
 
   final SettingsRepository _repo;
+
+  /// Sets the list, and remembers what left it. Trying things out during the
+  /// first open leaves nothing behind.
+  Future<void> _list(
+    Emitter<Settings> emit,
+    List<String> ids, {
+    Settings? from,
+  }) {
+    final s = from ?? state;
+    final mine = [
+      for (final id in ids)
+        if (s.amol(id).canPick) id,
+    ];
+    final left = [
+      for (final id in s.mine)
+        if (!mine.contains(id)) id,
+    ];
+    return _set(
+      emit,
+      s.copyWith(
+        mine: mine,
+        retired: s.onboarded
+            ? [
+                ...left,
+                for (final id in s.retired)
+                  if (!mine.contains(id) && !left.contains(id)) id,
+              ]
+            : const [],
+      ),
+    );
+  }
+
+  Future<void>? _move(Emitter<Settings> emit, String id, int by) {
+    final m = [...state.mine], i = m.indexOf(id);
+    if (i < 0 || i + by < 0 || i + by >= m.length) return null;
+    m
+      ..removeAt(i)
+      ..insert(i + by, id);
+    return _set(emit, state.copyWith(mine: m));
+  }
+
+  String _nextOwnId() {
+    var n = 0;
+    for (final o in state.own) {
+      final k = int.tryParse(o.id.replaceFirst('own-', '')) ?? 0;
+      if (k > n) n = k;
+    }
+    return 'own-${n + 1}';
+  }
 
   Future<void> _set(Emitter<Settings> emit, Settings s) {
     emit(s);

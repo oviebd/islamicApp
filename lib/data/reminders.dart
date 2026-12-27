@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'day_view.dart';
+import 'own_amol.dart';
 import 'prayer_repository.dart';
 import 'settings.dart';
 import 'zikr.dart';
@@ -146,6 +147,29 @@ List<Reminder> planReminders(
         );
       }
     }
+    // Their own words stay off the lock screen, apart from the name.
+    if (!facts.resting) {
+      for (final o in s.own) {
+        if (!on(o.id) || !s.mine.contains(o.id) || !facts.has(o.id)) continue;
+        final p = o.after;
+        add(
+          ReminderKind.quiet,
+          p == null
+              ? tz.TZDateTime(
+                  d.date.location,
+                  d.date.year,
+                  d.date.month,
+                  d.date.day,
+                  o.at ~/ 60,
+                  o.at % 60,
+                )
+              : d.of(p).add(const Duration(minutes: OwnAmol.afterMinutes)),
+          o.name,
+          'One of your own amols',
+          '/today',
+        );
+      }
+    }
     if (s.suhoorAlarm && after.isFastDay) {
       add(
         ReminderKind.suhoor,
@@ -250,6 +274,14 @@ List<Reminder> planReminders(
           : 'Tomorrow: ${d.fastName} fast',
       body: suhoor!,
       opens: opens,
+    );
+  }
+  // Nobody picks the White Days, so everyone hears of them, once.
+  if (h.day == 13 && d.isWhiteDay && !d.resting && on('white-days')) {
+    return (
+      title: 'White Days start tomorrow',
+      body: 'The 13th, 14th and 15th of ${h.monthName}.',
+      opens: '/amol/white-days',
     );
   }
   if (d.isFriday && (on('friday') || asked == true)) {

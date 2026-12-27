@@ -39,6 +39,8 @@ class DayFacts extends Equatable {
     this.weekday,
     this.hijri, {
     this.fasts = const {},
+    this.own = const {},
+    this.tonight,
     this.resting = false,
   });
 
@@ -46,9 +48,16 @@ class DayFacts extends Equatable {
     date.weekday,
     HijriDate.of(date.year, date.month, date.day, shift: s.hijriShift),
     fasts: {
-      for (final id in s.three)
-        if (amolById(id).kind == AmolKind.fast) id,
+      for (final id in s.mine)
+        if (s.amol(id).kind == AmolKind.fast) id,
     },
+    own: {for (final o in s.own) o.id: o.days},
+    tonight: HijriDate.of(
+      date.year,
+      date.month,
+      date.day + 1,
+      shift: s.hijriShift,
+    ),
     resting: s.pause?.covers(dayKeyOf(date)) ?? false,
   );
 
@@ -56,8 +65,14 @@ class DayFacts extends Equatable {
   final int weekday;
   final HijriDate hijri;
 
+  /// The Hijri day that begins at Maghrib of this day.
+  final HijriDate? tonight;
+
   /// The fasting amols this person has chosen.
   final Set<String> fasts;
+
+  /// The weekdays of each amol the person wrote.
+  final Map<String, Set<int>> own;
 
   /// Inside a pause: nothing to fast and nothing to miss.
   final bool resting;
@@ -67,8 +82,8 @@ class DayFacts extends Equatable {
   bool get isFriday => weekday == 5;
 
   // Someone who fasts through the year is told of the great days as well.
-  bool get _regular =>
-      fasts.contains('fasting') || fasts.contains('white-days');
+  // Anyone else sees them, and no fast is planned for them.
+  bool get _regular => fasts.contains('fasting');
 
   /// Why this person would fast on this day, by amol. Sha’ban and the six of
   /// Shawwal have no fixed days, so they never decide it.
@@ -79,12 +94,8 @@ class DayFacts extends Equatable {
       else ...[
         if (_regular && isMondayOrThursday) 'fasting',
         if (_regular && isWhiteDay) 'white-days',
-        if (hijri.isAshura && (_regular || fasts.contains('ashura'))) 'ashura',
-        if (hijri.isArafah &&
-            (_regular || fasts.contains('arafah') || fasts.contains('dhul')))
-          'arafah',
-        if (hijri.month == 12 && hijri.day < 9 && fasts.contains('dhul'))
-          'dhul',
+        if (_regular && hijri.isAshura) 'ashura',
+        if (_regular && hijri.isArafah) 'arafah',
       ],
   ];
 
@@ -105,8 +116,7 @@ class DayFacts extends Equatable {
           'fasting' => weekdays[weekday - 1],
           'white-days' => 'White Day',
           'ashura' => hijri.day == 10 ? 'Ashura' : 'the 9th of Muharram',
-          'arafah' => 'the Day of Arafah',
-          _ => 'Dhul Hijjah, day ${hijri.day}',
+          _ => 'the Day of Arafah',
         },
     ].join(' and ');
   }
@@ -115,38 +125,59 @@ class DayFacts extends Equatable {
       const {13: 'First', 14: 'Second', 15: 'Third'}[hijri.day] ?? '';
 
   /// Whether an amol belongs to this day.
-  bool has(String id) => switch (id) {
-    'fasting' => isMondayOrThursday && !hijri.noFasting,
-    'friday' || 'salawat' || 'hour' => isFriday,
-    'white-days' => isWhiteDay,
-    'ashura' => hijri.isAshura,
-    'shaban' => hijri.month == 8,
-    'ten' || 'qdua' => hijri.isRamadan && hijri.day > 20,
-    'shawwal' => hijri.month == 10 && hijri.day > 1,
-    'dhul' => hijri.month == 12 && hijri.day <= 10,
-    'arafah' => hijri.isArafah,
-    _ => true,
-  };
+  bool has(String id) {
+    if (own[id] case final d?) return d.contains(weekday);
+    final a = findAmol(id);
+    if (a == null) return true;
+    if (a.byItself) return a.fallsOn(a.night ? tonight ?? hijri : hijri);
+    if (a.kind == AmolKind.fast && (hijri.noFasting || hijri.isRamadan)) {
+      return false;
+    }
+    return a.days.isEmpty || a.days.contains(weekday);
+  }
+
+  /// What shows by itself on this day, the rarest first. One fast is shown
+  /// once: a fixed day of fasting hides the months of fasting, and [mine]
+  /// already has it when Monday or Thursday is on the list.
+  List<Amol> byItself(List<String> mine) {
+    final all = [
+      for (final a in amolsOn(hijri))
+        if (!a.night) a,
+      if (tonight case final n?)
+        for (final a in amolsOn(n))
+          if (a.night) a,
+    ];
+    final weekly = mine.contains('fasting') && has('fasting');
+    final fast = weekly
+        ? null
+        : all.where((a) => a.kind == AmolKind.fast).firstOrNull;
+    return [
+      for (final a in all)
+        if (a.kind != AmolKind.note &&
+            (a.kind != AmolKind.fast || a == fast) &&
+            (!resting || a.staysInPause))
+          a,
+    ]..sort((a, b) => a.span.compareTo(b.span));
+  }
 
   @override
-  List<Object?> get props => [weekday, hijri, fasts, resting];
+  List<Object?> get props => [weekday, hijri, tonight, fasts, own, resting];
 }
 
 final _nextDays = <String, DateTime?>{};
 
 /// The next day after [from] that an amol belongs to, within thirteen months.
 DateTime? nextDayOf(String id, DateTime from, Settings s) =>
-    _nextDays.putIfAbsent('$id ${dayKeyOf(from)} ${s.hijriShift}', () {
-      for (var n = 1; n < 390; n++) {
-        final d = DateTime.utc(from.year, from.month, from.day + n);
-        final f = DayFacts(
-          d.weekday,
-          HijriDate.of(d.year, d.month, d.day, shift: s.hijriShift),
-        );
-        if (f.has(id)) return d;
-      }
-      return null;
-    });
+    _nextDays.putIfAbsent(
+      '$id ${s.ownOf(id)?.days} ${dayKeyOf(from)} ${s.hijriShift}',
+      () {
+        for (var n = 1; n < 390; n++) {
+          final d = DateTime.utc(from.year, from.month, from.day + n);
+          if (DayFacts.of(d, s).has(id)) return d;
+        }
+        return null;
+      },
+    );
 
 /// "Thursday 21 January".
 String longDate(DateTime d) =>

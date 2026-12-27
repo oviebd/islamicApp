@@ -7,9 +7,11 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/amols.dart';
+import '../../data/day_view.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
+import '../you/past_days.dart';
 import 'add_amol.dart';
 
 /// One deed, fully explained and fully sourced.
@@ -19,15 +21,23 @@ class AmolScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context), a = amolById(id);
+    final c = Layl.of(context);
     final s = context.watch<SettingsBloc>().state;
-    final mine = s.three.contains(id);
+    final a = s.amol(id), own = a.kind == AmolKind.own;
+    final mine = s.mine.contains(id);
     void toggle() => toggleAmol(context, id);
-    final season = a.season.name;
+    final season = switch (a) {
+      _ when own => 'Yours',
+      Amol(kind: AmolKind.note) => 'Good to know',
+      Amol(season: Season.occasion) => 'On occasion',
+      _ => a.season.name[0].toUpperCase() + a.season.name.substring(1),
+    };
     return ScreenBody(
-      bottom: mine
-          ? OutlineButton('In your three. Take out', onTap: toggle)
-          : GoldButton('Add to my three', onTap: toggle),
+      bottom: !a.canPick
+          ? null
+          : mine
+          ? OutlineButton('On your list. Take out', onTap: toggle)
+          : GoldButton('Add to my amols', onTap: toggle),
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -38,26 +48,34 @@ class AmolScreen extends StatelessWidget {
               label: 'Back',
               onTap: () => context.pop(),
             ),
-            RoundButton(
-              icon: LaylIcons.share,
-              label: 'Share',
-              onTap: () => context.push('/share/$id'),
-            ),
+            if (own)
+              ChoiceChipButton(
+                'Edit',
+                on: false,
+                onTap: () => context.push('/own/$id'),
+              )
+            else
+              RoundButton(
+                icon: LaylIcons.share,
+                label: 'Share',
+                onTap: () => context.push('/share/$id'),
+              ),
           ],
         ),
         const SizedBox(height: 20),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Tag(season[0].toUpperCase() + season.substring(1)),
-        ),
+        Align(alignment: Alignment.centerLeft, child: Tag(season)),
         const SizedBox(height: 10),
         Text(a.name, style: T.display(30, color: c.ink)),
         const SizedBox(height: 6),
         Text(a.when, style: T.body(15, color: c.muted)),
-        const SizedBox(height: 16),
-        Text(a.what, style: T.body(16, color: c.ink, height: 1.5)),
-        const SizedBox(height: 8),
-        Text(a.why, style: T.body(16, color: c.soft, height: 1.5)),
+        if (a.what.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(a.what, style: T.body(16, color: c.ink, height: 1.5)),
+        ],
+        if (a.why.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(a.why, style: T.body(16, color: c.soft, height: 1.5)),
+        ],
         if (a.kind == AmolKind.zikr) ...[
           const SizedBox(height: 12),
           Align(
@@ -71,69 +89,121 @@ class AmolScreen extends StatelessWidget {
             ),
           ),
         ],
+        if (a.byItself) ...[const SizedBox(height: 14), _OnItsDays(a)],
         const SizedBox(height: 22),
-        Text(
-          'Sources',
-          style: T.body(15, color: c.ink, weight: FontWeight.w600),
-        ),
+        if (!own) ...[..._proof(context, a, s), const SizedBox(height: 18)],
+        FourWeeks(id),
         const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final r in a.sources)
-              Container(
-                height: 44,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                  color: c.card,
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: c.edge),
-                ),
-                child: Center(
-                  widthFactor: 1,
-                  child: Text(
-                    r,
-                    style: T.body(14, color: c.ink, weight: FontWeight.w500),
-                  ),
+        if (a.remind.isNotEmpty)
+          LinkRow(
+            title: 'Remind me',
+            sub: own && !mine ? 'Rests until it is on your list' : a.remind,
+            trailing: a.reminds && (mine || !own)
+                ? LaylSwitch(
+                    key: const Key('remind'),
+                    on: s.reminders.contains(id),
+                    label: 'Remind me of ${a.name}',
+                    onTap: () =>
+                        context.read<SettingsBloc>().add(ReminderToggled(id)),
+                  )
+                : const SizedBox(),
+          ),
+        if (!own)
+          LinkRow(
+            title: 'Report an error',
+            bold: false,
+            onTap: () => context.push('/report?amol=$id'),
+          ),
+      ],
+    );
+  }
+
+  /// Where it is written, and what the schools say. Own amols have neither.
+  List<Widget> _proof(BuildContext context, Amol a, Settings s) {
+    final c = Layl.of(context);
+    return [
+      Text(
+        'Sources',
+        style: T.body(15, color: c.ink, weight: FontWeight.w600),
+      ),
+      const SizedBox(height: 10),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final r in a.sources)
+            Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: c.card,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: c.edge),
+              ),
+              child: Center(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: Text(
+                  r,
+                  style: T.body(14, color: c.ink, weight: FontWeight.w500),
                 ),
               ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Text(
-          a.grade.line,
-          style: a.grade == Grade.differ
-              ? T.body(14, color: c.gold, weight: FontWeight.w600)
-              : T.body(14, color: c.muted),
-        ),
-        const SizedBox(height: 16),
-        LinkRow(
-          title: 'Your school',
-          sub: s.school == School.notSure
-              ? 'All four. Waiting for reviewers'
-              : '${s.school.label}. Waiting for a reviewer',
-          onTap: () => context.push('/schools?amol=$id'),
-        ),
-        LinkRow(
-          title: 'Remind me',
-          sub: a.remind,
-          trailing: a.reminds
-              ? LaylSwitch(
-                  key: const Key('remind'),
-                  on: s.reminders.contains(id),
-                  label: 'Remind me of ${a.name}',
-                  onTap: () =>
-                      context.read<SettingsBloc>().add(ReminderToggled(id)),
-                )
-              : const SizedBox(),
-        ),
-        LinkRow(
-          title: 'Report an error',
-          bold: false,
-          onTap: () => context.push('/report?amol=$id'),
-        ),
-      ],
+            ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Text(
+        a.grade.line,
+        style: a.grade == Grade.differ || a.grade == Grade.scholars
+            ? T.body(14, color: c.gold, weight: FontWeight.w600)
+            : T.body(14, color: c.muted),
+      ),
+      for (final g in a.grades.split('\n'))
+        if (g.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(g, style: T.body(13, color: c.muted)),
+          ),
+      const SizedBox(height: 6),
+      Text(
+        'Waiting for a scholar to review it.',
+        style: T.body(13, color: c.muted),
+      ),
+      const SizedBox(height: 16),
+      LinkRow(
+        title: 'Your school',
+        sub: s.school == School.notSure
+            ? 'All four. Waiting for reviewers'
+            : '${s.school.label}. Waiting for a reviewer',
+        onTap: () => context.push('/schools?amol=$id'),
+      ),
+    ];
+  }
+}
+
+/// When an amol with dates comes next. It opens that day in the calendar.
+class _OnItsDays extends StatelessWidget {
+  const _OnItsDays(this.amol);
+  final Amol amol;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = context.watch<DayCubit>().state;
+    final s = context.watch<SettingsBloc>().state;
+    final today = v.facts.has(amol.id);
+    final d = today ? v.today.date : nextDayOf(amol.id, v.today.date, s);
+    // The night belongs to the Hijri day that follows it.
+    final page = d == null
+        ? null
+        : DateTime.utc(d.year, d.month, d.day + (amol.night ? 1 : 0));
+    return LinkRow(
+      key: const Key('its-day'),
+      title: 'Shows by itself on its days',
+      sub: d == null
+          ? 'You do not need to add it'
+          : '${today ? 'Today' : 'Next on ${longDate(d)}'}'
+                '${amol.night ? ', after Maghrib' : ''}',
+      onTap: page == null ? null : () => context.push('/day/${dayKeyOf(page)}'),
     );
   }
 }

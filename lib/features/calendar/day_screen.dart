@@ -13,6 +13,7 @@ import '../../data/day_plan.dart';
 import '../../data/day_view.dart';
 import '../../data/hijri_date.dart';
 import '../../data/moon.dart';
+import '../amol/amol_rows.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
 import 'calendar_cubit.dart';
@@ -133,6 +134,15 @@ class _DayScreenState extends State<DayScreen> {
             order: i,
             child: _Line(l, last: i == lines.length - 1),
           ),
+        if (amolsOn(h) case final list when list.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Text(
+            'Amols of this day',
+            style: T.body(14, color: c.gold, weight: FontWeight.w600),
+          ),
+          const SizedBox(height: 4),
+          AmolRows(list),
+        ],
       ],
     );
   }

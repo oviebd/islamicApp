@@ -27,8 +27,6 @@ class TodayScreen extends StatelessWidget {
     final c = Layl.of(context);
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
-    final done = context.watch<TodayBloc>().state.done;
-    final zikr = context.watch<ZikrBloc>().state;
     return ScreenBody(
       tab: true,
       children: [
@@ -98,68 +96,43 @@ class TodayScreen extends StatelessWidget {
         ],
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 6),
-          child: SizedBox(
-            height: 44,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
             child: Row(
               children: [
                 Expanded(
                   child: Text(
-                    'Your three for today',
+                    'Your amols for today',
                     style: T.display(20, color: c.ink, height: 1.2),
                   ),
                 ),
-                Transform.translate(
-                  offset: const Offset(12, 0),
-                  child: TextLink(
-                    'Edit',
-                    size: 14,
-                    onTap: () => context.push('/my-amols'),
-                  ),
+                RoundButton(
+                  key: const Key('add-amol'),
+                  icon: LaylIcons.plus,
+                  label: 'Add an amol',
+                  onTap: () => context.push('/all'),
+                ),
+                const SizedBox(width: 8),
+                ChoiceChipButton(
+                  'Change',
+                  on: false,
+                  onTap: () => context.push('/my-amols'),
                 ),
               ],
             ),
           ),
         ),
-        for (final (i, id) in s.three.indexed) ...[
+        for (final (i, id) in s.mine.indexed) ...[
           if (i > 0) const SizedBox(height: 8),
-          Rise(
-            order: i,
-            child: _AmolRow(
-              key: Key('amol-$id'),
-              title: amolTitle(id, v),
-              sub: amolLine(
-                id,
-                v,
-                done: done.contains(v.slotOf(id)),
-                next: nextDayOf(id, v.today.date, s),
-                said: amolById(id).kind == AmolKind.zikr
-                    ? zikr.of(v.slotOf(id)).dua
-                    : 0,
-              ),
-              done: done.contains(v.slotOf(id)),
-              resting: v.facts.resting && amolById(id).kind != AmolKind.zikr,
-              onTick: () {
-                if (s.vibrate) HapticFeedback.lightImpact();
-                context.read<TodayBloc>().add(AmolTicked(v.slotOf(id)));
-              },
-              onOpen: () => context.push(switch (amolById(id).kind) {
-                AmolKind.zikr => '/count/${v.slotOf(id)}',
-                AmolKind.deed => '/amol/$id',
-                AmolKind.fast
-                    when const {'fasting', 'white-days'}.contains(id) =>
-                  '/fasting',
-                AmolKind.fast => '/amol/$id',
-                AmolKind.prayer => '/voluntary?open=$id',
-              }),
-            ),
-          ),
+          Rise(order: i, child: _TodayAmol(id)),
         ],
-        if (s.three.isEmpty)
+        if (s.mine.isEmpty)
           OutlineButton(
             'Add an amol',
             icon: LaylIcons.plus,
             onTap: () => context.push('/all'),
           ),
+        const _ByItself(),
         const SizedBox(height: 14),
         _Tomorrow(view: v, settings: s),
       ],
@@ -167,19 +140,116 @@ class TodayScreen extends StatelessWidget {
   }
 }
 
+/// One amol of today, with its star.
+class _TodayAmol extends StatelessWidget {
+  _TodayAmol(this.id) : super(key: ValueKey(id));
+  final String id;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = context.watch<DayCubit>().state;
+    final s = context.watch<SettingsBloc>().state;
+    final marks = context.watch<TodayBloc>().state.done;
+    final zikr = context.watch<ZikrBloc>().state;
+    final a = s.amol(id), slot = v.slotOf(id), done = marks.contains(slot);
+    // One fast on a day with two reasons counts for both.
+    final all = id == 'fasting' && v.facts.has(id)
+        ? {id, ...v.facts.fastReasons}
+        : {slot};
+    return _AmolRow(
+      key: Key('amol-$id'),
+      title: amolTitle(id, v, s),
+      sub: amolLine(
+        id,
+        v,
+        s,
+        done: done,
+        next: nextDayOf(id, v.today.date, s),
+        said: a.kind == AmolKind.zikr ? zikr.of(slot).dua : 0,
+      ),
+      done: done,
+      resting: v.facts.resting && !a.staysInPause,
+      onTick: () {
+        if (s.vibrate) HapticFeedback.lightImpact();
+        context.read<TodayBloc>().add(AmolsMarked(all, done: !done));
+      },
+      onOpen: () => context.push(switch (a.kind) {
+        AmolKind.zikr => '/count/$slot',
+        _ when id == 'fasting' => '/fasting',
+        AmolKind.prayer when _voluntary.contains(id) => '/voluntary?open=$id',
+        _ => '/amol/$id',
+      }),
+    );
+  }
+}
+
+/// The prayers that have a window on the Voluntary screen.
+const _voluntary = {'tahajjud', 'witr', 'duha', 'rawatib'};
+
+/// What belongs to this date. Nobody has to pick it.
+class _ByItself extends StatefulWidget {
+  const _ByItself();
+
+  @override
+  State<_ByItself> createState() => _ByItselfState();
+}
+
+class _ByItselfState extends State<_ByItself> {
+  static const _few = 3;
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final facts = context.watch<DayCubit>().state.facts;
+    final mine = context.watch<SettingsBloc>().state.mine;
+    final list = facts.byItself(mine);
+    if (list.isEmpty) return const SizedBox();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 18, bottom: 10),
+          child: Text(
+            'Special today',
+            style: T.display(20, color: c.ink, height: 1.2),
+          ),
+        ),
+        for (final (i, a) in list.take(_all ? list.length : _few).indexed) ...[
+          if (i > 0) const SizedBox(height: 8),
+          Rise(order: i, child: _TodayAmol(a.id)),
+        ],
+        if (list.length > _few)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Transform.translate(
+              offset: const Offset(-12, 0),
+              child: TextLink(
+                _all ? 'Show fewer' : 'Show all ${list.length}',
+                size: 14,
+                onTap: () => setState(() => _all = !_all),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// "Thursday and White Day fast" when two reasons meet on one day.
-String amolTitle(String id, DayView v) {
-  final a = amolById(id);
+String amolTitle(String id, DayView v, Settings s) {
+  final a = s.amol(id);
   if (id != 'fasting') return a.name;
   final f = v.facts;
-  if (!f.isMondayOrThursday || f.hijri.noFasting) return a.name;
+  if (!f.has(id)) return a.name;
   final day = weekdays[f.weekday - 1];
   return f.isWhiteDay ? '$day and White Day fast' : '$day fast';
 }
 
 String amolLine(
   String id,
-  DayView v, {
+  DayView v,
+  Settings s, {
   required bool done,
   int said = 0,
   DateTime? next,
@@ -189,6 +259,7 @@ String amolLine(
   switch (id) {
     case 'fasting':
       if (f.hijri.noFasting) return 'No fasting today';
+      if (f.hijri.isRamadan) return 'After Ramadan. The fast now is Ramadan';
       if (!f.isMondayOrThursday) {
         return 'Next on ${f.weekday < 4 ? 'Thursday' : 'Monday'}';
       }
@@ -240,17 +311,26 @@ String amolLine(
       if (done) return 'Prayed';
       return 'Last third from ${hm(v.lastThird)}';
   }
-  if (done) {
-    return amolById(id).kind == AmolKind.fast ? 'Kept today' : 'Done today';
+  if (s.amol(id).kind == AmolKind.own) {
+    final line = done
+        ? 'Done today'
+        : f.has(id) || next == null
+        ? s.amol(id).when
+        : 'Next on ${longDate(next)}';
+    return 'Yours. $line';
   }
+  if (done) {
+    return s.amol(id).kind == AmolKind.fast ? 'Kept today' : 'Done today';
+  }
+  if (s.amol(id).night) return 'Tonight, after Maghrib';
   if (!f.has(id)) {
-    return next == null ? amolById(id).when : 'Next on ${longDate(next)}';
+    return next == null ? s.amol(id).when : 'Next on ${longDate(next)}';
   }
   if (id == 'friday') return 'Before Jumuah, Dhuhr is at ${hm(v.today.dhuhr)}';
   if (id == 'hour') {
     return '${hm(v.today.maghrib.subtract(const Duration(hours: 1)))} to ${hm(v.today.maghrib)}';
   }
-  return amolById(id).when;
+  return s.amol(id).when;
 }
 
 class _AmolRow extends StatelessWidget {

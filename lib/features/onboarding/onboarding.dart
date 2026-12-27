@@ -227,7 +227,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Rise(
             order: 1,
             child: Text(
-              'Prayer times, three small amols, and a quiet word the evening '
+              'Prayer times, small amols, and a quiet word the evening '
               'before a special day.',
               style: T.body(17, color: c.soft, height: 1.5),
             ),
@@ -563,32 +563,14 @@ class SchoolScreen extends StatelessWidget {
   }
 }
 
-class PickScreen extends StatefulWidget {
+class PickScreen extends StatelessWidget {
   const PickScreen({super.key});
-
-  @override
-  State<PickScreen> createState() => _PickScreenState();
-}
-
-class _PickScreenState extends State<PickScreen>
-    with SingleTickerProviderStateMixin {
-  late final _shake = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 400),
-  );
-  bool _full = false;
-
-  @override
-  void dispose() {
-    _shake.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
     final s = context.watch<SettingsBloc>().state;
-    final n = s.three.length;
+    final n = s.mine.length;
     return ScreenBody(
       bottom: GoldButton(
         n == 0 ? 'Skip for now' : 'Continue',
@@ -596,7 +578,7 @@ class _PickScreenState extends State<PickScreen>
       ),
       children: [
         _headerSpace,
-        Text('Pick your three', style: T.display(26, color: c.ink)),
+        Text('Pick your amols', style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
         Text.rich(
           TextSpan(
@@ -612,37 +594,22 @@ class _PickScreenState extends State<PickScreen>
           style: T.body(15, color: c.soft),
         ),
         const SizedBox(height: 16),
-        AnimatedBuilder(
-          animation: _shake,
-          builder: (_, child) => Transform.translate(
-            offset: Offset(
-              7 * math.sin(_shake.value * 3 * math.pi) * (1 - _shake.value),
-              0,
+        Row(
+          children: [
+            TweenAnimationBuilder<double>(
+              tween: Tween(end: n > 0 ? 1 : 0),
+              duration: const Duration(milliseconds: 350),
+              builder: (_, v, _) => StarMark(value: v, tick: false),
             ),
-            child: child,
-          ),
-          child: Row(
-            children: [
-              for (var i = 0; i < 3; i++)
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(end: i < n ? 1 : 0),
-                    duration: const Duration(milliseconds: 350),
-                    builder: (_, v, _) => StarMark(value: v, tick: false),
-                  ),
-                ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  _full && n == 3
-                      ? 'Three is plenty. Drop one to change.'
-                      : '$n of 3 chosen',
-                  style: T.body(14, color: c.soft),
-                ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                '${n == 0 ? 'None' : n} chosen. Change them any time, '
+                'or add your own.',
+                style: T.body(14, color: c.soft),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         const SizedBox(height: 14),
         for (final (i, a) in firstAmols.indexed)
@@ -656,16 +623,9 @@ class _PickScreenState extends State<PickScreen>
                 key: Key('pick-${a.id}'),
                 title: a.name,
                 sub: a.when,
-                on: s.three.contains(a.id),
-                onTap: () {
-                  final refused = !s.three.contains(a.id) && n == 3;
-                  setState(() => _full = refused);
-                  if (refused) {
-                    _shake.forward(from: 0);
-                  } else {
-                    context.read<SettingsBloc>().add(AmolToggled(a.id));
-                  }
-                },
+                on: s.mine.contains(a.id),
+                onTap: () =>
+                    context.read<SettingsBloc>().add(AmolToggled(a.id)),
               ),
             ),
           ),

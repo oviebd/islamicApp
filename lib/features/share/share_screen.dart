@@ -217,7 +217,13 @@ class ShareCard extends StatelessWidget {
                 children: [
                   Text(
                     amol.name,
-                    style: T.display(29, color: l.ink, height: 1.12),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: T.display(
+                      amol.name.length > 30 ? 22 : 29,
+                      color: l.ink,
+                      height: 1.12,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(

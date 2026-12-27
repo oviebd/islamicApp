@@ -43,6 +43,18 @@ class PhoneWidgets implements WidgetRepository {
   }
 }
 
+/// The widget has room for three. A longer list shows what belongs to today,
+/// with what is still open first.
+List<String> _onWidget(DayView v, Settings s, Set<String> done) {
+  if (s.mine.length <= 3) return s.mine;
+  final today = s.mine.where(v.facts.has);
+  bool isDone(String id) => done.contains(v.slotOf(id));
+  return [
+    ...today.where((id) => !isDone(id)),
+    ...today.where(isDone),
+  ].take(3).toList();
+}
+
 /// Everything the widgets show for the next days, so they need no app running.
 String widgetData(
   DayView v,
@@ -69,10 +81,10 @@ String widgetData(
     'ends': v.tomorrow.fajr.millisecondsSinceEpoch,
     'events': events,
     'amols': [
-      for (final id in s.three)
+      for (final id in _onWidget(v, s, done))
         {
           'id': v.slotOf(id),
-          'title': amolTitle(id, v),
+          'title': amolTitle(id, v, s),
           'done': done.contains(v.slotOf(id)),
         },
     ],

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/layl.dart';
@@ -446,6 +447,7 @@ class LaylField extends StatelessWidget {
     this.icon,
     this.lines = 1,
     this.label,
+    this.max,
   });
 
   final String hint;
@@ -453,6 +455,9 @@ class LaylField extends StatelessWidget {
   final TextEditingController? controller;
   final ValueChanged<String> onChanged;
   final int lines;
+
+  /// The most letters it takes.
+  final int? max;
 
   @override
   Widget build(BuildContext context) {
@@ -480,6 +485,9 @@ class LaylField extends StatelessWidget {
               child: TextField(
                 controller: controller,
                 onChanged: onChanged,
+                inputFormatters: [
+                  if (max != null) LengthLimitingTextInputFormatter(max),
+                ],
                 minLines: lines,
                 maxLines: lines,
                 autocorrect: lines > 1,

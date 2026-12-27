@@ -1,0 +1,2498 @@
+[
+ {
+  "doc": "A001",
+  "id": "tahajjud",
+  "name": "Tahajjud",
+  "bangla": "তাহাজ্জুদ",
+  "group": "Daily prayer",
+  "when": "Night, best in the last third",
+  "what": "Pray after sleeping, in pairs, then make dua.",
+  "why": "The best prayer after the obligatory ones. Allah answers dua in the last third of the night.",
+  "sources": [
+   "Muslim 1163a",
+   "Bukhari 1145"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:last_third",
+  "kind": "prayer",
+  "short": "",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A002",
+  "id": "witr",
+  "name": "Witr",
+  "bangla": "বিতর",
+  "group": "Daily prayer",
+  "when": "After Isha until Fajr",
+  "what": "Make an odd-numbered prayer the last one of the night. Pray it before sleep if you may not wake up.",
+  "why": "The prayer that closes the night.",
+  "sources": [
+   "Bukhari 998",
+   "Muslim 755a",
+   "Abu Dawud 1416"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Abu Dawud 1416: al-Albani Sahih, Zubair Ali Zai Daif, al-Arnaut Sahih Lighairihi",
+  "rule": "anchor:isha+30",
+  "kind": "prayer",
+  "short": "",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A003",
+  "id": "rawatib",
+  "name": "12 rakahs of sunnah (rawatib)",
+  "bangla": "১২ রাকাত সুন্নাত",
+  "group": "Daily prayer",
+  "when": "Around the five prayers",
+  "what": "Pray 12 voluntary rakahs over the day and night.",
+  "why": "A house in Paradise.",
+  "sources": [
+   "Muslim 728a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:each_prayer",
+  "kind": "prayer",
+  "short": "12 rakahs",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A004",
+  "id": "a004",
+  "name": "Two rakahs before Fajr",
+  "bangla": "ফজরের দুই রাকাত সুন্নাত",
+  "group": "Daily prayer",
+  "when": "Between Fajr adhan and the fard",
+  "what": "Pray two light rakahs. Surah al-Kafirun and al-Ikhlas were recited in them.",
+  "why": "Better than the world and what is in it.",
+  "sources": [
+   "Muslim 725a",
+   "Muslim 726"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:fajr",
+  "kind": "prayer",
+  "short": "Before Fajr",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A005",
+  "id": "a005",
+  "name": "Four before and four after Dhuhr",
+  "bangla": "যোহরের আগে-পরে চার রাকাত",
+  "group": "Daily prayer",
+  "when": "Before and after Dhuhr",
+  "what": "Pray four rakahs before and four after.",
+  "why": "Protection from the Fire.",
+  "sources": [
+   "Tirmidhi 428",
+   "Abu Dawud 1269"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Tirmidhi 428: al-Albani Sahih, Zubair Ali Zai Sahih, Bashshar Awwad Hasan Sahih, Shakir Sahih\nAbu Dawud 1269: al-Albani Sahih, Zubair Ali Zai Sahih",
+  "rule": "anchor:dhuhr",
+  "kind": "prayer",
+  "short": "Around Dhuhr",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A006",
+  "id": "a006",
+  "name": "Four before Asr",
+  "bangla": "আসরের আগে চার রাকাত",
+  "group": "Daily prayer",
+  "when": "Before Asr",
+  "what": "Pray four rakahs before the fard.",
+  "why": "A dua for mercy from the Prophet ﷺ.",
+  "sources": [
+   "Tirmidhi 430",
+   "Abu Dawud 1271"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Tirmidhi 430: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan, Shakir Hasan\nAbu Dawud 1271: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan, al-Arnaut Hasan",
+  "rule": "anchor:asr",
+  "kind": "prayer",
+  "short": "Before Asr",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A007",
+  "id": "duha",
+  "name": "Duha",
+  "bangla": "চাশত / দুহা",
+  "group": "Daily prayer",
+  "when": "After sunrise until before noon",
+  "what": "Pray at least two rakahs in the forenoon.",
+  "why": "Counts as charity for every joint of the body.",
+  "sources": [
+   "Muslim 720",
+   "Bukhari 1981",
+   "Muslim 748a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:sunrise+120",
+  "kind": "prayer",
+  "short": "",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A008",
+  "id": "a008",
+  "name": "Sit in dhikr after Fajr, then two rakahs",
+  "bangla": "ফজরের পর যিকির, তারপর ইশরাক",
+  "group": "Daily prayer",
+  "when": "Fajr until after sunrise",
+  "what": "Pray Fajr in congregation, stay in dhikr until the sun is up, then pray two rakahs.",
+  "why": "Reward like a Hajj and an Umrah.",
+  "sources": [
+   "Tirmidhi 586",
+   "Muslim 670a"
+  ],
+  "strength": "Graders differ",
+  "grades": "Tirmidhi 586: al-Albani Hasan, Zubair Ali Zai Daif, Bashshar Awwad Hasan, Shakir Hasan",
+  "rule": "anchor:sunrise+20",
+  "kind": "prayer",
+  "short": "Sit after Fajr",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A009",
+  "id": "a009",
+  "name": "Prayer between adhan and iqamah",
+  "bangla": "আজান-ইকামতের মাঝে নামাজ",
+  "group": "Daily prayer",
+  "when": "Between the two calls",
+  "what": "Pray two rakahs if you wish.",
+  "why": "Left open to anyone who wants to.",
+  "sources": [
+   "Bukhari 624"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "prayer",
+  "short": "Before iqamah",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A010",
+  "id": "a010",
+  "name": "Dua between adhan and iqamah",
+  "bangla": "আজান-ইকামতের মাঝে দোয়া",
+  "group": "Daily prayer",
+  "when": "Between the two calls",
+  "what": "Make dua.",
+  "why": "A dua here is not turned back.",
+  "sources": [
+   "Abu Dawud 521",
+   "Tirmidhi 212"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 521: al-Albani Sahih, Zubair Ali Zai Sahih\nTirmidhi 212: al-Albani Sahih, Zubair Ali Zai Sahih, Shakir Sahih",
+  "rule": "anchor:each_prayer",
+  "kind": "words",
+  "short": "Adhan dua",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A011",
+  "id": "a011",
+  "name": "Answer the adhan, then salawat and dua",
+  "bangla": "আজানের জবাব ও দোয়া",
+  "group": "Daily prayer",
+  "when": "At every adhan",
+  "what": "Repeat after the muadhin, send salawat, then say the dua for al-wasilah.",
+  "why": "The Prophet’s ﷺ intercession.",
+  "sources": [
+   "Muslim 384",
+   "Bukhari 614"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:each_prayer",
+  "kind": "words",
+  "short": "Answer adhan",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A012",
+  "id": "a012",
+  "name": "Prayer in congregation",
+  "bangla": "জামাতে নামাজ",
+  "group": "Daily prayer",
+  "when": "Five daily prayers",
+  "what": "Pray in congregation.",
+  "why": "27 times the reward. Fajr in congregation is like praying all night.",
+  "sources": [
+   "Bukhari 645",
+   "Muslim 656a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:each_prayer",
+  "kind": "prayer",
+  "short": "Congregation",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A013",
+  "id": "a013",
+  "name": "First row and early arrival",
+  "bangla": "প্রথম কাতার",
+  "group": "Daily prayer",
+  "when": "Five daily prayers",
+  "what": "Come early and stand in the first row.",
+  "why": "People would draw lots for it if they knew its reward.",
+  "sources": [
+   "Bukhari 615"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "prayer",
+  "short": "First row",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A014",
+  "id": "a014",
+  "name": "Two rakahs on entering the mosque",
+  "bangla": "তাহিয়্যাতুল মসজিদ",
+  "group": "Daily prayer",
+  "when": "On entering, before sitting",
+  "what": "Pray two rakahs.",
+  "why": "Greeting of the mosque.",
+  "sources": [
+   "Bukhari 444"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:mosque",
+  "kind": "prayer",
+  "short": "Mosque prayer",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A015",
+  "id": "a015",
+  "name": "Two rakahs after wudu",
+  "bangla": "তাহিয়্যাতুল ওযু",
+  "group": "Daily prayer",
+  "when": "After wudu",
+  "what": "Pray what you can after each wudu.",
+  "why": "The habit for which Bilal’s footsteps were heard in Paradise.",
+  "sources": [
+   "Bukhari 1149"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:wudu",
+  "kind": "prayer",
+  "short": "After wudu",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A016",
+  "id": "a016",
+  "name": "Shahadah after wudu",
+  "bangla": "ওযুর পরের দোয়া",
+  "group": "Daily prayer",
+  "when": "After wudu",
+  "what": "Say the testimony of faith.",
+  "why": "The eight gates of Paradise open.",
+  "sources": [
+   "Muslim 234a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:wudu",
+  "kind": "words",
+  "short": "Wudu dua",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A017",
+  "id": "a017",
+  "name": "Siwak",
+  "bangla": "মিসওয়াক",
+  "group": "Daily prayer",
+  "when": "Before prayer and on waking at night",
+  "what": "Clean the teeth.",
+  "why": "The Prophet ﷺ nearly made it an order for every prayer.",
+  "sources": [
+   "Bukhari 887",
+   "Bukhari 245"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "deed",
+  "short": "Siwak",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A018",
+  "id": "a018",
+  "name": "Extra dua in sujood",
+  "bangla": "সিজদায় বেশি দোয়া",
+  "group": "Daily prayer",
+  "when": "In prostration",
+  "what": "Make more dua.",
+  "why": "The closest a person is to the Lord.",
+  "sources": [
+   "Muslim 482"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "prayer",
+  "short": "Sujood dua",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A019",
+  "id": "a019",
+  "name": "Istighfar x3, then Allahumma antas-salam",
+  "bangla": "নামাজের পর ৩ বার ইস্তিগফার",
+  "group": "After each prayer",
+  "when": "After salam",
+  "what": "Say Astaghfirullah three times, then the dua.",
+  "why": "What the Prophet ﷺ did on finishing prayer.",
+  "sources": [
+   "Muslim 591"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:each_prayer",
+  "kind": "words",
+  "short": "Istighfar x3",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A020",
+  "id": "a020",
+  "name": "Tasbih 33, 33, 33 and complete 100",
+  "bangla": "৩৩ বার তাসবিহ",
+  "group": "After each prayer",
+  "when": "After salam",
+  "what": "SubhanAllah, Alhamdulillah and Allahu akbar 33 times each, then the tahlil once.",
+  "why": "Sins forgiven, even if like the foam of the sea.",
+  "sources": [
+   "Muslim 597a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:each_prayer",
+  "kind": "words",
+  "short": "Tasbih of 33",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A021",
+  "id": "a021",
+  "name": "Al-Falaq and an-Nas",
+  "bangla": "সূরা ফালাক ও নাস",
+  "group": "After each prayer",
+  "when": "After salam",
+  "what": "Recite both surahs after every prayer.",
+  "why": "A direct instruction to Uqbah ibn Amir.",
+  "sources": [
+   "Abu Dawud 1523",
+   "Tirmidhi 2903"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 1523: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, al-Arnaut Hasan\nTirmidhi 2903: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Shakir Sahih",
+  "rule": "anchor:each_prayer",
+  "kind": "words",
+  "short": "Falaq and Nas",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A022",
+  "id": "a022",
+  "name": "Sayyid al-Istighfar",
+  "bangla": "সাইয়্যেদুল ইস্তিগফার",
+  "group": "Morning and evening",
+  "when": "Morning and evening",
+  "what": "Say it once with certainty.",
+  "why": "Paradise for whoever dies that day or night.",
+  "sources": [
+   "Bukhari 6306"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:fajr,asr",
+  "kind": "words",
+  "short": "Best istighfar",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A023",
+  "id": "a023",
+  "name": "Three Quls x3",
+  "bangla": "তিন কুল ৩ বার",
+  "group": "Morning and evening",
+  "when": "Morning and evening",
+  "what": "Al-Ikhlas, al-Falaq and an-Nas, three times each.",
+  "why": "Enough for you against everything.",
+  "sources": [
+   "Abu Dawud 5082",
+   "Tirmidhi 3575"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 5082: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan, al-Arnaut Hasan Sahih\nTirmidhi 3575: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan Sahih, Shakir Hasan",
+  "rule": "anchor:fajr,asr",
+  "kind": "words",
+  "short": "Three Quls",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A024",
+  "id": "a024",
+  "name": "Subhan Allahi wa bihamdihi x100",
+  "bangla": "সুবহানাল্লাহি ওয়া বিহামদিহি ১০০ বার",
+  "group": "Morning and evening",
+  "when": "Morning and evening",
+  "what": "Say it 100 times.",
+  "why": "No one brings better on the Day, except who does the same or more.",
+  "sources": [
+   "Muslim 2692"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:fajr,asr",
+  "kind": "words",
+  "short": "Tasbih x100",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A025",
+  "id": "a025",
+  "name": "Bismillahilladhi la yadurru x3",
+  "bangla": "বিসমিল্লাহিল্লাযি ৩ বার",
+  "group": "Morning and evening",
+  "when": "Morning and evening",
+  "what": "Say it three times.",
+  "why": "Nothing will harm the person.",
+  "sources": [
+   "Tirmidhi 3388",
+   "Abu Dawud 5088"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Tirmidhi 3388: al-Albani Hasan Sahih, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan Sahih, Shakir Hasan Sahih\nAbu Dawud 5088: al-Albani Sahih, Zubair Ali Zai Sahih",
+  "rule": "anchor:fajr,asr",
+  "kind": "words",
+  "short": "Bismillah x3",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A026",
+  "id": "a026",
+  "name": "Morning and evening opening dua",
+  "bangla": "আসবাহনা / আমসাইনা",
+  "group": "Morning and evening",
+  "when": "Morning and evening",
+  "what": "Say the dua that begins with entering the evening or morning.",
+  "why": "The Prophet’s ﷺ own evening practice.",
+  "sources": [
+   "Muslim 2723a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:fajr,asr",
+  "kind": "words",
+  "short": "Opening dua",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A027",
+  "id": "a027",
+  "name": "Radhitu billahi Rabban",
+  "bangla": "রাদিতু বিল্লাহি রব্বান",
+  "group": "Morning and evening",
+  "when": "Morning and evening",
+  "what": "Say you are pleased with Allah as Lord, Islam as religion and Muhammad ﷺ as Prophet.",
+  "why": "Allah will please the person.",
+  "sources": [
+   "Abu Dawud 5072",
+   "Tirmidhi 3389"
+  ],
+  "strength": "Graders differ",
+  "grades": "Abu Dawud 5072: al-Albani Daif, Zubair Ali Zai Isnaad Hasan\nTirmidhi 3389: al-Albani Daif, Zubair Ali Zai Hasan, Bashshar Awwad Hasan, Shakir Daif",
+  "rule": "anchor:fajr,asr",
+  "kind": "words",
+  "short": "Radhitu",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A028",
+  "id": "a028",
+  "name": "Allahumma afini fi badani x3",
+  "bangla": "আল্লাহুম্মা আফিনি ৩ বার",
+  "group": "Morning and evening",
+  "when": "Morning and evening",
+  "what": "Ask for health of body, hearing and sight.",
+  "why": "A practice reported from the Prophet ﷺ.",
+  "sources": [
+   "Abu Dawud 5090"
+  ],
+  "strength": "Graders differ",
+  "grades": "Abu Dawud 5090: al-Albani Hasan Isnaad, Zubair Ali Zai Daif",
+  "rule": "anchor:fajr,asr",
+  "kind": "words",
+  "short": "Afini x3",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A029",
+  "id": "a029",
+  "name": "A’udhu bi kalimatillah",
+  "bangla": "আউযু বিকালিমাতিল্লাহ",
+  "group": "Morning and evening",
+  "when": "Evening",
+  "what": "Seek refuge in the perfect words of Allah.",
+  "why": "Protection from harm that night.",
+  "sources": [
+   "Muslim 2709a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:asr",
+  "kind": "words",
+  "short": "A’udhu",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A030",
+  "id": "a030",
+  "name": "SubhanAllah adada khalqihi",
+  "bangla": "সুবহানাল্লাহি আদাদা খালকিহি",
+  "group": "Morning and evening",
+  "when": "Morning",
+  "what": "Say the short phrase the Prophet ﷺ taught Juwayriyah, three times.",
+  "why": "Outweighs a whole morning of dhikr.",
+  "sources": [
+   "Muslim 2726a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:fajr",
+  "kind": "words",
+  "short": "Adada khalqihi",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A031",
+  "id": "a031",
+  "name": "La ilaha illallah wahdahu x100",
+  "bangla": "লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু ১০০ বার",
+  "group": "Any time in the day",
+  "when": "Once a day",
+  "what": "Say it 100 times.",
+  "why": "Like freeing ten slaves, and a guard from Shaytan that day.",
+  "sources": [
+   "Bukhari 3293",
+   "Muslim 2691"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "words",
+  "short": "Tahlil x100",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A032",
+  "id": "a032",
+  "name": "Istighfar 70 to 100 times",
+  "bangla": "ইস্তিগফার ৭০ থেকে ১০০ বার",
+  "group": "Any time in the day",
+  "when": "Every day",
+  "what": "Ask forgiveness.",
+  "why": "The Prophet’s ﷺ daily habit.",
+  "sources": [
+   "Bukhari 6307",
+   "Muslim 2702a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "words",
+  "short": "Istighfar",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A033",
+  "id": "a033",
+  "name": "Salawat on the Prophet ﷺ",
+  "bangla": "দরুদ শরিফ",
+  "group": "Any time in the day",
+  "when": "Every day",
+  "what": "Send salawat.",
+  "why": "Ten blessings from Allah for each one.",
+  "sources": [
+   "Muslim 408",
+   "Qur’an 33:56"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "words",
+  "short": "Daily salawat",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A034",
+  "id": "a034",
+  "name": "Subhan Allahi wa bihamdihi, Subhan Allahil Azim",
+  "bangla": "সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আযিম",
+  "group": "Any time in the day",
+  "when": "Any time",
+  "what": "Say both phrases.",
+  "why": "Light on the tongue, heavy on the scale.",
+  "sources": [
+   "Bukhari 6682"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "words",
+  "short": "Two phrases",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A035",
+  "id": "a035",
+  "name": "La hawla wa la quwwata illa billah",
+  "bangla": "লা হাওলা ওয়া লা কুওয়াতা",
+  "group": "Any time in the day",
+  "when": "Any time",
+  "what": "Say it often.",
+  "why": "A treasure of Paradise.",
+  "sources": [
+   "Bukhari 4205"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "daily",
+  "kind": "words",
+  "short": "La hawla",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A036",
+  "id": "a036",
+  "name": "Recite the Qur’an daily",
+  "bangla": "প্রতিদিন কুরআন তিলাওয়াত",
+  "group": "Any time in the day",
+  "when": "Every day",
+  "what": "Read a set portion, even a small one.",
+  "why": "Reward for every letter.",
+  "sources": [
+   "Tirmidhi 2910",
+   "Bukhari 5027"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Tirmidhi 2910: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan Sahih, Shakir Sahih",
+  "rule": "daily",
+  "kind": "deed",
+  "short": "Qur’an",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A037",
+  "id": "a037",
+  "name": "Daily charity",
+  "bangla": "প্রতিদিন সদকা",
+  "group": "Any time in the day",
+  "when": "Every day",
+  "what": "Give something, or do a kind act if you cannot.",
+  "why": "An angel prays for the one who gives.",
+  "sources": [
+   "Bukhari 1442",
+   "Muslim 1009",
+   "Tirmidhi 1956"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Tirmidhi 1956: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Shakir Sahih",
+  "rule": "daily",
+  "kind": "deed",
+  "short": "Charity",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A038",
+  "id": "a038",
+  "name": "Sleep in a state of wudu",
+  "bangla": "ওযু করে ঘুমানো",
+  "group": "Before sleep and at night",
+  "when": "Bedtime",
+  "what": "Make wudu, lie on the right side and say the dua.",
+  "why": "Dying that night is dying on the natural faith.",
+  "sources": [
+   "Bukhari 247"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:bedtime",
+  "kind": "deed",
+  "short": "Wudu, sleep",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A039",
+  "id": "a039",
+  "name": "Ayat al-Kursi",
+  "bangla": "আয়াতুল কুরসি",
+  "group": "Before sleep and at night",
+  "when": "Bedtime",
+  "what": "Recite it once.",
+  "why": "A guard from Allah until morning.",
+  "sources": [
+   "Bukhari 2311",
+   "Bukhari 5010"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:bedtime",
+  "kind": "words",
+  "short": "Ayat al-Kursi",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A040",
+  "id": "a040",
+  "name": "Three Quls, blow and wipe",
+  "bangla": "তিন কুল পড়ে শরীর মোছা",
+  "group": "Before sleep and at night",
+  "when": "Bedtime",
+  "what": "Recite into cupped hands, blow, then wipe over the body.",
+  "why": "The Prophet’s ﷺ nightly practice.",
+  "sources": [
+   "Bukhari 5017"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:bedtime",
+  "kind": "words",
+  "short": "Night Quls",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A041",
+  "id": "a041",
+  "name": "Tasbih of Fatimah: 33, 33, 34",
+  "bangla": "তাসবিহে ফাতেমি",
+  "group": "Before sleep and at night",
+  "when": "Bedtime",
+  "what": "SubhanAllah 33, Alhamdulillah 33, Allahu akbar 34.",
+  "why": "Better than having a servant.",
+  "sources": [
+   "Bukhari 5362",
+   "Muslim 2727a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:bedtime",
+  "kind": "words",
+  "short": "Fatimah tasbih",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A042",
+  "id": "a042",
+  "name": "Dua for sleeping and waking",
+  "bangla": "ঘুমানো ও জাগার দোয়া",
+  "group": "Before sleep and at night",
+  "when": "Bedtime and on waking",
+  "what": "Say the short dua at each.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 6312",
+   "Bukhari 6324"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:bedtime",
+  "kind": "words",
+  "short": "Sleep duas",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A043",
+  "id": "a043",
+  "name": "Dust off the bed and say the dua",
+  "bangla": "বিছানা ঝেড়ে দোয়া",
+  "group": "Before sleep and at night",
+  "when": "Bedtime",
+  "what": "Shake out the bedding, then say the dua.",
+  "why": "You do not know what came onto it.",
+  "sources": [
+   "Bukhari 6320"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:bedtime",
+  "kind": "words",
+  "short": "Dust the bed",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A044",
+  "id": "a044",
+  "name": "Surah al-Kafirun before sleep",
+  "bangla": "ঘুমের আগে সূরা কাফিরুন",
+  "group": "Before sleep and at night",
+  "when": "Bedtime",
+  "what": "Recite it and sleep at its end.",
+  "why": "A declaration of freedom from shirk.",
+  "sources": [
+   "Abu Dawud 5055"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 5055: al-Albani Sahih, Zubair Ali Zai Hasan, al-Arnaut Hasan",
+  "rule": "user:bedtime",
+  "kind": "deed",
+  "short": "Al-Kafirun",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A045",
+  "id": "a045",
+  "name": "Last two verses of al-Baqarah",
+  "bangla": "সূরা বাকারার শেষ দুই আয়াত",
+  "group": "Before sleep and at night",
+  "when": "Night",
+  "what": "Recite them.",
+  "why": "Enough for the person that night.",
+  "sources": [
+   "Bukhari 5009"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:bedtime",
+  "kind": "words",
+  "short": "Al-Baqarah",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A046",
+  "id": "a046",
+  "name": "Surah al-Mulk",
+  "bangla": "সূরা মুলক",
+  "group": "Before sleep and at night",
+  "when": "Night, by common practice",
+  "what": "Recite the 30 verses.",
+  "why": "Intercedes until the person is forgiven.",
+  "sources": [
+   "Tirmidhi 2891"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Tirmidhi 2891: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan, Shakir Hasan",
+  "rule": "user:bedtime",
+  "kind": "deed",
+  "short": "Al-Mulk",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A047",
+  "id": "a047",
+  "name": "Ten verses in night prayer",
+  "bangla": "রাতে দশ আয়াত",
+  "group": "Before sleep and at night",
+  "when": "Night prayer",
+  "what": "Recite at least ten verses in prayer.",
+  "why": "Not written among the heedless.",
+  "sources": [
+   "Abu Dawud 1398"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 1398: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, al-Arnaut Hasan",
+  "rule": "user:bedtime",
+  "kind": "prayer",
+  "short": "Ten verses",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A048",
+  "id": "a048",
+  "name": "Dhikr on waking in the night",
+  "bangla": "রাতে ঘুম ভাঙলে যিকির",
+  "group": "Before sleep and at night",
+  "when": "On waking at night",
+  "what": "Say the tahlil and tasbih, then make dua.",
+  "why": "The dua is answered, and prayer after it is accepted.",
+  "sources": [
+   "Bukhari 1154"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:wake",
+  "kind": "words",
+  "short": "Night dhikr",
+  "season": "daily",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A049",
+  "id": "fasting",
+  "name": "Monday and Thursday fast",
+  "bangla": "সোম ও বৃহস্পতিবারের রোজা",
+  "group": "Weekly",
+  "when": "Monday and Thursday",
+  "what": "Fast.",
+  "why": "Deeds are presented on these days. The Prophet ﷺ was born on a Monday.",
+  "sources": [
+   "Tirmidhi 747",
+   "Tirmidhi 745",
+   "Muslim 1162b"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Tirmidhi 747: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan, Shakir Sahih\nTirmidhi 745: al-Albani Sahih, Zubair Ali Zai Isnaad Sahih, Shakir Sahih",
+  "rule": "weekday:MON,THU",
+  "kind": "fast",
+  "short": "Fasting",
+  "season": "weekly",
+  "dates": [],
+  "days": [
+   1,
+   4
+  ],
+  "night": false
+ },
+ {
+  "doc": "A050",
+  "id": "friday",
+  "name": "Friday ghusl, perfume and early arrival",
+  "bangla": "জুমার গোসল, সুগন্ধি, আগে যাওয়া",
+  "group": "Weekly",
+  "when": "Friday before Jumuah",
+  "what": "Bathe, use perfume, go early and listen in silence.",
+  "why": "Sins forgiven until the next Friday.",
+  "sources": [
+   "Bukhari 883",
+   "Bukhari 881",
+   "Bukhari 877",
+   "Bukhari 934"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "weekday:FRI",
+  "kind": "deed",
+  "short": "Friday bath",
+  "season": "weekly",
+  "dates": [],
+  "days": [
+   5
+  ],
+  "night": false
+ },
+ {
+  "doc": "A051",
+  "id": "salawat",
+  "name": "More salawat on Friday",
+  "bangla": "জুমার দিনে বেশি দরুদ",
+  "group": "Weekly",
+  "when": "Friday",
+  "what": "Send more salawat.",
+  "why": "It is presented to the Prophet ﷺ.",
+  "sources": [
+   "Abu Dawud 1047"
+  ],
+  "strength": "Graders differ",
+  "grades": "Abu Dawud 1047: al-Albani Sahih, Zubair Ali Zai Daif, al-Arnaut Sahih Lighairihi",
+  "rule": "weekday:FRI",
+  "kind": "deed",
+  "short": "Salawat",
+  "season": "weekly",
+  "dates": [],
+  "days": [
+   5
+  ],
+  "night": false
+ },
+ {
+  "doc": "A052",
+  "id": "hour",
+  "name": "The hour of accepted dua",
+  "bangla": "দোয়া কবুলের সময়",
+  "group": "Weekly",
+  "when": "Friday, seek it after Asr",
+  "what": "Make dua in the last hour before Maghrib.",
+  "why": "Allah gives what is asked.",
+  "sources": [
+   "Bukhari 935",
+   "Abu Dawud 1048"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Abu Dawud 1048: al-Albani Sahih, Zubair Ali Zai Isnaad Sahih",
+  "rule": "weekday:FRI;anchor:maghrib-60",
+  "kind": "deed",
+  "short": "Friday dua",
+  "season": "weekly",
+  "dates": [],
+  "days": [
+   5
+  ],
+  "night": false
+ },
+ {
+  "doc": "A053",
+  "id": "a053",
+  "name": "Surah al-Kahf on Friday",
+  "bangla": "জুমার দিনে সূরা কাহফ",
+  "group": "Weekly",
+  "when": "Thursday Maghrib to Friday Maghrib",
+  "what": "Recite the surah.",
+  "why": "A light between the two Fridays.",
+  "sources": [
+   "al-Hakim and al-Bayhaqi, from Abu Said al-Khudri"
+  ],
+  "strength": "Scholars differ",
+  "grades": "",
+  "rule": "weekday:FRI",
+  "kind": "deed",
+  "short": "Al-Kahf",
+  "season": "weekly",
+  "dates": [],
+  "days": [
+   5
+  ],
+  "night": false
+ },
+ {
+  "doc": "A054",
+  "id": "a054",
+  "name": "As-Sajdah and al-Insan in Friday Fajr",
+  "bangla": "জুমার ফজরে সাজদাহ ও ইনসান",
+  "group": "Weekly",
+  "when": "Friday Fajr",
+  "what": "Recite them in the two rakahs.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 891"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "weekday:FRI",
+  "kind": "prayer",
+  "short": "Friday Fajr",
+  "season": "weekly",
+  "dates": [],
+  "days": [
+   5
+  ],
+  "night": false
+ },
+ {
+  "doc": "A055",
+  "id": "a055",
+  "name": "Four rakahs after Jumuah",
+  "bangla": "জুমার পর চার রাকাত",
+  "group": "Weekly",
+  "when": "After Jumuah",
+  "what": "Pray four rakahs.",
+  "why": "An instruction from the Prophet ﷺ.",
+  "sources": [
+   "Muslim 881a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "weekday:FRI",
+  "kind": "prayer",
+  "short": "After Jumuah",
+  "season": "weekly",
+  "dates": [],
+  "days": [
+   5
+  ],
+  "night": false
+ },
+ {
+  "doc": "A056",
+  "id": "a056",
+  "name": "Do not single out Friday for fasting",
+  "bangla": "শুধু জুমার দিন রোজা নয়",
+  "group": "Weekly",
+  "when": "Friday",
+  "what": "If you fast on Friday, add the day before or after.",
+  "why": "A limit the app must respect.",
+  "sources": [
+   "Bukhari 1985",
+   "Muslim 1144a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "guard:friday_only",
+  "kind": "note",
+  "short": "Friday fast",
+  "season": "weekly",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A057",
+  "id": "white-days",
+  "name": "White Days fast (13, 14, 15)",
+  "bangla": "আইয়ামে বীজের রোজা",
+  "group": "Monthly",
+  "when": "13, 14 and 15 of each Hijri month",
+  "what": "Fast the three days.",
+  "why": "Three days a month counts like fasting always.",
+  "sources": [
+   "Tirmidhi 761",
+   "Bukhari 1979"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Tirmidhi 761: al-Albani Hasan Sahih, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan, Shakir Hasan Sahih",
+  "rule": "hijri_day:13-15",
+  "kind": "fast",
+  "short": "White Days",
+  "season": "monthly",
+  "dates": [
+   [
+    0,
+    13,
+    15
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A058",
+  "id": "a058",
+  "name": "Any three days a month",
+  "bangla": "মাসে তিন রোজা",
+  "group": "Monthly",
+  "when": "Any three days",
+  "what": "Fast any three days.",
+  "why": "Advice given to Abu Hurayrah.",
+  "sources": [
+   "Bukhari 1981"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:3_per_month",
+  "kind": "fast",
+  "short": "Three a month",
+  "season": "monthly",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A059",
+  "id": "a059",
+  "name": "Dua on seeing the new moon",
+  "bangla": "নতুন চাঁদ দেখার দোয়া",
+  "group": "Monthly",
+  "when": "First evening of the Hijri month",
+  "what": "Say the dua.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Tirmidhi 3451"
+  ],
+  "strength": "Graders differ",
+  "grades": "Tirmidhi 3451: al-Albani Sahih, Zubair Ali Zai Daif, Shakir Sahih",
+  "rule": "hijri_day:1",
+  "kind": "words",
+  "short": "New moon dua",
+  "season": "monthly",
+  "dates": [
+   [
+    0,
+    1,
+    1
+   ]
+  ],
+  "days": [],
+  "night": true
+ },
+ {
+  "doc": "A060",
+  "id": "a060",
+  "name": "Fast of Dawud",
+  "bangla": "দাউদ (আ.)-এর রোজা",
+  "group": "Monthly",
+  "when": "Every other day",
+  "what": "Fast one day, leave one day.",
+  "why": "The most beloved voluntary fast.",
+  "sources": [
+   "Bukhari 1131"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "user:alternate",
+  "kind": "fast",
+  "short": "Dawud fast",
+  "season": "monthly",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A061",
+  "id": "a061",
+  "name": "Fasting in Muharram",
+  "bangla": "মুহাররমের রোজা",
+  "group": "Yearly: Muharram to Shaban",
+  "when": "Muharram",
+  "what": "Fast more than usual.",
+  "why": "The best fast after Ramadan.",
+  "sources": [
+   "Muslim 1163a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri_month:1",
+  "kind": "fast",
+  "short": "Muharram",
+  "season": "yearly",
+  "dates": [
+   [
+    1,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A062",
+  "id": "ashura",
+  "name": "Ashura, with the 9th",
+  "bangla": "আশুরা ও তাসুআ",
+  "group": "Yearly: Muharram to Shaban",
+  "when": "9 and 10 Muharram",
+  "what": "Fast both days.",
+  "why": "Expiates the past year.",
+  "sources": [
+   "Muslim 1162b",
+   "Muslim 1134a",
+   "Bukhari 2004"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:1-09,1-10",
+  "kind": "fast",
+  "short": "Ashura",
+  "season": "yearly",
+  "dates": [
+   [
+    1,
+    9,
+    10
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A063",
+  "id": "shaban",
+  "name": "Fasting in Shaban",
+  "bangla": "শাবানের রোজা",
+  "group": "Yearly: Muharram to Shaban",
+  "when": "Shaban",
+  "what": "Fast often in the month.",
+  "why": "No month outside Ramadan had more of his ﷺ fasts.",
+  "sources": [
+   "Bukhari 1969"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri_month:8",
+  "kind": "fast",
+  "short": "Shaban",
+  "season": "yearly",
+  "dates": [
+   [
+    8,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A064",
+  "id": "ramadan",
+  "name": "Fast Ramadan with faith",
+  "bangla": "ঈমানের সাথে রমজানের রোজা",
+  "group": "Yearly: Ramadan",
+  "when": "Ramadan",
+  "what": "Fast, hoping for the reward.",
+  "why": "Past sins forgiven.",
+  "sources": [
+   "Bukhari 38",
+   "Qur’an 2:185"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri_month:9",
+  "kind": "fast",
+  "short": "Ramadan",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A065",
+  "id": "a065",
+  "name": "Tarawih",
+  "bangla": "তারাবিহ",
+  "group": "Yearly: Ramadan",
+  "when": "Ramadan nights",
+  "what": "Pray at night, with the imam until he finishes if you can.",
+  "why": "Past sins forgiven, and the reward of a full night.",
+  "sources": [
+   "Bukhari 37",
+   "Tirmidhi 806"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Tirmidhi 806: al-Albani Sahih, Zubair Ali Zai Isnaad Sahih, Bashshar Awwad Hasan Sahih, Shakir Sahih",
+  "rule": "hijri_month:9",
+  "kind": "prayer",
+  "short": "Tarawih",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": true
+ },
+ {
+  "doc": "A066",
+  "id": "a066",
+  "name": "Eat suhoor, and eat it late",
+  "bangla": "সাহরি খাওয়া, দেরিতে খাওয়া",
+  "group": "Yearly: Ramadan",
+  "when": "Before Fajr",
+  "what": "Eat something before Fajr.",
+  "why": "There is blessing in it.",
+  "sources": [
+   "Bukhari 1923",
+   "Muslim 1096a",
+   "Bukhari 1921"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "anchor:fajr-45",
+  "kind": "deed",
+  "short": "Suhoor",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A067",
+  "id": "a067",
+  "name": "Break the fast at once, with dates",
+  "bangla": "সময় হলেই ইফতার, খেজুর দিয়ে",
+  "group": "Yearly: Ramadan",
+  "when": "Maghrib",
+  "what": "Do not delay. Use dates, or water.",
+  "why": "People stay upon good while they hasten it.",
+  "sources": [
+   "Bukhari 1957",
+   "Abu Dawud 2356",
+   "Tirmidhi 696"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Abu Dawud 2356: al-Albani Hasan Sahih, Zubair Ali Zai Isnaad Hasan, al-Arnaut Sahih\nTirmidhi 696: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan, Shakir Sahih",
+  "rule": "anchor:maghrib",
+  "kind": "deed",
+  "short": "Iftar",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A068",
+  "id": "a068",
+  "name": "Dua at iftar",
+  "bangla": "ইফতারের দোয়া",
+  "group": "Yearly: Ramadan",
+  "when": "After breaking the fast",
+  "what": "Say the dua about thirst leaving.",
+  "why": "Reported by Ibn Umar.",
+  "sources": [
+   "Abu Dawud 2357"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 2357: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan, al-Arnaut Hasan",
+  "rule": "anchor:maghrib",
+  "kind": "words",
+  "short": "Iftar dua",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A069",
+  "id": "a069",
+  "name": "Feed a fasting person",
+  "bangla": "রোজাদারকে ইফতার করানো",
+  "group": "Yearly: Ramadan",
+  "when": "Ramadan",
+  "what": "Provide iftar.",
+  "why": "The same reward, with nothing taken from theirs.",
+  "sources": [
+   "Tirmidhi 807"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Tirmidhi 807: al-Albani Sahih, Zubair Ali Zai Isnaad Sahih, Bashshar Awwad Hasan Sahih, Shakir Sahih",
+  "rule": "hijri_month:9",
+  "kind": "deed",
+  "short": "Feed others",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A070",
+  "id": "a070",
+  "name": "Qur’an and generosity in Ramadan",
+  "bangla": "রমজানে কুরআন ও দান",
+  "group": "Yearly: Ramadan",
+  "when": "Ramadan",
+  "what": "Review the Qur’an and give more.",
+  "why": "He ﷺ reviewed it nightly with Jibril.",
+  "sources": [
+   "Bukhari 6"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri_month:9",
+  "kind": "deed",
+  "short": "Qur’an, giving",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A071",
+  "id": "a071",
+  "name": "Umrah in Ramadan",
+  "bangla": "রমজানে উমরাহ",
+  "group": "Yearly: Ramadan",
+  "when": "Ramadan",
+  "what": "Perform Umrah if able.",
+  "why": "Equal to a Hajj in reward.",
+  "sources": [
+   "Bukhari 1782"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri_month:9",
+  "kind": "deed",
+  "short": "Umrah",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A072",
+  "id": "ten",
+  "name": "Last ten nights and Laylat al-Qadr",
+  "bangla": "শেষ দশ রাত ও লাইলাতুল কদর",
+  "group": "Yearly: Ramadan",
+  "when": "21 to 30 Ramadan, seek the odd nights",
+  "what": "Pray more, wake the family, seek the Night in the odd nights.",
+  "why": "Past sins forgiven.",
+  "sources": [
+   "Bukhari 2024",
+   "Bukhari 2017",
+   "Bukhari 1901",
+   "Qur’an 97"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:9-21..9-30",
+  "kind": "deed",
+  "short": "Ten nights",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    21,
+    30
+   ]
+  ],
+  "days": [],
+  "night": true
+ },
+ {
+  "doc": "A073",
+  "id": "qdua",
+  "name": "Dua of Laylat al-Qadr",
+  "bangla": "লাইলাতুল কদরের দোয়া",
+  "group": "Yearly: Ramadan",
+  "when": "Last ten nights",
+  "what": "Say the dua taught to Aishah, asking for pardon.",
+  "why": "What the Prophet ﷺ told her to say.",
+  "sources": [
+   "Tirmidhi 3513",
+   "Ibn Majah 3850"
+  ],
+  "strength": "Graders differ",
+  "grades": "Tirmidhi 3513: al-Albani Sahih, Zubair Ali Zai Daif, Bashshar Awwad Hasan Sahih, Shakir Sahih\nIbn Majah 3850: al-Albani Sahih, Zubair Ali Zai Daif, al-Arnaut Hasan Sahih",
+  "rule": "hijri:9-21..9-30",
+  "kind": "words",
+  "short": "Qadr dua",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    21,
+    30
+   ]
+  ],
+  "days": [],
+  "night": true
+ },
+ {
+  "doc": "A074",
+  "id": "a074",
+  "name": "Itikaf",
+  "bangla": "ইতিকাফ",
+  "group": "Yearly: Ramadan",
+  "when": "Last ten days of Ramadan",
+  "what": "Stay in the mosque for worship.",
+  "why": "His ﷺ practice until he died.",
+  "sources": [
+   "Bukhari 2026"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:9-20..9-30",
+  "kind": "deed",
+  "short": "Itikaf",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    20,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A075",
+  "id": "a075",
+  "name": "Zakat al-Fitr",
+  "bangla": "সদকাতুল ফিতর",
+  "group": "Yearly: Ramadan",
+  "when": "Before the Eid prayer",
+  "what": "Give it for each member of the household.",
+  "why": "Made obligatory on every Muslim.",
+  "sources": [
+   "Bukhari 1503"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:9-27",
+  "kind": "deed",
+  "short": "Zakat al-Fitr",
+  "season": "yearly",
+  "dates": [
+   [
+    9,
+    27,
+    27
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A076",
+  "id": "a076",
+  "name": "Eid al-Fitr: eat dates first",
+  "bangla": "ঈদুল ফিতরে আগে খেজুর",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "Before the Eid prayer",
+  "what": "Eat an odd number of dates.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 953"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:10-01",
+  "kind": "deed",
+  "short": "Eid dates",
+  "season": "yearly",
+  "dates": [
+   [
+    10,
+    1,
+    1
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A077",
+  "id": "a077",
+  "name": "Eid prayer, and return by another road",
+  "bangla": "ঈদের নামাজ, ভিন্ন পথে ফেরা",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "Both Eids",
+  "what": "Attend with the family, then go home by another way.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 986",
+   "Bukhari 974"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:10-01,12-10",
+  "kind": "prayer",
+  "short": "Eid prayer",
+  "season": "yearly",
+  "dates": [
+   [
+    10,
+    1,
+    1
+   ],
+   [
+    12,
+    10,
+    10
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A078",
+  "id": "shawwal",
+  "name": "Six fasts of Shawwal",
+  "bangla": "শাওয়ালের ছয় রোজা",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "Any six days after 1 Shawwal",
+  "what": "Fast six days in the month.",
+  "why": "Like fasting all year.",
+  "sources": [
+   "Muslim 1164a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri_month:10;count:6",
+  "kind": "fast",
+  "short": "Shawwal",
+  "season": "yearly",
+  "dates": [
+   [
+    10,
+    1,
+    30
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A079",
+  "id": "dhul",
+  "name": "First ten days of Dhul Hijjah",
+  "bangla": "জিলহজের প্রথম দশ দিন",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "1 to 10 Dhul Hijjah",
+  "what": "Do more good deeds, and fast the first nine.",
+  "why": "No days have better deeds.",
+  "sources": [
+   "Bukhari 969",
+   "Abu Dawud 2438",
+   "Abu Dawud 2437"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Abu Dawud 2438: al-Albani Sahih, Zubair Ali Zai Sahih Bukhari (969), al-Arnaut Sahih\nAbu Dawud 2437: al-Albani Sahih, Zubair Ali Zai Isnaad Sahih",
+  "rule": "hijri:12-01..12-10",
+  "kind": "deed",
+  "short": "Dhul Hijjah",
+  "season": "yearly",
+  "dates": [
+   [
+    12,
+    1,
+    10
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A080",
+  "id": "arafah",
+  "name": "Day of Arafah fast",
+  "bangla": "আরাফার দিনের রোজা",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "9 Dhul Hijjah",
+  "what": "Fast, if not on Hajj.",
+  "why": "Expiates the year before and the year after.",
+  "sources": [
+   "Muslim 1162a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:12-09",
+  "kind": "fast",
+  "short": "Arafah",
+  "season": "yearly",
+  "dates": [
+   [
+    12,
+    9,
+    9
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A081",
+  "id": "a081",
+  "name": "Dua on the Day of Arafah",
+  "bangla": "আরাফার দিনের দোয়া",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "9 Dhul Hijjah",
+  "what": "Make dua and repeat the tahlil.",
+  "why": "The best dua is the dua of this day.",
+  "sources": [
+   "Tirmidhi 3585"
+  ],
+  "strength": "Graders differ",
+  "grades": "Tirmidhi 3585: al-Albani Hasan, Zubair Ali Zai Daif, Shakir Hasan",
+  "rule": "hijri:12-09",
+  "kind": "words",
+  "short": "Arafah dua",
+  "season": "yearly",
+  "dates": [
+   [
+    12,
+    9,
+    9
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A082",
+  "id": "a082",
+  "name": "Do not cut hair or nails before sacrifice",
+  "bangla": "কুরবানির আগে চুল-নখ না কাটা",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "1 Dhul Hijjah until the sacrifice",
+  "what": "Leave hair and nails if you plan to sacrifice.",
+  "why": "An instruction to the one sacrificing.",
+  "sources": [
+   "Muslim 1977c"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:12-01..12-10",
+  "kind": "deed",
+  "short": "Hair and nails",
+  "season": "yearly",
+  "dates": [
+   [
+    12,
+    1,
+    10
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A083",
+  "id": "a083",
+  "name": "Udhiyah (sacrifice)",
+  "bangla": "কুরবানি",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "10 to 12 or 13 Dhul Hijjah",
+  "what": "Sacrifice an animal after the Eid prayer.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 5558",
+   "Ibn Majah 3123",
+   "Qur’an 108:2"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Ibn Majah 3123: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan",
+  "rule": "hijri:12-10",
+  "kind": "deed",
+  "short": "Sacrifice",
+  "season": "yearly",
+  "dates": [
+   [
+    12,
+    10,
+    10
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A084",
+  "id": "a084",
+  "name": "Eid al-Adha: eat after the prayer",
+  "bangla": "ঈদুল আযহায় নামাজের পর খাওয়া",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "10 Dhul Hijjah",
+  "what": "Wait to eat until after the prayer.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Tirmidhi 542"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Tirmidhi 542: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan, Shakir Sahih",
+  "rule": "hijri:12-10",
+  "kind": "deed",
+  "short": "Eid meal",
+  "season": "yearly",
+  "dates": [
+   [
+    12,
+    10,
+    10
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A085",
+  "id": "a085",
+  "name": "Dhikr in the days of Tashriq",
+  "bangla": "তাশরিকের দিনে যিকির",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "11, 12, 13 Dhul Hijjah",
+  "what": "Say takbir and other dhikr. Do not fast.",
+  "why": "Days of eating, drinking and remembering Allah.",
+  "sources": [
+   "Muslim 1141b",
+   "Bukhari 1997",
+   "Qur’an 2:203"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "hijri:12-11..12-13",
+  "kind": "words",
+  "short": "Tashriq",
+  "season": "yearly",
+  "dates": [
+   [
+    12,
+    11,
+    13
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A086",
+  "id": "a086",
+  "name": "No fasting on the two Eids",
+  "bangla": "দুই ঈদে রোজা নেই",
+  "group": "Yearly: Shawwal to Dhul Hijjah",
+  "when": "1 Shawwal, 10 Dhul Hijjah",
+  "what": "Do not fast.",
+  "why": "A limit the app must respect.",
+  "sources": [
+   "Bukhari 1990"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "guard:eid",
+  "kind": "note",
+  "short": "No Eid fast",
+  "season": "yearly",
+  "dates": [
+   [
+    10,
+    1,
+    1
+   ],
+   [
+    12,
+    10,
+    10
+   ]
+  ],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A087",
+  "id": "a087",
+  "name": "Istikhara",
+  "bangla": "ইস্তিখারা",
+  "group": "On occasion",
+  "when": "Before a decision",
+  "what": "Pray two rakahs, then say the dua.",
+  "why": "Asking Allah to choose what is best.",
+  "sources": [
+   "Bukhari 1166"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:decision",
+  "kind": "prayer",
+  "short": "Istikhara",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A088",
+  "id": "a088",
+  "name": "Prayer of repentance",
+  "bangla": "সালাতুত তাওবা",
+  "group": "On occasion",
+  "when": "After a sin",
+  "what": "Make wudu, pray two rakahs and ask forgiveness.",
+  "why": "Allah forgives.",
+  "sources": [
+   "Abu Dawud 1521",
+   "Tirmidhi 406"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 1521: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, al-Arnaut Hasan\nTirmidhi 406: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan, Shakir Hasan",
+  "rule": "event:repent",
+  "kind": "prayer",
+  "short": "Repentance",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A089",
+  "id": "a089",
+  "name": "Eclipse prayer",
+  "bangla": "সূর্যগ্রহণ-চন্দ্রগ্রহণের নামাজ",
+  "group": "On occasion",
+  "when": "During an eclipse",
+  "what": "Pray, make dua and give charity.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 1044"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:eclipse",
+  "kind": "prayer",
+  "short": "Eclipse",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A090",
+  "id": "a090",
+  "name": "Dua when it rains",
+  "bangla": "বৃষ্টির দোয়া",
+  "group": "On occasion",
+  "when": "When it rains",
+  "what": "Ask for it to be beneficial.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 1032"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:rain",
+  "kind": "words",
+  "short": "Rain dua",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A091",
+  "id": "a091",
+  "name": "Travel dua",
+  "bangla": "সফরের দোয়া",
+  "group": "On occasion",
+  "when": "On setting out",
+  "what": "Say takbir three times, then the dua.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Muslim 1342"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:travel",
+  "kind": "words",
+  "short": "Travel dua",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A092",
+  "id": "a092",
+  "name": "Dhikr on entering and leaving home",
+  "bangla": "ঘরে ঢোকা ও বের হওয়ার দোয়া",
+  "group": "On occasion",
+  "when": "At the door",
+  "what": "Mention Allah on entering. Say the dua on leaving.",
+  "why": "Shaytan finds no place to stay.",
+  "sources": [
+   "Muslim 2018a",
+   "Abu Dawud 5095",
+   "Tirmidhi 3426"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Abu Dawud 5095: al-Albani Sahih, Zubair Ali Zai Hasan\nTirmidhi 3426: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Shakir Sahih",
+  "rule": "event:home",
+  "kind": "words",
+  "short": "Home dhikr",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A093",
+  "id": "a093",
+  "name": "Dua on entering and leaving the mosque",
+  "bangla": "মসজিদে ঢোকা ও বের হওয়ার দোয়া",
+  "group": "On occasion",
+  "when": "At the door",
+  "what": "Say the dua for mercy, and for bounty on leaving.",
+  "why": "An instruction from the Prophet ﷺ.",
+  "sources": [
+   "Muslim 713a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:mosque",
+  "kind": "words",
+  "short": "Mosque duas",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A094",
+  "id": "a094",
+  "name": "Dua before and after eating",
+  "bangla": "খাওয়ার আগে-পরে দোয়া",
+  "group": "On occasion",
+  "when": "Meals",
+  "what": "Say bismillah and eat with the right hand. Praise Allah after.",
+  "why": "Past sins forgiven for the praise after.",
+  "sources": [
+   "Bukhari 5376",
+   "Abu Dawud 4023"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Abu Dawud 4023: al-Albani Hasan, Zubair Ali Zai Hasan",
+  "rule": "event:meal",
+  "kind": "words",
+  "short": "Meal duas",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A095",
+  "id": "a095",
+  "name": "Dua before using the toilet",
+  "bangla": "টয়লেটে ঢোকার দোয়া",
+  "group": "On occasion",
+  "when": "Before entering",
+  "what": "Say the dua for refuge.",
+  "why": "The Prophet’s ﷺ practice.",
+  "sources": [
+   "Bukhari 142"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:toilet",
+  "kind": "words",
+  "short": "Toilet dua",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A096",
+  "id": "a096",
+  "name": "Dua at the end of a gathering",
+  "bangla": "মজলিস শেষের দোয়া",
+  "group": "On occasion",
+  "when": "Before leaving",
+  "what": "Say the kaffarah of the gathering.",
+  "why": "What was said there is forgiven.",
+  "sources": [
+   "Tirmidhi 3433"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Tirmidhi 3433: al-Albani Sahih, Zubair Ali Zai Sahih, Bashshar Awwad Hasan Sahih, Shakir Sahih",
+  "rule": "event:gathering",
+  "kind": "words",
+  "short": "Gathering dua",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A097",
+  "id": "a097",
+  "name": "Visit the sick",
+  "bangla": "রোগী দেখতে যাওয়া",
+  "group": "On occasion",
+  "when": "When someone is ill",
+  "what": "Visit them.",
+  "why": "In the garden of Paradise until returning.",
+  "sources": [
+   "Muslim 2568a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:sick",
+  "kind": "deed",
+  "short": "Visit the sick",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A098",
+  "id": "a098",
+  "name": "Funeral prayer and burial",
+  "bangla": "জানাজা ও দাফনে শরিক হওয়া",
+  "group": "On occasion",
+  "when": "When someone dies",
+  "what": "Pray, and stay until the burial.",
+  "why": "One qirat for each.",
+  "sources": [
+   "Bukhari 1325"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "event:funeral",
+  "kind": "prayer",
+  "short": "Funeral",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A099",
+  "id": "a099",
+  "name": "Visit graves",
+  "bangla": "কবর জিয়ারত",
+  "group": "On occasion",
+  "when": "Any time",
+  "what": "Visit, and remember the Hereafter.",
+  "why": "A reminder of the Hereafter.",
+  "sources": [
+   "Tirmidhi 1054",
+   "Muslim 977a"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "Tirmidhi 1054: al-Albani Sahih, Zubair Ali Zai Sahih Muslim, Bashshar Awwad Hasan Sahih, Shakir Sahih",
+  "rule": "event:visit",
+  "kind": "deed",
+  "short": "Graves",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A100",
+  "id": "a100",
+  "name": "Keep family ties",
+  "bangla": "আত্মীয়তার সম্পর্ক রাখা",
+  "group": "On occasion",
+  "when": "Any time",
+  "what": "Call or visit relatives.",
+  "why": "More provision and a longer life.",
+  "sources": [
+   "Bukhari 5986"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "weekly",
+  "kind": "deed",
+  "short": "Family ties",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A101",
+  "id": "a101",
+  "name": "Aqiqah",
+  "bangla": "আকিকা",
+  "group": "On occasion",
+  "when": "7th day after birth",
+  "what": "Sacrifice, shave the head and name the child.",
+  "why": "An instruction for the newborn.",
+  "sources": [
+   "Abu Dawud 2838"
+  ],
+  "strength": "Sound (graders agree)",
+  "grades": "Abu Dawud 2838: al-Albani Sahih, Zubair Ali Zai Sahih, al-Arnaut Sahih",
+  "rule": "event:birth",
+  "kind": "deed",
+  "short": "Aqiqah",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ },
+ {
+  "doc": "A102",
+  "id": "a102",
+  "name": "Small and regular",
+  "bangla": "অল্প কিন্তু নিয়মিত",
+  "group": "Principle",
+  "when": "Always",
+  "what": "Choose one to three amols and keep them.",
+  "why": "The most beloved deeds are the regular ones.",
+  "sources": [
+   "Bukhari 6464",
+   "Muslim 783b"
+  ],
+  "strength": "Bukhari or Muslim",
+  "grades": "",
+  "rule": "weekly",
+  "kind": "note",
+  "short": "Regular",
+  "season": "occasion",
+  "dates": [],
+  "days": [],
+  "night": false
+ }
+]

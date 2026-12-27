@@ -13,7 +13,7 @@ Working plan for the design and the build. Theme: Layl, night and day. Date: 26 
 ### Main flows
 
 ```text
-First open   Welcome > Location > Prayer time check > School > Pick your three > Reminders > Today
+First open   Welcome > Location > Prayer time check > School > Pick your amols > Reminders > Today
 Daily        Today > star an amol          Today > Zikr set > Counter > Set complete > Today
 Plan ahead   Reminder (evening before) > Day > Set alarm > Suhoor alarm > Fasting day
 Learn        Calendar > Day > Amol > Four schools > Sources
@@ -30,7 +30,9 @@ Rest         You > Pause > Today (paused)
 | Look follows the sky | Auto: day from sunrise to Maghrib, night from Maghrib to sunrise. Can be fixed in Settings |
 | One fast, several reasons | Fasts that fall together are shown once |
 | Fasting limits | No fasting cards on either Eid. A note when Friday would be fasted alone |
-| Three at most | The app never offers a fourth daily amol |
+| Dated amols show by themselves | An amol tied to Hijri dates (White Days, Ashura, Arafah, Ramadan, the Eids) cannot be picked. It is in the calendar for everyone, and on Today when its day comes |
+| Any number, one is enough | There is no limit on amols, and the app never pushes for more |
+| Own amols | Always marked "Yours". They carry no source, no reward and no school ruling |
 | No streaks | No broken chains, no red, no points |
 | Sources always visible | Every amol shows its references and their strength |
 | No unreviewed rulings | Until a scholar signs off, the school card says it is waiting |
@@ -49,7 +51,7 @@ Rest         You > Pause > Today (paused)
 
 ### What the app remembers
 
-City, method, school, minute adjustments, your three, what was completed each day, zikr counts, reminders, pause, look, Arabic size, Hijri correction, bookmarks and hifz history. All on the phone. Backup is optional and part of Pro.
+City, method, school, minute adjustments, your amols, the amols you wrote, retired amols, what was completed each day, zikr counts, reminders, pause, look, Arabic size, Hijri correction, bookmarks and hifz history. All on the phone. Backup is optional and part of Pro.
 
 ## 3. Screens
 
@@ -134,28 +136,27 @@ Set the Asr time and decide which ruling is shown first.
 **Actions**
 
 - Choose one: the Asr time updates
-- Continue: go to Pick your three
+- Continue: go to Pick your amols
 
 **Rules and states**
 
 - Not sure is a full answer: earlier Asr, and all four views shown equally
 
 **Data:** School setting  
-**Leads to:** Pick your three
+**Leads to:** Pick your amols
 
-#### Pick your three
+#### Pick your amols
 
 Start small. The most beloved deeds are the regular ones (Bukhari 6464).
 
 **Shows**
 
 - Six good amols to begin with
-- A counter: how many of three are chosen
+- How many are chosen, and that they can be changed any time
 
 **Actions**
 
 - Tap to choose or drop
-- A fourth tap is refused kindly: swap one first
 - Continue: go to Reminders
 
 **Rules and states**
@@ -193,20 +194,23 @@ The tab people open many times a day.
 
 #### Today
 
-Answer three questions in two seconds: what is next, what are my three, what must I prepare.
+Answer three questions in two seconds: what is next, what are my amols, what must I prepare.
 
 **Shows**
 
 - Hijri and Gregorian date. The Hijri day turns at Maghrib
 - The day ring: sun by day, moon by night, prayers as points
 - Countdown to the next event, worded by context: iftar, suhoor, or a prayer
-- Your three, with a star to complete each
+- Your amols that belong to today, with a star to complete each
+- Special today: the dated amols of this day, the rarest first. Three, then all on a tap
 - Tomorrow, with one action
 
 **Actions**
 
 - Tap the star: mark an amol done
 - Tap the name: open the amol or its zikr set
+- Plus: All amols, to add one
+- Change: My amols
 - Tap the countdown: Prayer times
 - Tap the moon: Moon tonight
 - Set alarm: the suhoor alarm is set
@@ -217,9 +221,12 @@ Answer three questions in two seconds: what is next, what are my three, what mus
 - Fasting day: says Iftar in or Suhoor ends in
 - Paused: fasting is hidden, zikr stays
 - The day resets at Fajr, so witr still counts at night
+- One fast with two reasons is shown once, and its star counts for both
+- A night amol, such as tarawih, shows on the day whose Maghrib begins it
+- The iftar countdown and the suhoor alarm on a White Day, Ashura or Arafah need the Monday and Thursday fast on the list
 
-**Data:** Prayer times, Hijri date, your three  
-**Leads to:** Prayer times, Moon tonight, Amol, Zikr sets, Day, Reminder centre
+**Data:** Prayer times, Hijri date, your amols  
+**Leads to:** Prayer times, Moon tonight, Amol, My amols, All amols, Zikr sets, Day, Reminder centre
 
 #### Prayer times
 
@@ -370,7 +377,7 @@ See the lunar month at a glance, each day with its real moon.
 **Shows**
 
 - 30 moons. White Days ringed in gold, fasts and Fridays marked
-- The chosen day below, with source
+- The chosen day below, with source, and its dated amols with every reference
 
 **Actions**
 
@@ -404,7 +411,7 @@ One plan for one day, in order of time.
 
 **Rules and states**
 
-- An ordinary day says so: keep your three
+- An ordinary day says so: keep your amols
 
 **Data:** Prayer times, amol rules  
 **Leads to:** Amol, Calendar
@@ -417,11 +424,15 @@ One deed, fully explained and fully sourced.
 
 - What to do, when, and why
 - Each reference with its strength
+- What each grader said, and that a scholar has not reviewed it yet
 - The view of your school, or its review status
+- A dated amol: when it comes next. No button to add it
+- The last four weeks as stars, with one kind line. An amol that is not on the list shows them only when something was marked
 
 **Actions**
 
-- Add to my three, or remove
+- Add to my amols, or take out, with Undo
+- Tap a star: correct a past day
 - Remind me
 - Compare all four schools
 - Share
@@ -429,7 +440,8 @@ One deed, fully explained and fully sourced.
 
 **Rules and states**
 
-- Three already chosen: asks which one to swap
+- An amol of your own shows its name, days, note, stars, reminder and Edit. It has no sources, school, share or report
+- Nothing marked: a gentle line, never a zero
 - Graders differ: said plainly, never hidden
 
 **Data:** Amol list with references  
@@ -462,13 +474,17 @@ Find any amol and add it.
 
 **Shows**
 
-- Search and filters: daily, weekly, monthly, yearly
+- 102 amols from the review document and the four zikr sets, by kind, offline
+- Search by English or Bangla name or by reference. Filters: daily, weekly, monthly, yearly, on occasion
+- A dated amol says "Shows by itself" and has no plus
 - Each with its time and strength
 
 **Actions**
 
 - Type to search
-- Plus: add to my three
+- Plus: add to my amols, or take out with Undo
+- Write your own
+- Opened from Swap: a tap takes the place of the old amol. Going back changes nothing
 - Tap: open the amol
 
 **Rules and states**
@@ -581,7 +597,7 @@ Show what stayed regular. Never a broken streak.
 
 **Shows**
 
-- Seven days by your three, as stars
+- Seven days by your amols, as stars
 - One kind sentence in words
 - Doors to the rest of You
 
@@ -594,31 +610,62 @@ Show what stayed regular. Never a broken streak.
 
 - A quiet week shows no red and no zero
 - Paused days are left blank, not missed
+- The sentence counts from the first day an amol was marked
 
 **Data:** Completed amols  
 **Leads to:** My amols, Reminder centre, Pause, Settings, Sources and reviewers
 
 #### My amols
 
-Keep the list short and yours.
+A list that is yours to change, any time.
 
 **Shows**
 
-- Your one to three amols, in order
+- Your amols, in order
+- Retired amols
 
 **Actions**
 
-- Move up: change the order in Today
-- Swap: choose another
-- Retire: it leaves with its history kept
-- Add: when there is room
+- Move up or down: change the order in Today
+- Swap: choose another. The old one keeps its place until then
+- Retire: it leaves with its history kept, with Undo
+- Put a retired amol back
+- Add an amol, or write your own
+- Edit: an amol of your own
 
 **Rules and states**
 
-- Four or more is not offered
+- No limit. The screen says that one is enough
 
-**Data:** Your three  
-**Leads to:** All amols, Amol
+**Data:** Your amols  
+**Leads to:** All amols, Amol, Write your own
+
+#### Write your own
+
+An amol in your own words. The same screen edits it.
+
+**Shows**
+
+- Name, days of the week, a note, a reminder
+- That it is yours: the app gives it no source and no reward
+
+**Actions**
+
+- Pick every day, or some days
+- Remind me: 20 minutes after a prayer, or at a time
+- Save
+- Delete: asks first
+
+**Rules and states**
+
+- Save waits for a name
+- The note is never shown in a notification
+- Own reminders rest in a pause
+- Phone permission off: the screen says the reminder will not come
+- Deleting stops the reminder and erases the name and the note
+
+**Data:** Own amols, reminder settings  
+**Leads to:** My amols
 
 #### Reminder centre
 
@@ -628,6 +675,7 @@ Every reminder in one list. Nothing hidden.
 
 - Prayers, adhkar, the evening before, suhoor
 - The next reminder and its time
+- Reminders of your own amols, under "Yours"
 
 **Actions**
 
@@ -711,12 +759,12 @@ Where most days are spent. The app speaks here first.
 
 #### Home widget
 
-Next prayer and today's three, without opening the app.
+Next prayer and three amols of today, without opening the app.
 
 **Shows**
 
 - Small: countdown and moon
-- Wide: next prayer and your three
+- Wide: next prayer and up to three amols of today, the ones still open first
 
 **Actions**
 
@@ -977,7 +1025,7 @@ With Reduce Motion on, all of this becomes a plain fade or no motion. Vibration:
 ## 5. Build order
 
 1. **Core:** prayer times, Hijri date, Today, Prayer times, Adjust times, first-open steps.
-2. **The habit:** your three, reminders, suhoor alarm, Fasting day, Zikr sets and Counter.
+2. **The habit:** your amols, reminders, suhoor alarm, Fasting day, Zikr sets and Counter.
 3. **The difference:** Calendar, Day, Amol, All amols, Moon tonight.
 4. **Trust:** Sources, Report an error, Four schools with reviewed content.
 5. **Outside the app:** widgets, Live Activity, share card.

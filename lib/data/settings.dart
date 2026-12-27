@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:equatable/equatable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'amols.dart';
 import 'cities.dart';
+import 'own_amol.dart';
 
 enum Prayer {
   fajr('Fajr'),
@@ -88,7 +90,9 @@ class Settings extends Equatable {
     this.laterAsr = false,
     this.adjust = const {},
     this.jamaah = defaultJamaah,
-    this.three = const ['fasting', 'evening', 'witr'],
+    this.mine = const ['fasting', 'evening', 'witr'],
+    this.retired = const [],
+    this.own = const [],
     this.look = Look.auto,
     this.reminders = const {
       'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'evening-before', //
@@ -122,7 +126,15 @@ class Settings extends Equatable {
 
   /// Minutes from the adhan to the congregation.
   final Map<Prayer, int> jamaah;
-  final List<String> three;
+
+  /// The amols on the list, in order. There is no limit.
+  final List<String> mine;
+
+  /// Taken off the list, the latest first, so they can be put back.
+  final List<String> retired;
+
+  /// What the person wrote, with deleted ones, so an id is never used twice.
+  final List<OwnAmol> own;
   final Look look;
   final Set<String> reminders;
   final int suhoorLead, hijriShift;
@@ -136,6 +148,25 @@ class Settings extends Equatable {
 
   int adjustOf(Prayer p) => adjust[p] ?? 0;
 
+  OwnAmol? ownOf(String id) => own.where((o) => o.id == id).firstOrNull;
+
+  /// Any amol, from the app or the person's own. Never fails, because an id may
+  /// come from an older or newer version of the app.
+  Amol amol(String id) =>
+      ownOf(id)?.asAmol ??
+      findAmol(id) ??
+      Amol(
+        id,
+        'An amol',
+        '',
+        AmolKind.own,
+        Season.daily,
+        what: '',
+        why: '',
+        sources: const [],
+        remind: '',
+      );
+
   Settings copyWith({
     bool? onboarded,
     City? city,
@@ -144,7 +175,9 @@ class Settings extends Equatable {
     bool? laterAsr,
     Map<Prayer, int>? adjust,
     Map<Prayer, int>? jamaah,
-    List<String>? three,
+    List<String>? mine,
+    List<String>? retired,
+    List<OwnAmol>? own,
     Look? look,
     Set<String>? reminders,
     bool? suhoorAlarm,
@@ -162,7 +195,9 @@ class Settings extends Equatable {
     laterAsr: laterAsr ?? this.laterAsr,
     adjust: adjust ?? this.adjust,
     jamaah: jamaah ?? this.jamaah,
-    three: three ?? this.three,
+    mine: mine ?? this.mine,
+    retired: retired ?? this.retired,
+    own: own ?? this.own,
     look: look ?? this.look,
     reminders: reminders ?? this.reminders,
     suhoorAlarm: suhoorAlarm ?? this.suhoorAlarm,
@@ -182,7 +217,10 @@ class Settings extends Equatable {
     'laterAsr': laterAsr,
     'adjust': {for (final e in adjust.entries) e.key.name: e.value},
     'jamaah': {for (final e in jamaah.entries) e.key.name: e.value},
-    'three': three,
+    // The key is older than the open list. Renaming it would lose the list.
+    'three': mine,
+    'retired': retired,
+    'own': [for (final o in own) o.toJson()],
     'look': look.name,
     'reminders': reminders.toList(),
     'suhoorAlarm': suhoorAlarm,
@@ -204,6 +242,19 @@ class Settings extends Equatable {
               if (m[p.name] is int) p: m[p.name] as int,
           }
         : or;
+    final own = [
+      for (final o in j['own'] as List? ?? const []) ?OwnAmol.fromJson(o),
+    ];
+    // An amol this version does not know is left out, not shown empty. One that
+    // belongs to dates shows by itself now, so it leaves an older list.
+    final known = {
+      for (final a in amols)
+        if (a.canPick) a.id,
+      for (final o in own)
+        if (!o.deleted) o.id,
+    };
+    List<String> ids(Object? l, List<String> or) =>
+        l is List ? l.whereType<String>().where(known.contains).toList() : or;
     return Settings(
       onboarded: j['onboarded'] as bool? ?? d.onboarded,
       city: City.fromJson(j['city']) ?? d.city,
@@ -212,7 +263,9 @@ class Settings extends Equatable {
       laterAsr: j['laterAsr'] as bool? ?? d.laterAsr,
       adjust: times(j['adjust'], d.adjust),
       jamaah: times(j['jamaah'], d.jamaah),
-      three: (j['three'] as List?)?.cast<String>() ?? d.three,
+      mine: ids(j['three'], d.mine),
+      retired: ids(j['retired'], d.retired),
+      own: own,
       look: pick(Look.values, j['look'], d.look),
       reminders:
           (j['reminders'] as List?)?.cast<String>().toSet() ?? d.reminders,
@@ -228,7 +281,9 @@ class Settings extends Equatable {
 
   @override
   List<Object?> get props => [
-    onboarded, city, method, school, laterAsr, adjust, jamaah, three, look, //
+    onboarded, city, method, school, laterAsr, adjust, jamaah, mine, look, //
+    retired,
+    own,
     reminders,
     suhoorAlarm,
     suhoorLead,

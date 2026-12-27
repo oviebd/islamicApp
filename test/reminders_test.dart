@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sunnah/core/app_clock.dart';
 import 'package:sunnah/data/day_view.dart';
+import 'package:sunnah/data/own_amol.dart';
 import 'package:sunnah/data/prayer_repository.dart';
 import 'package:sunnah/data/reminders.dart';
 import 'package:sunnah/data/settings.dart';
@@ -49,6 +50,68 @@ void main() {
     }
   });
 
+  group('own amols', () {
+    const read = OwnAmol(
+      id: 'own-1',
+      name: 'Read',
+      note: 'secret',
+      after: null,
+    );
+    const walk = OwnAmol(id: 'own-2', name: 'Walk', days: {1, 6});
+    const s = Settings(
+      onboarded: true,
+      mine: ['own-1', 'own-2'],
+      own: [read, walk],
+      reminders: {'own-1', 'own-2'},
+    );
+    List<Reminder> of(String name, [Settings set = s, DateTime? now]) =>
+        plan(set, now).where((r) => r.title == name).toList();
+
+    test('come at their time, on their days, without the note', () {
+      final daily = of('Read');
+      expect((daily.first.at.day, hm(daily.first.at)), (21, '21:00'));
+      expect((daily[1].at.day, hm(daily[1].at)), (22, '21:00'));
+      expect(daily.first.opens, '/today');
+      expect(
+        '${daily.first.body}${daily.first.title}',
+        isNot(contains('secret')),
+      );
+      final some = of('Walk');
+      expect({for (final r in some) r.at.weekday}, {1, 6});
+      // 20 minutes after Isha on Saturday.
+      expect((some.first.at.day, hm(some.first.at)), (23, '18:25'));
+    });
+
+    test('keep their hour when the clocks change', () {
+      final r = of('Read', s, DateTime.utc(2027, 3, 26, 12));
+      expect({for (final x in r.take(6)) hm(x.at)}, {'21:00'});
+      expect([for (final x in r.take(6)) x.at.day], [26, 27, 28, 29, 30, 31]);
+    });
+
+    test('stay quiet when off, retired, or paused', () {
+      expect(of('Read', s.copyWith(reminders: {'own-2'})), isEmpty);
+      expect(of('Read', s.copyWith(mine: ['own-2'])), isEmpty);
+      final paused = s.copyWith(
+        pause: () => const Pause(from: '2027-01-21', days: 3),
+      );
+      expect(of('Read', paused).first.at.day, 24);
+    });
+
+    test('never change a fast', () {
+      final v = DayView.at(afternoon, s, repo);
+      expect((v.facts.isFastDay, v.next.lead), (false, 'Maghrib in'));
+      expect(v.facts.has('own-1'), isTrue);
+      expect(v.facts.has('own-2'), isFalse);
+      expect(nextDayOf('own-2', v.today.date, s)!.weekday, 6);
+      final moved = s.copyWith(
+        own: [
+          walk.copyWith(days: {2}),
+        ],
+      );
+      expect(nextDayOf('own-2', v.today.date, moved)!.weekday, 2);
+    });
+  });
+
   test('a prayer reminder comes at its minute, with the adjustment', () {
     final p = plan(
       const Settings(reminders: {'isha'}, adjust: {Prayer.isha: 7}),
@@ -76,7 +139,7 @@ void main() {
   });
 
   test('without a fasting amol, Friday is still announced', () {
-    final p = eves(only.copyWith(three: ['witr']));
+    final p = eves(only.copyWith(mine: ['witr']));
     expect(p.first.title, 'Tomorrow is Friday');
     expect(
       {for (final r in p.take(4)) r.title},

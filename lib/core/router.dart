@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/amol/all_screen.dart';
 import '../features/amol/amol_screen.dart';
+import '../features/amol/own_amol_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/calendar/day_screen.dart';
 import '../features/fasting/fasting_screen.dart';
@@ -117,7 +118,13 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           page('/fasting', const FastingScreen()),
           page('/pause', const PauseScreen()),
           page('/moon', const MoonScreen()),
-          page('/all', const AllScreen()),
+          with_('/all', (s) => AllScreen(swap: s.uri.queryParameters['swap'])),
+          // Before /own/:id, which would take "new" for an id.
+          with_(
+            '/own/new',
+            (s) => OwnAmolScreen(swap: s.uri.queryParameters['swap']),
+          ),
+          with_('/own/:id', (s) => OwnAmolScreen(id: s.pathParameters['id'])),
           page('/my-amols', const MyAmolsScreen()),
           page('/centre', const CentreScreen()),
           page('/settings', const SettingsScreen()),
