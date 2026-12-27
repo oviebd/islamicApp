@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layl day: Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+body{margin:0}
+a{color:var(--gold)}a:hover{color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.night{--bg:#0B1026;--ink:#F3F0E6;--mut:#B7BEDD;--soft:#D5D9EC;--gold:#E9C877;--fill:#E9C877;--card:rgba(243,240,230,.05);--cardon:rgba(233,200,119,.14);--line:rgba(243,240,230,.14);--edge:rgba(243,240,230,.2);--sheet:#141B3C;--nav:#0E1430;--ring:#4A568F;--blue:#7FA8E8;--n:1;--d:0;--dark:#1B2450;--cell:rgba(233,200,119,.2);--lat:rgba(127,168,232,.2);--off:#4A568F;--knob:#0B1026;--star:#F3F0E6;--shade:#111A40;--glow:rgba(246,223,164,.5);--hill:#121A3E}
+.day{--bg:#F1F6FC;--ink:#17204A;--mut:#46527C;--soft:#2F3B68;--gold:#7A4F08;--fill:#EDBB4C;--card:rgba(255,255,255,.78);--cardon:#FFF3D2;--line:rgba(23,32,74,.15);--edge:rgba(23,32,74,.2);--sheet:#FFFFFF;--nav:#FFFFFF;--ring:#94B4DE;--blue:#2F62B8;--n:0;--d:1;--dark:#33437F;--cell:#FFEBB8;--lat:rgba(47,98,184,.17);--off:#7D8AB0;--knob:#FFFFFF;--star:#1D3272;--shade:#B4D3F2;--glow:rgba(255,255,255,.95);--hill:#C9DCF0}
+.scr,.scr *{transition:background-color .7s ease,color .7s ease,border-color .7s ease,fill .7s ease,stroke .7s ease,opacity .7s ease}
+.mn{background:#E9DFC8 url(/_blob/7d44e35ec2753fc43b12b158e97243b8) center/100% 100% no-repeat}.md{background:#EAF3FC url(/_blob/d4dde94b8e03ed1103d708f8707bb9fd) center/100% 100% no-repeat}
+.n{opacity:var(--n)}.d{opacity:var(--d)}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.tw{animation:twinkle 3.2s ease-in-out infinite alternate}
+.ib{width:44px;height:44px;flex:none;border-radius:22px;border:1px solid var(--edge);background:var(--card);display:grid;place-items:center;padding:0;color:var(--ink)}
+.ib svg{grid-area:1/1}
+.day .sunI{opacity:0;transform:rotate(-90deg) scale(.4)}.night .moonI{opacity:0;transform:rotate(90deg) scale(.4)}
+.sunI,.moonI{transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s ease!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@keyframes halo{from{transform:scale(.8);opacity:.6}to{transform:scale(1.9);opacity:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+.halo{animation:halo 2.8s ease-out infinite}
+.lattice{animation:turn 240s linear infinite;transform-origin:171px 150px}
+.orbit,.orbit>span{transition:transform 1.5s cubic-bezier(.45,.05,.2,1)}
+.prog{transition:stroke-dasharray 1.5s cubic-bezier(.45,.05,.2,1),opacity .7s ease,stroke .7s ease!important}
+.row{transition:background-color .35s ease,transform .2s ease!important}.row:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="scr {{ mode }}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif">
+<div aria-hidden="true" class="n" style="position:absolute;left:0;top:0;width:390px;height:450px;background:radial-gradient(130% 90% at 60% 20%,#2A3570,#0B1026)"><svg width="390" height="450" viewBox="0 0 390 450"><g fill="#F3F0E6"><circle cx="42" cy="24" r="1.4"></circle><circle cx="382" cy="204" r="0.8"></circle><circle class="tw" style="animation-delay:2.7s" cx="161" cy="17" r="1.2"></circle><circle cx="59" cy="45" r="1"></circle><circle cx="21" cy="35" r="1.2"></circle><circle class="tw" style="animation-delay:0.9s" cx="17" cy="179" r="1"></circle><circle cx="301" cy="18" r="1.2"></circle><circle cx="66" cy="44" r="0.8"></circle><circle class="tw" style="animation-delay:1.6s" cx="318" cy="34" r="1"></circle><circle cx="172" cy="32" r="0.8"></circle><circle cx="259" cy="32" r="1"></circle><circle class="tw" style="animation-delay:0.8s" cx="24" cy="32" r="1"></circle><circle cx="174" cy="40" r="1.2"></circle><circle cx="375" cy="395" r="0.8"></circle></g></svg></div>
+<div aria-hidden="true" class="d" style="position:absolute;left:0;top:0;width:390px;height:450px;background:linear-gradient(#B9D7F5,#D9E9F9 55%,#F1F6FC)"><svg width="390" height="450" viewBox="0 0 390 450"><defs><pattern id="lt" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="9.0" y="9.0" width="46" height="46" transform="rotate(0 32.0 32.0)"></rect><rect x="9.0" y="9.0" width="46" height="46" transform="rotate(45 32.0 32.0)"></rect></g></pattern><radialGradient id="lm" gradientUnits="userSpaceOnUse" cx="330" cy="60" r="330"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient><mask id="lk"><rect width="390" height="450" fill="url(#lm)"></rect></mask></defs><rect width="390" height="450" fill="url(#lt)" mask="url(#lk)" opacity=".75"></rect></svg></div>
+<div style="position:relative;height:100%;box-sizing:border-box;padding:56px 24px 0;display:flex;flex-direction:column">
+<header style="display:flex;gap:8px;align-items:flex-start">
+<div style="flex:1;min-width:0"><h1 style="margin:0;font:400 26px/1.15 Marcellus,Georgia,serif">{{ hijri }}</h1><div style="margin-top:4px;font-size:14px;color:var(--mut)">{{ greg }}</div></div>
+<button class="ib" onClick="{{ flipMode }}" aria-label="{{ modeLabel }}"><svg class="sunI" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"></path></svg><svg class="moonI" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 1 1 11 3.500a6.800 6.800 0 0 0 9 11z"></path></svg></button>
+<button class="ib" aria-label="Reminders"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 21h4"></path></svg></button>
+</header>
+<div style="position:relative;height:292px;margin:14px 0 0">
+<svg role="img" aria-label="{{ ringLabel }}" width="342" height="292" viewBox="0 0 342 292" style="position:absolute;inset:0">
+<g class="lattice" fill="none" stroke-width="1" style="stroke:var(--lat)"><rect x="105" y="84" width="132" height="132" transform="rotate(0 171 150)"></rect><rect x="105" y="84" width="132" height="132" transform="rotate(22.5 171 150)"></rect><rect x="105" y="84" width="132" height="132" transform="rotate(45 171 150)"></rect><rect x="105" y="84" width="132" height="132" transform="rotate(67.5 171 150)"></rect></g>
+<circle cx="171" cy="150" r="112" fill="none" stroke-width="2" style="stroke:var(--ring)"></circle>
+<path d="M72.6 96.6A112 112 0 0 1 275 108.5" fill="none" stroke-width="3" style="stroke:var(--blue)"></path>
+<path class="prog" d="M72.6 96.6A112 112 0 0 1 275 108.5" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--fill);stroke-dasharray:{{ dayDash }} 800"></path>
+<path class="prog" d="M275 108.5A112 112 0 1 1 59.2 142.7" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--soft);opacity:var(--n);stroke-dasharray:{{ nightDash }} 800"></path>
+<g stroke-width="2"><circle cx="59.2" cy="142.7" r="{{ p.f.r }}" style="fill:{{ p.f.f }};stroke:{{ p.f.s }}"></circle><circle cx="179.2" cy="38.3" r="{{ p.u.r }}" style="fill:{{ p.u.f }};stroke:{{ p.u.s }}"></circle><circle cx="231.2" cy="55.5" r="{{ p.a.r }}" style="fill:{{ p.a.f }};stroke:{{ p.a.s }}"></circle><circle cx="275" cy="108.5" r="{{ p.m.r }}" style="fill:{{ p.m.f }};stroke:{{ p.m.s }}"></circle><circle cx="283" cy="151" r="{{ p.i.r }}" style="fill:{{ p.i.f }};stroke:{{ p.i.s }}"></circle><circle cx="123.7" cy="251.5" r="{{ p.l.r }}" style="fill:{{ p.l.f }};stroke:{{ p.l.s }}"></circle></g>
+<g font-family="Figtree,system-ui,sans-serif" font-size="12"><text x="44" y="146" text-anchor="end" font-weight="{{ p.f.w }}" style="fill:{{ p.f.t }}">Fajr</text><text x="180" y="24" text-anchor="middle" font-weight="{{ p.u.w }}" style="fill:{{ p.u.t }}">Dhuhr</text><text x="240" y="42" text-anchor="start" font-weight="{{ p.a.w }}" style="fill:{{ p.a.t }}">Asr</text><text x="289" y="106" text-anchor="start" font-weight="{{ p.m.w }}" style="fill:{{ p.m.t }}">Maghrib</text><text x="297" y="155" text-anchor="start" font-weight="{{ p.i.w }}" style="fill:{{ p.i.t }}">Isha</text><text x="116" y="270" text-anchor="end" font-weight="{{ p.l.w }}" style="fill:{{ p.l.t }}">Last third</text></g>
+</svg>
+<div aria-hidden="true" class="orbit" style="position:absolute;left:171px;top:150px;width:0;height:0;transform:{{ orbit }}"><span style="position:absolute;left:-15px;top:-127px;width:30px;height:30px;transform:{{ upright }}">
+<span class="halo" style="position:absolute;inset:0;border-radius:50%;background:var(--glow)"></span>
+<span class="d" style="position:absolute;inset:4px;border-radius:50%;background:radial-gradient(#FFE9A8,#F2AE2E);box-shadow:0 0 0 3px rgba(255,255,255,.8),0 0 16px 5px rgba(242,174,46,.6)"></span>
+<span class="n" style="position:absolute;inset:0"><span class="mn" style="position:absolute;inset:0;border-radius:50%;box-shadow:0 0 16px 4px rgba(246,223,164,.45);transform:rotate(-48deg)"></span></span>
+</span></div>
+<div style="position:absolute;left:80px;right:80px;top:100px;text-align:center">
+<div style="font-size:14px;color:var(--soft)">{{ what }}</div>
+<div style="font:400 40px/1.15 Marcellus,Georgia,serif">{{ left }}</div>
+<div style="font-size:14px;color:var(--gold);font-weight:600">{{ next }}</div>
+</div>
+<a href="Layl-{{ K }}-Moon.dc.html" style="position:absolute;right:-6px;bottom:-4px;height:44px;padding:0 14px 0 9px;box-sizing:border-box;border-radius:22px;border:1px solid var(--edge);background:var(--sheet);display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.25"><span aria-hidden="true" class="mn" style="width:26px;height:26px;border-radius:50%;flex:none"></span><span><span style="display:block;font-weight:600">{{ moonLine }}</span><span style="color:var(--mut)">99% lit</span></span></a>
+</div>
+<h2 style="margin:14px 0 12px;font:400 20px/1.2 Marcellus,Georgia,serif">Your three for today</h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+<button class="row" onClick="{{ it.toggle }}" aria-pressed="{{ it.done }}" style="display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 14px;box-sizing:border-box;text-align:left;border-radius:18px;border:1px solid var(--line);background-color:{{ it.bg }}">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" style="flex:none"><g stroke-width="1.4" style="fill:{{ it.fill }};stroke:{{ it.edge }}"><path d="M15 1.5 19 6h5v5l4.5 4-4.5 4v5h-5l-4 4.5L11 24H6v-5l-4.5-4L6 11V6h5z"></path></g><path d="M10 15.3l3.500 3.500 6.500-7" fill="none" stroke="#1A1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="{{ it.tick }}"></path></svg>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{ it.name }}</span><span style="display:block;margin-top:2px;font-size:13px;color:var(--mut)">{{ it.sub }}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:16px;display:flex;align-items:center;gap:12px;padding:12px 0 0;border-top:1px solid var(--line)">
+<div style="flex:1"><div style="font-size:14px;font-weight:600">Tomorrow is Friday</div><div style="font-size:13px;color:var(--mut)">Second White Day. Suhoor ends 06:14.</div></div>
+<button style="min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--fill);color:#1A1A2E;font-size:14px;font-weight:600">Set alarm</button>
+</div>
+</div>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:var(--nav);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px 0;box-sizing:border-box;font-size:12px">
+<a href="Layl-{{ K }}-Today.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--gold);text-decoration:none;font-weight:600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 4v3M4.5 8.5l2 2M19.5 8.5l-2 2M8 21h8"></path></svg>Today</a>
+<a href="Layl-{{ K }}-Calendar.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 11 3.500a6.800 6.800 0 0 0 9 11z"></path></svg>Calendar</a>
+<a href="Layl-{{ K }}-Zikr.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.500" r="2"></circle><circle cx="6" cy="7.500" r="2"></circle><circle cx="18" cy="7.500" r="2"></circle><circle cx="5.500" cy="14" r="2"></circle><circle cx="18.500" cy="14" r="2"></circle><circle cx="12" cy="18" r="2.200"></circle></svg>Zikr</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);text-decoration:none;font-weight:500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"></path></svg>You</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { m: 'day', dd: { day: [false, false, false], night: [true, false, false] } };
+renderVals() {
+const m = this.state.m, day = m === 'day', on = 'var(--fill)', a = day ? 46.25 : 127.5;
+const pt = (st) => st === 2 ? { r: 7, f: 'var(--bg)', s: 'var(--gold)', w: 600, t: 'var(--ink)' } : st ? { r: 5, f: on, s: on, w: 400, t: 'var(--mut)' } : { r: 5, f: 'var(--bg)', s: 'var(--mut)', w: 400, t: 'var(--mut)' };
+const p = { f: pt(day ? 1 : 2), u: pt(1), a: pt(1), m: pt(day ? 2 : 1), i: pt(day ? 0 : 1), l: pt(0) };
+const base = [['Thursday and White Day fast', day ? 'One fast, both days counted' : 'Kept today, both days counted'], ['Evening adhkar', day ? '6 short duas, open since Asr' : '2 of 6 said, carry on'], ['Witr', day ? 'After Isha at 18:02, before you sleep' : 'Isha has passed. Pray it before you sleep']];
+const items = base.map((b, i) => { const v = this.state.dd[m][i]; return { name: b[0], sub: b[1], done: v, fill: v ? on : 'transparent', edge: v ? on : 'var(--gold)', tick: v ? 1 : 0, bg: v ? 'var(--cardon)' : 'var(--card)', toggle: () => this.setState((s) => ({ dd: { ...s.dd, [m]: s.dd[m].map((x, k) => (k === i ? !x : x)) } })) }; });
+return { mode: this.state.m, K: this.state.m === 'day' ? 'Day' : 'Night', modeLabel: this.state.m === 'day' ? 'Switch to the night look' : 'Switch to the day look', flipMode: () => this.setState((s) => ({ m: s.m === 'day' ? 'night' : 'day' })), p, items, orbit: 'rotate(' + a + 'deg)', upright: 'rotate(' + -a + 'deg)', dayDash: day ? 210.6 : 253.6, nightDash: day ? 1 : 115.8,
+hijri: day ? '13 Sha\u2019ban 1448' : '14 Sha\u2019ban 1448', greg: day ? 'Thursday 21 January, London' : 'Thursday night, 21 January', what: day ? 'Iftar in' : 'Suhoor ends in', left: day ? '1h 28m' : '9h 44m', next: day ? 'Maghrib 16:33' : 'Fajr 06:14', moonLine: day ? 'Moon rising' : 'Moon 45\u00b0 up',
+ringLabel: day ? 'Day ring at 15:05. Maghrib is next at 16:33.' : 'Day ring at 20:30. Fajr is next at 06:14.' };
+}
+}
+</script>
+</body>
+</html>

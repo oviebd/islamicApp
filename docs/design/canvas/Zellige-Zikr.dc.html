@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zellige: Zikr counter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Reem+Kufi:wght@400;500;600&family=Scheherazade+New&display=swap">
+<style>
+body{margin:0}
+a{color:#1F3FA8}a:hover{color:#14213D}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes lay{from{opacity:0;transform:scale(.3) rotate(-45deg)}to{opacity:1;transform:none}}
+.t{animation:lay .7s cubic-bezier(.2,.9,.3,1.1) backwards;transform-box:fill-box;transform-origin:center}
+.k{transition:fill .45s ease}.b{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.b:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F3F7F9;color:#14213D;font-family:'DM Sans',system-ui,sans-serif">
+<div style="padding:54px 24px 0">
+<header style="display:flex;align-items:center;gap:12px">
+<a href="Zellige-Today.dc.html" aria-label="Back to Today" style="width:44px;height:44px;border-radius:22px;border:1px solid #C5D0DC;background:#FFFFFF;display:grid;place-items:center;color:#14213D"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><h1 style="margin:0;font:600 21px/1.2 'Reem Kufi',sans-serif;color:#14213D">Evening adhkar</h1><div style="font-size:13px;color:#51607F">3 of 6, open until Maghrib</div></div>
+</header>
+<div style="margin-top:22px"><div lang="ar" dir="rtl" style="font:400 42px/1.6 'Scheherazade New',serif;color:#14213D;text-align:center">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+<div style="text-align:center;font-size:15px;color:#14213D;font-weight:600">Subhan Allahi wa bihamdihi</div>
+<div style="text-align:center;margin-top:3px;font-size:14px;color:#51607F">Glory and praise belong to Allah. Muslim 2692</div></div>
+<button class="b" onClick="{{ tap }}" aria-label="Count one" style="display:block;margin:20px auto 0;width:326px;height:326px;border:8px solid #1F3FA8;border-radius:12px;background:#FFFFFF;padding:0;box-sizing:border-box;overflow:hidden">
+<svg aria-hidden="true" width="310" height="310" viewBox="0 0 310 310" style="display:block;background:#E4ECF1">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="100"><polygon class="{{ t.c }}" points="{{ t.p }}" fill="{{ t.f }}"></polygon></sc-for>
+</svg></button>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px"><div style="font:600 56px/1 'Reem Kufi',sans-serif;color:#1F3FA8">{{ n }}</div><div style="font-size:15px;color:#51607F;padding-bottom:6px">{{ left }}</div></div>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:34px;display:flex;gap:12px"><button onClick="{{ undo }}" style="flex:1;min-height:52px;border-radius:8px;border:1px solid #9AA8BA;background:#FFFFFF;font-size:15px;font-weight:600">Undo one</button><button style="flex:2;min-height:52px;border-radius:8px;border:0;background:#1F3FA8;color:#FFFFFF;font-size:15px;font-weight:600">Next dua</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { n: 33 };
+tap() { this.setState((s) => ({ n: Math.min(100, s.n + 1) })); }
+
+renderVals() {
+const n = this.state.n, s = 31, all = [];
+for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) {
+const a = Math.abs(x - 4.5) - 0.5, b = Math.abs(y - 4.5) - 0.5;
+let p = '';
+for (let i = 0; i < 16; i++) { const r = i % 2 ? 11.9 : 15.5, t = i * Math.PI / 8; p += (x * s + 15.5 + r * Math.sin(t)).toFixed(1) + ',' + (y * s + 15.5 - r * Math.cos(t)).toFixed(1) + ' '; }
+all.push({ p, o: Math.hypot(x - 4.5, y - 4.5) + Math.atan2(y - 4.5, x - 4.5) / 100, col: a === b || (a + b) === 4 ? '#F2A81D' : (a + b) % 2 ? '#0B7A7A' : '#1F3FA8' });
+}
+all.sort((q, w) => q.o - w.o);
+return { n, tiles: all.map((t, i) => ({ p: t.p, f: i < n ? t.col : '#FFFFFF', c: i === n - 1 ? 't' : 'k' })), left: n < 100 ? (100 - n) + ' tiles left to lay' : 'The panel is complete', tap: () => this.tap(), undo: () => this.setState((q) => ({ n: Math.max(0, q.n - 1) })) };
+}
+}
+</script>
+</body>
+</html>

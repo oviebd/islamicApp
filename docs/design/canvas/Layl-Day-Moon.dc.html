@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layl day: Moon tonight</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+body{margin:0}
+a{color:var(--gold)}a:hover{color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.night{--bg:#0B1026;--ink:#F3F0E6;--mut:#B7BEDD;--soft:#D5D9EC;--gold:#E9C877;--fill:#E9C877;--card:rgba(243,240,230,.05);--cardon:rgba(233,200,119,.14);--line:rgba(243,240,230,.14);--edge:rgba(243,240,230,.2);--sheet:#141B3C;--nav:#0E1430;--ring:#4A568F;--blue:#7FA8E8;--n:1;--d:0;--dark:#1B2450;--cell:rgba(233,200,119,.2);--lat:rgba(127,168,232,.2);--off:#4A568F;--knob:#0B1026;--star:#F3F0E6;--shade:#111A40;--glow:rgba(246,223,164,.5);--hill:#121A3E}
+.day{--bg:#F1F6FC;--ink:#17204A;--mut:#46527C;--soft:#2F3B68;--gold:#7A4F08;--fill:#EDBB4C;--card:rgba(255,255,255,.78);--cardon:#FFF3D2;--line:rgba(23,32,74,.15);--edge:rgba(23,32,74,.2);--sheet:#FFFFFF;--nav:#FFFFFF;--ring:#94B4DE;--blue:#2F62B8;--n:0;--d:1;--dark:#33437F;--cell:#FFEBB8;--lat:rgba(47,98,184,.17);--off:#7D8AB0;--knob:#FFFFFF;--star:#1D3272;--shade:#B4D3F2;--glow:rgba(255,255,255,.95);--hill:#C9DCF0}
+.scr,.scr *{transition:background-color .7s ease,color .7s ease,border-color .7s ease,fill .7s ease,stroke .7s ease,opacity .7s ease}
+.mn{background:#E9DFC8 url(/_blob/7d44e35ec2753fc43b12b158e97243b8) center/100% 100% no-repeat}.md{background:#EAF3FC url(/_blob/d4dde94b8e03ed1103d708f8707bb9fd) center/100% 100% no-repeat}
+.n{opacity:var(--n)}.d{opacity:var(--d)}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.tw{animation:twinkle 3.2s ease-in-out infinite alternate}
+.ib{width:44px;height:44px;flex:none;border-radius:22px;border:1px solid var(--edge);background:var(--card);display:grid;place-items:center;padding:0;color:var(--ink)}
+.ib svg{grid-area:1/1}
+.day .sunI{opacity:0;transform:rotate(-90deg) scale(.4)}.night .moonI{opacity:0;transform:rotate(90deg) scale(.4)}
+.sunI,.moonI{transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s ease!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:44px;margin:0;width:100%;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ring)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--ring)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--fill);border:3px solid var(--sheet);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--fill);border:3px solid var(--sheet);box-shadow:0 0 0 1px var(--gold)}
+.sky *{transition:opacity .7s ease,fill .7s ease,stroke .7s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="scr {{ mode }}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif">
+<div aria-hidden="true" class="n" style="position:absolute;left:0;top:0;width:390px;height:470px;background:linear-gradient(#0B1026,#1A2558 60%,#33458C)"></div>
+<div aria-hidden="true" class="d" style="position:absolute;left:0;top:0;width:390px;height:470px;background:linear-gradient(#93BEEE,#BFDAF5 60%,#EDF4FC)"></div>
+<svg class="sky" role="img" aria-label="{{ skyLabel }}" width="390" height="470" viewBox="0 0 390 470" style="position:absolute;left:0;top:0">
+<g fill="none" stroke-linecap="round" style="stroke:var(--star)"><path d="{{ s1 }}" stroke-width="4.2"></path><path d="{{ s2 }}" stroke-width="2.8" opacity=".92"></path><path d="{{ s3 }}" stroke-width="1.7" opacity=".75"></path></g>
+<path d="{{ past }}" fill="none" stroke-width="2" style="stroke:var(--gold)"></path><path d="{{ ahead }}" fill="none" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" style="stroke:var(--gold)"></path>
+<path d="{{ hours }}" fill="none" stroke-width="7" stroke-linecap="round" style="stroke:var(--gold)"></path>
+<path d="M0 416C60 396 120 408 190 412S320 392 390 408V470H0z" style="fill:var(--hill)"></path><path d="M0 436C80 418 150 432 220 428S340 420 390 432V470H0z" style="fill:var(--sheet)"></path>
+</svg>
+<div aria-hidden="true" style="position:absolute;left:195px;top:{{ my }}px;width:0;height:0"><span style="position:absolute;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;background:radial-gradient(var(--glow) 35%,transparent 68%)"></span><span style="position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;overflow:hidden;transform:{{ tilt }}"><span class="mn" style="position:absolute;inset:0"></span><svg width="72" height="72" viewBox="-36 -36 72 72" style="position:absolute;inset:0"><path d="{{ shadow }}" style="fill:var(--dark)" opacity=".85"></path></svg></span></div>
+<div aria-hidden="true" style="position:absolute;left:0;top:437px;width:390px;height:18px;overflow:hidden;font-size:12px;font-weight:600;color:var(--mut)"><sc-for list="{{ compass }}" as="c" hint-placeholder-count="2"><span style="position:absolute;left:{{ c.x }}px;top:0;width:80px;margin-left:-40px;text-align:center">{{ c.t }}</span></sc-for></div>
+<header style="position:relative;display:flex;align-items:center;gap:12px;padding:54px 24px 0"><a class="ib" href="Layl-{{ K }}-Today.dc.html" aria-label="Back to Today"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><div style="flex:1"><h1 style="margin:0;font:400 22px/1.2 Marcellus,Georgia,serif">Moon tonight</h1><div style="font-size:13px;color:var(--soft)">Thursday 21 January, London</div></div><button class="ib" onClick="{{ flipMode }}" aria-label="{{ modeLabel }}"><svg class="sunI" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"></path></svg><svg class="moonI" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 1 1 11 3.500a6.800 6.800 0 0 0 9 11z"></path></svg></button></header>
+<section style="position:absolute;left:0;right:0;top:460px;bottom:0;box-sizing:border-box;padding:6px 24px 0;background:var(--sheet)">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font:400 34px/1.1 Marcellus,Georgia,serif">{{ clock }}</span><span style="font-size:14px;color:var(--soft);text-align:right">{{ where }}</span></div>
+<div style="display:flex;align-items:center;gap:12px;margin-top:4px"><button class="ib" onClick="{{ play }}" aria-label="{{ playLabel }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="{{ playIcon }}"></path></svg></button><input type="range" min="0" max="87" step="1" value="{{ t }}" onChange="{{ move }}" aria-label="Time of night"></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;padding:12px 0;border-top:1px solid var(--line)"><div><div style="font-size:13px;color:var(--mut)">Rose</div><div style="margin-top:2px;font:400 22px/1.2 Marcellus,Georgia,serif">14:59</div></div><div><div style="font-size:13px;color:var(--mut)">Highest</div><div style="margin-top:2px;font:400 22px/1.2 Marcellus,Georgia,serif">23:42</div></div><div><div style="font-size:13px;color:var(--mut)">Sets</div><div style="margin-top:2px;font:400 22px/1.2 Marcellus,Georgia,serif">08:04</div></div></div>
+<div style="display:flex;gap:14px;align-items:center;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:14px">
+<svg aria-hidden="true" width="84" height="108" viewBox="0 0 84 108" style="flex:none;border-radius:14px"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2658"></stop><stop offset=".7" stop-color="#7C6C97"></stop><stop offset="1" stop-color="#F0B27A"></stop></linearGradient></defs><rect width="84" height="108" fill="url(#dusk)"></rect><path d="M0 -15A15 15 0 0 1 0 15A16.500 16.500 0 0 0 0 -15z" transform="translate(40 56) rotate(61)" fill="#FFF6DA"></path><path d="M0 92C20 84 50 92 84 86V108H0z" fill="#111838"></path></svg>
+<div style="flex:1;min-width:0"><h2 style="margin:0;font:400 19px/1.2 Marcellus,Georgia,serif">Ramadan crescent</h2><p style="margin:5px 0 0;font-size:14px;line-height:1.4;color:var(--soft)">Sunday 7 February, 17:00 to 18:06. Low in the west-southwest, 1% lit. You need a very clear sky.</p><p style="margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mut)">Your mosque announces the month.</p></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { m: 'day', t: 21, on: false };
+TAB = [[14.3,69.5,-48],[15.7,71.2,-48],[17.1,73,-49],[18.5,74.7,-49],[20,76.5,-50],[21.4,78.2,-50],[22.8,80,-50],[24.3,81.8,-51],[25.8,83.6,-51],[27.3,85.4,-51],[28.7,87.3,-51],[30.2,89.1,-51],[31.7,91,-51],[33.2,93,-51],[34.7,94.9,-51],[36.1,96.9,-51],[37.6,99,-50],[39.1,101.1,-50],[40.5,103.3,-50],[42,105.5,-49],[43.4,107.8,-49],[44.8,110.2,-48],[46.2,112.6,-47],[47.5,115.2,-46],[48.9,117.8,-45],[50.2,120.6,-44],[51.4,123.5,-43],[52.6,126.5,-41],[53.8,129.7,-40],[54.9,133,-38],[56,136.4,-36],[57,140,-34],[57.9,143.8,-32],[58.7,147.7,-30],[59.4,151.8,-27],[60.1,156.1,-24],[60.6,160.4,-21],[61,164.9,-18],[61.3,169.5,-15],[61.5,174.1,-12],[61.6,178.8,-9],[61.5,183.5,-6],[61.3,188.2,-3],[61,192.7,0],[60.6,197.2,3],[60.1,201.6,6],[59.5,205.9,9],[58.7,210,11],[57.9,213.9,14],[57,217.7,16],[56,221.3,18],[54.9,224.8,20],[53.8,228.1,22],[52.6,231.3,23],[51.4,234.3,25],[50.1,237.2,26],[48.8,240,27],[47.5,242.7,28],[46.1,245.2,29],[44.7,247.7,30],[43.2,250.1,31],[41.8,252.4,32],[40.3,254.6,32],[38.8,256.8,33],[37.4,258.9,33],[35.8,260.9,33],[34.3,262.9,34],[32.8,264.9,34],[31.3,266.8,34],[29.8,268.7,34],[28.2,270.6,34],[26.7,272.4,34],[25.2,274.2,34],[23.7,276,34],[22.2,277.8,33],[20.7,279.5,33],[19.2,281.3,33],[17.7,283,32],[16.2,284.8,32],[14.8,286.5,32],[13.3,288.2,31],[11.9,290,31],[10.5,291.7,30],[9.1,293.5,30],[7.7,295.2,29],[6.4,297,28],[5,298.8,28],[3.8,300.6,27]];
+ST = [[2.1,29.1,2.1],[2.3,59.1,2.3],[3.3,15.2,2.8],[4.9,-8.8,3.6],[9.2,53.9,3.7],[9.8,30.9,3.3],[10.1,56.5,2.2],[10.9,-18,2],[12.3,57.8,3.5],[14.2,60.7,2.1],[14.2,38.5,3.9],[17.1,-10.2,3.5],[17.4,35.6,2.1],[21,-8.2,3.6],[21.5,60.2,2.7],[22.9,15.3,3.6],[24.5,48.6,3.6],[26,-15.9,3.5],[27.9,-10.3,3.7],[28.3,29.6,3.4],[28.4,19.3,3.9],[28.6,63.7,3.4],[28.7,20.8,2.6],[30,-21.1,4],[30.5,2.8,3.8],[30.9,72.4,4],[31,42.3,2.1],[31.8,23.5,2],[32.4,35,3],[38,89.3,2],[40.8,3.2,3.5],[42.5,27.3,3.6],[42.7,55.9,3.8],[43.6,52.8,3.9],[44.1,-8.9,3.9],[45.6,4.1,2.5],[46.2,53.5,2.9],[46.3,38.8,3.3],[47,41,2.1],[47.4,44.9,3.8],[48,-29,3.8],[49.9,-21.8,3.7],[51.1,49.9,1.8],[51.2,9,3.6],[51.8,9.7,3.7],[53.2,-9.5,3.7],[55.7,47.8,3],[55.8,-9.8,3.5],[56.1,32.3,3.8],[56.2,24.1,3.7],[56.3,42.6,3.8],[56.5,24.4,3.9],[56.9,24.1,2.9],[57.3,24.1,3.6],[58.5,31.9,2.8],[59.5,40,2.9],[59.5,-13.5,3],[59.7,35.8,4],[60.2,12.5,3.4],[60.8,6,3.9],[62.2,47.7,4],[64.5,-33.8,3.5],[64.9,15.6,3.6],[65.7,17.5,3.8],[66,-34,4],[67.1,16,3.8],[67.2,19.2,3.5],[67.2,15.9,3.4],[68.9,-30.6,3.8],[69,16.5,0.9],[69.1,-3.4,3.9],[69.5,-14.3,3.9],[72.5,7,3.2],[72.8,5.6,3.7],[73.6,2.4,3.7],[74.2,33.2,2.7],[75.5,43.8,3],[75.6,41.1,3.7],[76.4,-22.4,3.2],[76.6,41.2,3.2],[77,-5.1,2.8],[78.2,-16.2,3.3],[78.6,-8.2,0.2],[79.2,46,0.1],[79.4,-6.8,3.6],[81.1,-2.4,3.4],[81.3,6.3,1.6],[81.6,28.6,1.6],[82.1,-20.8,2.8],[82.8,-35.5,3.9],[83,-0.3,2.3],[83.2,-17.8,2.6],[83.8,9.9,3.4],[83.9,-5.9,2.8],[84.1,-1.2,1.7],[84.4,21.1,3],[84.7,-2.6,3.8],[84.9,-34.1,2.6],[85.2,-1.9,1.7],[86.1,-22.4,3.6],[86.7,-14.8,3.5],[86.9,-9.7,2.1],[87.7,-35.8,3.1],[87.8,-20.9,3.8],[87.9,39.1,4],[88.8,7.4,0.5],[89.1,-14.2,3.7],[89.9,54.3,3.7],[89.9,44.9,1.9],[89.9,37.2,2.6],[93.7,-6.3,4],[93.7,22.5,3.3],[95.1,-30.1,3],[95.5,-33.4,3.9],[95.7,-18,2],[95.7,22.5,2.9],[97.2,-7,3.8],[99.2,-19.3,4],[99.4,16.4,1.9],[101,25.1,3.1],[101.3,-16.7,-1.4],[101.3,12.9,3.4],[102.5,-32.5,3.5],[103.2,34,3.6],[103.5,-24.2,3.9],[104.7,-29,1.5],[105.4,-27.9,3.5],[105.8,-23.8,3],[107.1,-26.4,1.8],[109.3,-37.1,2.7],[109.5,16.5,3.6],[110,22,3.5],[111,-29.3,2.5],[111.4,27.8,3.8],[111.8,8.3,2.9],[113.6,31.9,1.6],[114.7,-26.8,3.8],[114.8,5.2,0.4],[115.3,-9.6,3.9],[116,-29,3.9],[116.1,24.4,3.6],[116.3,-38,3.6],[116.3,28,1.2],[117.3,-24.9,3.3],[121.9,-24.3,2.8],[124.1,9.2,3.5],[126.4,-3.9,3.9],[127.6,60.7,3.4],[130,-35.3,4],[130.9,-33.2,3.7],[131.2,18.2,3.9],[131.7,6.4,3.4],[133.8,5.9,3.1],[134.8,48,3.1],[135.2,41.8,4],[135.9,47.2,3.6],[138.6,2.3,3.9],[139.7,36.8,3.8],[140.3,34.4,3.1],[141.9,-8.7,2],[142.9,63.1,3.6],[143.2,51.7,3.2],[145,-1.1,3.9],[145.3,9.9,3.5],[146.5,23.8,3],[147.7,59,3.8],[148.2,26,3.9],[151.8,16.8,3.5],[152.1,12,1.4],[152.6,-12.4,3.6],[154.2,23.4,3.4],[154.3,42.9,3.5],[155,19.8,2],[155.6,41.5,3.1],[156.5,-16.8,3.8],[158.2,9.3,3.8],[162.4,-16.2,3.1],[163.3,34.2,3.8],[165.5,56.4,2.3],[165.9,61.8,1.8],[167.4,44.5,3],[168.5,20.5,2.6],[168.6,15.4,3.3],[169.5,31.5,3.8],[169.6,33.1,3.5],[169.8,-14.8,3.6],[171,10.5,4],[172.9,69.3,3.8],[173.3,-31.9,3.5],[176.5,47.8,3.7],[177.3,14.6,2.1],[177.7,1.8,3.6],[178.5,53.7,2.4],[182.5,-22.6,3],[183.9,57,3.3],[184,-17.5,2.6],[185,-0.7,3.9],[187.5,-16.5,2.9],[188.4,69.8,3.9],[188.6,-23.4,2.6],[190.4,-1.4,2.7],[193.5,56,1.8],[193.9,3.4,3.4],[194,38.3,2.9],[195.5,11,2.9],[199.7,-23.2,3],[200.1,-36.7,2.8],[201,54.9,2.2],[201.3,-11.2,1],[201.3,55,4],[203.7,-0.6,3.4],[206.9,49.3,1.9],[208.7,18.4,2.7],[211.1,64.4,3.7],[211.6,-26.7,3.3],[211.7,-36.4,2.1],[213.9,19.2,-0.1],[218,30.4,3.6],[218,38.3,3],[220.3,13.7,3.8],[220.8,-5.7,3.9],[221.2,27.1,2.4],[221.6,1.9,3.7],[222.7,74.2,2.1],[222.7,-16,2.8],[225.5,40.4,3.5],[226,-25.3,3.3],[228.9,33.3,3.5],[229.3,-9.4,2.6],[230.2,71.8,3],[230.5,-36.3,3.6],[231.2,59,3.3],[232,29.1,3.7],[233.7,26.7,2.2],[233.7,10.5,3.8],[233.9,-14.8,3.9],[234.3,-28.1,3.6],[234.7,-29.8,3.7],[235.7,26.3,3.8],[236.1,6.4,2.6],[236.5,15.4,3.6],[237.4,-3.4,3.5],[237.7,4.5,3.7],[237.7,-33.6,4],[239.1,15.7,3.9],[239.2,-29.2,3.9],[239.7,-26.1,2.9],[240,-38.4,3.4],[240.1,-22.6,2.3],[241.4,-19.8,2.6],[241.7,-20.7,3.9],[243,-19.5,4],[243.6,-3.7,2.7],[244.6,-4.7,3.2],[244.9,46.3,3.9],[245.3,-25.6,2.9],[245.5,19.2,3.7],[246,61.5,2.7],[247.4,-26.4,1.1],[247.6,21.5,2.8],[247.7,2,3.8],[249,-28.2,2.8],[249.3,-10.6,2.5],[250.3,31.6,2.8],[250.7,38.9,3.5],[252.5,-34.3,2.3],[253,-38,3],[253.1,-38,3.6],[254.4,9.4,3.2],[255.1,30.9,3.9],[257.2,65.7,3.2],[257.6,-15.7,2.4],[258.7,14.4,2.8],[258.8,24.8,3.1],[258.8,36.8,3.2],[260.5,-25,3.3],[262.6,52.3,2.8],[262.7,-37.3,2.7],[263.4,-37.1,1.6],[263.7,12.6,2.1],[264.4,-15.4,3.5],[264.9,46,3.8],[265.9,4.6,2.8],[266.6,27.7,3.4],[267,2.7,3.8],[267.5,-37,3.2],[268.4,56.9,3.7],[269.1,37.3,3.9],[269.2,51.5,2.2],[269.4,29.2,3.7],[269.8,-9.8,3.3],[270.2,2.9,3.9],[271.5,-30.4,3],[271.8,9.6,3.7],[271.9,28.8,3.8],[273.4,-21.1,3.8],[274.4,-36.8,3.1],[275.2,-29.8,2.7],[275.3,72.7,3.5],[275.3,-2.9,3.2],[275.9,21.8,3.9],[276,-34.4,1.8],[277,-25.4,2.8],[278.8,-8.2,3.9],[279.2,38.8,0],[281.4,-27,3.2],[282.5,33.4,3.5],[283.8,-26.3,2],[284.4,-21.1,3.5],[284.7,32.7,3.3],[285.7,-29.9,2.6],[286.2,-21.7,3.8],[286.4,13.9,3],[286.6,-4.9,3.4],[286.7,-27.7,3.3],[287.4,-21,2.9],[288.1,67.7,3.1],[289.3,53.4,3.8],[290.4,-17.8,3.9],[291.4,3.1,3.4],[292.4,51.7,3.8],[292.7,28,3],[296.2,45.1,2.9],[296.6,10.6,2.7],[296.8,18.5,3.7],[297,70.3,3.8],[297.7,8.9,0.8],[298.1,1,3.9],[298.8,6.4,3.7],[299.1,35.1,3.9],[299.7,19.5,3.5],[302.8,-0.8,3.2],[303.4,46.7,3.8],[303.9,47.7,4],[304.5,-12.5,3.6],[305.3,-14.8,3],[305.6,40.3,2.2],[309.4,14.6,3.6],[309.9,15.9,3.8],[310.4,45.3,1.3],[311.3,61.8,3.4],[311.6,34,2.5],[311.9,-9.5,3.8],[314.3,41.2,3.9],[316.2,43.9,3.7],[318.2,30.2,3.2],[318.7,38,3.7],[319,5.2,3.9],[319.6,62.6,2.5],[321.7,-22.4,3.8],[322.2,70.6,3.2],[322.9,-5.6,2.9],[323.5,45.6,4],[325,-16.7,3.7],[326,9.9,2.4],[326.8,-16.1,2.9],[328.5,-37.4,3],[331.4,-0.3,3],[331.8,25.3,3.8],[332.5,6.2,3.5],[332.7,58.2,3.4],[335.4,-1.4,3.9],[337.2,0,3.6],[337.8,50.3,3.8],[340.4,10.8,3.4],[340.8,30.2,2.9],[341.6,23.6,4],[342.4,66.2,3.5],[342.5,24.6,3.5],[343.2,-7.6,3.7],[343.7,-15.8,3.3],[344.4,-29.6,1.2],[345.5,42.3,3.6],[345.9,28.1,2.4],[346.2,15.2,2.5],[347.4,-21.2,3.7],[349.3,3.3,3.7],[350.7,-20.1,4],[354.4,46.5,3.8],[354.8,77.6,3.2]];
+dark(a, r, R) {
+const w = a <= 180, k = Math.cos(a * Math.PI / 180), x = Math.max(0.1, Math.abs(k) * r).toFixed(2);
+const s = k > 0 ? 1 : 0;
+return w ? 'M0 ' + -R + 'A' + R + ' ' + R + ' 0 0 0 0 ' + R + 'L0 ' + r + 'A' + x + ' ' + r + ' 0 0 ' + (s ? 0 : 1) + ' 0 ' + -r + 'z' : 'M0 ' + -R + 'A' + R + ' ' + R + ' 0 0 1 0 ' + R + 'L0 ' + r + 'A' + x + ' ' + r + ' 0 0 ' + (s ? 1 : 0) + ' 0 ' + -r + 'z';
+}
+componentWillUnmount() { clearInterval(this.iv); }
+stop() { clearInterval(this.iv); this.iv = null; this.setState({ on: false }); }
+play() {
+if (this.iv) return this.stop();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) return this.setState((s) => ({ t: s.t >= 87 ? 0 : Math.min(87, s.t + 6) }));
+this.setState((s) => ({ on: true, t: s.t >= 87 ? 0 : s.t }));
+this.iv = setInterval(() => { if (this.state.t >= 87) return this.stop(); this.setState((s) => ({ t: Math.min(87, Math.round((s.t + 0.25) * 100) / 100) })); }, 33);
+}
+at(t) { const i = Math.min(86, Math.floor(t)), f = t - i, a = this.TAB[i], b = this.TAB[i + 1]; return a.map((v, k) => v + (b[k] - v) * f); }
+put(alt, d) { const R = Math.PI / 180, ca = Math.cos(alt * R), q = 1 + ca * Math.cos(d * R); return [195 + 460 * ca * Math.sin(d * R) / q, 420 - 460 * Math.sin(alt * R) / q]; }
+renderVals() {
+const t = this.state.t, R = Math.PI / 180, [alt, az, rot] = this.at(t), rel = (z) => ((z - az + 540) % 360) - 180;
+const lst = 15.71 + t * 2.5068, sl = Math.sin(51.5074 * R), cl = Math.cos(51.5074 * R), s = ['', '', ''], my = this.put(alt, 0)[1];
+for (const [ra, dec, mag] of this.ST) {
+const H = (lst - ra) * R, sd = Math.sin(dec * R), cd = Math.cos(dec * R), sa = sl * sd + cl * cd * Math.cos(H);
+if (sa < 0.02) continue;
+const z = Math.atan2(-cd * Math.sin(H), cl * sd - sl * cd * Math.cos(H)) / R, d = rel((z + 360) % 360);
+if (Math.abs(d) > 100) continue;
+const [x, y] = this.put(Math.asin(sa) / R, d);
+if (x < 2 || x > 388 || y < 112 || y > 412 || Math.hypot(x - 195, y - my) < 44) continue;
+s[mag < 1.3 ? 0 : mag < 2.6 ? 1 : 2] += 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h.01';
+}
+let past = '', ahead = '', hours = '';
+for (let i = 0; i <= 87; i++) {
+const d = rel(this.TAB[i][1]); if (Math.abs(d) > 95) continue;
+const [x, y] = this.put(this.TAB[i][0], d), c = x.toFixed(1) + ' ' + y.toFixed(1);
+if (y < 122 || x < -20 || x > 410) continue;
+if (i <= t) past += (past ? 'L' : 'M') + c; if (i >= t) ahead += (ahead ? 'L' : 'M') + c;
+if (i % 6 === 0 && Math.abs(i - t) > 2) hours += 'M' + c + 'h.01';
+}
+const names = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], compass = [];
+names.forEach((n, i) => { const d = rel(i * 45); if (Math.abs(d) < 55) compass.push({ t: n, x: this.put(0, d)[0].toFixed(1) }); });
+const w16 = ['north', 'north-northeast', 'northeast', 'east-northeast', 'east', 'east-southeast', 'southeast', 'south-southeast', 'south', 'south-southwest', 'southwest', 'west-southwest', 'west', 'west-northwest', 'northwest', 'north-northwest'][Math.round(az / 22.5) % 16];
+const mins = 1020 + Math.round(t) * 10, clock = String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+return { mode: this.state.m, K: this.state.m === 'day' ? 'Day' : 'Night', modeLabel: this.state.m === 'day' ? 'Switch to the night look' : 'Switch to the day look', flipMode: () => this.setState((s) => ({ m: s.m === 'day' ? 'night' : 'day' })), t, s1: s[0], s2: s[1], s3: s[2], past, ahead, hours, compass, my: my.toFixed(1), tilt: 'rotate(' + rot.toFixed(1) + 'deg)', shadow: this.dark(167.6 + t * 0.0967, 36, 50), clock,
+where: Math.round(alt) + '\u00b0 up in the ' + w16, skyLabel: 'Sky over London at ' + clock + '. The moon is ' + Math.round(alt) + ' degrees up in the ' + w16 + '.',
+move: (e) => { if (this.iv) this.stop(); this.setState({ t: Number(e.target.value) }); }, play: () => this.play(), playLabel: this.state.on ? 'Pause' : 'Play the night', playIcon: this.state.on ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z' };
+}
+}
+</script>
+</body>
+</html>

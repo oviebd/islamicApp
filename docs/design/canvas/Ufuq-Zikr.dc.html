@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ufuq: Zikr counter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#F8E2B8}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+.cloud{animation:drift 16s ease-in-out infinite alternate}
+.sun{transition:transform 1.4s cubic-bezier(.4,0,.2,1)}.c{transition:color .8s ease}
+.row{transition:background .35s ease,transform .2s ease}.row:active{transform:scale(.98)}.k{transition:fill .4s ease,stroke-dashoffset .5s ease}
+.sunz{transition:transform .9s cubic-bezier(.3,.7,.2,1)}.nt{transition:opacity .9s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F8FAFC;color:#1C2540;font-family:Alexandria,system-ui,sans-serif;color:#FFFFFF">
+<div style="position:absolute;inset:0;background:linear-gradient(#2F5686,#A87D92 46%,#F6B178 70%)"></div>
+<div class="nt" style="position:absolute;inset:0;background:linear-gradient(#0F1738,#26356A 70%);opacity:{{ night }}"></div>
+<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0"><g class="nt" fill="#FFFFFF" opacity="{{ night }}"><circle cx="245" cy="329" r="1.3"></circle><circle cx="144" cy="86" r="1"></circle><circle cx="354" cy="19" r="1.3"></circle><circle cx="265" cy="253" r="1.6"></circle><circle cx="49" cy="187" r="1.6"></circle><circle cx="323" cy="374" r="1"></circle><circle cx="380" cy="210" r="1"></circle><circle cx="368" cy="247" r="1.6"></circle><circle cx="224" cy="96" r="1"></circle><circle cx="129" cy="42" r="1"></circle><circle cx="75" cy="275" r="1.6"></circle><circle cx="40" cy="412" r="1.6"></circle><circle cx="204" cy="420" r="1.6"></circle><circle cx="60" cy="165" r="1"></circle><circle cx="353" cy="130" r="1.6"></circle><circle cx="223" cy="60" r="1.3"></circle><circle cx="115" cy="219" r="1.3"></circle><circle cx="182" cy="38" r="1"></circle><circle cx="370" cy="18" r="1.3"></circle><circle cx="36" cy="209" r="1.3"></circle><circle cx="79" cy="28" r="1"></circle><circle cx="225" cy="392" r="1"></circle><circle cx="313" cy="17" r="1"></circle><circle cx="304" cy="117" r="1"></circle><circle cx="177" cy="20" r="1"></circle><circle cx="76" cy="292" r="1"></circle><circle cx="264" cy="59" r="1.6"></circle><circle cx="262" cy="291" r="1"></circle><circle cx="223" cy="51" r="1.3"></circle><circle cx="106" cy="343" r="1"></circle><circle cx="366" cy="312" r="1"></circle><circle cx="96" cy="327" r="1.6"></circle><circle cx="29" cy="43" r="1.3"></circle><circle cx="292" cy="365" r="1.6"></circle><circle cx="84" cy="397" r="1.3"></circle><circle cx="302" cy="33" r="1"></circle><circle cx="369" cy="222" r="1"></circle><circle cx="90" cy="328" r="1.6"></circle><circle cx="30" cy="392" r="1.3"></circle><circle cx="353" cy="283" r="1.6"></circle></g><g class="sunz" style="transform:{{ sun }}"><circle r="78" fill="#FFF3D6" opacity=".22"></circle><circle r="50" fill="#FFF3D6"></circle></g><path d="M0 716C60 684 110 704 170 718S320 676 390 706V844H0z" fill="#46587F"></path>
+<g transform="translate(20 500)"><g fill="#2C3A5E"><path d="M206 262v-34h84v34z"></path><path d="M214 228c0-20 14-30 34-46 20 16 34 26 34 46z"></path><rect x="246.500" y="168" width="3" height="16"></rect><path d="M190 262V170l5-14 5 14v92zM296 262V170l5-14 5 14v92z"></path><rect x="186" y="186" width="18" height="5"></rect><rect x="292" y="186" width="18" height="5"></rect></g></g>
+<path d="M0 758C80 732 150 766 230 758S350 740 390 752V844H0z" fill="#2C3A5E"></path>
+<path d="M0 798C70 778 190 814 390 786V844H0z" fill="#1C2540"></path></svg>
+<button onClick="{{ tap }}" aria-label="Count one, tap anywhere" style="position:absolute;left:0;right:0;top:110px;bottom:104px;border:0;background:none"></button>
+<div style="position:relative;padding:54px 24px 0;pointer-events:none">
+<div style="pointer-events:auto"><header style="display:flex;align-items:center;gap:12px">
+<a href="Ufuq-Today.dc.html" aria-label="Back to Today" style="width:44px;height:44px;border-radius:22px;background:rgba(18,28,58,.45);display:grid;place-items:center;color:#FFFFFF"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><h1 style="margin:0;font:600 19px/1.3 Alexandria,system-ui,sans-serif;color:#FFFFFF">Evening adhkar</h1><div style="font-size:13px;color:#FFFFFF">3 of 6, open until Maghrib</div></div>
+</header></div>
+<div style="margin-top:34px"><div lang="ar" dir="rtl" style="font:400 36px/1.6 'Noto Naskh Arabic',serif;color:#FFFFFF;text-align:center">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+<div style="text-align:center;font-size:15px;color:#FFFFFF;font-weight:600">Subhan Allahi wa bihamdihi</div>
+<div style="text-align:center;margin-top:3px;font-size:14px;color:#FFFFFF">Glory and praise belong to Allah. Muslim 2692</div></div>
+<div style="text-align:center;margin-top:34px;font:500 104px/1 Alexandria,system-ui,sans-serif">{{ n }}</div>
+<div style="text-align:center;margin-top:10px;font-size:15px;font-weight:500">{{ left }}</div>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:34px;display:flex;gap:12px"><button onClick="{{ undo }}" style="flex:1;min-height:52px;border-radius:26px;border:1px solid rgba(255,255,255,.5);background:none;font-size:15px;font-weight:600">Undo one</button><button style="flex:2;min-height:52px;border-radius:26px;border:0;background:#FFFFFF;color:#1C2540;font-size:15px;font-weight:600">Next dua</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { n: 33 };
+tap() { this.setState((s) => ({ n: Math.min(100, s.n + 1) })); }
+
+renderVals() {
+const n = this.state.n;
+return { n, night: (Math.pow(n / 100, 1.6) * 0.96).toFixed(3), sun: 'translate(92px,' + (500 + n * 2.6).toFixed(1) + 'px)', left: n < 100 ? 'Tap anywhere. ' + (100 - n) + ' left until nightfall.' : 'The stars are out. Well done.', tap: () => this.tap(), undo: () => this.setState((s) => ({ n: Math.max(0, s.n - 1) })) };
+}
+}
+</script>
+</body>
+</html>
