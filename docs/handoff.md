@@ -18,6 +18,10 @@ Written by the Claude session that planned, designed and built the app in the cl
 | 6 Ready for stores | App icon and launch colours only |
 | 7 Quran, Reader, hifz, Pro | Not started. Planned after Ramadan |
 
+**Added on 27 December 2026:** 12-hour time, both dates, time now and current prayer, a Prayer tab (every prayer, step by step) and a Dua tab (62 duas, saved duas, search). Tested with `flutter test`, and opened once on an iPhone 17 simulator (setup, Today, Prayer, Dua). Never on a real phone or on Android. **Do not release the prayer steps before a scholar has signed them.** Open: transliteration, and opening each hadith number on sunnah.com. Details in `plan-prayer-dua.md`. On 28 December every prayer got a step-by-step walk, with moving figures and a choice of way (`/way`), and a list of all prayers with search (`/guides`). Only a scholar's review is left. Hand over `content/prayer-review.pdf`; after any change to a prayer text or figure make it again with `flutter test tool/review/export.dart && python3 tool/review/build.py` (needs Chrome on a Mac). Its version number changes with the content, and a signature holds for one version. The plan is in `plan-prayer-guide.md`.
+
+**Then the look changed, at the owner's wish:** the phone's own font instead of Marcellus and Figtree, lists as rows on one card, a simpler Prayer tab, iPhone page slides with back swipe. The sky and the colours stayed. Today, Prayer and one prayer page were seen on the iPhone 17 simulator, in the night look only; the rest in test pictures. The pictures in `design/` show the old look.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.
@@ -74,7 +78,7 @@ Jerusalem is shown without a country on purpose.
 ## 7. Tests
 
 - `test/support.dart`: `openApp()` starts the whole app with fakes for the store, reminders, share sheet, widgets and location. `shoot()` saves a picture to `build/shots`.
-- `test/screens_test.dart`: a picture of each screen in day and night, overflow checks on small phones, and the flows.
+- `test/pages.dart` lists the screens. `pictures_test.dart` takes a picture of each in day and night, `fits_test.dart` looks for overflow on small phones, `screens_test.dart` walks the flows. They are apart so that they run at the same time.
 - `integration_test/app_test.dart`: the walk on a real device or emulator, the whole reminder plan handed to the phone, and pictures of the Android widgets.
 - On a slow emulator, wait for a widget to appear rather than for a fixed time.
 

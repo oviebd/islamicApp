@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prayer poses, draft</title>
+<style>
+:root{--bg:#0d1230;--card:#202a58;--in:#2c3870;--ink:#f4efe2;--soft:#c3c9e8;--gold:#e9c877;--blue:#86aeef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,Roboto,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px 16px 48px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 4px}
+p{color:var(--soft);margin:0 0 14px}.card{background:var(--card);border-radius:20px;padding:16px;margin:0 0 14px}
+.notice{border:2px solid var(--gold)}.notice b{font-size:18px}.notice p{color:var(--ink);margin:4px 0 0}
+.tag{display:inline-block;background:var(--gold);color:#1a1a2e;border-radius:9px;padding:2px 10px;font-weight:600;font-size:14px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row+.row{margin-top:12px}.row>span{width:100%;color:var(--soft);font-size:14px}
+button,select{font:inherit;min-height:44px;border:0;border-radius:14px;padding:8px 16px;background:var(--in);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#1a1a2e;font-weight:600}button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.where{color:var(--gold);font-weight:600;font-size:15px}.name{font-size:24px;font-weight:700;margin:2px 0}.say{color:var(--ink);margin:0 0 4px}.src{color:var(--soft);font-size:14px;margin:0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:12px 0}
+figure{margin:0;background:#19224a;border-radius:16px;padding:8px}figure svg{display:block;width:100%;max-width:340px;margin:auto}
+figcaption{text-align:center;font-size:15px;padding:4px 6px 6px}figcaption small{display:block;color:var(--soft);font-size:13.5px}
+.words{font-size:25px;line-height:2;direction:rtl;text-align:center;margin:6px 0;color:var(--soft)}.words b{color:#1a1a2e;background:var(--gold);border-radius:8px;font-weight:400;padding:0 3px}
+.foot{border-top:1px solid #ffffff24;margin-top:14px;padding-top:10px;color:var(--gold);font-size:15px}
+.bar{height:5px;border-radius:3px;background:#ffffff20;margin:12px 0}.bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Prayer poses, draft</h1>
+<p>Moving figures, drawn from joints. No face, neither man nor woman.</p>
+<div class="card notice"><b>Learn to pray from a scholar or a teacher.</b><p>This app only gives you a first idea. If your teacher shows you something else, follow your teacher.</p></div>
+
+<div class="card">
+ <span class="tag">Not reviewed</span>
+ <p>No scholar has checked this page. What each school holds was read on fatwa sites, not in the books of the schools.</p>
+ <div class="row" id="ways"><span>Way of praying</span></div>
+ <div class="row" id="raise"><span>Raising the hands (Raf' al-Yadayn) at bowing and after it</span></div>
+ <div class="row" id="own" hidden><span>Your own way</span></div>
+ <div class="row" id="count"><span>Rakahs</span></div>
+</div>
+
+<div class="card">
+ <div class="where" id="where"></div><div class="name" id="name"></div>
+ <p class="say" id="say"></p><p class="src" id="src"></p>
+ <div class="cells" id="cells"></div><div class="words" id="words" lang="ar"></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="again">Play again</button><button id="play" aria-pressed="false">Play the whole prayer</button></div>
+ <div class="foot">Learn it from a teacher. This is only a first idea.</div>
+</div>
+
+<h2>Where the ways differ</h2>
+<p>Every way side by side, the same size. <span style="color:var(--gold)">Gold</span> is the right side, <span style="color:var(--blue)">blue</span> is the left foot.</p>
+<div id="differ"></div>
+</main><script>
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WORDS='التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ'.split(' ');           // cut from docs/content/duas.json, p-tashahhud, Bukhari 1202
+const W={allah:[1,9,15,22],no:[19,20],but:21,ms:620};
+
+// ---------- the ways ----------
+const WAYS={
+ hanafi:{t:'Hanafi',raise:0,third:0,to:'ears',hands:'belowNavel',first:'foot',last2:'foot',last:'foot',finger:'negation'},
+ maliki:{t:'Maliki',raise:0,third:0,to:'shoulders',hands:'sides',first:'hip',last2:'hip',last:'hip',finger:'sideways'},
+ shafii:{t:'Shafi’i',raise:1,third:1,to:'shoulders',hands:'belowChest',first:'foot',last2:'hip',last:'hip',finger:'stay'},
+ hanbali:{t:'Hanbali',raise:1,third:0,to:'shoulders',hands:'belowNavel',first:'foot',last2:'foot',last:'hip',finger:'name'},
+ own:{t:'My own',raise:1,third:1,to:'shoulders',hands:'onChest',first:'foot',last2:'foot',last:'hip',finger:'stay'},
+ unsure:{t:'Not sure',raise:0,third:0,to:'shoulders',hands:'belowChest',first:'foot',last2:'foot',last:'foot',finger:'negation'},
+};
+const OPT={
+ raise:{t:'Raising the hands',o:{
+  1:['Raised at bowing and after it','Bukhari 735, 736. Muslim 390, 391'],
+  0:['Raised only at the opening','Tirmidhi 257, Abu Dawud 748. Graders differ']}},
+ hands:{t:'Hands while standing',o:{
+  belowNavel:['Below the navel','Abu Dawud 756, 758. Graded weak'],
+  belowChest:['Above the navel, below the chest','Abu Dawud 757. Graders differ'],
+  onChest:['On the chest','Abu Dawud 759, told by Tawus, who did not meet the Prophet ﷺ'],
+  sides:['At the sides','A view of the Maliki school. No hadith was found for it']}},
+ sit:{t:'The feet while sitting',o:{
+  foot:['On the left foot','Iftirash. Bukhari 827, Muslim 498'],
+  hip:['On the left hip','Tawarruk, in the last sitting. Bukhari 828, Abu Dawud 963']}},
+ finger:{t:'The finger in the tashahhud',o:{
+  negation:['Up at “la ilaha”, down at “illa Allah”','Reported of the Hanafi school'],
+  stay:['Up at “illa Allah”, and it stays up','Reported of the Shafi’i school. “He did not move it”: Abu Dawud 989, graded weak'],
+  name:['Points at each “Allah”','Reported of the Hanbali school'],
+  sideways:['Moves left and right, all through','Reported of the Maliki school. “I saw him moving it”: Nasa’i 889']}},
+};
+
+// ---------- the body, from the side, facing right ----------
+// h head, k neck, p hip; n = right side, f = left side; k knee, a ankle, t toe; e elbow, h hand
+const up={h:[100,30],k:[99,47],p:[98,90],nk:[99,121],na:[97,152],nt:[108,154],fk:[101,121],fa:[99,152],ft:[110,154]};
+const down={h:[88,75],k:[87,92],p:[83,136],nk:[117,146],na:[80,143],nt:[84,156],fk:[119,148],fa:[88,153],ft:[70,156],ne:[91,115],nh:[112,137],fe:[95,115],fh:[114,138]};
+const P={
+ sides:{...up,ne:[97,69],nh:[100,91],fe:[102,69],fh:[105,90]},
+ belowNavel:{...up,ne:[88,69],nh:[110,83],fe:[92,70],fh:[109,86]},
+ belowChest:{...up,ne:[88,68],nh:[111,70],fe:[92,69],fh:[110,73]},
+ onChest:{...up,ne:[90,69],nh:[111,57],fe:[94,70],fh:[110,60]},
+ shoulders:{...up,ne:[107,67],nh:[113,46],fe:[111,66],fh:[117,46]},
+ ears:{...up,ne:[109,62],nh:[112,34],fe:[113,62],fh:[116,34]},
+ bow:{h:[151,85],k:[134,86],p:[91,87],nk:[96,119],na:[97,152],nt:[108,154],fk:[98,119],fa:[99,152],ft:[110,154],ne:[117,103],nh:[98,117],fe:[122,104],fh:[101,117]},
+ sujud:{h:[139,145],k:[124,136],p:[84,113],nk:[93,150],na:[62,150],nt:[66,157],fk:[95,150],fa:[64,150],ft:[68,157],ne:[117,142],nh:[133,155],fe:[123,140],fh:[138,155]},
+ foot:down,
+ hip:{...down,h:[89,82],k:[88,99],p:[84,144],nk:[117,148],na:[80,144],nt:[84,156],fk:[118,151],fa:[100,155],ft:[116,157],ne:[92,121],nh:[112,140],fe:[96,121],fh:[114,141]},
+};
+const C={r:'#e9c877',arm:'#fff3cf',far:'#a8904f',blue:'#86aeef',bg:'#19224a',floor:'#3d4a92',dark:'#c09a45'};
+const n1=x=>Math.round(x*10)/10, pt=a=>n1(a[0])+','+n1(a[1]), lerp=(a,b,t)=>a+(b-a)*t, on=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+const limb=(c,w,...p)=>`<polyline points="${p.map(pt).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const edge=(c,w,...p)=>limb(C.bg,w+3,...p)+limb(c,w,...p);
+const floor=`<rect x="20" y="159" width="160" height="4" rx="2" fill="${C.floor}"/>`;
+const svg=(body,label)=>`<svg viewBox="0 0 200 170" role="img" aria-label="${label}">${body}</svg>`;
+const mix=(a,b,t)=>{const o={};for(const k in b)o[k]=typeof b[k]=='number'?lerp(a[k],b[k],t):on(a[k],b[k],t);return o};
+const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+function body(s){return floor
+ +limb(C.far,8,s.k,s.fe,s.fh)+limb(C.far,12,s.p,s.fk,s.fa)+limb(C.blue,6,s.fa,s.ft)
+ +limb(C.r,19,on(s.k,s.p,.18),s.p)+limb(C.r,13,s.p,s.nk,s.na)+limb(C.r,6,s.na,s.nt)
+ +limb(C.r,8,s.k,on(s.k,s.p,.1))+`<circle cx="${n1(s.h[0])}" cy="${n1(s.h[1])}" r="11" fill="${C.r}"/>`
+ +edge(C.arm,8,on(s.k,s.p,.15),s.ne,s.nh)}
+
+// ---------- the feet, from behind: the right foot is on the right ----------
+const F={
+ start:{hip:[100,84],l:[72,133],rot:0,r:[128,133]},       // both feet upright, as in prostration
+ foot:{hip:[96,112],l:[98,150],rot:-90,r:[140,133]},      // left foot laid flat, the person sits on it
+ hip:{hip:[84,132],l:[158,150],rot:-90,r:[138,133]},      // left foot comes out under the right shin
+};
+// side -1 mirrors it for the left foot: the big toe is on the inner side.
+const sole=(x,y,rot,c,side=1)=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(rot)}) scale(${side} 1)"><path d="M-7,-23C-11,-12 -10,-4 -10,8 -10,20 -6,24 1,24 9,24 12,18 11,8 10,-2 9,-12 7,-22 4,-28 -4,-28 -7,-23Z" fill="${c}" stroke="${C.bg}" stroke-width="2.5"/>`
+ +[-7,-2.5,2,6.3,10].map((q,i)=>`<circle cx="${q}" cy="${23-i*i*.35}" r="${3.4-i*.3}" fill="${c}" stroke="${C.bg}" stroke-width="1.2"/>`).join('')+'</g>';
+function feet(s){const [x,y]=s.hip;return floor
+ +limb('#5d7fbb',15,[x+16,y+14],[s.l[0]-(s.rot<-45?18:0),s.l[1]-4])
+ +sole(s.l[0],s.l[1]+9*Math.sin(s.rot*Math.PI/90),s.rot,C.blue,-1)
+ +`<path d="M${x-27},${y-92}L${x-45},${y+16}Q${x-47},${y+26} ${x-36},${y+26}H${x+36}Q${x+47},${y+26} ${x+45},${y+16}L${x+27},${y-92}Z" fill="#7480bd" stroke="${C.bg}" stroke-width="2.5"/>`
+ +`<path d="M${x-41},${y+17}H${x+41}" stroke="#98a3da" stroke-width="2.5" stroke-linecap="round"/>`
+ +sole(s.r[0],s.r[1],0,C.r)}
+
+// ---------- the right hand ----------
+// Seen from the thumb side, so the fingers point left.
+const H={
+ open:{m:[[98,107],[76,112],[56,121]],b:[[102,112],[82,119],[64,126]],th:[[128,122],[104,131],[86,135]]},
+ ring:{m:[[98,107],[74,110],[80,130]],b:[[103,117],[88,125],[104,130]],th:[[128,122],[104,133],[83,132]]},
+ fist:{m:[[98,109],[82,118],[98,128]],b:[[104,118],[92,127],[108,131]],th:[[128,120],[108,119],[88,117]]},
+};
+const mixH=(a,b,t)=>{const o={};for(const k in a)o[k]=a[k].map((p,i)=>on(p,b[k][i],t));return o};
+function handSide(shape,a){                               // a: degrees above the level
+ const r=a*Math.PI/180,k=[99,103],j=[k[0]-25*Math.cos(r),k[1]-25*Math.sin(r)],r2=r-.06,e=[j[0]-23*Math.cos(r2),j[1]-23*Math.sin(r2)];
+ return `<path d="M200,134H40C16,134 10,150 14,170H200Z" fill="#33407f"/>`
+ +edge(C.dark,12,...shape.b)+edge('#d9b660',12,...shape.m)
+ +limb(C.arm,27,[196,96],[150,108])+limb(C.arm,33,[146,110],[116,113])+edge(C.arm,11.5,k,j,e)+limb(C.arm,16,[112,106],k)+edge('#ffe9ae',12,...shape.th)}
+// Seen from above, fingers away from the person, the thumb on the left.
+function handTop(shut,a){
+ const f=(x,y,l)=>edge('#e6c573',13,[x,y],[x,y-lerp(l,13,shut)]),r=a*Math.PI/180,k=[80,94],e=[k[0]+50*Math.sin(r),k[1]-50*Math.cos(r)];
+ return `<path d="M44,170V52C44,24 156,24 156,52V170Z" fill="#33407f"/>`
+ +f(96,90,54)+f(111,92,48)+f(125,97,38)
+ +limb(C.arm,28,[106,176],[103,150])+limb(C.arm,50,[101,118],[103,124])+edge(C.arm,13,k,e)+limb(C.arm,16,[86,104],k)+edge('#ffe9ae',13,[78,128],[62,112],[54,96])}
+// What the finger does at word w (with a fraction) of the tashahhud.
+function hand(way,w){
+ const at=(from,to)=>ease((w-from+.35)/.7)*(1-ease((w-to+.35)/.7));
+ if(way=='sideways')return handTop(ease(w+1),w<0?0:11*Math.sin(w*2.6));
+ const low=-16,high=26;
+ if(way=='negation')return handSide(mixH(H.open,H.ring,at(18,99)),lerp(low,high,at(W.no[0],W.but)));
+ if(way=='stay')return handSide(mixH(H.open,H.fist,ease(w+1)),lerp(low,high,at(W.but,99)));
+ return handSide(mixH(H.open,H.ring,ease(w+1)),lerp(low,high,Math.max(...W.allah.map(i=>at(i,i+1)))))}
+const keyWord={negation:20,stay:22,name:22,sideways:0};    // the word a still picture stands on
+function head(turn){                                      // from above, facing up
+ return `<ellipse cx="100" cy="108" rx="62" ry="24" fill="${C.r}"/><g transform="rotate(${n1(turn)} 100 96)"><path d="M88,64L100,40L112,64Z" fill="${C.blue}"/><circle cx="100" cy="92" r="29" fill="${C.arm}" stroke="${C.bg}" stroke-width="3"/></g>`}
+
+// ---------- the prayer as steps ----------
+let way='hanafi',raise=null,rakahs=4,i=0,t0=0,playing=false;
+const cur=()=>({...WAYS[way],...(raise==null?{}:{raise,third:raise&&WAYS[way].third})});
+function steps(){
+ const w=cur(),q=way=='unsure',s=[],add=(r,name,pose,say,src,x={})=>s.push({r,name,pose,say,src,...x});
+ for(let r=1;r<=rakahs;r++){
+  if(r==1)add(r,'Takbir',w.to,`Raise both hands ${w.to=='ears'?'to the ears':'to the shoulders'} and say Allahu Akbar.`,w.to=='ears'?'Muslim 391':'Bukhari 735');
+  else if(r==3&&(w.third||q))add(r,'Hands raised, standing for the third rakah',w.to,q?'Some raise the hands here, too.':'Raise the hands on standing up from the first sitting.','Bukhari 739',q?{q:'raise',third:1}:{});
+  add(r,'Standing',w.hands,r<3?'Recite al-Fatiha, then a part of the Quran.':'Recite al-Fatiha.',w.hands=='sides'?'':'Bukhari 740, Muslim 401',{q:q&&'hands',m:'hands'});
+  if(w.raise||q)add(r,'Hands raised before bowing',w.to,q?'Some raise the hands here, some do not.':'Raise the hands, then bow.','Bukhari 735',{q:q&&'raise'});
+  add(r,'Bowing','bow','Hands on the knees, back straight, head level with it.','Bukhari 828, Muslim 498');
+  if(w.raise||q)add(r,'Hands raised after bowing',w.to,q?'Some raise the hands here, some do not.':'Raise the hands while standing up.','Bukhari 735',{q:q&&'raise'});
+  add(r,'Standing up straight','sides','Stand until every bone is back in its place.','Bukhari 828');
+  add(r,'Prostration','sujud','Forehead and nose, both hands, both knees and the toes of both feet on the ground. Elbows up.','Bukhari 812, Muslim 494');
+  add(r,'Sitting between the two',w.t=='Maliki'?'hip':'foot','Sit up and rest for a moment. How the feet stand here must still be asked for each school.','Muslim 498');
+  add(r,'Prostration again','sujud','The same as before.','Bukhari 812');
+  const end=r==rakahs;
+  if(end||(r==2&&rakahs>2)){
+   const sit=end?(rakahs>2?w.last:w.last2):w.first,n=end?'Last sitting':'First sitting';
+   if(q){add(r,n+': the feet',sit,'Two ways to sit.','',{q:'sit'});add(r,n+': the finger',sit,'Say the tashahhud. Four ways to point.','Muslim 579, 580',{q:'finger',words:1})}
+   else add(r,n,sit,'Say the tashahhud. '+(end?'Then the salawat, a dua, and the salam.':'Then stand up.'),!end&&sit=='hip'?'Bukhari 828 has this for the last sitting. Here it is only reported of the Maliki school':OPT.sit.o[sit][1].replace(/^[^.]*\. /,''),{sit,words:1});
+   if(end){add(r,'Salam to the right',sit,'Turn the head to the right. The schools differ on how many salams there are.','Muslim 582',{turn:[0,62]});add(r,'Salam to the left',sit,'Turn the head to the left.','Muslim 582',{turn:[62,-62]})}
+  }}
+ return s}
+const MOVE=1100, fig=(id,cap,sub)=>`<figure><div id="${id}"></div><figcaption>${cap}${sub?`<small>${sub}</small>`:''}</figcaption></figure>`;
+function fingerCap(f){return f=='sideways'?'Right hand, from above':'Right hand, from the thumb side'}
+function open(){const all=steps();i=Math.min(i,all.length-1);const s=all[i];t0=performance.now();
+ $('where').textContent=`Rakah ${s.r} of ${rakahs}. Step ${i+1} of ${all.length}`;$('name').textContent=s.name;$('say').textContent=s.say;$('src').textContent=s.src;
+ const w=cur();let h='';
+ if(s.q){const o=OPT[s.q].o;for(const k in o)h+=fig('q-'+k,s.third?(k=='1'?'Raised':'Not raised'):s.q=='raise'?(k=='1'?'Hands raised':'Hands not raised'):o[k][0],s.third?(k=='1'?'Bukhari 739':''):o[k][1])}
+ else{h=fig('body','The body',s.m?OPT.hands.o[w.hands][0]:s.sit?OPT.sit.o[s.sit][0]:'');
+  if(s.sit)h+=fig('feet','The feet, from behind',s.sit=='foot'?'Left foot flat, sitting on it. Right foot upright':'Left foot out to the right, sitting on the ground. Right foot upright')+fig('hand',fingerCap(w.finger),OPT.finger.o[w.finger][0]);
+  if(s.turn)h+=fig('head','The head, from above','The blue tip shows where the face points')}
+ $('cells').innerHTML=h;$('words').hidden=!s.words;
+ $('words').innerHTML=s.words?WORDS.map((x,n)=>`<span id="w${n}">${x}</span>`).join(' '):'';
+ $('bar').style.width=(i+1)/all.length*100+'%';$('prev').disabled=!i;$('next').disabled=i==all.length-1;draw(performance.now())}
+const length=s=>s.words?MOVE+900+WORDS.length*W.ms+1200:MOVE+1500;
+const put=(id,b,l)=>{const e=$(id);if(e)e.innerHTML=svg(b,l)};
+let lit=-9;
+function draw(ms){const all=steps(),s=all[i],w=cur(),el=ms-t0,t=still?1:ease(el/MOVE);
+ const before=all[i-1],from=before&&!before.q&&!s.q?before.pose:s.pose;
+ const word=still?keyWord[w.finger]:Math.min(WORDS.length-.01,(el-MOVE-900)/W.ms);
+ if(s.q){for(const k in OPT[s.q].o){let b;
+   if(s.q=='hands')b=body(mix(P.sides,P[k],t));
+   if(s.q=='raise')b=body(mix(P.sides,P[k=='1'?w.to:'sides'],t));
+   if(s.q=='sit')b=feet(mix(F.start,F[k],t));
+   if(s.q=='finger')b=hand(k,still?keyWord[k]:word);
+   put('q-'+k,b,OPT[s.q].o[k][0])}}
+ else{put('body',body(mix(P[from],P[s.pose],t)),s.name);
+  if(s.sit){put('feet',feet(mix(F.start,F[s.sit],t)),OPT.sit.o[s.sit][0]);put('hand',hand(w.finger,word),OPT.finger.o[w.finger][0])}
+  if(s.turn)put('head',head(lerp(s.turn[0],s.turn[1],t)),s.name)}
+ if(s.words){const n=still&&s.q?-1:Math.floor(word);if(n!=lit||!$('words').querySelector('b')){lit=n;WORDS.forEach((x,k)=>{$('w'+k).innerHTML=k==n?`<b>${x}</b>`:x})}}
+ return el>length(s)}
+
+// ---------- every way side by side ----------
+$('differ').innerHTML=Object.entries(OPT).map(([m,g])=>`<div class="card"><b>${g.t}</b><div class="cells">${Object.entries(g.o).map(([k,o])=>`<figure><div id="d-${m}-${k}"></div><figcaption>${o[0]}<small>${o[1]}</small></figcaption></figure>`).join('')}</div>${m=='sit'?'<p class="src">In a prayer of two rakahs the Shafi’i school is reported to sit on the hip at the end, the Hanbali school on the foot.</p>':''}${m=='finger'?'<div class="words" lang="ar" id="dw"></div>':''}</div>`).join('');
+$('dw').innerHTML=WORDS.map((x,n)=>`<span id="d${n}">${x}</span>`).join(' ');
+let dl=-9;
+function gallery(ms){const loop=5200,t=still?1:ease((ms%loop)/1100)*(1-ease((ms%loop-4300)/800));
+ for(const k in OPT.hands.o)put('d-hands-'+k,body(mix(P.shoulders,P[k],t)),OPT.hands.o[k][0]);
+ for(const k in OPT.sit.o)put('d-sit-'+k,feet(mix(F.start,F[k],t)),OPT.sit.o[k][0]);
+ const q=['bow','shoulders','sides'],q0=['bow','sides','sides'],u=(ms/1500)%3,a=Math.floor(u),v=still?1:ease((u-a)*1.6);
+ put('d-raise-1',body(mix(P[q[still?0:a]],P[q[still?1:(a+1)%3]],v)),OPT.raise.o[1][0]);
+ put('d-raise-0',body(mix(P[q0[still?0:a]],P[q0[still?1:(a+1)%3]],v)),OPT.raise.o[0][0]);
+ const word=still?0:(ms/W.ms)%(WORDS.length+4)-2;
+ for(const k in OPT.finger.o)put('d-finger-'+k,hand(k,still?keyWord[k]:Math.min(word,WORDS.length-.01)),OPT.finger.o[k][0]);
+ const n=still?-1:Math.floor(word);if(n!=dl){dl=n;WORDS.forEach((x,k)=>{$('d'+k).innerHTML=k==n?`<b>${x}</b>`:x})}}
+
+// ---------- the buttons ----------
+function chips(id,list,get,set){for(const [v,t] of list){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{set(v);sync()};b._on=()=>get()===v;$(id).append(b)}}
+function sync(){document.querySelectorAll('button').forEach(b=>{if(b._on)b.setAttribute('aria-pressed',b._on())});$('own').hidden=way!='own';$('raise').hidden=way=='unsure';open()}
+chips('ways',Object.entries(WAYS).map(([k,v])=>[k,v.t]),()=>way,v=>{way=v;raise=null;i=0});
+chips('raise',[[1,'With'],[0,'Without']],()=>cur().raise?1:0,v=>{raise=v;i=0});
+chips('count',[[2,'2, like Fajr'],[3,'3, like Maghrib'],[4,'4, like Dhuhr']],()=>rakahs,v=>{rakahs=v;i=0});
+for(const [k,t,o] of [['hands','Hands',OPT.hands.o],['first','First sitting',OPT.sit.o],['last','Last sitting',OPT.sit.o],['finger','Finger',OPT.finger.o]]){
+ const e=document.createElement('select');e.setAttribute('aria-label',t);for(const v in o)e.add(new Option(`${t}: ${o[v][0]}`,v,false,WAYS.own[k]==v));
+ e.style.maxWidth='100%';e.onchange=()=>{WAYS.own[k]=e.value;if(k=='last')WAYS.own.last2=e.value;open()};$('own').append(e)}
+const stop=()=>{playing=false;$('play').setAttribute('aria-pressed',false);$('play').textContent='Play the whole prayer'};
+$('prev').onclick=()=>{stop();i--;open()};$('next').onclick=()=>{stop();i++;open()};$('again').onclick=open;
+$('play').onclick=()=>{if(playing)return stop();playing=true;$('play').setAttribute('aria-pressed',true);$('play').textContent='Stop';if(i==steps().length-1)i=0;open()};
+sync();
+if(still){gallery(0)}
+(function frame(){const ms=performance.now();if(!still)gallery(ms);const over=draw(ms);
+ if(playing&&over){if(i<steps().length-1){i++;open()}else stop()}requestAnimationFrame(frame)})();
+</script></body></html>

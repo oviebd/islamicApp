@@ -180,7 +180,12 @@ class _CounterScreenState extends State<CounterScreen>
             '$said',
             key: const Key('count'),
             textAlign: TextAlign.center,
-            style: T.display(52, color: c.ink, height: 1),
+            style: T.number(
+              56,
+              color: c.ink,
+              weight: FontWeight.w300,
+              height: 1,
+            ),
           ),
           const SizedBox(height: 4),
           Text(
@@ -192,7 +197,7 @@ class _CounterScreenState extends State<CounterScreen>
                 ? '1 time. Tap when said'
                 : '${d.times} times',
             textAlign: TextAlign.center,
-            style: T.body(15, color: c.soft),
+            style: T.body(16, color: c.soft),
           ),
           const SizedBox(height: 14),
           Row(
@@ -243,19 +248,19 @@ class _Words extends StatelessWidget {
               Text(
                 dua.said,
                 textAlign: TextAlign.center,
-                style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                style: T.body(16, color: c.ink, weight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
               Text(
                 dua.meaning,
                 textAlign: TextAlign.center,
-                style: T.body(14, color: c.soft),
+                style: T.body(15, color: c.soft),
               ),
               const SizedBox(height: 4),
               Text(
                 dua.source,
                 textAlign: TextAlign.center,
-                style: T.body(13, color: c.muted),
+                style: T.body(14, color: c.muted),
               ),
               const SizedBox(height: 6),
             ],

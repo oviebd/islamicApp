@@ -6,6 +6,7 @@ import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
+import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
 import '../../data/prayer_repository.dart';
 import '../../data/settings.dart';
@@ -58,36 +59,41 @@ class _AdjustScreenState extends State<AdjustScreen> {
           onChanged: (i) => setState(() => _jamaah = i == 1),
         ),
         const SizedBox(height: 10),
-        for (final (i, p) in Prayer.values.indexed)
-          Rise(
-            order: i,
-            child: _Stepper(
-              prayer: p,
-              time: _jamaah
-                  ? d.of(p).add(Duration(minutes: s.jamaah[p] ?? 0))
-                  : d.of(p),
-              note: _jamaah
-                  ? '${s.jamaah[p] ?? 0} min after adhan'
-                  : s.adjustOf(p) == 0
-                  ? 'As calculated'
-                  : '${s.adjustOf(p) > 0 ? '+' : '−'}${s.adjustOf(p).abs()}'
-                        ' min from ${hm(raw.of(p))}',
-              onStep: (n) => bloc.add(
-                _jamaah ? JamaahAdjusted(p, n * 5) : PrayerAdjusted(p, n),
-              ),
-            ),
+        const SizedBox(height: 6),
+        Rise(
+          order: 0,
+          child: Group(
+            children: [
+              for (final p in Prayer.values)
+                _Stepper(
+                  prayer: p,
+                  time: _jamaah
+                      ? d.of(p).add(Duration(minutes: s.jamaah[p] ?? 0))
+                      : d.of(p),
+                  note: _jamaah
+                      ? '${s.jamaah[p] ?? 0} min after adhan'
+                      : s.adjustOf(p) == 0
+                      ? 'As calculated'
+                      : '${s.adjustOf(p) > 0 ? '+' : '−'}${s.adjustOf(p).abs()}'
+                            ' min from ${hm(raw.of(p))}',
+                  onStep: (n) => bloc.add(
+                    _jamaah ? JamaahAdjusted(p, n * 5) : PrayerAdjusted(p, n),
+                  ),
+                ),
+            ],
           ),
+        ),
         const SizedBox(height: 20),
         Text(
           'Method',
-          style: T.body(15, color: c.ink, weight: FontWeight.w600),
+          style: T.body(16, color: c.ink, weight: FontWeight.w600),
         ),
         const SizedBox(height: 10),
         MethodChips(selected: s.method, scroll: true),
         const SizedBox(height: 20),
         Text(
           'Asr',
-          style: T.body(15, color: c.ink, weight: FontWeight.w600),
+          style: T.body(16, color: c.ink, weight: FontWeight.w600),
         ),
         const SizedBox(height: 10),
         Segments(
@@ -117,10 +123,8 @@ class _Stepper extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Layl.of(context);
     return Container(
-      constraints: const BoxConstraints(minHeight: 62),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: c.line)),
-      ),
+      constraints: const BoxConstraints(minHeight: 66),
+      padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
       child: Row(
         children: [
           Expanded(
@@ -129,23 +133,25 @@ class _Stepper extends StatelessWidget {
               children: [
                 Text(
                   prayer.label,
-                  style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                  style: T.body(16, color: c.ink, weight: FontWeight.w600),
                 ),
-                Text(note, style: T.body(13, color: c.muted)),
+                Text(note, style: T.body(14, color: c.muted)),
               ],
             ),
           ),
-          Text(hm(time), style: T.display(22, color: c.ink, height: 1.4)),
+          TimeText(time, style: T.number(19, color: c.ink)),
           const SizedBox(width: 12),
           RoundButton(
             key: Key('${prayer.name}-less'),
+            inCard: true,
             icon: LaylIcons.minus,
             label: '${prayer.label} earlier',
             onTap: () => onStep(-1),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
           RoundButton(
             key: Key('${prayer.name}-more'),
+            inCard: true,
             icon: LaylIcons.plus,
             label: '${prayer.label} later',
             onTap: () => onStep(1),
@@ -179,7 +185,7 @@ class MethodChips extends StatelessWidget {
         maxWidth: MediaQuery.sizeOf(context).width,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: chips.length,
           separatorBuilder: (_, _) => const SizedBox(width: 8),
           itemBuilder: (_, i) => chips[i],

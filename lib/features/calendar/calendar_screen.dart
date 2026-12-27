@@ -94,14 +94,14 @@ class CalendarScreen extends StatelessWidget {
               children: [
                 Text(
                   '${month.name} ${month.year}',
-                  style: T.display(28, color: c.ink),
+                  style: T.display(32, color: c.ink),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   month.month == 9
                       ? '${month.first.day} ${monthNames[month.first.month - 1]} is the first fast'
                       : 'Ramadan from ${ramadan.first.day} ${monthNames[ramadan.first.month - 1]}',
-                  style: T.body(14, color: c.muted),
+                  style: T.body(15, color: c.muted),
                 ),
               ],
             ),
@@ -336,7 +336,7 @@ class _DayPanel extends StatelessWidget {
               Expanded(
                 child: Text(
                   longDate(day),
-                  style: T.body(14, color: c.gold, weight: FontWeight.w600),
+                  style: T.body(15, color: c.gold, weight: FontWeight.w600),
                 ),
               ),
               Press(
@@ -347,7 +347,7 @@ class _DayPanel extends StatelessWidget {
                   child: Text(
                     'Moon ${lit < 1 ? 'new' : '$lit%'}'
                     '${rise == null ? '' : ', rises ${hm(context.read<DayCubit>().inCity(rise))}'}',
-                    style: T.body(14, color: c.muted, weight: FontWeight.w500),
+                    style: T.body(15, color: c.muted, weight: FontWeight.w500),
                   ),
                 ),
               ),
@@ -368,11 +368,11 @@ class _DayPanel extends StatelessWidget {
                     ),
                 ],
               ),
-              style: T.body(15, color: c.soft),
+              style: T.body(16, color: c.soft),
             ),
           ),
           const SizedBox(height: 8),
-          AmolRows(list.take(3).toList()),
+          AmolRows(list.take(3).toList(), color: c.bg),
           if (list.length > 3)
             Align(
               alignment: Alignment.centerLeft,
@@ -385,17 +385,22 @@ class _DayPanel extends StatelessWidget {
                 ),
               ),
             ),
-          LinkRow(
-            title: 'Remind me the evening before',
-            bold: false,
-            trailing: LaylSwitch(
-              key: const Key('day-remind'),
-              on: reminds,
-              label: 'Remind me the evening before',
-              onTap: () => context.read<SettingsBloc>().add(
-                DayReminderSet(dayKeyOf(day), on: !reminds),
+          const SizedBox(height: 10),
+          Group(
+            color: c.bg,
+            children: [
+              LinkRow(
+                title: 'Remind me the evening before',
+                trailing: LaylSwitch(
+                  key: const Key('day-remind'),
+                  on: reminds,
+                  label: 'Remind me the evening before',
+                  onTap: () => context.read<SettingsBloc>().add(
+                    DayReminderSet(dayKeyOf(day), on: !reminds),
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
           const SizedBox(height: 10),
           GoldButton(
@@ -414,7 +419,6 @@ class _ComingUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
     final s = context.watch<SettingsBloc>().state;
     final list = <(DateTime, HijriDate, DayPlan)>[];
     for (var n = 0; list.length < 30; n++) {
@@ -423,61 +427,23 @@ class _ComingUp extends StatelessWidget {
       final plan = DayPlan.of(h, d.weekday);
       if (plan.isSpecial) list.add((d, h, plan));
     }
-    return Column(
-      children: [
-        for (final (i, (d, h, plan)) in list.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Rise(
-              order: i,
-              child: Press(
-                onTap: () => context.push('/day/${dayKeyOf(d)}'),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 60),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: c.card,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: c.line),
-                  ),
-                  child: Row(
-                    children: [
-                      DayMoon(
-                        phase: Moon.phase(d.add(const Duration(hours: 18))),
-                        size: 38,
-                        white: h.isWhiteDay,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              plan.title,
-                              style: T.body(
-                                15,
-                                color: c.ink,
-                                weight: FontWeight.w600,
-                              ),
-                            ),
-                            Text(
-                              '${h.day} ${h.monthName}, ${longDate(d)}',
-                              style: T.body(13, color: c.muted),
-                            ),
-                          ],
-                        ),
-                      ),
-                      LineIcon(LaylIcons.next, size: 18, color: c.ink),
-                    ],
-                  ),
-                ),
+    return Rise(
+      order: 0,
+      child: Group(
+        children: [
+          for (final (d, h, plan) in list)
+            LinkRow(
+              leading: DayMoon(
+                phase: Moon.phase(d.add(const Duration(hours: 18))),
+                size: 38,
+                white: h.isWhiteDay,
               ),
+              title: plan.title,
+              sub: '${h.day} ${h.monthName}, ${longDate(d)}',
+              onTap: () => context.push('/day/${dayKeyOf(d)}'),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

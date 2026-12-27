@@ -1,6 +1,8 @@
 # Plan: time, dates, prayer and dua
 
-27 December 2026. Nothing here is built yet.
+27 December 2026. **Phases A, B and C are built. D is open: no scholar has reviewed any of it.**
+
+Built differently from the plan: Voluntary prayers stays a screen of its own, called Tonight on the Prayer tab. The other prayers are three rows there, each opening its own list (`/guides/:group`). The screen does not stay on during the steps, because that needs another plugin. Isha shows no end time. The janazah page leaves out what no cited hadith says.
 
 Goes with: [content/duas.md](content/duas.md) (62 duas), [content/prayers.md](content/prayers.md) (every prayer, with steps and references), `content/duas.json` (the Arabic, for code), and [content/screens-draft.html](content/screens-draft.html) (six screens; open it in a browser).
 

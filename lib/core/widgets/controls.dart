@@ -62,13 +62,14 @@ class RoundButton extends StatelessWidget {
     required this.onTap,
     this.iconSize = 20,
     this.plain = false,
+    this.inCard = false,
     this.opacity = 1,
   });
 
   final String icon, label;
   final VoidCallback? onTap;
   final double iconSize, opacity;
-  final bool plain;
+  final bool plain, inCard;
 
   @override
   Widget build(BuildContext context) {
@@ -84,9 +85,8 @@ class RoundButton extends StatelessWidget {
         decoration: plain
             ? null
             : BoxDecoration(
-                color: c.card,
+                color: inCard ? c.onCard : c.control,
                 shape: BoxShape.circle,
-                border: Border.all(color: c.edge),
               ),
         child: AnimatedOpacity(
           duration: _fade,
@@ -120,7 +120,7 @@ class GoldButton extends StatelessWidget {
         heightFactor: 1,
         child: Text(
           text,
-          style: T.body(16, color: Layl.onFill, weight: FontWeight.w600),
+          style: T.body(17, color: Layl.onFill, weight: FontWeight.w600),
         ),
       ),
     ),
@@ -151,9 +151,8 @@ class OutlineButton extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 52),
         padding: EdgeInsets.symmetric(horizontal: pad),
         decoration: BoxDecoration(
-          color: c.card,
+          color: c.control,
           borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: c.edge),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -166,7 +165,7 @@ class OutlineButton extends StatelessWidget {
               child: Text(
                 text,
                 textAlign: TextAlign.center,
-                style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                style: T.body(16, color: c.ink, weight: FontWeight.w600),
               ),
             ),
           ],
@@ -181,7 +180,7 @@ class TextLink extends StatelessWidget {
     this.text, {
     super.key,
     required this.onTap,
-    this.size = 15,
+    this.size = 16,
     this.color,
   });
 
@@ -236,16 +235,15 @@ class ChoiceChipButton extends StatelessWidget {
         height: 44,
         padding: const EdgeInsets.symmetric(horizontal: 15),
         decoration: BoxDecoration(
-          color: on ? c.fill : c.card,
+          color: on ? c.fill : c.control,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: on ? c.fill : c.edge),
         ),
         child: Center(
           widthFactor: 1,
           child: Text(
             text,
             style: T.body(
-              14,
+              15,
               color: on ? Layl.onFill : c.ink,
               weight: on ? FontWeight.w600 : FontWeight.w500,
             ),
@@ -270,41 +268,68 @@ class Segments extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), n = labels.length;
     return Container(
+      height: 44,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: c.card,
-        borderRadius: BorderRadius.circular(25),
-        border: Border.all(color: c.edge),
+        color: c.control,
+        borderRadius: BorderRadius.circular(22),
       ),
-      child: Row(
+      child: Stack(
         children: [
-          for (final (i, l) in labels.indexed)
-            Expanded(
-              child: Press(
-                onTap: () => onChanged(i),
-                selected: i == index,
-                child: AnimatedContainer(
-                  duration: _fade,
-                  height: 42,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: i == index ? c.fill : c.fill.withValues(alpha: 0),
-                    borderRadius: BorderRadius.circular(21),
-                  ),
-                  child: Text(
-                    l,
-                    maxLines: 1,
-                    style: T.body(
-                      14,
-                      color: i == index ? Layl.onFill : c.ink,
-                      weight: i == index ? FontWeight.w600 : FontWeight.w500,
-                    ),
-                  ),
+          AnimatedAlign(
+            duration: const Duration(milliseconds: 320),
+            curve: const Cubic(.3, 1.2, .4, 1),
+            alignment: Alignment(n == 1 ? 0 : 2 * index / (n - 1) - 1, 0),
+            child: FractionallySizedBox(
+              widthFactor: 1 / n,
+              heightFactor: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: c.fill,
+                  borderRadius: BorderRadius.circular(19),
                 ),
               ),
             ),
+          ),
+          Row(
+            children: [
+              for (final (i, l) in labels.indexed)
+                Expanded(
+                  child: Semantics(
+                    button: true,
+                    selected: i == index,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        if (i != index) HapticFeedback.selectionClick();
+                        onChanged(i);
+                      },
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: AnimatedDefaultTextStyle(
+                              duration: const Duration(milliseconds: 200),
+                              style: T.body(
+                                15,
+                                color: i == index ? Layl.onFill : c.ink,
+                                weight: i == index
+                                    ? FontWeight.w600
+                                    : FontWeight.w500,
+                              ),
+                              child: Text(l, maxLines: 1),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -332,7 +357,10 @@ class LaylSwitch extends StatelessWidget {
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onTap,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
         child: SizedBox(
           width: 52,
           height: 44,
@@ -367,7 +395,108 @@ class LaylSwitch extends StatelessWidget {
   }
 }
 
-/// A line that opens something, with a hairline under it.
+/// The name of a part of a screen.
+class SectionHead extends StatelessWidget {
+  const SectionHead(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 28, bottom: 10, left: 4, right: 4),
+    child: Semantics(
+      header: true,
+      child: Text(text, style: T.display(20, color: Layl.of(context).ink)),
+    ),
+  );
+}
+
+/// Rows that belong together, on one card with thin lines between them.
+class Group extends StatelessWidget {
+  const Group({super.key, required this.children, this.footer, this.color});
+
+  final List<Widget> children;
+
+  /// Another colour, where the group stands on a sheet.
+  final Color? color;
+
+  /// A short explanation under the card.
+  final InlineSpan? footer;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final footer = this.footer;
+    if (children.isEmpty) return const SizedBox();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(22),
+          child: ColoredBox(
+            color: color ?? c.card,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, row) in children.indexed) ...[
+                  if (i > 0)
+                    Container(
+                      height: .7,
+                      margin: const EdgeInsets.only(left: 16),
+                      color: c.line,
+                    ),
+                  row,
+                ],
+              ],
+            ),
+          ),
+        ),
+        if (footer != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text.rich(footer, style: T.body(13, color: c.muted)),
+          ),
+      ],
+    );
+  }
+}
+
+/// Lights up under the finger and lets go softly, as a row on an iPhone does.
+class PressRow extends StatefulWidget {
+  const PressRow({super.key, required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  State<PressRow> createState() => _PressRowState();
+}
+
+class _PressRowState extends State<PressRow> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    if (widget.onTap == null) return widget.child;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        onTapDown: (_) => setState(() => _down = true),
+        onTapUp: (_) => setState(() => _down = false),
+        onTapCancel: () => setState(() => _down = false),
+        child: AnimatedContainer(
+          duration: Duration(milliseconds: _down ? 0 : 350),
+          color: c.ink.withValues(alpha: _down ? .09 : 0),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}
+
+/// A row of a [Group]. It opens something, or holds a value or a switch.
 class LinkRow extends StatelessWidget {
   const LinkRow({
     super.key,
@@ -375,66 +504,79 @@ class LinkRow extends StatelessWidget {
     this.sub,
     this.value,
     this.onTap,
+    this.leading,
     this.trailing,
-    this.bold = true,
   });
 
   final String title;
   final String? sub, value;
   final VoidCallback? onTap;
 
+  final Widget? leading;
+
   /// Takes the place of the arrow.
   final Widget? trailing;
-  final bool bold;
 
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
-    final row = Container(
-      constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: c.line)),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  style: T.body(
-                    15,
-                    color: c.ink,
-                    weight: bold ? FontWeight.w600 : FontWeight.w400,
-                  ),
-                ),
-                if (sub != null) Text(sub!, style: T.body(13, color: c.muted)),
-              ],
-            ),
-          ),
-          if (value != null)
+    return PressRow(
+      onTap: onTap,
+      child: Container(
+        constraints: BoxConstraints(minHeight: sub == null ? 54 : 66),
+        padding: EdgeInsets.fromLTRB(16, 10, onTap == null ? 16 : 12, 10),
+        child: Row(
+          children: [
+            if (leading != null) ...[leading!, const SizedBox(width: 14)],
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 12, right: 6),
-                child: Text(
-                  value!,
-                  textAlign: TextAlign.right,
-                  style: T.body(14, color: c.muted),
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(title, style: T.body(17, color: c.ink)),
+                  if (sub != null) ...[
+                    const SizedBox(height: 2),
+                    Text(sub!, style: T.body(15, color: c.muted)),
+                  ],
+                ],
               ),
             ),
-          trailing ??
-              (onTap == null
-                  ? const SizedBox()
-                  : LineIcon(LaylIcons.next, size: 18, color: c.ink)),
-        ],
+            if (value != null)
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 160),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12),
+                  child: Text(
+                    value!,
+                    textAlign: TextAlign.right,
+                    style: T.body(17, color: c.muted),
+                  ),
+                ),
+              ),
+            if (trailing != null) ...[
+              const SizedBox(width: 12),
+              trailing!,
+            ] else if (onTap != null) ...[
+              const SizedBox(width: 8),
+              const Chevron(),
+            ],
+          ],
+        ),
       ),
     );
-    return onTap == null ? row : Press(onTap: onTap, child: row);
   }
+}
+
+/// The quiet arrow at the end of a row.
+class Chevron extends StatelessWidget {
+  const Chevron({super.key});
+
+  @override
+  Widget build(BuildContext context) => LineIcon(
+    LaylIcons.next,
+    size: 17,
+    color: Layl.of(context).muted.withValues(alpha: .7),
+  );
 }
 
 /// A field to search or write in.
@@ -469,9 +611,8 @@ class LaylField extends StatelessWidget {
         vertical: lines > 1 ? 13 : 0,
       ),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.control,
         borderRadius: BorderRadius.circular(lines > 1 ? 18 : 23),
-        border: Border.all(color: c.edge),
       ),
       child: Row(
         children: [
@@ -491,11 +632,11 @@ class LaylField extends StatelessWidget {
                 minLines: lines,
                 maxLines: lines,
                 autocorrect: lines > 1,
-                style: T.body(16, color: c.ink),
+                style: T.body(17, color: c.ink),
                 cursorColor: c.gold,
                 decoration: InputDecoration.collapsed(
                   hintText: hint,
-                  hintStyle: T.body(16, color: c.muted),
+                  hintStyle: T.body(17, color: c.muted),
                 ),
               ),
             ),
@@ -596,8 +737,7 @@ class LaylCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: color ?? c.card,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: c.line),
+        borderRadius: BorderRadius.circular(22),
         boxShadow: shadow,
       ),
       child: child,
@@ -615,7 +755,7 @@ class PickTile extends StatelessWidget {
     required this.onTap,
     this.trailing,
     this.minHeight = 60,
-    this.titleSize = 15,
+    this.titleSize = 17,
   });
 
   final String title, sub;
@@ -640,7 +780,7 @@ class PickTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: on ? c.cardOn : c.card,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: on ? c.fill : c.line),
+          border: Border.all(color: on ? c.fill : c.card),
         ),
         child: Row(
           children: [
@@ -657,7 +797,7 @@ class PickTile extends StatelessWidget {
                       weight: FontWeight.w600,
                     ),
                   ),
-                  Text(sub, style: T.body(13, color: c.muted)),
+                  Text(sub, style: T.body(14, color: c.muted)),
                 ],
               ),
             ),
@@ -700,7 +840,7 @@ class PageHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title, style: T.display(22, color: c.ink)),
-              Text(sub, style: T.body(13, color: c.soft)),
+              Text(sub, style: T.body(14, color: c.soft)),
             ],
           ),
         ),

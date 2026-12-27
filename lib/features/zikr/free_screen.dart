@@ -120,10 +120,15 @@ class FreeScreen extends StatelessWidget {
                         Text(
                           '${z.free}',
                           key: const Key('free-count'),
-                          style: T.display(76, color: c.ink, height: 1),
+                          style: T.number(
+                            76,
+                            color: c.ink,
+                            weight: FontWeight.w200,
+                            height: 1,
+                          ),
                         ),
                         const SizedBox(height: 6),
-                        Text(of, style: T.body(15, color: c.soft)),
+                        Text(of, style: T.body(16, color: c.soft)),
                       ],
                     ),
                   ),

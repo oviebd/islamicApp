@@ -2,11 +2,11 @@
 
 Working plan for the design and the build. Theme: Layl, night and day. Date: 26 December 2026.
 
-**28 screens at launch, 6 surfaces outside the app, 6 screens after Ramadan.**
+**34 screens at launch, 6 surfaces outside the app, 6 screens after Ramadan.**
 
 ## 1. How the app is put together
 
-- Four tabs at launch: **Today, Calendar, Zikr, You**. Quran joins as the middle tab in version 1.5.
+- Five tabs at launch: **Today, Prayer, Dua, Calendar, You**. Zikr is the second half of Dua. When Quran comes in version 1.5 it needs a tab, and You moves to a button on Today.
 - A tab keeps its place. Other screens slide in over a sky that never moves, and go back the same way.
 - Everything works without an account and without internet. Prayer times, Hijri dates and the moon are calculated on the phone.
 
@@ -17,7 +17,9 @@ First open   Welcome > Location > Prayer time check > School > Pick your amols >
 Daily        Today > star an amol          Today > Zikr set > Counter > Set complete > Today
 Plan ahead   Reminder (evening before) > Day > Set alarm > Suhoor alarm > Fasting day
 Learn        Calendar > Day > Amol > Four schools > Sources
-Fix times    Today > Prayer times > Adjust times
+Pray         Prayer > How to pray > Step by step > Adhkar after prayer
+Dua          Dua > For this hour, or search > One dua > Save
+Fix times    Prayer > Adjust times
 Rest         You > Pause > Today (paused)
 ```
 
@@ -31,6 +33,7 @@ Rest         You > Pause > Today (paused)
 | One fast, several reasons | Fasts that fall together are shown once |
 | Fasting limits | No fasting cards on either Eid. A note when Friday would be fasted alone |
 | Dated amols show by themselves | An amol tied to Hijri dates (White Days, Ashura, Arafah, Ramadan, the Eids) cannot be picked. It is in the calendar for everyone, and on Today when its day comes |
+| 12-hour time | Every time reads 4:33 PM. Only the month table leaves AM and PM out |
 | Any number, one is enough | There is no limit on amols, and the app never pushes for more |
 | Own amols | Always marked "Yours". They carry no source, no reward and no school ruling |
 | No streaks | No broken chains, no red, no points |
@@ -51,7 +54,7 @@ Rest         You > Pause > Today (paused)
 
 ### What the app remembers
 
-City, method, school, minute adjustments, your amols, the amols you wrote, retired amols, what was completed each day, zikr counts, reminders, pause, look, Arabic size, Hijri correction, bookmarks and hifz history. All on the phone. Backup is optional and part of Pro.
+City, method, school, minute adjustments, your amols, the amols you wrote, retired amols, what was completed each day, zikr counts, reminders, pause, look, Arabic size, Hijri correction, saved duas, bookmarks and hifz history. All on the phone. Backup is optional and part of Pro.
 
 ## 3. Screens
 
@@ -200,7 +203,7 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 
 - Hijri and Gregorian date. The Hijri day turns at Maghrib
 - The day ring: sun by day, moon by night, prayers as points
-- Countdown to the next event, worded by context: iftar, suhoor, or a prayer
+- In the ring: the time now, the current prayer and its end, and the countdown to the next event (iftar, suhoor, or a prayer)
 - Your amols that belong to today, with a star to complete each
 - Special today: the dated amols of this day, the rarest first. Three, then all on a tap
 - Tomorrow, with one action
@@ -211,7 +214,7 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 - Tap the name: open the amol or its zikr set
 - Plus: All amols, to add one
 - Change: My amols
-- Tap the countdown: Prayer times
+- Tap the ring: the Prayer tab
 - Tap the moon: Moon tonight
 - Set alarm: the suhoor alarm is set
 - Sun or moon button: change the look
@@ -219,6 +222,8 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 **Rules and states**
 
 - Fasting day: says Iftar in or Suhoor ends in
+- Between sunrise and Dhuhr it says No prayer time now. Isha shows no end, because the schools differ on it
+- The time is that of the chosen city. When the phone's clock differs, the city is named
 - Paused: fasting is hidden, zikr stays
 - The day resets at Fajr, so witr still counts at night
 - One fast with two reasons is shown once, and its star counts for both
@@ -228,12 +233,15 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 **Data:** Prayer times, Hijri date, your amols  
 **Leads to:** Prayer times, Moon tonight, Amol, My amols, All amols, Zikr sets, Day, Reminder centre
 
-#### Prayer times
+#### Prayer (tab)
 
-The full day and the full month, with a bell for each prayer.
+What is prayed now, the full day and month, and a way into every prayer.
 
 **Shows**
 
+- Both dates, and the current prayer with its times and what is left
+- What belongs to today: Jumuah, Eid, tarawih
+- Every other prayer in groups: night and day, Friday and Eid, on occasion, learn
 - Five prayers and sunrise, with the current one lit
 - Times when voluntary prayer is not prayed (Muslim 831)
 - Month: 30 days in a table
@@ -242,15 +250,40 @@ The full day and the full month, with a bell for each prayer.
 
 - Bell: turn that prayer's reminder on or off
 - Day or Month: switch the view
-- Adjust: go to Adjust times
-- Voluntary prayers: open that screen
+- A prayer: open its page
+- Adjust times, and Tonight (the voluntary prayers of the night)
+- **All prayers** (`/guides`): every prayer in one list, with a search by name, other spellings (zuhr, taraweeh) and plain words (funeral, chair)
 
 **Rules and states**
 
 - Adjusted times show how many minutes were added
 
 **Data:** adhan, adjustments  
-**Leads to:** Adjust times, Voluntary prayers, Fasting day
+**Leads to:** One prayer, Adjust times, Voluntary prayers, Words of the prayer
+
+#### One prayer, Step by step, Words of the prayer
+
+When it is prayed, how many rakahs, how, and what is said.
+
+**Rules and states**
+
+- The moves are written once, and a form puts them in order for each prayer
+- Every prayer has a walk. The pages without one are wudu, when something goes wrong, and when prayer waits. Outside the five and Jumuah, a page starts with "What is different", and their own steps carry "Only in this prayer"
+- A step inside a rakah says which one: "Rakah 1 of 2". Witr shows the last rakah only, and says so
+- Praying when ill, and forgetting in prayer, are walks too. The figure sits, bends and lies; how to lie is left open
+- The last button is "Adhkar after it" for the obligatory prayers, and "Done" for the rest
+- Each line has a numbered source that is in `content/prayers.md`; a test checks it
+- Where the schools differ, the page says on what, and never which school holds which view
+- Every page says it waits for a scholar
+- "Learn to pray from a scholar or a teacher" stands on every prayer and on the first step, and a short line on every other step. It cannot be switched off
+- A step has a plain moving figure without a face. It plays once and stops; "Play again" repeats it. With Reduce Motion the postures stand beside each other
+- Sitting has three pictures: Body, Feet, Right hand. The words of the tashahhud follow the finger
+- Where the ways differ and the person has not chosen, every way stands beside the others with its hadith
+- **Your way of praying** (`/way`): raising the hands, how high, where they rest, sitting, the finger. Picked by picture, without the names of schools. It changes only the pictures, never the times
+- Settings > Show poses turns the figures off
+
+**Data:** `lib/data/prayers.dart`, `lib/data/prayer_forms.dart`, `lib/data/prayer_poses.dart`, `lib/data/prayer_way.dart`, `lib/data/dua_list.dart`  
+**Leads to:** Counter, Report an error
 
 #### Adjust times
 
@@ -494,9 +527,31 @@ Find any amol and add it.
 **Data:** Amol list  
 **Leads to:** Amol, My amols
 
-### 4. Zikr
+### 4. Dua and zikr
 
-Say it, count it, finish it.
+Read a dua. Say zikr, count it, finish it.
+
+#### Duas
+
+The right dua for this moment, and all others by group.
+
+**Shows**
+
+- For this hour, only when something fits: waking, iftar on a fasting day, the crescent, the last ten nights, waking at night
+- Dua of the day, saved duas, and 13 groups. Search in English
+- One dua: Arabic in the chosen size, meaning, when, source and grades
+
+**Actions**
+
+- Save, Share, Report an error
+
+**Rules and states**
+
+- Nothing is counted or completed here
+- No transliteration yet. It waits for the reviewer
+
+**Data:** `lib/data/dua_list.dart`, saved duas  
+**Leads to:** Zikr sets, Report an error
 
 #### Zikr sets
 
@@ -1010,9 +1065,10 @@ Pay for tools, never for worship.
 
 | Moment | Motion | Time |
 |---|---|---|
-| Open a screen | Content slides in 28 px and fades. The sky stays still | 380 ms |
-| Go back | The same, reversed | 320 ms |
-| Change tab | Fade with a small rise | 300 ms |
+| Open a screen | Slides in from the right, as on an iPhone, on both platforms. The page below fades. The sky stays still | 480 ms |
+| Go back | The same, reversed. The page can also be drawn back from the left edge | 420 ms |
+| Change tab | Fade | 220 ms |
+| Two-way switches | The gold thumb slides to the choice, with a light tick | 320 ms |
 | Lists | Rows rise one after another | 45 ms apart |
 | Day to night | The sky cross-fades, the sun travels the ring and becomes the moon | 1.5 s |
 | Complete an amol | The star fills and settles | 400 ms |

@@ -35,7 +35,7 @@ These files need the Claude Design runtime (`support.js`), which is not here, so
 
 ## Reading the pictures
 
-- They were taken without the real fonts. Go by layout, colour and content. The app uses Marcellus for titles and numbers, Figtree for text, Amiri for Arabic.
+- They were taken without the real fonts. Go by layout, colour and content. The app uses the phone's own font for titles, numbers and text, and Amiri for Arabic. Lists are now rows on one rounded card, without outlines, so they look different from these pictures.
 - **Never copy Arabic from a picture.** Some letters are missing there because the font was missing.
 - In Flutter the colours are in `lib/core/theme/layl.dart`.
 - `flutter test` writes pictures of the built screens to `build/shots`, at the same 390 x 844, for a side-by-side look.

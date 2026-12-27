@@ -22,7 +22,7 @@ class SettingsScreen extends StatelessWidget {
     final v = context.watch<DayCubit>().state;
     final bloc = context.read<SettingsBloc>();
     final shift = s.hijriShift;
-    TextStyle head() => T.body(15, color: c.ink, weight: FontWeight.w600);
+    TextStyle head() => T.body(16, color: c.ink, weight: FontWeight.w600);
     return ScreenBody(
       children: [
         PageHeader(
@@ -41,7 +41,7 @@ class SettingsScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Auto is day from sunrise and night from Maghrib.',
-          style: T.body(13, color: c.muted),
+          style: T.body(14, color: c.muted),
         ),
         const SizedBox(height: 16),
         LaylCard(
@@ -52,7 +52,7 @@ class SettingsScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Arabic size', style: head()),
-                  Text(_sizes[s.arabicSize], style: T.body(13, color: c.muted)),
+                  Text(_sizes[s.arabicSize], style: T.body(14, color: c.muted)),
                 ],
               ),
               SizedBox(
@@ -85,60 +85,78 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        for (final (name, value, path) in [
-          ('City', s.city.name, '/location'),
-          ('Prayer times', s.method.label, '/adjust'),
-          ('School', s.school.label, '/school'),
-        ])
-          LinkRow(
-            title: name,
-            value: value,
-            bold: false,
-            onTap: () => context.push(path),
-          ),
-        LinkRow(
-          title: 'Hijri date correction',
-          sub: 'Today is ${v.hijri.day} ${v.hijri.monthName}',
-          bold: false,
-          trailing: Row(
-            children: [
-              RoundButton(
-                key: const Key('hijri-less'),
-                icon: LaylIcons.minus,
-                label: 'One day earlier',
-                onTap: () => bloc.add(HijriShifted(shift - 1)),
+        Group(
+          children: [
+            for (final (name, value, path) in [
+              ('City', s.city.name, '/location'),
+              ('Prayer times', s.method.label, '/adjust'),
+              ('School', s.school.label, '/school'),
+            ])
+              LinkRow(
+                title: name,
+                value: value,
+                onTap: () => context.push(path),
               ),
-              SizedBox(
-                width: 34,
-                child: Text(
-                  shift > 0
-                      ? '+$shift'
-                      : shift < 0
-                      ? '−${-shift}'
-                      : '0',
-                  key: const Key('hijri-shift'),
-                  textAlign: TextAlign.center,
-                  style: T.display(20, color: c.ink),
-                ),
+            LinkRow(
+              title: 'Hijri date correction',
+              sub: 'Today is ${v.hijri.day} ${v.hijri.monthName}',
+              trailing: Row(
+                children: [
+                  RoundButton(
+                    key: const Key('hijri-less'),
+                    inCard: true,
+                    icon: LaylIcons.minus,
+                    label: 'One day earlier',
+                    onTap: () => bloc.add(HijriShifted(shift - 1)),
+                  ),
+                  SizedBox(
+                    width: 34,
+                    child: Text(
+                      shift > 0
+                          ? '+$shift'
+                          : shift < 0
+                          ? '−${-shift}'
+                          : '0',
+                      key: const Key('hijri-shift'),
+                      textAlign: TextAlign.center,
+                      style: T.number(19, color: c.ink),
+                    ),
+                  ),
+                  RoundButton(
+                    key: const Key('hijri-more'),
+                    inCard: true,
+                    icon: LaylIcons.plus,
+                    label: 'One day later',
+                    onTap: () => bloc.add(HijriShifted(shift + 1)),
+                  ),
+                ],
               ),
-              RoundButton(
-                key: const Key('hijri-more'),
-                icon: LaylIcons.plus,
-                label: 'One day later',
-                onTap: () => bloc.add(HijriShifted(shift + 1)),
+            ),
+            LinkRow(
+              title: 'Your way of praying',
+              sub: 'Hands, sitting and finger in the pictures',
+              onTap: () => context.push('/way'),
+            ),
+            LinkRow(
+              title: 'Show poses',
+              sub: 'A plain figure in the steps of a prayer',
+              trailing: LaylSwitch(
+                key: const Key('poses'),
+                on: s.poses,
+                label: 'Show poses',
+                onTap: () => bloc.add(const PosesToggled()),
               ),
-            ],
-          ),
-        ),
-        LinkRow(
-          title: 'Vibrate on each count',
-          bold: false,
-          trailing: LaylSwitch(
-            key: const Key('vibrate'),
-            on: s.vibrate,
-            label: 'Vibrate on each count',
-            onTap: () => bloc.add(const VibrateToggled()),
-          ),
+            ),
+            LinkRow(
+              title: 'Vibrate on each count',
+              trailing: LaylSwitch(
+                key: const Key('vibrate'),
+                on: s.vibrate,
+                label: 'Vibrate on each count',
+                onTap: () => bloc.add(const VibrateToggled()),
+              ),
+            ),
+          ],
         ),
       ],
     );

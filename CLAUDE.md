@@ -1,6 +1,6 @@
 # Sunnah app
 
-Flutter app for iPhone and Android: prayer times, small daily deeds ("amols"), chosen from the app's list or written by the person, adhkar counters, a Hijri calendar, and a reminder the evening before special days. Global audience, English first, no server, no account. Everything stays on the phone.
+Flutter app for iPhone and Android: prayer times, small daily deeds ("amols"), chosen from the app's list or written by the person, adhkar counters, duas, how to pray every prayer, a Hijri calendar, and a reminder the evening before special days. Global audience, English first, no server, no account. Everything stays on the phone.
 
 **Read `docs/handoff.md` before the first task.** It says what is built, what was never tested, and what comes next. `docs/README.md` lists the rest: the spec (`screens.md`), the flow (`ui-flow.md`) and the design (`design/`).
 
@@ -13,7 +13,9 @@ flutter pub get
 dart format lib test integration_test test_driver
 flutter analyze
 flutter test                                   # also writes pictures to build/shots
-flutter test test/screens_test.dart            # screens and flows only
+flutter test test/screens_test.dart            # flows only
+flutter test test/pictures_test.dart test/fits_test.dart   # pictures and overflow
+python3 tool/duas.py                           # after changing docs/content/duas.json
 flutter run
 flutter run --dart-define=FIXED_NOW=2027-01-21T15:05:00Z   # holds the clock still
 flutter drive --driver=test_driver/integration_test.dart \
@@ -34,9 +36,12 @@ Needs Flutter 3.50.4 / Dart 3.14.4 or newer.
 - Use bloc. Screens read blocs or cubits; phone plugins are only reached through the repositories in `lib/data/`.
 - Import `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`.
 - Never call `DateTime.now()` in features or rules. Use `AppClock` or the `now` you are given.
-- Colours come from `Layl.of(context)`, text styles from `T.body`, `T.display` and `T.arabic`. Every screen must work in day and night, and at 320 px width with large text.
+- Colours come from `Layl.of(context)`, text styles from `T.body`, `T.display` (titles), `T.number` (times and counts) and `T.arabic`. The letters are the phone's own: San Francisco on iPhone, Roboto on Android.
+- Lists are `LinkRow`s inside a `Group`, under a `SectionHead`. No bare lines on the sky, and no outlines around cards. Every screen must work in day and night, and at 320 px width with large text.
 - Respect `MediaQuery.disableAnimationsOf(context)`.
-- A new screen gets a line in the picture table and a flow in `test/screens_test.dart`. Look at the pictures before calling it done.
+- Write times with `hm()` or `TimeText`. All are 12-hour.
+- `DayView.current` is the prayer whose time it is, null between sunrise and Dhuhr. `DayView.latest` is only for the adhkar after prayer.
+- A new screen gets a line in `test/pages.dart` and a flow in `test/screens_test.dart`. Look at the pictures before calling it done.
 
 ## Rules of the product (do not break)
 
@@ -46,10 +51,12 @@ Needs Flutter 3.50.4 / Dart 3.14.4 or newer.
 - An amol with Hijri dates (`Amol.dates`) shows by itself in the calendar and on Today, and is never picked. `amolsOn(hijri)` lists a day.
 - The amols are in `lib/data/amol_list.dart`, word for word from the review document, and must equal `test/fixtures/amols.json`; a test checks it. None is reviewed yet, and each page says so. The document asks not to release a row before a scholar approves it. The questions about the schools in it are unverified and stay out of the app.
 - Own amols carry no source, reward or school ruling, and are always marked "Yours". Look up any id with `Settings.amol(id)`; `amolById` knows only the app's own list.
+- "Learn to pray from a scholar or a teacher" stays on every prayer page and first step, and cannot be switched off. A school is named beside a way of praying only through `signedBy` in `lib/data/prayer_way.dart`.
 - One fast with several reasons is shown once.
 - No fasting on either Eid or on 11 to 13 Dhul Hijjah. Ramadan is a fast for everyone.
 - **Never invent or guess religious content.** Every amol needs a numbered source. Nothing about a school's ruling is shown until a named scholar has signed it; until then the app says it is waiting for a reviewer.
 - **Never retype or "fix" Arabic.** `lib/data/zikr.dart` must equal `test/fixtures/zikr.json` letter by letter; a test checks it.
+- Duas and prayer words come from `docs/content/duas.json` through `tool/duas.py`; never edit `lib/data/dua_list.dart`. The moves of a prayer are written once in `lib/data/prayer_forms.dart`, and a `PrayerForm` puts them in order; the pages are in `lib/data/prayers.dart`. Both may only cite numbers that are in `docs/content/prayers.md`, and never name a school. All of it is unreviewed, and each page says so.
 - Worship features stay free.
 
 ## Working with the owner (Habibur)

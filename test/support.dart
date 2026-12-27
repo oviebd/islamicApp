@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sunnah/core/theme/layl.dart';
 import 'package:sunnah/app.dart';
 import 'package:sunnah/core/app_clock.dart';
 import 'package:sunnah/core/widgets/moon_disc.dart';
@@ -96,17 +97,25 @@ class FakeLocation implements LocationRepository {
   Future<Place> find() async => place;
 }
 
+/// The app uses the letters of the phone. On a Mac the tests borrow San
+/// Francisco, which is what an iPhone shows. Elsewhere Figtree stands in.
 Future<void> loadFonts() async {
+  final apple = File('/System/Library/Fonts/SFNS.ttf');
+  final own = apple.existsSync()
+      ? [apple]
+      : [
+          for (final w in [400, 500, 600]) File('test/fonts/Figtree-$w.ttf'),
+        ];
+  T.asApple = true;
   for (final (family, files) in [
-    ('Marcellus', ['Marcellus']),
-    ('Amiri', ['Amiri']),
-    ('Figtree', ['Figtree-400', 'Figtree-500', 'Figtree-600']),
+    ('Amiri', [File('assets/fonts/Amiri.ttf')]),
+    ('CupertinoSystemText', own),
+    ('CupertinoSystemDisplay', own),
+    ('Roboto', own),
   ]) {
     final l = FontLoader(family);
     for (final f in files) {
-      l.addFont(
-        File('assets/fonts/$f.ttf').readAsBytes().then(ByteData.sublistView),
-      );
+      l.addFont(f.readAsBytes().then(ByteData.sublistView));
     }
     await l.load();
   }
@@ -117,6 +126,7 @@ Future<void> openApp(
   WidgetTester t, {
   String? start,
   DateTime? now,
+  Duration? phoneOffset,
   Settings settings = const Settings(onboarded: true),
   Size size = const Size(390, 844),
   double textScale = 1,
@@ -144,7 +154,7 @@ Future<void> openApp(
       key: shotKey,
       child: SunnahApp(
         store: s,
-        clock: AppClock(now ?? afternoon),
+        clock: AppClock(now ?? afternoon, phoneOffset),
         start: start,
         cities: CityRepository.ready(cityIndex),
         location: FakeLocation(place),

@@ -44,6 +44,7 @@ class MyAmolsScreen extends StatelessWidget {
                           RoundButton(
                             key: Key('up-$id'),
                             icon: LaylIcons.up,
+                            inCard: true,
                             label: 'Move ${s.amol(id).name} up',
                             onTap: () => bloc.add(AmolMovedUp(id)),
                           ),
@@ -52,6 +53,7 @@ class MyAmolsScreen extends StatelessWidget {
                           RoundButton(
                             key: Key('down-$id'),
                             icon: LaylIcons.down,
+                            inCard: true,
                             label: 'Move ${s.amol(id).name} down',
                             onTap: () => bloc.add(AmolMovedDown(id)),
                           ),
@@ -103,38 +105,29 @@ class MyAmolsScreen extends StatelessWidget {
         const SizedBox(height: 18),
         Text(
           'Add as many as you like. One is enough.',
-          style: T.body(14, color: c.muted),
+          style: T.body(15, color: c.muted),
         ),
         if (s.retired.isNotEmpty) ...[
-          const SizedBox(height: 26),
-          Text(
-            'Retired',
-            style: T.body(14, color: c.gold, weight: FontWeight.w600),
-          ),
-          for (final id in s.retired)
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 9),
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: c.line)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Press(
-                      onTap: () => context.push('/amol/$id'),
-                      child: _Name(s.amol(id), size: 15),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  RoundButton(
+          const SectionHead('Retired'),
+          Group(
+            children: [
+              for (final id in s.retired)
+                LinkRow(
+                  title: s.amol(id).name,
+                  sub: s.amol(id).kind == AmolKind.own
+                      ? 'Yours. ${s.amol(id).when}'
+                      : s.amol(id).when,
+                  onTap: () => context.push('/amol/$id'),
+                  trailing: RoundButton(
                     key: Key('back-$id'),
                     icon: LaylIcons.plus,
+                    inCard: true,
                     label: 'Put ${s.amol(id).name} back',
                     onTap: () => toggleAmol(context, id),
                   ),
-                ],
-              ),
-            ),
+                ),
+            ],
+          ),
         ],
       ],
     );
@@ -142,9 +135,8 @@ class MyAmolsScreen extends StatelessWidget {
 }
 
 class _Name extends StatelessWidget {
-  const _Name(this.a, {this.size = 16});
+  const _Name(this.a);
   final Amol a;
-  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -157,11 +149,11 @@ class _Name extends StatelessWidget {
         children: [
           Text(
             a.name,
-            style: T.body(size, color: c.ink, weight: FontWeight.w600),
+            style: T.body(17, color: c.ink, weight: FontWeight.w600),
           ),
           Text(
             a.kind == AmolKind.own ? 'Yours. ${a.when}' : a.when,
-            style: T.body(13, color: c.muted),
+            style: T.body(14, color: c.muted),
           ),
         ],
       ),

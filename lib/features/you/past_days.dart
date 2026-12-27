@@ -148,7 +148,7 @@ class _Grid extends StatelessWidget {
             child: Text(
               keptLine(n),
               key: const Key('kept'),
-              style: T.body(15, color: c.ink, weight: FontWeight.w600),
+              style: T.body(16, color: c.ink, weight: FontWeight.w600),
             ),
           ),
           const SizedBox(height: 12),
@@ -183,7 +183,7 @@ class _Grid extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(6, 2, 6, 8),
             child: Text(
               'Tap a star to correct a past day.',
-              style: T.body(13, color: c.muted),
+              style: T.body(14, color: c.muted),
             ),
           ),
         ],

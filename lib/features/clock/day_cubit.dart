@@ -25,6 +25,14 @@ class DayCubit extends Cubit<DayView> {
 
   tz.TZDateTime inCity(DateTime t) => _repo.inCity(_settings.state, t);
 
+  /// The chosen city, when its clock is not the clock of the phone.
+  String? get elsewhere {
+    final phone = _clock.phoneOffset;
+    return phone == null || phone == state.now.timeZoneOffset
+        ? null
+        : _settings.state.city.name;
+  }
+
   PrayerDay dayOf(DateTime d) =>
       _repo.day(_settings.state, d.year, d.month, d.day);
 

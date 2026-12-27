@@ -6,11 +6,13 @@ import '../../data/amols.dart';
 
 /// Amols of one day with their references. A tap opens each.
 class AmolRows extends StatelessWidget {
-  const AmolRows(this.amols, {super.key});
+  const AmolRows(this.amols, {super.key, this.color});
   final List<Amol> amols;
+  final Color? color;
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) => Group(
+    color: color,
     children: [
       for (final a in amols)
         LinkRow(

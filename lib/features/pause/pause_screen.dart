@@ -29,7 +29,7 @@ class _PauseScreenState extends State<PauseScreen> {
     final resting = v.facts.resting;
     final bloc = context.read<SettingsBloc>();
     TextStyle head([Color? color]) =>
-        T.body(15, color: color ?? c.ink, weight: FontWeight.w600);
+        T.body(16, color: color ?? c.ink, weight: FontWeight.w600);
     Widget half(String title, String lines, [Color? color]) => Expanded(
       child: LaylCard(
         child: Column(
@@ -37,7 +37,7 @@ class _PauseScreenState extends State<PauseScreen> {
           children: [
             Text(title, style: head(color)),
             const SizedBox(height: 6),
-            Text(lines, style: T.body(14, color: c.soft, height: 1.7)),
+            Text(lines, style: T.body(15, color: c.soft, height: 1.7)),
           ],
         ),
       ),
@@ -65,7 +65,7 @@ class _PauseScreenState extends State<PauseScreen> {
         const SizedBox(height: 20),
         Text(
           'Rest without guilt. Nothing is counted as missed.',
-          style: T.body(16, color: c.soft),
+          style: T.body(17, color: c.soft),
         ),
         if (!resting) ...[
           const SizedBox(height: 22),
@@ -84,7 +84,7 @@ class _PauseScreenState extends State<PauseScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          Text('It stays on this phone.', style: T.body(13, color: c.muted)),
+          Text('It stays on this phone.', style: T.body(14, color: c.muted)),
           const SizedBox(height: 20),
           Text('How long', style: head()),
           const SizedBox(height: 10),

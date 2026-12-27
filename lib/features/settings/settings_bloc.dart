@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/cities.dart';
 import '../../data/own_amol.dart';
+import '../../data/prayer_way.dart';
 import '../../data/settings.dart';
 
 sealed class SettingsEvent {
@@ -129,6 +130,29 @@ class ArabicSizeChosen extends SettingsEvent {
 class HijriShifted extends SettingsEvent {
   const HijriShifted(this.days);
   final int days;
+}
+
+/// Keeps a dua for later, or lets it go.
+class DuaSaved extends SettingsEvent {
+  const DuaSaved(this.id);
+  final String id;
+}
+
+/// How the person prays. Null leaves the question open again.
+class WayChosen extends SettingsEvent {
+  const WayChosen(this.part, this.choice);
+  final WayPart part;
+  final WayChoice? choice;
+}
+
+/// The whole way of a school, once a scholar has signed it.
+class SchoolWayChosen extends SettingsEvent {
+  const SchoolWayChosen(this.school);
+  final School school;
+}
+
+class PosesToggled extends SettingsEvent {
+  const PosesToggled();
 }
 
 class VibrateToggled extends SettingsEvent {
@@ -270,6 +294,21 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
     on<VibrateToggled>(
       (e, emit) => _set(emit, state.copyWith(vibrate: !state.vibrate)),
     );
+    on<WayChosen>(
+      (e, emit) =>
+          _set(emit, state.copyWith(way: state.way.choose(e.part, e.choice))),
+    );
+    on<SchoolWayChosen>(
+      (e, emit) => _set(emit, state.copyWith(way: schoolWays[e.school])),
+    );
+    on<PosesToggled>(
+      (e, emit) => _set(emit, state.copyWith(poses: !state.poses)),
+    );
+    on<DuaSaved>((e, emit) {
+      final had = state.savedDuas.contains(e.id);
+      final rest = state.savedDuas.where((id) => id != e.id);
+      return _set(emit, state.copyWith(savedDuas: [if (!had) e.id, ...rest]));
+    });
     on<SuhoorLeadChosen>(
       (e, emit) => _set(emit, state.copyWith(suhoorLead: e.minutes)),
     );

@@ -12,7 +12,10 @@ import '../onboarding/onboarding.dart';
 /// Screens with nothing but the sky and one thing to do.
 const _deep = ['/welcome', '/count', '/said', '/free'];
 
-const tabPaths = ['/today', '/calendar', '/zikr', '/you'];
+const tabPaths = ['/today', '/prayers', '/dua', '/calendar', '/you'];
+
+/// Zikr is the other half of the Dua tab.
+String _tabOf(String path) => path == '/zikr' ? '/dua' : path;
 
 /// The still parts of the app: sky, first-open header and tab bar. Screens pass
 /// between them.
@@ -32,6 +35,9 @@ class Shell extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Layl.of(context);
     final step = onboardingPaths.indexOf(path);
+    // The keyboard needs the room more than the tabs do.
+    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final tabs = tabPaths.contains(_tabOf(path)) && !typing;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: (c.isDay ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light)
           .copyWith(
@@ -61,10 +67,22 @@ class Shell extends StatelessWidget {
               right: 0,
               bottom: 0,
               child: AnimatedSlide(
-                duration: const Duration(milliseconds: 400),
+                // At once under a keyboard, or the tabs would ride up on it.
+                duration: Duration(milliseconds: typing ? 0 : 400),
                 curve: const Cubic(.2, .8, .2, 1),
-                offset: Offset(0, tabPaths.contains(path) ? 0 : 1.1),
-                child: _TabBar(path: path),
+                // Far down while typing: iOS keyboards let through what is behind.
+                offset: Offset(
+                  0,
+                  tabs
+                      ? 0
+                      : typing
+                      ? 6
+                      : 1.1,
+                ),
+                child: ExcludeSemantics(
+                  excluding: !tabs,
+                  child: _TabBar(path: path),
+                ),
               ),
             ),
           ],
@@ -83,8 +101,9 @@ class _TabBar extends StatelessWidget {
     final c = Layl.of(context);
     final tabs = [
       ('Today', LaylIcons.today),
+      ('Prayer', LaylIcons.prayer),
+      ('Dua', LaylIcons.zikr),
       ('Calendar', LaylIcons.calendar),
-      ('Zikr', LaylIcons.zikr),
       ('You', LaylIcons.you),
     ];
     return Container(
@@ -104,7 +123,7 @@ class _TabBar extends StatelessWidget {
             Expanded(
               child: Builder(
                 builder: (context) {
-                  final on = tabPaths[i] == path;
+                  final on = tabPaths[i] == _tabOf(path);
                   final color = on ? c.gold : c.muted;
                   return Semantics(
                     button: true,
@@ -120,12 +139,17 @@ class _TabBar extends StatelessWidget {
                           children: [
                             LineIcon(icon, size: 24, color: color),
                             const SizedBox(height: 4),
-                            Text(
-                              name,
-                              style: T.body(
-                                12,
-                                color: color,
-                                weight: on ? FontWeight.w600 : FontWeight.w500,
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                name,
+                                style: T.body(
+                                  12,
+                                  color: color,
+                                  weight: on
+                                      ? FontWeight.w600
+                                      : FontWeight.w500,
+                                ),
                               ),
                             ),
                           ],

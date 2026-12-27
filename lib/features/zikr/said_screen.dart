@@ -111,7 +111,7 @@ class _SaidScreenState extends State<SaidScreen>
         Text(
           next,
           textAlign: TextAlign.center,
-          style: T.body(16, color: c.soft),
+          style: T.body(17, color: c.soft),
         ),
       ],
     );

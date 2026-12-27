@@ -13,13 +13,14 @@ flowchart TD
 
   subgraph Tabs
     today["/today"]
+    prayers["/prayers"]
+    dua["/dua"] <--> zikr["/zikr"]
     calendar["/calendar"]
-    zikr["/zikr"]
     you["/you"]
   end
 
   today -->|bell| centre["/centre"]
-  today -->|ring| prayers["/prayers"]
+  today -->|ring| prayers
   today -->|moon| moon["/moon"]
   today -->|a fast| fasting["/fasting"]
   today -->|a prayer| voluntary["/voluntary?open=id"]
@@ -31,6 +32,17 @@ flowchart TD
 
   prayers --> adjust["/adjust"]
   prayers --> voluntary
+  prayers --> guides["/guides/:group"] --> prayer
+  prayers --> every["/guides, with search"] --> prayer
+  prayers --> prayer["/prayer/:id"] --> how["/how/:id"] -->|obligatory prayers| count
+  how --> way["/way"]
+  prayer --> way
+  prayers --> words["/words"]
+  prayer --> words
+  prayer --> report["/report?amol=, ?dua= or ?prayer="]
+
+  dua --> group["/duas/:id"] --> one["/dua/:id"] --> report
+  dua --> one
   voluntary --> amol
   fasting --> day
 
@@ -49,7 +61,7 @@ flowchart TD
 
   amol --> schools["/schools?amol=id"]
   amol --> share["/share/:id"]
-  amol --> report["/report?amol=id"]
+  amol --> report
   amol --> count
   schools --> sources["/sources"]
   sources --> report
@@ -84,8 +96,8 @@ flowchart TD
 
 ## How moving works
 
-- `ShellRoute` keeps one sky behind everything (`lib/features/shell/shell.dart`). Screens are see-through and slide 28 px over it. A covered screen is taken off the stage in `_page()`.
-- The four tabs replace each other. Everything else is pushed, so Back returns to where the person was.
+- `ShellRoute` keeps one sky behind everything (`lib/features/shell/shell.dart`). Screens are see-through and slide over it: the iPhone push with back swipe, on both platforms. A covered screen is taken off the stage in `_page()`.
+- The five tabs replace each other. Dua and Zikr are two halves of one tab. Everything else is pushed, so Back returns to where the person was.
 - Welcome, Counter, Set complete and Free counter use a deeper sky and nothing else around them.
 - `:slot` is the name a zikr set is counted under: `morning`, `evening`, `sleep`, or `after-asr` for the set after one prayer. Get it from `DayView.slotOf(id)`.
 - A tapped reminder goes to Today first, then opens its screen, so Back leads to Today.
@@ -97,4 +109,4 @@ flowchart TD
 
 - Alarm screen: rings, then "I am up" leads to Fasting day, or snoozes nine minutes. Android has this as a notification; there is no screen.
 - iPhone widgets, Lock Screen widgets and Live Activity open Today or Fasting day.
-- Quran becomes the middle tab: Quran, Reader, Hifz setup, Hifz today, Hifz map, and Pro.
+- Quran becomes a tab, and You moves to a button on Today: Quran, Reader, Hifz setup, Hifz today, Hifz map, and Pro.

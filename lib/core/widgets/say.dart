@@ -35,7 +35,7 @@ void say(BuildContext context, String text, {VoidCallback? undo}) {
                   child: Text(
                     text,
                     textAlign: TextAlign.center,
-                    style: T.body(14, color: c.bg, weight: FontWeight.w600),
+                    style: T.body(15, color: c.bg, weight: FontWeight.w600),
                   ),
                 ),
                 if (undo != null)

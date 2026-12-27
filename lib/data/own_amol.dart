@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'amols.dart';
+import 'clock_text.dart';
 import 'settings.dart';
 
 const shortDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -48,8 +49,7 @@ class OwnAmol extends Equatable {
             if (days.contains(d)) shortDays[d - 1],
         ].join(', ');
 
-  String get clock =>
-      '${(at ~/ 60).toString().padLeft(2, '0')}:${(at % 60).toString().padLeft(2, '0')}';
+  String get clock => clock12(at ~/ 60, at % 60);
 
   String get remindLine => switch (after) {
     final p? => '$afterMinutes minutes after ${p.label}',

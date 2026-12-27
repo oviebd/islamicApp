@@ -42,10 +42,10 @@ class SourcesScreen extends StatelessWidget {
           children: [
             Text(
               s.label,
-              style: T.body(15, color: c.ink, weight: FontWeight.w600),
+              style: T.body(16, color: c.ink, weight: FontWeight.w600),
             ),
             const SizedBox(height: 2),
-            Text('Reviewer needed', style: T.body(13, color: c.muted)),
+            Text('Reviewer needed', style: T.body(14, color: c.muted)),
           ],
         ),
       ),
@@ -61,7 +61,7 @@ class SourcesScreen extends StatelessWidget {
         const SizedBox(height: 18),
         Text(
           'Nothing about a school is shown until a named scholar signs it.',
-          style: T.body(15, color: c.soft),
+          style: T.body(16, color: c.soft),
         ),
         const SizedBox(height: 14),
         for (final n in [0, 2]) ...[
@@ -94,7 +94,7 @@ class SourcesScreen extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Text(t, style: T.body(15, color: c.soft)),
+                  child: Text(t, style: T.body(16, color: c.soft)),
                 ),
               ],
             ),
@@ -105,16 +105,18 @@ class SourcesScreen extends StatelessWidget {
           style: T.display(18, color: c.ink, height: 1.2),
         ),
         const SizedBox(height: 8),
-        for (final (name, from) in _data)
-          LinkRow(title: name, value: from, bold: false),
-        LinkRow(
-          title: 'Open source licences',
-          bold: false,
-          onTap: () => showLicensePage(
-            context: context,
-            applicationName: 'Sunnah',
-            useRootNavigator: true,
-          ),
+        Group(
+          children: [
+            for (final (name, from) in _data) LinkRow(title: name, value: from),
+            LinkRow(
+              title: 'Open source licences',
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: 'Sunnah',
+                useRootNavigator: true,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 16),
         OutlineButton('Report an error', onTap: () => context.push('/report')),

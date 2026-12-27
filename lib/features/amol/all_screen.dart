@@ -58,6 +58,13 @@ class _AllScreenState extends State<AllScreen> {
       context.pop();
     }
 
+    final groups = <(String, List<Amol>)>[];
+    for (final a in list) {
+      final name = a.kind == AmolKind.own ? 'Yours' : a.group;
+      groups.lastOrNull?.$1 == name
+          ? groups.last.$2.add(a)
+          : groups.add((name, [a]));
+    }
     return ScreenBody(
       children: [
         PageHeader(
@@ -113,67 +120,31 @@ class _AllScreenState extends State<AllScreen> {
               context.push(swap == null ? '/own/new' : '/own/new?swap=$swap'),
         ),
         const SizedBox(height: 8),
-        for (final (i, a) in list.indexed) ...[
-          if (i == 0 || list[i - 1].group != a.group)
-            Padding(
-              padding: const EdgeInsets.only(top: 18, bottom: 4),
-              child: Text(
-                a.kind == AmolKind.own ? 'Yours' : a.group,
-                style: T.body(14, color: c.gold, weight: FontWeight.w600),
-              ),
-            ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: c.line)),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Press(
-                    key: Key('open-${a.id}'),
-                    onTap: () => swap == null
-                        ? context.push('/amol/${a.id}')
-                        : pick(a.id),
-                    child: Container(
-                      constraints: const BoxConstraints(minHeight: 62),
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      alignment: Alignment.centerLeft,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            a.name,
-                            style: T.body(
-                              15,
-                              color: c.ink,
-                              weight: FontWeight.w600,
-                            ),
-                          ),
-                          Text(
-                            a.byItself
-                                ? 'Shows by itself. ${a.when}'
-                                : a.kind == AmolKind.own
-                                ? 'Yours. ${a.when}'
-                                : a.when,
-                            style: T.body(13, color: c.muted),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+        for (final (name, rows) in groups) ...[
+          SectionHead(name),
+          Group(
+            children: [
+              for (final a in rows)
+                LinkRow(
+                  key: Key('open-${a.id}'),
+                  title: a.name,
+                  sub: a.byItself
+                      ? 'Shows by itself. ${a.when}'
+                      : a.kind == AmolKind.own
+                      ? 'Yours. ${a.when}'
+                      : a.when,
+                  onTap: () =>
+                      swap == null ? context.push('/amol/${a.id}') : pick(a.id),
+                  trailing: a.canPick
+                      ? _AddButton(
+                          key: Key('add-${a.id}'),
+                          on: s.mine.contains(a.id),
+                          name: a.name,
+                          onTap: () => pick(a.id),
+                        )
+                      : null,
                 ),
-                if (a.canPick) ...[
-                  const SizedBox(width: 4),
-                  _AddButton(
-                    key: Key('add-${a.id}'),
-                    on: s.mine.contains(a.id),
-                    name: a.name,
-                    onTap: () => pick(a.id),
-                  ),
-                ],
-              ],
-            ),
+            ],
           ),
         ],
         if (list.isEmpty) ...[
@@ -181,7 +152,7 @@ class _AllScreenState extends State<AllScreen> {
           Text(
             'Nothing matches that.',
             textAlign: TextAlign.center,
-            style: T.body(15, color: c.soft),
+            style: T.body(16, color: c.soft),
           ),
           Center(
             child: TextLink(
@@ -224,9 +195,8 @@ class _AddButton extends StatelessWidget {
         height: 44,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: on ? c.fill : c.card,
+          color: on ? c.fill : c.onCard,
           shape: BoxShape.circle,
-          border: Border.all(color: on ? c.fill : c.edge),
         ),
         child: LineIcon(
           on ? LaylIcons.check : LaylIcons.plus,

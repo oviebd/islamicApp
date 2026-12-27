@@ -46,14 +46,6 @@ class CentreScreen extends StatelessWidget {
         onTap: () => bloc.add(ReminderToggled(id)),
       ),
     );
-    Widget head(String text) => Padding(
-      padding: const EdgeInsets.only(top: 22, bottom: 6),
-      child: Text(
-        text,
-        style: T.body(14, color: c.gold, weight: FontWeight.w600),
-      ),
-    );
-
     return ScreenBody(
       children: [
         PageHeader(
@@ -70,13 +62,13 @@ class CentreScreen extends StatelessWidget {
               children: [
                 Text(
                   'Your phone does not allow reminders yet',
-                  style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                  style: T.body(17, color: c.ink, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Allow them here. If nothing happens, open the phone settings, '
                   'find Sunnah, and turn on notifications.',
-                  style: T.body(14, color: c.soft),
+                  style: T.body(15, color: c.soft),
                 ),
                 const SizedBox(height: 10),
                 ChoiceChipButton(
@@ -96,7 +88,7 @@ class CentreScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Next', style: T.body(13, color: c.muted)),
+                      Text('Next', style: T.body(14, color: c.muted)),
                       Text(
                         next == null
                             ? 'Nothing is planned'
@@ -105,7 +97,7 @@ class CentreScreen extends StatelessWidget {
                             : '${next.title}, ${hm(next.at)}',
                         key: const Key('next-reminder'),
                         style: T.body(
-                          16,
+                          17,
                           color: c.ink,
                           weight: FontWeight.w600,
                         ),
@@ -125,46 +117,73 @@ class CentreScreen extends StatelessWidget {
               ],
             ),
           ),
-        head('Special days'),
-        row(
-          'evening-before',
-          'The evening before',
-          'Half an hour after Maghrib, ${at(d.maghrib, 30)}',
+        const SectionHead('Special days'),
+        Group(
+          children: [
+            row(
+              'evening-before',
+              'The evening before',
+              'Half an hour after Maghrib, ${at(d.maghrib, 30)}',
+            ),
+            LinkRow(
+              title: 'Suhoor alarm',
+              sub: '${s.suhoorLead} minutes before Fajr, on days you fast',
+              trailing: LaylSwitch(
+                on: s.suhoorAlarm,
+                label: 'Suhoor alarm',
+                onTap: () => bloc.add(const SuhoorAlarmToggled()),
+              ),
+            ),
+            row('friday', 'Friday bath', 'Two hours before Dhuhr on Friday'),
+            row('hour', 'Friday, the hour of dua', 'One hour before Maghrib'),
+            row('salawat', 'More salawat on Friday', 'Friday morning'),
+          ],
         ),
-        LinkRow(
-          title: 'Suhoor alarm',
-          sub: '${s.suhoorLead} minutes before Fajr, on days you fast',
-          trailing: LaylSwitch(
-            on: s.suhoorAlarm,
-            label: 'Suhoor alarm',
-            onTap: () => bloc.add(const SuhoorAlarmToggled()),
+        const SectionHead('Prayers'),
+        Group(
+          children: [
+            for (final p in Prayer.values) row(p.name, p.label, hm(d.of(p))),
+          ],
+        ),
+        const SectionHead('Adhkar'),
+        Group(
+          children: [
+            row('morning', 'Morning', 'After Fajr, ${at(d.fajr, 20)}'),
+            row('evening', 'Evening', 'After Asr, ${at(d.asr, 20)}'),
+            row('sleep', 'Sleep', 'After Isha, ${at(d.isha, 60)}'),
+          ],
+        ),
+        if (own.isNotEmpty) ...[
+          const SectionHead('Yours'),
+          Group(
+            children: [
+              for (final o in own)
+                row(o.id, o.name, '${o.when}. ${o.remindLine}'),
+            ],
           ),
-        ),
-        row('friday', 'Friday bath', 'Two hours before Dhuhr on Friday'),
-        row('hour', 'Friday, the hour of dua', 'One hour before Maghrib'),
-        row('salawat', 'More salawat on Friday', 'Friday morning'),
-        head('Prayers'),
-        for (final p in Prayer.values) row(p.name, p.label, hm(d.of(p))),
-        head('Adhkar'),
-        row('morning', 'Morning', 'After Fajr, ${at(d.fajr, 20)}'),
-        row('evening', 'Evening', 'After Asr, ${at(d.asr, 20)}'),
-        row('sleep', 'Sleep', 'After Isha, ${at(d.isha, 60)}'),
-        if (own.isNotEmpty) head('Yours'),
-        for (final o in own) row(o.id, o.name, '${o.when}. ${o.remindLine}'),
-        head('Voluntary prayers'),
-        row('duha', 'Duha', 'Two hours after sunrise, ${at(d.sunrise, 120)}'),
-        row('witr', 'Witr', 'After Isha, ${at(d.isha, 30)}'),
-        row(
-          'tahajjud',
-          'Tahajjud',
-          'The last third of the night, ${hm(v.lastThird)}',
+        ],
+        const SectionHead('Voluntary prayers'),
+        Group(
+          children: [
+            row(
+              'duha',
+              'Duha',
+              'Two hours after sunrise, ${at(d.sunrise, 120)}',
+            ),
+            row('witr', 'Witr', 'After Isha, ${at(d.isha, 30)}'),
+            row(
+              'tahajjud',
+              'Tahajjud',
+              'The last third of the night, ${hm(v.lastThird)}',
+            ),
+          ],
         ),
         const SizedBox(height: 16),
         Text(
           'A phone keeps the next 60 reminders of an app. '
           '${plan.length < 60 || allowed != true ? '' : 'Yours are set until ${longDate(plan.last.at)}. '}'
           'Opening Sunnah fills them up again.',
-          style: T.body(13, color: c.muted),
+          style: T.body(14, color: c.muted),
         ),
       ],
     );

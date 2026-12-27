@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/day_view.dart';
 import 'package:sunnah/data/hijri_date.dart';
 import 'package:sunnah/data/prayer_repository.dart';
@@ -15,11 +16,11 @@ void main() {
   test('afternoon of a fasting day', () {
     final v = at(21, 15, 5);
     expect('${v.hijri}', '13 Sha’ban 1448');
-    expect(v.dateLine, 'Thursday 21 January');
+    expect(v.dateLine, 'Thursday 21 January 2027');
     expect(v.next.lead, 'Iftar in');
     expect(countdown(v.left), '1h 28m');
-    expect(hm(v.next.at), '16:33');
-    expect(hm(v.lastThird), '01:40');
+    expect(hm(v.next.at), '4:33\u00A0PM');
+    expect(hm(v.lastThird), '1:40\u00A0AM');
     expect(v.isDaylight, isTrue);
     expect(
       amolTitle('fasting', v, const Settings()),
@@ -33,16 +34,80 @@ void main() {
     expect(at(21, 16, 33).isDaylight, isFalse);
     expect(at(21, 23, 50).dayKey, '2027-01-21');
     expect(at(22, 1, 30).dayKey, '2027-01-21');
-    expect(at(22, 1, 30).dateLine, 'Before Fajr, Friday 22 January');
+    expect(at(22, 1, 30).dateLine, 'Before Fajr, Friday 22 January 2027');
     expect(at(22, 6, 14).dayKey, '2027-01-22');
   });
 
   test('evening: suhoor of the next White Day', () {
     final v = at(21, 20, 30);
-    expect(v.dateLine, 'Thursday night, 21 January');
+    expect(v.dateLine, 'Thursday night, 21 January 2027');
     expect(v.next.lead, 'Suhoor ends in');
     expect(countdown(v.left), '9h 44m');
     expect(v.moonLine, 'Moon 45° up');
+  });
+
+  test('12-hour time at midnight, at noon and with one digit', () {
+    String t(int h, int m) => hm(DateTime.utc(2027, 1, 21, h, m));
+    expect(t(0, 5), '12:05\u00A0AM');
+    expect(t(9, 0), '9:00\u00A0AM');
+    expect(t(11, 59), '11:59\u00A0AM');
+    expect(t(12, 0), '12:00\u00A0PM');
+    expect(t(12, 17), '12:17\u00A0PM');
+    expect(t(23, 59), '11:59\u00A0PM');
+  });
+
+  test('the current prayer turns with each time', () {
+    // The to-do day of Thursday 21 January, whose Isha runs past midnight.
+    final d = repo.day(s, 2027, 1, 21), t = repo.day(s, 2027, 1, 22);
+    const min = Duration(minutes: 1);
+    Prayer? on(DateTime x) => DayView.at(x, s, repo).current;
+    for (final (at, before, after) in [
+      (d.fajr, Prayer.isha, Prayer.fajr),
+      (d.sunrise, Prayer.fajr, null),
+      (d.dhuhr, null, Prayer.dhuhr),
+      (d.asr, Prayer.dhuhr, Prayer.asr),
+      (d.maghrib, Prayer.asr, Prayer.maghrib),
+      (d.isha, Prayer.maghrib, Prayer.isha),
+      (t.fajr, Prayer.isha, Prayer.fajr),
+    ]) {
+      expect(on(at.subtract(min)), before, reason: '$at');
+      expect(on(at), after, reason: '$at');
+      expect(on(at.add(min)), after, reason: '$at');
+    }
+    expect(at(22, 1, 30).current, Prayer.isha);
+    // The adhkar after prayer still belong to Fajr in the morning.
+    expect(at(21, 10, 0).latest, Prayer.fajr);
+  });
+
+  test('the line for the current prayer', () {
+    expect(at(21, 15, 5).currentLine, 'Asr until 4:33\u00A0PM');
+    expect(at(21, 10, 0).currentLine, 'No prayer time now');
+    expect(at(21, 20, 30).currentLine, 'Isha time now');
+    expect(at(21, 13, 0).currentLine, startsWith('Dhuhr until'));
+    expect(at(22, 13, 0).currentLine, startsWith('Jumuah until'));
+  });
+
+  test('the current prayer is found in the far north, all year', () {
+    const north = City(
+      'tromso',
+      'Tromsø',
+      'Norway',
+      69.65,
+      18.96,
+      'Europe/Oslo', //
+    );
+    const n = Settings(city: north);
+    for (var h = 0; h < 366 * 24; h += 5) {
+      final v = DayView.at(DateTime.utc(2027).add(Duration(hours: h)), n, repo);
+      final p = v.current;
+      if (p == null) {
+        expect(v.next.kind, EventKind.dhuhr);
+      } else {
+        expect(v.now.isBefore(v.today.of(p)), isFalse);
+        final end = v.endOf(p);
+        if (end != null) expect(v.now.isBefore(end), isTrue);
+      }
+    }
   });
 
   test('no fasting words for someone who chose no fasting amol', () {

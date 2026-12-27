@@ -24,9 +24,8 @@ class ScreenBody extends StatelessWidget {
         : math.max(32.0, safe.bottom + 12);
     final bottom = this.bottom;
     final body = SingleChildScrollView(
-      physics: const ClampingScrollPhysics(),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: EdgeInsets.fromLTRB(24, top, 24, bottom == null ? end : 22),
+      padding: EdgeInsets.fromLTRB(20, top, 20, bottom == null ? end : 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,
@@ -49,7 +48,7 @@ class ScreenBody extends StatelessWidget {
             child: body,
           ),
         ),
-        Padding(padding: EdgeInsets.fromLTRB(24, 6, 24, end), child: bottom),
+        Padding(padding: EdgeInsets.fromLTRB(20, 6, 20, end), child: bottom),
       ],
     );
   }

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/screen.dart';
+import '../../core/widgets/time_text.dart';
 import '../../data/amols.dart';
 import '../../data/day_view.dart';
 import '../../data/moon.dart';
@@ -84,7 +85,7 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
         if (asr) ...[
           Text(
             'Same prayer, two starting points. It depends on how long a shadow has grown.',
-            style: T.body(15, color: c.soft),
+            style: T.body(16, color: c.soft),
           ),
           const SizedBox(height: 12),
           LaylCard(
@@ -124,12 +125,8 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
                         ),
                       ),
                       SizedBox(
-                        width: 62,
-                        child: Text(
-                          hm(at),
-                          textAlign: TextAlign.right,
-                          style: T.display(22, color: c.ink),
-                        ),
+                        width: 78,
+                        child: TimeText(at, style: T.number(20, color: c.ink)),
                       ),
                     ],
                   ),
@@ -158,7 +155,7 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
           asr
               ? 'Calculated times. The wording still needs a reviewer’s signature.'
               : 'We would rather show nothing than guess.',
-          style: T.body(13, color: c.muted),
+          style: T.body(14, color: c.muted),
         ),
         const SizedBox(height: 8),
         Center(
@@ -218,14 +215,14 @@ class _SchoolCard extends StatelessWidget {
                         ),
                     ],
                   ),
-                  style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                  style: T.body(17, color: c.ink, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 1),
-                Text(line, style: T.body(13, color: c.muted)),
+                Text(line, style: T.body(14, color: c.muted)),
               ],
             ),
           ),
-          if (time != null) Text(time!, style: T.display(22, color: c.ink)),
+          if (time != null) Text(time!, style: T.number(20, color: c.ink)),
         ],
       ),
     );

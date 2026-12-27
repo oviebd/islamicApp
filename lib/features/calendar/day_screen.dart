@@ -8,6 +8,7 @@ import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/say.dart';
 import '../../core/widgets/screen.dart';
+import '../../core/widgets/time_text.dart';
 import '../../data/amols.dart';
 import '../../data/day_plan.dart';
 import '../../data/day_view.dart';
@@ -76,7 +77,7 @@ class _DayScreenState extends State<DayScreen> {
       children: [
         PageHeader(
           title: '$h',
-          sub: longDate(_day),
+          sub: fullDate(_day),
           onBack: () => context.pop(),
           action: Row(
             mainAxisSize: MainAxisSize.min,
@@ -119,28 +120,30 @@ class _DayScreenState extends State<DayScreen> {
                     style: T.display(22, color: c.ink, height: 1.2),
                   ),
                   const SizedBox(height: 4),
-                  Text(plan.sub, style: T.body(14, color: c.soft)),
+                  Text(plan.sub, style: T.body(15, color: c.soft)),
                   if (plan.source != null)
-                    Text(plan.source!, style: T.body(13, color: c.muted)),
+                    Text(plan.source!, style: T.body(14, color: c.muted)),
                 ],
               ),
             ),
           ],
         ),
         const SizedBox(height: 20),
-        for (final (i, l) in lines.indexed)
-          Rise(
-            key: ValueKey('${dayKeyOf(_day)}-$i'),
-            order: i,
-            child: _Line(l, last: i == lines.length - 1),
+        LaylCard(
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
+          child: Column(
+            children: [
+              for (final (i, l) in lines.indexed)
+                Rise(
+                  key: ValueKey('${dayKeyOf(_day)}-$i'),
+                  order: i,
+                  child: _Line(l, last: i == lines.length - 1),
+                ),
+            ],
           ),
+        ),
         if (amolsOn(h) case final list when list.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Text(
-            'Amols of this day',
-            style: T.body(14, color: c.gold, weight: FontWeight.w600),
-          ),
-          const SizedBox(height: 4),
+          const SectionHead('Amols of this day'),
           AmolRows(list),
         ],
       ],
@@ -186,8 +189,11 @@ class _Line extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           SizedBox(
-            width: 58,
-            child: Text(hm(l.at), style: T.display(19, color: c.ink)),
+            width: 66,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: TimeText(l.at, style: T.number(17, color: c.ink)),
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -198,9 +204,9 @@ class _Line extends StatelessWidget {
                 children: [
                   Text(
                     l.title,
-                    style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                    style: T.body(16, color: c.ink, weight: FontWeight.w600),
                   ),
-                  Text(l.sub, style: T.body(13, color: c.muted)),
+                  Text(l.sub, style: T.body(14, color: c.muted)),
                   const SizedBox(height: 12),
                 ],
               ),

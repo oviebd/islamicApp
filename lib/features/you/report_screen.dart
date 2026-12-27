@@ -7,12 +7,31 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
+import '../../data/duas.dart';
+import '../../data/prayers.dart';
 import '../../data/share_repository.dart';
 
 /// Writes the report and hands it to the phone to send. There is no server.
 class ReportScreen extends StatefulWidget {
-  const ReportScreen({super.key, this.amol});
-  final String? amol;
+  const ReportScreen({super.key, this.amol, this.dua, this.prayer});
+  final String? amol, dua, prayer;
+
+  /// What it is about and its sources, or null for the app itself.
+  ({String name, String sources})? get about {
+    if (amol case final id?) {
+      final a = amolById(id);
+      return (name: a.name, sources: a.sources.join(', '));
+    }
+    if (dua case final id?) {
+      if (findDua(id) case final d?) return (name: d.name, sources: d.source);
+    }
+    if (prayer case final id?) {
+      if (findGuide(id) case final g?) {
+        return (name: g.name, sources: g.sources.join(', '));
+      }
+    }
+    return null;
+  }
 
   @override
   State<ReportScreen> createState() => _ReportScreenState();
@@ -27,12 +46,12 @@ class _ReportScreenState extends State<ReportScreen> {
   bool _sent = false;
 
   Future<void> _send() async {
-    final a = widget.amol == null ? null : amolById(widget.amol!);
+    final a = widget.about;
     final ok = await context.read<ShareRepository>().text(
       [
         'Sunnah app, error report',
         'About: ${a?.name ?? 'The app'}',
-        if (a != null) 'Sources: ${a.sources.join(', ')}',
+        if (a != null) 'Sources: ${a.sources}',
         'What looks wrong: $_kind',
         if (_note.trim().isNotEmpty) _note.trim(),
       ].join('\n'),
@@ -44,8 +63,8 @@ class _ReportScreenState extends State<ReportScreen> {
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
-    final a = widget.amol == null ? null : amolById(widget.amol!);
-    TextStyle head() => T.body(15, color: c.ink, weight: FontWeight.w600);
+    final a = widget.about;
+    TextStyle head() => T.body(16, color: c.ink, weight: FontWeight.w600);
     final header = PageHeader(
       title: 'Report an error',
       sub: 'It goes to a person',
@@ -68,7 +87,7 @@ class _ReportScreenState extends State<ReportScreen> {
           Text(
             'A person checks it against the source. If it is wrong, the next update fixes it.',
             textAlign: TextAlign.center,
-            style: T.body(15, color: c.soft),
+            style: T.body(16, color: c.soft),
           ),
         ],
       );
@@ -86,15 +105,15 @@ class _ReportScreenState extends State<ReportScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('About', style: T.body(13, color: c.muted)),
+              Text('About', style: T.body(14, color: c.muted)),
               const SizedBox(height: 2),
               Text(
                 a?.name ?? 'The app',
-                style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                style: T.body(17, color: c.ink, weight: FontWeight.w600),
               ),
               if (a != null) ...[
                 const SizedBox(height: 2),
-                Text(a.sources.join(', '), style: T.body(13, color: c.muted)),
+                Text(a.sources, style: T.body(14, color: c.muted)),
               ],
             ],
           ),
@@ -127,7 +146,7 @@ class _ReportScreenState extends State<ReportScreen> {
         const SizedBox(height: 10),
         Text(
           'Your phone asks which app should send it.',
-          style: T.body(13, color: c.muted),
+          style: T.body(14, color: c.muted),
         ),
       ],
     );

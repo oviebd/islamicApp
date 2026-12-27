@@ -22,9 +22,10 @@ How to read it:
 
 **References**
 
-- Times: Muslim 612, shown over two days in Muslim 613 and 614. Asr caught with one rakah before sunset, and Fajr with one before sunrise: Bukhari 579.
+- Times: Muslim 612, shown over two days in Muslim 613, 614. Asr caught with one rakah before sunset, and Fajr with one before sunrise: Bukhari 579.
 - Rakahs: four for a resident and two for a traveller (Muslim 687, Bukhari 350). Maghrib is three (Bukhari 1092). Surah in the first two rakahs and only al-Fatiha after: Bukhari 776.
-- Quiet in Dhuhr and Asr: Bukhari 760. Aloud in Maghrib, Isha and Fajr: Bukhari 765, 766, 773.
+- Quiet in Dhuhr and Asr: Bukhari 760. Aloud in Maghrib, Isha and Fajr: Bukhari 765, 766, 773. **For the reviewer:** none of these says that the third and fourth rakah are quiet, so the app does not say it either.
+- The takbirs between the movements: Bukhari 789. Jumuah just after midday: Bukhari 904. Witr before morning: Muslim 754.
 
 **What the app can calculate now:** every start and end, from `PrayerRepository`, including the Asr choice. The middle of the night is halfway from Maghrib to Fajr.
 
@@ -203,6 +204,16 @@ After it comes the **After prayer** set, which the app already has.
 | Cannot stand | Sit. If not, lie on your side | Bukhari 1117 |
 | Period | No prayer, and none to make up | Bukhari 321 |
 
+**Praying when ill**
+
+- Standing, then sitting, then on the side (Bukhari 1117). Sitting cross-legged: Nasa'i 1661 (al-Albani sahih, Zubair Ali Zai daif).
+- Bending, with the prostration lower than the bowing: Abu Dawud 1227. **For the reviewer:** that hadith is about prayer on a mount, not about illness, and the app says so. How to lie, and praying on a chair, are left open.
+
+**Forgetting in prayer**
+
+- Two prostrations with a takbir each, sitting, before the salam: Bukhari 1224, 1230, Muslim 571. After the salam: Bukhari 1226, 1227, Abu Dawud 1020. In general: Muslim 572.
+- **For the reviewer:** the walk shows them before the salam and says the schools differ. What is said in them, and a tashahhud after them (Tirmidhi 395, graders differ), are left out.
+
 ---
 
 ## 3. Jumuah
@@ -240,6 +251,14 @@ After it comes the **After prayer** set, which the app already has.
 
 **Schools differ on witr:** required (wajib) for Hanafis, a stressed sunnah for the others. Three joined, or two and one. Qunut before or after bowing, and all year or not. Hanafis also commonly use another qunut wording, which was not looked up.
 
+**The walks in the app**
+
+- **Witr:** an odd number (Abu Dawud 1422). With three, al-A'la, al-Kafirun and al-Ikhlas, the qunut before bowing, and the words after the salam three times (Nasa'i 1699). Qunut before bowing also in Ibn Majah 1182. The walk shows the last rakah. **For the reviewer:** one rakah begins with the takbir (Bukhari 757 for every prayer). How three are joined, and which sitting that gives, is left open.
+- **Tahajjud:** two short rakahs first (Muslim 768), in pairs (Bukhari 990), eleven with witr (Bukhari 1147), witr last (Bukhari 998).
+- **Tarawih:** in pairs (Bukhari 990), behind an imam (Bukhari 2012).
+- **Duha, after sunrise, mosque, after wudu:** two rakahs like any others. The words on entering the mosque: Muslim 713.
+- **Between adhan and iqamah:** Bukhari 624 gives no number. The walk has two rakahs and says so.
+
 ## 5. Prayers for an occasion
 
 ### Eid
@@ -254,9 +273,9 @@ After it comes the **After prayer** set, which the app already has.
 - **When:** before burial. Standing only: no bowing, no prostration.
 - **How:** four takbirs (Bukhari 1333).
   1. After the first: al-Fatiha, quietly (Bukhari 1335, Nasa'i 1989).
-  2. After the second: salawat.
-  3. After the third: dua for the person.
-  4. After the fourth: salam (Nasa'i 1989).
+  2. Then three more takbirs, with dua for the person (Muslim 963).
+  3. Salam at the end (Nasa'i 1989).
+- **For the reviewer:** salawat after the second takbir and dua after the third are widely taught, but none of the hadiths above says so. The app leaves the places out. The same goes for "no bowing and no prostration".
 
 <div dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ وَأَهْلاً خَيْرًا مِنْ أَهْلِهِ وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ أَوْ مِنْ عَذَابِ النَّارِ</div>
 
@@ -268,6 +287,14 @@ After it comes the **After prayer** set, which the app already has.
 
 - **For the reviewer:** in the first text the last line reads "the punishment of the grave **or** the punishment of the Fire", because a narrator was unsure. For a woman the endings change: a reviewer must supply that form.
 - **Schools differ:** Hanafis say the opening praise in place of al-Fatiha. Raising the hands after the first takbir. One salam or two.
+
+- **The walk in the app:** rows (Bukhari 1318), where the imam stands (Tirmidhi 1034), hands at the first takbir (Tirmidhi 1077: al-Albani hasan, Zubair Ali Zai daif), al-Fatiha, three more takbirs with sincere dua (Abu Dawud 3199), a pause after the fourth (Ibn Majah 1503: al-Albani hasan, Zubair Ali Zai daif), salam.
+- **For the reviewer:** salawat rests on al-Bayhaqi, Sunan al-Kubra 6962, read on one website only, and the number differs between editions. The app puts salawat and dua in one step with "the schools differ". It says "standing", which is inferred from Nasa'i 1989, and "make wudu" from Quran 5:6.
+
+### Janazah for someone absent
+
+- The Prophet ﷺ told of an-Najashi's death on the day he died, stood in rows with the people and said four takbirs (Bukhari 1318, 1333, Muslim 951), "just as the deceased is prayed for" (Tirmidhi 1039).
+- **Schools differ:** whether it is prayed at all, and for whom. The page says to ask the imam.
 
 ### Istikhara
 
@@ -283,7 +310,7 @@ After it comes the **After prayer** set, which the app already has.
 
 | Prayer | When | How | Source |
 |---|---|---|---|
-| **Repentance** | After a sin | Wudu, 2 rakahs, ask forgiveness | Tirmidhi 406 (hasan) |
+| **Repentance** | After a sin | Wudu, 2 rakahs, ask forgiveness | Abu Dawud 1521 (says two), Tirmidhi 406 (hasan, gives no number) |
 | **Eclipse** | While the sun or moon is eclipsed | 2 long rakahs, two bowings in each | Bukhari 1046, 1051, Muslim 901 |
 | **Rain** | In drought | 2 rakahs aloud, dua facing the qibla, cloak turned | Bukhari 1024, 1012, Abu Dawud 1165 |
 | **Traveller** | On a journey | Dhuhr, Asr and Isha become 2. Maghrib stays 3, Fajr stays 2 | Bukhari 1090, Muslim 686 |
@@ -292,6 +319,40 @@ After it comes the **After prayer** set, which the app already has.
 | **Sajdah of thanks** | Good news | One prostration | Abu Dawud 2774 |
 
 **Schools differ:** Hanafis hold shortening to be required and generally do not join prayers on a journey. The distance, and the days of stay that end a journey (15 or 4), also differ. Eclipse with one bowing or two. This is why the app should not have a travel button yet.
+
+**The walks in the app**
+
+- **Eid:** extra takbirs before reciting in both rakahs, seven and five in one hadith (Abu Dawud 1149, Tirmidhi 536). Then the khutbah, seated (Bukhari 956, 963). **For the reviewer:** does the seven count the opening takbir, and is the opening dua said before them?
+- **Eclipse:** the call (Bukhari 1065), a long recitation, a long bowing, stand and recite again, bow again, two prostrations, and the second rakah the same but shorter (Bukhari 1046, 1052). After it: remember Allah, make dua, ask forgiveness (Bukhari 1059). Other counts of bowing: Muslim 904, 908.
+- **Rain:** go out humbly (Abu Dawud 1165, Tirmidhi 558), dua facing the qibla (Bukhari 1025) with the hands high (Bukhari 1031), the cloak (Bukhari 1025, 1027), then two rakahs aloud without adhan and iqamah (Bukhari 1022, 1024). Dua after the prayer: Ibn Majah 1268, graded weak.
+- **Journey:** two rakahs (Bukhari 1090), joining (Tirmidhi 553, Bukhari 1111, 1092).
+- **Single prostration:** Bukhari 1075, on the seven parts (Bukhari 812). In thanks: Abu Dawud 2774, Ibn Majah 1394.
+
+**Prostration of recitation**
+
+<div dir="rtl" lang="ar">سَجَدَ وَجْهِي لِلَّذِي خَلَقَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ</div>
+
+*Abu Dawud 1414. Al-Albani: Sahih; Shuaib Al Arnaut: Sahih Lighairihi; Zubair Ali Zai: Daif*
+
+**Asking for rain**
+
+<div dir="rtl" lang="ar">اللَّهُمَّ اسْقِنَا غَيْثًا مُغِيثًا مَرِيئًا مَرِيعاً نَافِعًا غَيْرَ ضَارٍّ عَاجِلاً غَيْرَ آجِلٍ</div>
+
+*Abu Dawud 1169. Al-Albani: Sahih; Shuaib Al Arnaut: Hasan; Zubair Ali Zai: Isnaad Hasan*
+
+### The ways in the pictures
+
+**Not reviewed.** Shown side by side until the person picks one. The app names no school.
+
+| Question | Ways, and where each is told |
+|---|---|
+| Raising the hands | Only at the opening: Tirmidhi 257, Abu Dawud 748 (graders differ). Also at bowing and after it: Bukhari 735, 736. Also on standing for the third rakah: Bukhari 739 |
+| How high | To the shoulders: Bukhari 735. To the ears: Muslim 391 |
+| Hands while standing | Below the navel: Abu Dawud 756, 758 (graded weak). Above it: Abu Dawud 757 (graders differ). On the chest: Abu Dawud 759, told by Tawus, who did not meet the Prophet ﷺ. **At the sides: source needed** |
+| Sitting | On the left foot: Bukhari 827, Muslim 498. On the left hip in the last sitting: Bukhari 828, Abu Dawud 963. **On the left hip in the first sitting too: source needed** |
+| Finger | Raised: Muslim 579, 580. "He did not move it": Abu Dawud 989 (graded weak). "I saw him moving it": Nasa'i 889. **When exactly it goes up and down: source needed** |
+
+**Also for the reviewer:** every figure itself, and raising the hands in the takbirs of Eid and janazah and at the second bowing of the eclipse. The takbirs have no figure until then, and the eclipse says that it is left open.
 
 ## 6. When prayer waits
 

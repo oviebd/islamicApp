@@ -39,7 +39,7 @@ class TodayScreen extends StatelessWidget {
                 children: [
                   Text('${v.hijri}', style: T.display(26, color: c.ink)),
                   const SizedBox(height: 4),
-                  Text(v.dateLine, style: T.body(14, color: c.muted)),
+                  Text(v.dateLine, style: T.body(15, color: c.muted)),
                 ],
               ),
             ),
@@ -56,7 +56,8 @@ class TodayScreen extends StatelessWidget {
         const SizedBox(height: 12),
         DayRing(
           view: v,
-          onTimes: () => context.push('/prayers'),
+          elsewhere: context.read<DayCubit>().elsewhere,
+          onTimes: () => context.go('/prayers'),
           onMoon: () => context.push('/moon'),
         ),
         if (v.facts.resting) ...[
@@ -72,7 +73,7 @@ class TodayScreen extends StatelessWidget {
                         TextSpan(
                           text: 'Paused. ',
                           style: T.body(
-                            14,
+                            15,
                             color: c.ink,
                             weight: FontWeight.w600,
                           ),
@@ -80,7 +81,7 @@ class TodayScreen extends StatelessWidget {
                         const TextSpan(text: 'Zikr and dua stay with you.'),
                       ],
                     ),
-                    style: T.body(14, color: c.soft),
+                    style: T.body(15, color: c.soft),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -122,10 +123,10 @@ class TodayScreen extends StatelessWidget {
             ),
           ),
         ),
-        for (final (i, id) in s.mine.indexed) ...[
-          if (i > 0) const SizedBox(height: 8),
-          Rise(order: i, child: _TodayAmol(id)),
-        ],
+        Rise(
+          order: 0,
+          child: Group(children: [for (final id in s.mine) _TodayAmol(id)]),
+        ),
         if (s.mine.isEmpty)
           OutlineButton(
             'Add an amol',
@@ -215,10 +216,15 @@ class _ByItselfState extends State<_ByItself> {
             style: T.display(20, color: c.ink, height: 1.2),
           ),
         ),
-        for (final (i, a) in list.take(_all ? list.length : _few).indexed) ...[
-          if (i > 0) const SizedBox(height: 8),
-          Rise(order: i, child: _TodayAmol(a.id)),
-        ],
+        Rise(
+          order: 1,
+          child: Group(
+            children: [
+              for (final a in list.take(_all ? list.length : _few))
+                _TodayAmol(a.id),
+            ],
+          ),
+        ),
         if (list.length > _few)
           Align(
             alignment: Alignment.centerLeft,
@@ -303,7 +309,7 @@ String amolLine(
       if (done) return 'Prayed. Sleep well';
       return before(v.today.isha)
           ? 'After Isha at ${hm(v.today.isha)}, before you sleep'
-          : 'Isha has passed. Pray it before you sleep';
+          : 'Any time now, before you sleep';
     case 'duha':
       if (done) return 'Prayed';
       return 'After ${hm(v.today.sunrise)}, before ${hm(v.today.dhuhr)}';
@@ -357,13 +363,9 @@ class _AmolRow extends StatelessWidget {
       opacity: resting ? .55 : 1,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 350),
-        constraints: const BoxConstraints(minHeight: 62),
+        constraints: const BoxConstraints(minHeight: 68),
         padding: const EdgeInsets.only(left: 6, right: 14),
-        decoration: BoxDecoration(
-          color: done ? c.cardOn : c.card,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: done ? c.fill : c.line),
-        ),
+        color: done ? c.cardOn : c.card,
         child: Row(
           children: [
             StarButton(
@@ -383,7 +385,7 @@ class _AmolRow extends StatelessWidget {
                       Text(
                         title,
                         style: T.body(
-                          16,
+                          17,
                           color: c.ink,
                           weight: FontWeight.w600,
                         ),
@@ -391,7 +393,7 @@ class _AmolRow extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         resting ? 'Resting while you are paused' : sub,
-                        style: T.body(13, color: c.muted),
+                        style: T.body(14, color: c.muted),
                       ),
                     ],
                   ),
@@ -430,11 +432,8 @@ class _Tomorrow extends StatelessWidget {
         : f.isFriday
         ? 'Bathe, go early, more salawat.'
         : 'Fajr at ${hm(fajr)}.';
-    return Container(
-      padding: const EdgeInsets.only(top: 10),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: c.line)),
-      ),
+    return LaylCard(
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
       child: Row(
         children: [
           Expanded(
@@ -445,9 +444,9 @@ class _Tomorrow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: T.body(14, color: c.ink, weight: FontWeight.w600),
+                    style: T.body(15, color: c.ink, weight: FontWeight.w600),
                   ),
-                  Text(line, style: T.body(13, color: c.muted)),
+                  Text(line, style: T.body(14, color: c.muted)),
                 ],
               ),
             ),
@@ -473,7 +472,7 @@ class _Tomorrow extends StatelessWidget {
                         ? 'Alarm ${hm(fajr.subtract(Duration(minutes: settings.suhoorLead)))}'
                         : 'Set alarm',
                     style: T.body(
-                      14,
+                      15,
                       color: on ? c.gold : Layl.onFill,
                       weight: FontWeight.w600,
                     ),

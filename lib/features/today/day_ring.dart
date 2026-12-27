@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
 import '../../core/widgets/moon_disc.dart';
+import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
 
 /// Noon is at the top, midnight at the bottom. One turn is 24 hours.
@@ -11,11 +12,15 @@ class DayRing extends StatefulWidget {
   const DayRing({
     super.key,
     required this.view,
+    this.elsewhere,
     required this.onTimes,
     required this.onMoon,
   });
 
   final DayView view;
+
+  /// The city, when its time is not the time of the phone.
+  final String? elsewhere;
   final VoidCallback onTimes, onMoon;
 
   @override
@@ -48,7 +53,7 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context), v = widget.view;
+    final c = Layl.of(context), v = widget.view, city = widget.elsewhere;
     final still = MediaQuery.disableAnimationsOf(context);
     return Center(
       child: SizedBox(
@@ -88,8 +93,9 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
                   child: Semantics(
                     button: true,
                     label:
-                        '${v.next.lead} ${countdown(v.left)}. ${v.next.name} '
-                        '${hm(v.next.at)}. Open prayer times',
+                        '${hm(v.now)}${city == null ? '' : ' in $city'}. '
+                        '${v.currentLine}. ${v.next.lead} '
+                        '${countdown(v.left)}. Open prayer times',
                     excludeSemantics: true,
                     child: GestureDetector(
                       key: const Key('countdown'),
@@ -97,24 +103,43 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
                       onTap: widget.onTimes,
                       child: SizedBox(
                         height: 122,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(v.next.lead, style: T.body(14, color: c.soft)),
-                            Text(
-                              countdown(v.left),
-                              maxLines: 1,
-                              style: T.display(40, color: c.ink),
-                            ),
-                            Text(
-                              '${v.next.name} ${hm(v.next.at)}',
-                              style: T.body(
-                                14,
-                                color: c.gold,
-                                weight: FontWeight.w600,
+                        // Shrinks as one when the letters are large.
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              TimeText(
+                                v.now,
+                                key: const Key('time-now'),
+                                style: T.number(
+                                  46,
+                                  color: c.ink,
+                                  weight: FontWeight.w300,
+                                ),
                               ),
-                            ),
-                          ],
+                              if (city != null)
+                                Text(
+                                  'in $city',
+                                  style: T.body(12, color: c.muted),
+                                ),
+                              const SizedBox(height: 2),
+                              Text(
+                                v.currentLine,
+                                key: const Key('current-prayer'),
+                                style: T.body(
+                                  15,
+                                  color: c.gold,
+                                  weight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${v.next.lead} ${countdown(v.left)}',
+                                style: T.body(14, color: c.soft),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

@@ -111,7 +111,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
               Text(
                 'It leaves your lists and its reminder stops. This cannot be '
                 'undone. To rest it for a while, retire it instead.',
-                style: T.body(15, color: c.soft),
+                style: T.body(16, color: c.soft),
               ),
               const SizedBox(height: 18),
               GoldButton('Keep it', onTap: () => Navigator.of(x).pop(false)),
@@ -138,13 +138,13 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
       padding: const EdgeInsets.only(top: 22, bottom: 10),
       child: Text(
         text,
-        style: T.body(15, color: c.ink, weight: FontWeight.w600),
+        style: T.body(16, color: c.ink, weight: FontWeight.w600),
       ),
     );
     Widget step(String label, String value, int by, String key) => Row(
       children: [
         Expanded(
-          child: Text(label, style: T.body(15, color: c.soft)),
+          child: Text(label, style: T.body(16, color: c.soft)),
         ),
         RoundButton(
           key: Key('$key-less'),
@@ -153,7 +153,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
           onTap: () => _clock(-by),
         ),
         SizedBox(
-          width: 64,
+          width: 72,
           child: Text(
             value,
             textAlign: TextAlign.center,
@@ -219,15 +219,19 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
           onChanged: (_) {},
         ),
         const SizedBox(height: 16),
-        LinkRow(
-          title: 'Remind me',
-          sub: _remind ? _a.remindLine : 'Off',
-          trailing: LaylSwitch(
-            key: const Key('own-remind'),
-            on: _remind,
-            label: 'Remind me',
-            onTap: _toggleRemind,
-          ),
+        Group(
+          children: [
+            LinkRow(
+              title: 'Remind me',
+              sub: _remind ? _a.remindLine : 'Off',
+              trailing: LaylSwitch(
+                key: const Key('own-remind'),
+                on: _remind,
+                label: 'Remind me',
+                onTap: _toggleRemind,
+              ),
+            ),
+          ],
         ),
         if (_remind) ...[
           if (refused && !_asking) ...[
@@ -235,7 +239,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
             Text(
               'Your phone does not allow reminders yet, so this one will not '
               'come. Turn on notifications for Sunnah in the phone settings.',
-              style: T.body(14, color: c.gold, weight: FontWeight.w600),
+              style: T.body(15, color: c.gold, weight: FontWeight.w600),
             ),
           ],
           const SizedBox(height: 14),
@@ -263,15 +267,25 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
               ],
             )
           else ...[
-            step('Hour', _a.clock.substring(0, 2), 60, 'hour'),
+            step(
+              'Hour',
+              _a.clock.replaceFirst(RegExp(r':\d+'), ''),
+              60,
+              'hour',
+            ),
             const SizedBox(height: 10),
-            step('Minutes', _a.clock.substring(3), 5, 'minute'),
+            step(
+              'Minutes',
+              (_a.at % 60).toString().padLeft(2, '0'),
+              5,
+              'minute',
+            ),
           ],
         ],
         const SizedBox(height: 20),
         Text(
           'This is yours. The app gives it no source and no reward.',
-          style: T.body(13, color: c.muted),
+          style: T.body(14, color: c.muted),
         ),
         if (!_fresh) ...[
           const SizedBox(height: 6),

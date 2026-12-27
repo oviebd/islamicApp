@@ -8,6 +8,7 @@ environment:
 
 dependencies:
   adhan: ^2.0.0+1
+  cupertino_ui: ^1.1.8
   equatable: ^3.0.0
   flutter:
     sdk: flutter
@@ -40,17 +41,6 @@ flutter:
     - assets/images/
     - assets/data/
   fonts:
-    - family: Marcellus
-      fonts:
-        - asset: assets/fonts/Marcellus.ttf
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri.ttf
-    - family: Figtree
-      fonts:
-        - asset: assets/fonts/Figtree-400.ttf
-          weight: 400
-        - asset: assets/fonts/Figtree-500.ttf
-          weight: 500
-        - asset: assets/fonts/Figtree-600.ttf
-          weight: 600

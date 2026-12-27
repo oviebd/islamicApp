@@ -230,7 +230,7 @@ class ShareCard extends StatelessWidget {
                     amol.what,
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
-                    style: T.body(14, color: l.ink),
+                    style: T.body(15, color: l.ink),
                   ),
                   const SizedBox(height: 12),
                   Text(

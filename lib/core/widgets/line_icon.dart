@@ -9,6 +9,7 @@ abstract final class LaylIcons {
   static const back = 'M15 5l-7 7 7 7';
   static const next = 'M9 5l7 7-7 7';
   static const bell = 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4';
+  static const bellOff = '${bell}M4 4l16 16';
   static final search = '${_circle(11, 11, 6)}M16 16l4 4';
   static const up = 'M12 19V6M6 11l6-6 6 6';
   static const down = 'M12 5v13M6 13l6 6 6-6';
@@ -33,6 +34,9 @@ abstract final class LaylIcons {
       _circle(5.5, 14, 2) +
       _circle(18.5, 14, 2) +
       _circle(12, 18, 2.2);
+  static const prayer =
+      'M4 20.5h16M6 20.5v-8h12v8M6 12.5c0-4 6-4.5 6-8 0 3.5 6 4 6 8'
+      'M10 20.5v-2.5a2 2 0 0 1 4 0v2.5';
   static final you = '${_circle(12, 8, 4)}M4.5 20.5a7.5 7.5 0 0 1 15 0';
 }
 

@@ -104,8 +104,8 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Isha ${hm(isha)}', style: T.body(13, color: c.muted)),
-                  Text('Fajr ${hm(fajr)}', style: T.body(13, color: c.muted)),
+                  Text('Isha ${hm(isha)}', style: T.body(14, color: c.muted)),
+                  Text('Fajr ${hm(fajr)}', style: T.body(14, color: c.muted)),
                 ],
               ),
               const SizedBox(height: 10),
@@ -119,14 +119,14 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
                   children: [
                     TextSpan(
                       text: 'Last third from ${hm(last)}. ',
-                      style: T.body(14, color: c.ink, weight: FontWeight.w600),
+                      style: T.body(15, color: c.ink, weight: FontWeight.w600),
                     ),
                     const TextSpan(
                       text: 'The best part of the night for prayer and dua.',
                     ),
                   ],
                 ),
-                style: T.body(14, color: c.soft),
+                style: T.body(15, color: c.soft),
               ),
             ],
           ),
@@ -248,12 +248,12 @@ class _PrayerCard extends StatelessWidget {
                           Text(
                             p.name,
                             style: T.body(
-                              16,
+                              17,
                               color: c.ink,
                               weight: FontWeight.w600,
                             ),
                           ),
-                          Text(p.when, style: T.body(13, color: c.muted)),
+                          Text(p.when, style: T.body(14, color: c.muted)),
                         ],
                       ),
                     ),
@@ -286,7 +286,7 @@ class _PrayerCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(p.what, style: T.body(15, color: c.soft)),
+                        Text(p.what, style: T.body(16, color: c.soft)),
                         const SizedBox(height: 6),
                         Text.rich(
                           TextSpan(
@@ -298,7 +298,7 @@ class _PrayerCard extends StatelessWidget {
                               ),
                             ],
                           ),
-                          style: T.body(14, color: c.soft),
+                          style: T.body(15, color: c.soft),
                         ),
                         Row(
                           children: [
@@ -313,7 +313,7 @@ class _PrayerCard extends StatelessWidget {
                             if (reminds case final on?) ...[
                               Text(
                                 'Remind me',
-                                style: T.body(14, color: c.ink),
+                                style: T.body(15, color: c.ink),
                               ),
                               const SizedBox(width: 8),
                               LaylSwitch(

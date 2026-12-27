@@ -80,9 +80,9 @@ class _You extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('This week', style: T.display(28, color: c.ink)),
+                  Text('This week', style: T.display(32, color: c.ink)),
                   const SizedBox(height: 4),
-                  Text(range, style: T.body(14, color: c.muted)),
+                  Text(range, style: T.body(15, color: c.muted)),
                 ],
               ),
             ),
@@ -121,7 +121,7 @@ class _You extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: T.body(
-                          13,
+                          14,
                           color: c.ink,
                           weight: FontWeight.w600,
                           height: 1.2,
@@ -145,7 +145,7 @@ class _You extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   child: Text(
                     'Choose one small deed to begin.',
-                    style: T.body(15, color: c.soft),
+                    style: T.body(16, color: c.soft),
                   ),
                 ),
             ],
@@ -154,23 +154,27 @@ class _You extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           weekLine(w, s, v.today.date),
-          style: T.body(16, color: c.soft, height: 1.5),
+          style: T.body(17, color: c.soft, height: 1.5),
         ),
         const SizedBox(height: 14),
-        for (final (title, sub, path) in [
-          ('My amols', '${s.mine.length} chosen', '/my-amols'),
-          ('Reminders', 'Every reminder in one list', '/centre'),
-          (
-            'Pause',
-            v.facts.resting
-                ? 'You are resting now'
-                : 'Period, illness, travel, or a hard week',
-            '/pause',
-          ),
-          ('Settings', 'Look, city, method, Arabic size', '/settings'),
-          ('Sources and reviewers', 'Who checked what', '/sources'),
-        ])
-          LinkRow(title: title, sub: sub, onTap: () => context.push(path)),
+        Group(
+          children: [
+            for (final (title, sub, path) in [
+              ('My amols', '${s.mine.length} chosen', '/my-amols'),
+              ('Reminders', 'Every reminder in one list', '/centre'),
+              (
+                'Pause',
+                v.facts.resting
+                    ? 'You are resting now'
+                    : 'Period, illness, travel, or a hard week',
+                '/pause',
+              ),
+              ('Settings', 'Look, city, method, Arabic size', '/settings'),
+              ('Sources and reviewers', 'Who checked what', '/sources'),
+            ])
+              LinkRow(title: title, sub: sub, onTap: () => context.push(path)),
+          ],
+        ),
       ],
     );
   }

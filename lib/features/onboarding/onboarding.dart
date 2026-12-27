@@ -246,7 +246,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
             child: Text(
               'No account. What you do stays on your phone.',
               textAlign: TextAlign.center,
-              style: T.body(13, color: c.soft),
+              style: T.body(14, color: c.soft),
             ),
           ),
         ],
@@ -329,7 +329,7 @@ class _LocationState extends State<_Location> {
         const SizedBox(height: 8),
         Text(
           'Prayer times and the moon depend on it.',
-          style: T.body(15, color: c.soft),
+          style: T.body(16, color: c.soft),
         ),
         const SizedBox(height: 16),
         OutlineButton(
@@ -344,10 +344,10 @@ class _LocationState extends State<_Location> {
         ),
         if (help != null) ...[
           const SizedBox(height: 10),
-          Text(help, style: T.body(14, color: c.soft)),
+          Text(help, style: T.body(15, color: c.soft)),
         ],
         const SizedBox(height: 12),
-        Text('Or find a city', style: T.body(13, color: c.soft)),
+        Text('Or find a city', style: T.body(14, color: c.soft)),
         const SizedBox(height: 6),
         Container(
           height: 46,
@@ -364,11 +364,11 @@ class _LocationState extends State<_Location> {
             onChanged: (v) => context.read<PlaceBloc>().add(CitySearched(v)),
             textInputAction: TextInputAction.search,
             autocorrect: false,
-            style: T.body(16, color: c.ink),
+            style: T.body(17, color: c.ink),
             cursorColor: c.gold,
             decoration: InputDecoration.collapsed(
               hintText: 'City',
-              hintStyle: T.body(16, color: c.muted),
+              hintStyle: T.body(17, color: c.muted),
             ),
           ),
         ),
@@ -406,7 +406,7 @@ class _LocationState extends State<_Location> {
             padding: const EdgeInsets.only(top: 12),
             child: Text(
               'No place by that name. Try the nearest larger town.',
-              style: T.body(15, color: c.muted),
+              style: T.body(16, color: c.muted),
             ),
           ),
       ],
@@ -450,7 +450,7 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
         _headerSpace,
         Text('Do these match your mosque?', style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
-        Text('${s.city.name}, today', style: T.body(15, color: c.soft)),
+        Text('${s.city.name}, today', style: T.body(16, color: c.soft)),
         const SizedBox(height: 20),
         LaylCard(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
@@ -467,12 +467,12 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(p.label, style: T.body(16, color: c.ink)),
+                        child: Text(p.label, style: T.body(17, color: c.ink)),
                       ),
                       Text(
                         hm(d.of(p)),
                         key: Key('check-${p.name}'),
-                        style: T.display(24, color: c.ink, height: 1.4),
+                        style: T.number(20, color: c.ink, height: 1.4),
                       ),
                     ],
                   ),
@@ -489,7 +489,7 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
                 const SizedBox(height: 18),
                 Text(
                   'Try another method',
-                  style: T.body(14, color: c.ink, weight: FontWeight.w600),
+                  style: T.body(15, color: c.ink, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 10),
                 MethodChips(selected: s.method),
@@ -497,7 +497,7 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
                 Text(
                   'A minute or two apart is normal. You can fix each prayer '
                   'later.',
-                  style: T.body(13, color: c.soft),
+                  style: T.body(14, color: c.soft),
                 ),
               ],
             ),
@@ -523,7 +523,7 @@ class SchoolScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'It sets your Asr time, and which view you see first.',
-          style: T.body(15, color: c.soft),
+          style: T.body(16, color: c.soft),
         ),
         const SizedBox(height: 20),
         for (final (i, x) in School.values.indexed)
@@ -549,12 +549,12 @@ class SchoolScreen extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text('Asr today', style: T.body(15, color: c.soft)),
+              child: Text('Asr today', style: T.body(16, color: c.soft)),
             ),
             Text(
               hm(d.asr),
               key: const Key('asr-today'),
-              style: T.display(32, color: c.gold, height: 1.4),
+              style: T.number(30, color: c.gold, height: 1.4),
             ),
           ],
         ),
@@ -591,7 +591,7 @@ class PickScreen extends StatelessWidget {
               ),
             ],
           ),
-          style: T.body(15, color: c.soft),
+          style: T.body(16, color: c.soft),
         ),
         const SizedBox(height: 16),
         Row(
@@ -606,7 +606,7 @@ class PickScreen extends StatelessWidget {
               child: Text(
                 '${n == 0 ? 'None' : n} chosen. Change them any time, '
                 'or add your own.',
-                style: T.body(14, color: c.soft),
+                style: T.body(15, color: c.soft),
               ),
             ),
           ],
@@ -675,7 +675,7 @@ class RemindersScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'So a special day never passes by unnoticed.',
-          style: T.body(15, color: c.soft),
+          style: T.body(16, color: c.soft),
         ),
         const SizedBox(height: 22),
         LaylCard(
@@ -702,7 +702,7 @@ class RemindersScreen extends StatelessWidget {
                           child: Text(
                             'White Days start tomorrow',
                             style: T.body(
-                              15,
+                              16,
                               color: c.ink,
                               weight: FontWeight.w600,
                             ),
@@ -717,7 +717,7 @@ class RemindersScreen extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       'Suhoor ends at ${hm(v.today.fajr)}. Shall I wake you?',
-                      style: T.body(14, color: c.soft),
+                      style: T.body(15, color: c.soft),
                     ),
                   ],
                 ),
@@ -777,9 +777,9 @@ class _Switch extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: T.body(15, color: c.ink, weight: FontWeight.w600),
+                  style: T.body(16, color: c.ink, weight: FontWeight.w600),
                 ),
-                Text(sub, style: T.body(13, color: c.muted)),
+                Text(sub, style: T.body(14, color: c.muted)),
               ],
             ),
           ),

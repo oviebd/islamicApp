@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'amols.dart';
 import 'cities.dart';
 import 'own_amol.dart';
+import 'prayer_way.dart';
 
 enum Prayer {
   fajr('Fajr'),
@@ -106,6 +107,9 @@ class Settings extends Equatable {
     this.pause,
     this.days = const {},
     this.vibrate = true,
+    this.savedDuas = const [],
+    this.way = const PrayerWay(),
+    this.poses = true,
   });
 
   static const defaultJamaah = {
@@ -117,6 +121,12 @@ class Settings extends Equatable {
   };
 
   final bool onboarded, laterAsr, suhoorAlarm, vibrate;
+
+  /// How the person prays, where the ways part. Never touches the Asr time.
+  final PrayerWay way;
+
+  /// Whether the steps of a prayer have a moving figure.
+  final bool poses;
   final City city;
   final Method method;
   final School school;
@@ -145,6 +155,9 @@ class Settings extends Equatable {
 
   /// Single days the person asked to hear about, or not to, by day key.
   final Map<String, bool> days;
+
+  /// Duas kept for later, the latest first.
+  final List<String> savedDuas;
 
   int adjustOf(Prayer p) => adjust[p] ?? 0;
 
@@ -187,6 +200,9 @@ class Settings extends Equatable {
     Pause? Function()? pause,
     Map<String, bool>? days,
     bool? vibrate,
+    List<String>? savedDuas,
+    PrayerWay? way,
+    bool? poses,
   }) => Settings(
     onboarded: onboarded ?? this.onboarded,
     city: city ?? this.city,
@@ -207,6 +223,9 @@ class Settings extends Equatable {
     pause: pause == null ? this.pause : pause(),
     days: days ?? this.days,
     vibrate: vibrate ?? this.vibrate,
+    savedDuas: savedDuas ?? this.savedDuas,
+    way: way ?? this.way,
+    poses: poses ?? this.poses,
   );
 
   Map<String, dynamic> toJson() => {
@@ -230,6 +249,9 @@ class Settings extends Equatable {
     'pause': pause?.toJson(),
     'days': days,
     'vibrate': vibrate,
+    'savedDuas': savedDuas,
+    'way': way.toJson(),
+    'poses': poses,
   };
 
   factory Settings.fromJson(Map<String, dynamic> j) {
@@ -276,6 +298,9 @@ class Settings extends Equatable {
       pause: Pause.fromJson(j['pause']),
       days: (j['days'] as Map?)?.cast<String, bool>() ?? d.days,
       vibrate: j['vibrate'] as bool? ?? d.vibrate,
+      savedDuas: [...?(j['savedDuas'] as List?)?.whereType<String>()],
+      way: PrayerWay.fromJson(j['way']),
+      poses: j['poses'] as bool? ?? d.poses,
     );
   }
 
@@ -292,6 +317,9 @@ class Settings extends Equatable {
     pause,
     days,
     vibrate,
+    savedDuas,
+    way,
+    poses,
   ];
 }
 

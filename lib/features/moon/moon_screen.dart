@@ -139,7 +139,10 @@ class _MoonScreenState extends State<MoonScreen>
                               child: PageHeader(
                                 title: 'Moon tonight',
                                 sub:
-                                    '${longDate(v.today.date)}, ${s.city.name}',
+                                    // The night belongs to the next Hijri day.
+                                    '${v.tomorrowFacts.hijri}, '
+                                    '${fullDate(v.today.date)}, '
+                                    '${s.city.name}',
                                 onBack: () => context.pop(),
                                 action: const LookButton(),
                               ),
@@ -177,7 +180,7 @@ class _MoonScreenState extends State<MoonScreen>
                                         ? 'Below the horizon'
                                         : '${m.altitude.round()}° up in the ${wind(m.azimuth)}',
                                     textAlign: TextAlign.right,
-                                    style: T.body(14, color: c.soft),
+                                    style: T.body(15, color: c.soft),
                                   ),
                                 ),
                               ],
@@ -241,7 +244,7 @@ class _MoonScreenState extends State<MoonScreen>
                                         children: [
                                           Text(
                                             name,
-                                            style: T.body(13, color: c.muted),
+                                            style: T.body(14, color: c.muted),
                                           ),
                                           Text(
                                             time(x),
@@ -346,12 +349,12 @@ class _CrescentCard extends StatelessWidget {
                 Text(
                   '${longDate(from)}, ${hm(from)} to ${hm(to)}. Look low in the '
                   '${wind(x.azimuth)}. ${x.ease}',
-                  style: T.body(14, color: c.soft),
+                  style: T.body(15, color: c.soft),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Your mosque announces the month.',
-                  style: T.body(13, color: c.muted),
+                  style: T.body(14, color: c.muted),
                 ),
               ],
             ),

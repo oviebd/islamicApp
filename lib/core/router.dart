@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoRouteTransitionMixin;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,12 +8,17 @@ import '../features/amol/amol_screen.dart';
 import '../features/amol/own_amol_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/calendar/day_screen.dart';
+import '../features/dua/dua_page.dart';
+import '../features/dua/dua_screen.dart';
 import '../features/fasting/fasting_screen.dart';
 import '../features/moon/moon_screen.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/pause/pause_screen.dart';
 import '../features/prayers/adjust_screen.dart';
+import '../features/prayers/how_screen.dart';
+import '../features/prayers/prayer_page.dart';
 import '../features/prayers/prayers_screen.dart';
+import '../features/prayers/way_screen.dart';
 import '../features/reminders/centre_screen.dart';
 import '../features/schools/schools_screen.dart';
 import '../features/settings/settings_bloc.dart';
@@ -29,49 +36,52 @@ import '../features/you/sources_screen.dart';
 import '../features/you/you_screen.dart';
 import '../features/zikr/sets_screen.dart';
 
-/// Content slides 28 px and fades. The sky behind it stays still.
+/// A page comes in from the right and can be drawn back from the left edge, as
+/// on an iPhone. Tabs change with a short fade. The sky behind them stays still,
+/// so the page below has to fade: the one above sees through to it.
 Page<void> _page(GoRouterState state, Widget child, {bool tab = false}) =>
     CustomTransitionPage<void>(
       key: state.pageKey,
       opaque: false,
-      transitionDuration: Duration(milliseconds: tab ? 340 : 400),
-      reverseTransitionDuration: const Duration(milliseconds: 320),
+      transitionDuration: Duration(milliseconds: tab ? 220 : 480),
+      reverseTransitionDuration: Duration(milliseconds: tab ? 220 : 420),
       child: child,
       transitionsBuilder: (context, inn, out, child) {
         if (MediaQuery.disableAnimationsOf(context)) {
           return Offstage(offstage: out.value > 0, child: child);
         }
-        const ease = Cubic(.2, .8, .2, 1);
-        final enter = CurvedAnimation(
-          parent: inn,
-          curve: const Interval(.12, 1, curve: ease),
-          reverseCurve: const Interval(.5, 1, curve: Curves.easeIn),
-        );
-        final leave = CurvedAnimation(
-          parent: out,
-          curve: const Interval(0, .4, curve: Curves.easeIn),
-          reverseCurve: const Interval(0, .75, curve: Curves.easeOut),
-        );
-        return AnimatedBuilder(
-          animation: Listenable.merge([inn, out]),
-          // The pages see through to the sky, so a covered page has to be taken
-          // off the stage here.
+        final page = AnimatedBuilder(
+          animation: out,
           builder: (_, child) => Offstage(
             offstage: out.value == 1,
             child: IgnorePointer(
               ignoring: out.value > 0,
               child: Opacity(
-                opacity: (enter.value * (1 - leave.value)).clamp(0, 1),
-                child: Transform.translate(
-                  offset: tab
-                      ? Offset(0, 12 * (1 - enter.value))
-                      : Offset(28 * (1 - enter.value) - 28 * leave.value, 0),
-                  child: child,
-                ),
+                opacity: 1 - const Interval(0, .7).transform(out.value),
+                child: child,
               ),
             ),
           ),
           child: child,
+        );
+        if (tab) {
+          return FadeTransition(
+            opacity: inn,
+            child: SlideTransition(
+              position: Tween(
+                begin: Offset.zero,
+                end: const Offset(-1 / 3, 0),
+              ).animate(CurvedAnimation(parent: out, curve: Curves.easeOut)),
+              child: page,
+            ),
+          );
+        }
+        return CupertinoRouteTransitionMixin.buildPageTransitions<void>(
+          ModalRoute.of(context)! as PageRoute<void>,
+          context,
+          inn,
+          out,
+          page,
         );
       },
     );
@@ -101,6 +111,8 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           page('/pick', const PickScreen()),
           page('/reminders', const RemindersScreen()),
           tab('/today', const TodayScreen()),
+          tab('/prayers', const PrayersScreen()),
+          tab('/dua', const DuaScreen()),
           tab('/calendar', const CalendarScreen()),
           tab('/zikr', const SetsScreen()),
           tab('/you', const YouScreen()),
@@ -129,6 +141,20 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           page('/centre', const CentreScreen()),
           page('/settings', const SettingsScreen()),
           page('/sources', const SourcesScreen()),
+          with_('/dua/:id', (s) => DuaPage(id: s.pathParameters['id']!)),
+          with_(
+            '/duas/:id',
+            (s) => DuaGroupScreen(id: s.pathParameters['id']!),
+          ),
+          with_('/prayer/:id', (s) => PrayerPage(id: s.pathParameters['id']!)),
+          page('/words', const WordsScreen()),
+          page('/guides', const AllGuidesScreen()),
+          page('/way', const WayScreen()),
+          with_(
+            '/guides/:id',
+            (s) => GuidesScreen(group: s.pathParameters['id']!),
+          ),
+          with_('/how/:id', (s) => HowScreen(id: s.pathParameters['id']!)),
           with_('/day/:id', (s) => DayScreen(day: s.pathParameters['id']!)),
           with_('/amol/:id', (s) => AmolScreen(id: s.pathParameters['id']!)),
           with_('/share/:id', (s) => ShareScreen(id: s.pathParameters['id']!)),
@@ -138,7 +164,11 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
           ),
           with_(
             '/report',
-            (s) => ReportScreen(amol: s.uri.queryParameters['amol']),
+            (s) => ReportScreen(
+              amol: s.uri.queryParameters['amol'],
+              dua: s.uri.queryParameters['dua'],
+              prayer: s.uri.queryParameters['prayer'],
+            ),
           ),
           GoRoute(
             path: '/voluntary',
@@ -149,7 +179,6 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
               ),
             ),
           ),
-          page('/prayers', const PrayersScreen()),
           page('/adjust', const AdjustScreen()),
         ],
       ),

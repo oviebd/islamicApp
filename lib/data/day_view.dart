@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'amols.dart';
+import 'clock_text.dart';
 import 'hijri_date.dart';
 import 'moon.dart';
 import 'prayer_repository.dart';
@@ -21,8 +22,8 @@ const monthNames = [
   'September', 'October', 'November', 'December',
 ];
 
-String hm(DateTime t) =>
-    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+/// "4:33 PM". Every time the app writes goes through here.
+String hm(DateTime t) => clock12(t.hour, t.minute);
 
 /// "1h 28m" or "43 min". A started minute counts as a whole one.
 String countdown(Duration d) {
@@ -183,6 +184,9 @@ DateTime? nextDayOf(String id, DateTime from, Settings s) =>
 String longDate(DateTime d) =>
     '${weekdays[d.weekday - 1]} ${d.day} ${monthNames[d.month - 1]}';
 
+/// "Thursday 21 January 2027", where a date stands alone.
+String fullDate(DateTime d) => '${longDate(d)} ${d.year}';
+
 enum EventKind { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 class NextEvent extends Equatable {
@@ -287,7 +291,35 @@ class DayView extends Equatable {
 
   Duration get left => next.at.difference(now);
 
-  /// The prayer whose time began last.
+  /// The prayer whose time it is, or null between sunrise and Dhuhr.
+  Prayer? get current =>
+      latest == Prayer.fajr && !now.isBefore(today.sunrise) ? null : latest;
+
+  /// Where the time of [p] ends on this to-do day. The schools differ on the
+  /// end of Isha, so it has none here.
+  tz.TZDateTime? endOf(Prayer p) => switch (p) {
+    Prayer.fajr => today.sunrise,
+    Prayer.dhuhr => today.asr,
+    Prayer.asr => today.maghrib,
+    Prayer.maghrib => today.isha,
+    Prayer.isha => null,
+  };
+
+  /// On Friday, Jumuah is prayed in the time of Dhuhr.
+  String nameOf(Prayer p) =>
+      p == Prayer.dhuhr && facts.isFriday ? 'Jumuah' : p.label;
+
+  /// "Asr until 4:33 PM", "Isha time now" or "No prayer time now".
+  String get currentLine => switch (current) {
+    null => 'No prayer time now',
+    final p => switch (endOf(p)) {
+      null => '${nameOf(p)} time now',
+      final end => '${nameOf(p)} until ${hm(end)}',
+    },
+  };
+
+  /// The prayer whose time began last. It answers Fajr all morning, which is
+  /// right for the adhkar after prayer. For the time of a prayer use [current].
   Prayer get latest => Prayer.values.lastWhere(
     (p) => !now.isBefore(today.of(p)),
     orElse: () => Prayer.isha,
@@ -316,7 +348,7 @@ class DayView extends Equatable {
 
   String get dateLine {
     String d(tz.TZDateTime t, [String night = '']) =>
-        '${weekdays[t.weekday - 1]}$night ${t.day} ${monthNames[t.month - 1]}';
+        '${weekdays[t.weekday - 1]}$night ${t.day} ${monthNames[t.month - 1]} ${t.year}';
     if (now.isBefore(today.maghrib)) return d(today.date);
     if (now.day == today.date.day) return d(today.date, ' night,');
     return 'Before Fajr, ${d(tomorrow.date)}';

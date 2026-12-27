@@ -67,14 +67,14 @@ class AmolScreen extends StatelessWidget {
         const SizedBox(height: 10),
         Text(a.name, style: T.display(30, color: c.ink)),
         const SizedBox(height: 6),
-        Text(a.when, style: T.body(15, color: c.muted)),
+        Text(a.when, style: T.body(16, color: c.muted)),
         if (a.what.isNotEmpty) ...[
           const SizedBox(height: 16),
-          Text(a.what, style: T.body(16, color: c.ink, height: 1.5)),
+          Text(a.what, style: T.body(17, color: c.ink, height: 1.5)),
         ],
         if (a.why.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(a.why, style: T.body(16, color: c.soft, height: 1.5)),
+          Text(a.why, style: T.body(17, color: c.soft, height: 1.5)),
         ],
         if (a.kind == AmolKind.zikr) ...[
           const SizedBox(height: 12),
@@ -94,26 +94,30 @@ class AmolScreen extends StatelessWidget {
         if (!own) ...[..._proof(context, a, s), const SizedBox(height: 18)],
         FourWeeks(id),
         const SizedBox(height: 10),
-        if (a.remind.isNotEmpty)
-          LinkRow(
-            title: 'Remind me',
-            sub: own && !mine ? 'Rests until it is on your list' : a.remind,
-            trailing: a.reminds && (mine || !own)
-                ? LaylSwitch(
-                    key: const Key('remind'),
-                    on: s.reminders.contains(id),
-                    label: 'Remind me of ${a.name}',
-                    onTap: () =>
-                        context.read<SettingsBloc>().add(ReminderToggled(id)),
-                  )
-                : const SizedBox(),
-          ),
-        if (!own)
-          LinkRow(
-            title: 'Report an error',
-            bold: false,
-            onTap: () => context.push('/report?amol=$id'),
-          ),
+        Group(
+          children: [
+            if (a.remind.isNotEmpty)
+              LinkRow(
+                title: 'Remind me',
+                sub: own && !mine ? 'Rests until it is on your list' : a.remind,
+                trailing: a.reminds && (mine || !own)
+                    ? LaylSwitch(
+                        key: const Key('remind'),
+                        on: s.reminders.contains(id),
+                        label: 'Remind me of ${a.name}',
+                        onTap: () => context.read<SettingsBloc>().add(
+                          ReminderToggled(id),
+                        ),
+                      )
+                    : const SizedBox(),
+              ),
+            if (!own)
+              LinkRow(
+                title: 'Report an error',
+                onTap: () => context.push('/report?amol=$id'),
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -124,7 +128,7 @@ class AmolScreen extends StatelessWidget {
     return [
       Text(
         'Sources',
-        style: T.body(15, color: c.ink, weight: FontWeight.w600),
+        style: T.body(16, color: c.ink, weight: FontWeight.w600),
       ),
       const SizedBox(height: 10),
       Wrap(
@@ -145,7 +149,7 @@ class AmolScreen extends StatelessWidget {
                 heightFactor: 1,
                 child: Text(
                   r,
-                  style: T.body(14, color: c.ink, weight: FontWeight.w500),
+                  style: T.body(15, color: c.ink, weight: FontWeight.w500),
                 ),
               ),
             ),
@@ -155,27 +159,31 @@ class AmolScreen extends StatelessWidget {
       Text(
         a.grade.line,
         style: a.grade == Grade.differ || a.grade == Grade.scholars
-            ? T.body(14, color: c.gold, weight: FontWeight.w600)
-            : T.body(14, color: c.muted),
+            ? T.body(15, color: c.gold, weight: FontWeight.w600)
+            : T.body(15, color: c.muted),
       ),
       for (final g in a.grades.split('\n'))
         if (g.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text(g, style: T.body(13, color: c.muted)),
+            child: Text(g, style: T.body(14, color: c.muted)),
           ),
       const SizedBox(height: 6),
       Text(
         'Waiting for a scholar to review it.',
-        style: T.body(13, color: c.muted),
+        style: T.body(14, color: c.muted),
       ),
       const SizedBox(height: 16),
-      LinkRow(
-        title: 'Your school',
-        sub: s.school == School.notSure
-            ? 'All four. Waiting for reviewers'
-            : '${s.school.label}. Waiting for a reviewer',
-        onTap: () => context.push('/schools?amol=$id'),
+      Group(
+        children: [
+          LinkRow(
+            title: 'Your school',
+            sub: s.school == School.notSure
+                ? 'All four. Waiting for reviewers'
+                : '${s.school.label}. Waiting for a reviewer',
+            onTap: () => context.push('/schools?amol=$id'),
+          ),
+        ],
       ),
     ];
   }
@@ -196,14 +204,20 @@ class _OnItsDays extends StatelessWidget {
     final page = d == null
         ? null
         : DateTime.utc(d.year, d.month, d.day + (amol.night ? 1 : 0));
-    return LinkRow(
-      key: const Key('its-day'),
-      title: 'Shows by itself on its days',
-      sub: d == null
-          ? 'You do not need to add it'
-          : '${today ? 'Today' : 'Next on ${longDate(d)}'}'
-                '${amol.night ? ', after Maghrib' : ''}',
-      onTap: page == null ? null : () => context.push('/day/${dayKeyOf(page)}'),
+    return Group(
+      children: [
+        LinkRow(
+          key: const Key('its-day'),
+          title: 'Shows by itself on its days',
+          sub: d == null
+              ? 'You do not need to add it'
+              : '${today ? 'Today' : 'Next on ${longDate(d)}'}'
+                    '${amol.night ? ', after Maghrib' : ''}',
+          onTap: page == null
+              ? null
+              : () => context.push('/day/${dayKeyOf(page)}'),
+        ),
+      ],
     );
   }
 }

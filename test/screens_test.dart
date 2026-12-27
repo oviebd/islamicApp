@@ -3,123 +3,14 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sunnah/data/location_repository.dart';
-import 'package:sunnah/data/amols.dart';
-import 'package:sunnah/data/own_amol.dart';
+import 'package:sunnah/data/prayers.dart';
 import 'package:sunnah/data/settings.dart';
 
+import 'pages.dart';
 import 'support.dart';
 
 void main() {
   setUpAll(loadFonts);
-
-  const first = Settings();
-  // A long list, with the longest name and an amol on some days only.
-  const many = Settings(
-    onboarded: true,
-    mine: [
-      'fasting', 'own-1', 'evening', 'witr', 'own-2', 'rawatib', 'duha', //
-      'after',
-    ],
-    retired: ['tahajjud', 'own-3'],
-    own: [
-      OwnAmol(
-        id: 'own-1',
-        name: 'Read two pages of the book my teacher gave me last spring',
-        note: 'Start again from the second chapter, slowly, with a pencil.',
-        after: null,
-      ),
-      OwnAmol(id: 'own-2', name: 'Call my mother', days: {5, 7}),
-      OwnAmol(id: 'own-3', name: 'Walk after Fajr', after: Prayer.fajr),
-    ],
-    reminders: {'own-1', 'own-2', 'maghrib'},
-  );
-  const pages = <String, (String, Settings)>{
-    'welcome': ('/welcome', first),
-    'location': ('/location', first),
-    'timecheck': ('/times-check', first),
-    'school': ('/school', first),
-    'pick': ('/pick', first),
-    'reminders': ('/reminders', first),
-    'today': ('/today', Settings(onboarded: true)),
-    'prayers': ('/prayers', Settings(onboarded: true)),
-    'adjust': ('/adjust', Settings(onboarded: true)),
-    'fasting': ('/fasting', Settings(onboarded: true)),
-    'voluntary': ('/voluntary', Settings(onboarded: true)),
-    'pause': ('/pause', Settings(onboarded: true)),
-    'paused': (
-      '/today',
-      Settings(onboarded: true, pause: Pause(from: '2027-01-21')),
-    ),
-    'calendar': ('/calendar', Settings(onboarded: true)),
-    'day': ('/day/2027-01-22', Settings(onboarded: true)),
-    'amol': ('/amol/white-days', Settings(onboarded: true)),
-    'amol-long': ('/amol/salawat', Settings(onboarded: true)),
-    'amol-grades': ('/amol/a067', Settings(onboarded: true)),
-    'amol-named-source': ('/amol/a053', Settings(onboarded: true)),
-    'amol-note': ('/amol/a086', Settings(onboarded: true)),
-    'share-long': ('/share/a034', Settings(onboarded: true)),
-    'schools-long': ('/schools?amol=a034', Settings(onboarded: true)),
-    'day-ramadan': ('/day/2027-02-28', Settings(onboarded: true)),
-    'day-eid': ('/day/2027-05-16', Settings(onboarded: true)),
-    'today-dated': ('/today', Settings(onboarded: true, mine: ['witr'])),
-    'schools': ('/schools', Settings(onboarded: true)),
-    'schools-amol': ('/schools?amol=friday', Settings(onboarded: true)),
-    'all': ('/all', Settings(onboarded: true)),
-    'own-new': ('/own/new', Settings(onboarded: true)),
-    'own-edit': ('/own/own-1', many),
-    'own-amol': ('/amol/own-1', many),
-    'amol-mine': ('/amol/witr', many),
-    'today-many': ('/today', many),
-    'you-many': ('/you', many),
-    'my-amols-many': ('/my-amols', many),
-    'centre-many': ('/centre', many),
-    'moon': ('/moon', Settings(onboarded: true)),
-    'you': ('/you', Settings(onboarded: true)),
-    'my-amols': ('/my-amols', Settings(onboarded: true)),
-    'centre': ('/centre', Settings(onboarded: true)),
-    'settings': ('/settings', Settings(onboarded: true)),
-    'sources': ('/sources', Settings(onboarded: true)),
-    'report': ('/report?amol=witr', Settings(onboarded: true)),
-    'share': ('/share/white-days', Settings(onboarded: true)),
-    'sets': ('/zikr', Settings(onboarded: true)),
-    'counter': ('/count/evening', Settings(onboarded: true)),
-    'counter-long': ('/count/sleep', Settings(onboarded: true)),
-    'said': ('/said/evening', Settings(onboarded: true)),
-    'free': ('/free', Settings(onboarded: true)),
-  };
-
-  group('pictures at the size of the design', () {
-    for (final MapEntry(key: name, value: (path, s)) in pages.entries) {
-      for (final (look, now) in [('day', afternoon), ('night', evening)]) {
-        testWidgets('$name, $look', (t) async {
-          await openApp(t, start: path, now: now, settings: s);
-          await shoot(t, '$look-$name');
-          expect(t.takeException(), isNull);
-        });
-      }
-    }
-  });
-
-  group('nothing overflows', () {
-    for (final MapEntry(key: name, value: (path, s)) in pages.entries) {
-      for (final (label, size, scale) in [
-        ('small phone', const Size(320, 568), 1.0),
-        ('large phone', const Size(430, 932), 1.0),
-        ('large text', const Size(390, 844), 1.3),
-      ]) {
-        testWidgets('$name on a $label', (t) async {
-          await openApp(
-            t,
-            start: path,
-            settings: s,
-            size: size,
-            textScale: scale,
-          );
-          expect(t.takeException(), isNull);
-        });
-      }
-    }
-  });
 
   testWidgets('first open leads to Today and is not shown again', (t) async {
     final store = MemoryStore();
@@ -233,6 +124,7 @@ void main() {
     expect(find.text('Evening adhkar, said'), findsOneWidget);
     await tap(find.text('Back to Today'));
     expect(find.text('Said for today'), findsOneWidget);
+    await tap(find.byKey(const Key('tab-/dua')));
     await tap(find.text('Zikr'));
     expect(find.text('Say it again'), findsOneWidget);
     await shoot(t, 'day-sets-done');
@@ -257,7 +149,7 @@ void main() {
       await t.pumpAndSettle();
     }
 
-    expect(phone.planned.first.title, 'Maghrib, 16:33');
+    expect(phone.planned.first.title, 'Maghrib, 4:33\u00A0PM');
     expect(phone.planned.first.body, 'Time to break your fast');
     expect(phone.planned.any((r) => r.title == 'Suhoor'), isFalse);
     await tap(find.text('Thursday and White Day fast'));
@@ -294,7 +186,7 @@ void main() {
     await tap(find.text('3 days'));
     await tap(find.text('Start pause'));
     expect(find.text('Resting while you are paused'), findsNWidgets(2));
-    expect(find.text('Maghrib in'), findsOneWidget);
+    expect(find.textContaining('Maghrib in'), findsOneWidget);
     await tap(find.bySemanticsLabel('Mark Witr done'));
     expect(find.text('Resting while you are paused'), findsNWidgets(2));
     expect(
@@ -302,7 +194,7 @@ void main() {
       isEmpty,
     );
     await tap(find.text('End pause'));
-    expect(find.text('Iftar in'), findsOneWidget);
+    expect(find.textContaining('Iftar in'), findsOneWidget);
   });
 
   testWidgets('calendar: choose, silence, open, walk the days', (t) async {
@@ -477,22 +369,6 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  group('every amol page fits a small phone with large text', () {
-    for (final a in amols) {
-      testWidgets(a.id, (t) async {
-        await openApp(
-          t,
-          start: '/amol/${a.id}',
-          settings: const Settings(onboarded: true),
-          size: const Size(320, 568),
-          textScale: 1.3,
-        );
-        expect(find.text(a.sources.first), findsOneWidget);
-        expect(t.takeException(), isNull);
-      });
-    }
-  });
-
   testWidgets('own amol: write, mark, track, change, delete', (t) async {
     final store = MemoryStore();
     final phone = FakeReminders(allow: true);
@@ -518,13 +394,13 @@ void main() {
     await tap(find.text('At a time'));
     await tap(find.byKey(const Key('hour-more')));
     await tap(find.byKey(const Key('minute-less')));
-    expect(find.text('At 21:55'), findsOneWidget);
+    expect(find.text('At 9:55\u00A0PM'), findsOneWidget);
     await shoot(t, 'day-own-filled');
     await tap(find.text('Add to my amols'));
     final o = saved().own.single;
     expect((o.id, o.name, o.note), ('own-1', 'Read two pages', 'Before bed'));
     expect(o.days, {4, 6});
-    expect((o.after, o.clock), (null, '21:55'));
+    expect((o.after, o.clock), (null, '9:55\u00A0PM'));
     expect(saved().mine.last, 'own-1');
     expect(
       phone.planned.where((r) => r.title == 'Read two pages').first.at.day,
@@ -659,7 +535,7 @@ void main() {
   ) async {
     final phone = FakeReminders(allow: true);
     await openApp(t, start: '/centre', reminders: phone);
-    expect(find.text('Maghrib, 16:33'), findsOneWidget);
+    expect(find.text('Maghrib, 4:33\u00A0PM'), findsOneWidget);
     await t.tap(find.text('Send a test'));
     await t.pumpAndSettle();
     expect(phone.tests, 1);
@@ -675,11 +551,11 @@ void main() {
 
   testWidgets('schools: the shadow lights the times one by one', (t) async {
     await openApp(t, start: '/schools');
-    expect(find.text('14:10'), findsNWidgets(4));
+    expect(find.text('2:10\u00A0PM'), findsNWidgets(4));
     final slider = find.byType(Slider);
     await t.drag(slider, const Offset(-300, 0));
     await t.pumpAndSettle();
-    expect(find.text('14:10'), findsNWidgets(3));
+    expect(find.text('2:10\u00A0PM'), findsNWidgets(3));
     await t.drag(slider, const Offset(400, 0));
     await t.pumpAndSettle();
     await shoot(t, 'day-schools-late');
@@ -688,12 +564,15 @@ void main() {
 
   testWidgets('moon: move the night, and play it', (t) async {
     await openApp(t, start: '/moon', now: evening);
-    expect(t.widget<Text>(find.byKey(const Key('moon-clock'))).data, '20:30');
+    expect(
+      t.widget<Text>(find.byKey(const Key('moon-clock'))).data,
+      '8:30\u00A0PM',
+    );
     await t.drag(find.byType(Slider), const Offset(300, 0));
     await t.pumpAndSettle();
     await shoot(t, 'night-moon-late');
     final late = t.widget<Text>(find.byKey(const Key('moon-clock'))).data;
-    expect(late, isNot('20:30'));
+    expect(late, isNot('8:30\u00A0PM'));
     await t.tap(find.byKey(const Key('play')));
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
@@ -735,10 +614,10 @@ void main() {
           (e['lead'], e['name'], e['hijri'], e['light']),
       ],
       [
-        ('Iftar in', 'Maghrib 16:33', '13 Sha’ban', true),
-        ('Isha in', 'Isha 18:02', '14 Sha’ban', false),
-        ('Suhoor ends in', 'Fajr 06:14', '14 Sha’ban', false),
-        ('Sunrise in', 'Sunrise 07:53', '14 Sha’ban', false),
+        ('Iftar in', 'Maghrib 4:33\u00A0PM', '13 Sha’ban', true),
+        ('Isha in', 'Isha 6:02\u00A0PM', '14 Sha’ban', false),
+        ('Suhoor ends in', 'Fajr 6:14\u00A0AM', '14 Sha’ban', false),
+        ('Sunrise in', 'Sunrise 7:53\u00A0AM', '14 Sha’ban', false),
       ],
     );
     expect(
@@ -765,21 +644,224 @@ void main() {
     await tap(find.bySemanticsLabel('Mark Evening adhkar done'));
     expect(find.text('Said for today'), findsOneWidget);
     await tap(find.byKey(const Key('alarm')));
-    expect(find.text('Alarm 05:29'), findsOneWidget);
+    expect(find.text('Alarm 5:29\u00A0AM'), findsOneWidget);
     await tap(find.byKey(const Key('look')));
     await shoot(t, 'night-today-afternoon');
     await tap(find.byKey(const Key('countdown')));
-    expect(find.text('Prayer times'), findsOneWidget);
-    await tap(find.text('Adjust'));
+    expect(t.widget<Text>(find.byKey(const Key('now'))).data, 'Asr');
+    await t.ensureVisible(find.text('Adjust times'));
+    await t.pumpAndSettle();
+    await tap(find.text('Adjust times'));
     await tap(find.byKey(const Key('fajr-more')));
     await tap(find.byKey(const Key('fajr-more')));
-    expect(find.text('+2 min from 06:15'), findsOneWidget);
+    expect(find.text('+2 min from 6:15\u00A0AM'), findsOneWidget);
     await tap(find.bySemanticsLabel('Back').last);
-    expect(find.text('06:17'), findsOneWidget);
+    expect(find.text('6:17\u00A0AM'), findsOneWidget);
+    await t.ensureVisible(find.text('Month'));
+    await t.pumpAndSettle();
     await tap(find.text('Month'));
     await shoot(t, 'night-prayers-month');
-    await tap(find.bySemanticsLabel('Back').last);
+    await tap(find.byKey(const Key('tab-/today')));
     // The alarm and tomorrow's suhoor follow the adjusted Fajr.
-    expect(find.text('Alarm 05:31'), findsOneWidget);
+    expect(find.text('Alarm 5:31\u00A0AM'), findsOneWidget);
+  });
+
+  testWidgets('dua: search, read, save, share, find it again', (t) async {
+    final store = MemoryStore(), share = FakeShare();
+    await openApp(t, store: store, share: share);
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap(find.byKey(const Key('tab-/dua')));
+    expect(find.text('Dua of the day'), findsOneWidget);
+    expect(find.text('Saved'), findsNothing);
+    await t.enterText(find.byKey(const Key('dua-search')), 'rain');
+    await t.pumpAndSettle();
+    await shoot(t, 'day-dua-search');
+    await tap(find.byKey(const Key('dua-rain')));
+    expect(find.text('Bukhari 1032'), findsOneWidget);
+    expect(find.textContaining('Waiting for a scholar'), findsOneWidget);
+    await tap(find.text('Save'));
+    expect(find.text('Saved. Take out'), findsOneWidget);
+    expect(SettingsRepository(store).load().savedDuas, ['rain']);
+    await tap(find.bySemanticsLabel('Share'));
+    expect(share.sent.single, contains('Bukhari 1032'));
+    await tap(find.bySemanticsLabel('Back'));
+    await t.enterText(find.byKey(const Key('dua-search')), '');
+    await t.pumpAndSettle();
+    expect(find.text('Saved'), findsOneWidget);
+    await tap(find.byKey(const Key('dua-rain')));
+    await tap(find.text('Saved. Take out'));
+    expect(SettingsRepository(store).load().savedDuas, isEmpty);
+    await tap(find.text('Report an error'));
+    await tap(find.text('The translation'));
+    await tap(find.text('Send'));
+    expect(share.sent.last, contains('About: When it rains'));
+  });
+
+  testWidgets('the tabs make room for the keyboard', (t) async {
+    await openApp(t, start: '/dua');
+    final tab = find.byKey(const Key('tab-/today'));
+    double screen() => t.view.physicalSize.height / t.view.devicePixelRatio;
+    expect(t.getBottomLeft(tab).dy, lessThan(screen()));
+
+    t.view.viewInsets = FakeViewPadding(bottom: 300 * t.view.devicePixelRatio);
+    addTearDown(t.view.resetViewInsets);
+    await t.pumpAndSettle();
+    expect(t.getTopLeft(tab).dy, greaterThanOrEqualTo(screen() - 300));
+
+    t.view.resetViewInsets();
+    await t.pumpAndSettle();
+    await t.tap(tab);
+    await t.pumpAndSettle();
+    expect(find.text('Your amols for today'), findsOneWidget);
+  });
+
+  testWidgets('prayer: from now to the last step and the adhkar', (t) async {
+    await openApp(t, start: '/prayers');
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap(find.text('How to pray Asr'));
+    expect(find.text('2:10\u00A0PM to 4:33\u00A0PM'), findsOneWidget);
+    await tap(find.text('Show me step by step'));
+    expect(find.text('Step 1 of 14'), findsOneWidget);
+    for (var i = 2; i <= 14; i++) {
+      await tap(find.text('Next'));
+      expect(find.text('Step $i of 14'), findsOneWidget);
+      await shoot(t, 'day-how-$i');
+    }
+    expect(find.text('Next'), findsNothing);
+    await tap(find.text('Previous'));
+    expect(find.text('Step 13 of 14'), findsOneWidget);
+    await tap(find.text('Next'));
+    await tap(find.text('Adhkar after it'));
+    expect(find.text('1 of 6'), findsOneWidget);
+    await tap(find.bySemanticsLabel('Back'));
+    expect(find.text('Show me step by step'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('prayer: finding one by its name', (t) async {
+    await openApp(t, start: '/prayers');
+    await t.ensureVisible(find.byKey(const Key('all-prayers')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('all-prayers')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('guide-fajr')), findsOneWidget);
+    expect(find.byKey(const Key('guide-forgetting')), findsOneWidget);
+    final field = find.byKey(const Key('prayer-search'));
+    Future<void> type(String s) async {
+      await t.enterText(
+        find.descendant(of: field, matching: find.byType(TextField)),
+        s,
+      );
+      await t.pumpAndSettle();
+    }
+
+    await type('zzz');
+    expect(find.textContaining('Nothing found.'), findsOneWidget);
+    await type('funeral');
+    expect(find.byKey(const Key('guide-janazah')), findsOneWidget);
+    expect(find.byKey(const Key('guide-fajr')), findsNothing);
+    await shoot(t, 'day-guides-found');
+    await t.tap(find.byKey(const Key('guide-absent')));
+    await t.pumpAndSettle();
+    expect(find.text('Show me step by step'), findsOneWidget);
+    expect(find.text('Takbirs'), findsWidgets);
+    await t.tap(find.bySemanticsLabel('Back'));
+    await t.pumpAndSettle();
+    // The search is still there on the way back.
+    expect(find.byKey(const Key('guide-janazah')), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('prayer: the walk through every other prayer', (t) async {
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    for (final id in [
+      'eid', 'janazah', 'eclipse', 'rain', 'sajdah', 'travel', 'istikhara', //
+      'repentance', 'witr', 'tahajjud', 'tarawih', 'duha', 'ishraq', //
+      'mosque', 'after-wudu', 'between', 'absent', 'ill', 'forgetting',
+    ]) {
+      final steps = findGuide(id)!.form!.steps;
+      await openApp(t, start: '/prayer/$id');
+      expect(find.text('What is different'), findsOneWidget);
+      await tap(find.text('Show me step by step'));
+      for (final (i, s) in steps.indexed) {
+        expect(find.text('Step ${i + 1} of ${steps.length}'), findsOneWidget);
+        expect(find.text(s.name), findsWidgets);
+        expect(
+          find.text('Only in this prayer'),
+          s.only ? findsOneWidget : findsNothing,
+        );
+        await shoot(t, 'day-walk-$id-${i + 1}');
+        if (i < steps.length - 1) await tap(find.text('Next'));
+      }
+      if (id == 'travel') {
+        expect(find.text('Adhkar after it'), findsOneWidget);
+      } else {
+        await tap(find.text('Done'));
+        expect(find.text('Show me step by step'), findsOneWidget);
+      }
+      expect(t.takeException(), isNull);
+    }
+  });
+
+  testWidgets('prayer: Friday, and the morning between prayers', (t) async {
+    String now() => t.widget<Text>(find.byKey(const Key('now'))).data!;
+    await openApp(t, start: '/prayers', now: DateTime.utc(2027, 1, 22, 10));
+    expect(now(), 'No prayer time now');
+    expect(find.text('How to pray Jumuah'), findsOneWidget);
+    expect(find.byKey(const Key('today-jumuah')), findsOneWidget);
+    await shoot(t, 'day-prayers-friday');
+    await openApp(t, start: '/prayers', now: DateTime.utc(2027, 1, 22, 13));
+    expect(now(), 'Jumuah');
+  });
+
+  testWidgets('Today names the city when the phone is somewhere else', (
+    t,
+  ) async {
+    await openApp(t);
+    expect(find.text('in London'), findsNothing);
+    await openApp(t, phoneOffset: const Duration(hours: 6));
+    expect(find.text('in London'), findsOneWidget);
+    await shoot(t, 'day-today-elsewhere');
+  });
+
+  testWidgets('a page is drawn back from the left edge', (t) async {
+    await openApp(t, start: '/prayers');
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures();
+    await t.pump();
+    // The stars never rest, so settle by the clock.
+    Future<void> wait() async {
+      for (var i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await t.tap(find.text('How to pray Asr'));
+    await wait();
+    expect(find.text('Show me step by step'), findsOneWidget);
+    await t.dragFrom(const Offset(4, 400), const Offset(320, 0));
+    await wait();
+    expect(find.text('Show me step by step'), findsNothing);
+    expect(find.text('How to pray Asr'), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
   });
 }

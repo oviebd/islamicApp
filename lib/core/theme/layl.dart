@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Every colour of the Layl theme. Values come from the design source.
@@ -34,6 +35,12 @@ class Layl extends ThemeExtension<Layl> {
   final Color sheet, nav, ring, blue, dark, cell, lattice, off, star, shade;
   final Color glow, hill;
 
+  /// Behind a button that stands on the open sky.
+  Color get control => isDay ? card : const Color(0xFF2C3870);
+
+  /// Behind a button that stands on a card.
+  Color get onCard => isDay ? const Color(0xFFEAF0F9) : const Color(0xFF374483);
+
   /// Text on a gold button, the same in both looks.
   static const onFill = Color(0xFF1A1A2E);
 
@@ -45,8 +52,8 @@ class Layl extends ThemeExtension<Layl> {
     soft: Color(0xFFD5D9EC),
     gold: Color(0xFFE9C877),
     fill: Color(0xFFE9C877),
-    card: Color.fromRGBO(243, 240, 230, .05),
-    cardOn: Color.fromRGBO(233, 200, 119, .14),
+    card: Color(0xFF202A58),
+    cardOn: Color(0xFF323E7A),
     line: Color.fromRGBO(243, 240, 230, .14),
     edge: Color.fromRGBO(243, 240, 230, .2),
     sheet: Color(0xFF141B3C),
@@ -71,7 +78,7 @@ class Layl extends ThemeExtension<Layl> {
     soft: Color(0xFF2F3B68),
     gold: Color(0xFF7A4F08),
     fill: Color(0xFFEDBB4C),
-    card: Color.fromRGBO(255, 255, 255, .78),
+    card: Color(0xFFFFFFFF),
     cardOn: Color(0xFFFFF3D2),
     line: Color.fromRGBO(23, 32, 74, .15),
     edge: Color.fromRGBO(23, 32, 74, .2),
@@ -134,31 +141,68 @@ class Layl extends ThemeExtension<Layl> {
       surface: bg,
     ),
     scaffoldBackgroundColor: Colors.transparent,
-    fontFamily: 'Figtree',
+    fontFamily: T.family(17),
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
     extensions: [this],
   );
 }
 
-/// Text styles. Line height is shared above and below, as a browser does it.
+/// Text styles. The letters are those of the phone itself: San Francisco on an
+/// iPhone, Roboto on Android. Line height is shared above and below.
 class T {
   static const _even = TextLeadingDistribution.even;
+
+  /// Tests set this to measure with the iPhone letters.
+  @visibleForTesting
+  static bool? asApple;
+
+  static bool get _apple =>
+      asApple ?? defaultTargetPlatform == TargetPlatform.iOS;
+
+  static String family(double size) => !_apple
+      ? 'Roboto'
+      : size < 20
+      ? 'CupertinoSystemText'
+      : 'CupertinoSystemDisplay';
+
+  /// Apple's own spacing for each size. Flutter does not add it by itself.
+  static double? _spacing(double size) => !_apple
+      ? null
+      : switch (size) {
+          < 13 => 0,
+          < 14 => -.08,
+          < 15 => -.15,
+          < 16 => -.23,
+          < 17 => -.31,
+          < 20 => -.43,
+          // The display letters are drawn close already.
+          < 28 => 0,
+          _ => .2,
+        };
+
+  static TextStyle _style(
+    double size,
+    double height,
+    Color? color,
+    FontWeight weight,
+  ) => TextStyle(
+    fontFamily: family(size),
+    fontSize: size,
+    height: height,
+    color: color,
+    fontWeight: weight,
+    letterSpacing: _spacing(size),
+    leadingDistribution: _even,
+    decoration: TextDecoration.none,
+  );
 
   static TextStyle body(
     double size, {
     Color? color,
     FontWeight weight = FontWeight.w400,
-    double height = 1.4,
-  }) => TextStyle(
-    fontFamily: 'Figtree',
-    fontSize: size,
-    height: height,
-    color: color,
-    fontWeight: weight,
-    leadingDistribution: _even,
-    decoration: TextDecoration.none,
-  );
+    double height = 1.35,
+  }) => _style(size, height, color, weight);
 
   static TextStyle arabic(double size, {Color? color, double height = 1.75}) =>
       TextStyle(
@@ -170,14 +214,26 @@ class T {
         decoration: TextDecoration.none,
       );
 
-  static TextStyle display(double size, {Color? color, double height = 1.15}) =>
-      TextStyle(
-        fontFamily: 'Marcellus',
-        fontSize: size,
-        height: height,
-        color: color,
-        fontWeight: FontWeight.w400,
-        leadingDistribution: _even,
-        decoration: TextDecoration.none,
+  /// Titles.
+  static TextStyle display(double size, {Color? color, double height = 1.2}) =>
+      _style(
+        size,
+        height,
+        color,
+        size < 24 ? FontWeight.w600 : FontWeight.w700,
       );
+
+  /// Times and counts. Every digit is as wide as the next, so columns line up
+  /// and a running number does not shake.
+  static TextStyle number(
+    double size, {
+    Color? color,
+    FontWeight weight = FontWeight.w400,
+    double height = 1.2,
+  }) => _style(
+    size,
+    height,
+    color,
+    weight,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 }

@@ -142,10 +142,14 @@ class FastingScreen extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(what, style: T.body(14, color: c.soft)),
+                        Text(what, style: T.body(15, color: c.soft)),
                         Text(
                           countdown(target.difference(v.now)),
-                          style: T.display(44, color: c.ink),
+                          style: T.number(
+                            42,
+                            color: c.ink,
+                            weight: FontWeight.w300,
+                          ),
                         ),
                       ],
                     ),
@@ -159,17 +163,17 @@ class FastingScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Fajr ${hm(day.fajr)}', style: T.body(13, color: c.muted)),
+            Text('Fajr ${hm(day.fajr)}', style: T.body(14, color: c.muted)),
             Text(
               'Maghrib ${hm(day.maghrib)}',
-              style: T.body(13, color: c.muted),
+              style: T.body(14, color: c.muted),
             ),
           ],
         ),
         const SizedBox(height: 16),
         Text(title, style: T.display(20, color: c.ink, height: 1.2)),
         const SizedBox(height: 4),
-        Text(why, style: T.body(15, color: c.soft)),
+        Text(why, style: T.body(16, color: c.soft)),
         if (canKeep) ...[
           const SizedBox(height: 12),
           AnimatedContainer(
@@ -197,7 +201,7 @@ class FastingScreen extends StatelessWidget {
                 Expanded(
                   child: Text(
                     keepLine,
-                    style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                    style: T.body(17, color: c.ink, weight: FontWeight.w600),
                   ),
                 ),
               ],
@@ -217,7 +221,7 @@ class FastingScreen extends StatelessWidget {
                       child: Text(
                         'Suhoor alarm ${hm(alarmDay.fajr.subtract(Duration(minutes: s.suhoorLead)))}',
                         style: T.body(
-                          15,
+                          16,
                           color: c.ink,
                           weight: FontWeight.w600,
                         ),
@@ -248,22 +252,26 @@ class FastingScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   'Minutes before Fajr, on every day you fast',
-                  style: T.body(13, color: c.muted),
+                  style: T.body(14, color: c.muted),
                 ),
               ],
             ),
           ),
         ],
         const SizedBox(height: 12),
-        for (final (d, x) in list)
-          LinkRow(
-            title: x.fastName!,
-            sub: '${longDate(d)}, ${x.hijri.day} ${x.hijri.monthName}',
-            onTap: () => context.push('/day/${dayKeyOf(d)}'),
-          ),
+        Group(
+          children: [
+            for (final (d, x) in list)
+              LinkRow(
+                title: x.fastName!,
+                sub: '${longDate(d)}, ${x.hijri.day} ${x.hijri.monthName}',
+                onTap: () => context.push('/day/${dayKeyOf(d)}'),
+              ),
+          ],
+        ),
         if (note != null) ...[
           const SizedBox(height: 8),
-          Text(note, style: T.body(13, color: c.muted)),
+          Text(note, style: T.body(14, color: c.muted)),
         ],
       ],
     );

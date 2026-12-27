@@ -70,7 +70,7 @@ Main packages: `flutter_bloc`, `go_router`, a local database, `adhan` for prayer
 ## 5. How "pixel perfect" is checked
 
 1. Colours, sizes, radii and spacing are copied from the design source as numbers, not read from a picture.
-2. The same fonts are packed in the app: Marcellus, Figtree, Amiri.
+2. Letters and numbers use the phone's own font: San Francisco on iPhone, Roboto on Android. Only Amiri, for Arabic, is packed in the app.
 3. A reference picture of every screen is exported from the design, day and night.
 4. Each Flutter screen is drawn at the same size and compared. Differences are marked and fixed.
 5. Small phone, large phone and large text are checked too. There the layout must hold, not match by pixel.

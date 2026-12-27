@@ -6,12 +6,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
-import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/zikr.dart';
 import '../clock/day_cubit.dart';
-import '../settings/look_button.dart';
+import '../dua/dua_header.dart';
 import '../today/today_bloc.dart';
 import 'zikr_bloc.dart';
 
@@ -50,24 +49,15 @@ class SetsScreen extends StatelessWidget {
     return ScreenBody(
       tab: true,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text('Zikr', style: T.display(28, color: c.ink)),
-            ),
-            const LookButton(),
-          ],
-        ),
-        const SizedBox(height: 18),
+        const DuaHeader(zikr: true),
         Press(
           key: Key('set-${now.id}'),
           onTap: () => context.push('/count/${v.slotOf(now.id)}'),
           child: Container(
             constraints: const BoxConstraints(minHeight: 186),
             decoration: BoxDecoration(
-              color: c.sheet,
+              color: c.card,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: c.line),
             ),
             child: Stack(
               alignment: Alignment.center,
@@ -101,7 +91,7 @@ class SetsScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       Text(now.name, style: T.display(26, color: c.ink)),
                       const SizedBox(height: 6),
-                      Text(top.line, style: T.body(14, color: c.soft)),
+                      Text(top.line, style: T.body(15, color: c.soft)),
                       const SizedBox(height: 14),
                       Align(
                         alignment: Alignment.centerLeft,
@@ -118,7 +108,7 @@ class SetsScreen extends StatelessWidget {
                             child: Text(
                               top.go,
                               style: T.body(
-                                14,
+                                15,
                                 color: Layl.onFill,
                                 weight: FontWeight.w600,
                               ),
@@ -134,29 +124,30 @@ class SetsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        for (final (i, s) in zikrSets.where((s) => s.id != now.id).indexed) ...[
-          if (i > 0) const SizedBox(height: 8),
-          Rise(
-            order: i,
-            child: _SetRow(
-              key: Key('set-${s.id}'),
-              mark: _FillMoon(size: 42, phase: at(s).phase),
-              title: s.name,
-              sub: at(s).line,
-              onTap: () => context.push('/count/${v.slotOf(s.id)}'),
-            ),
+        Rise(
+          order: 0,
+          child: Group(
+            children: [
+              for (final s in zikrSets.where((s) => s.id != now.id))
+                LinkRow(
+                  key: Key('set-${s.id}'),
+                  leading: _FillMoon(size: 38, phase: at(s).phase),
+                  title: s.name,
+                  sub: at(s).line,
+                  onTap: () => context.push('/count/${v.slotOf(s.id)}'),
+                ),
+              LinkRow(
+                key: const Key('free'),
+                leading: CustomPaint(
+                  size: const Size.square(38),
+                  painter: _BeadsIcon(c.fill),
+                ),
+                title: 'Free counter',
+                sub: 'Any phrase, any number',
+                onTap: () => context.push('/free'),
+              ),
+            ],
           ),
-        ],
-        const SizedBox(height: 20),
-        _SetRow(
-          key: const Key('free'),
-          mark: CustomPaint(
-            size: const Size.square(42),
-            painter: _BeadsIcon(c.fill),
-          ),
-          title: 'Free counter',
-          sub: 'Any phrase, any number',
-          onTap: () => context.push('/free'),
         ),
       ],
     );
@@ -177,57 +168,6 @@ class _FillMoon extends StatelessWidget {
     curve: Curves.easeOutCubic,
     builder: (_, p, _) => MoonDisc(size: size, phase: p),
   );
-}
-
-class _SetRow extends StatelessWidget {
-  const _SetRow({
-    super.key,
-    required this.mark,
-    required this.title,
-    required this.sub,
-    required this.onTap,
-  });
-
-  final Widget mark;
-  final String title, sub;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Layl.of(context);
-    return Press(
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 70),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-        decoration: BoxDecoration(
-          color: c.card,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: c.line),
-        ),
-        child: Row(
-          children: [
-            mark,
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    title,
-                    style: T.body(16, color: c.ink, weight: FontWeight.w600),
-                  ),
-                  Text(sub, style: T.body(13, color: c.muted)),
-                ],
-              ),
-            ),
-            LineIcon(LaylIcons.next, size: 18, color: c.ink),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _BeadsIcon extends CustomPainter {

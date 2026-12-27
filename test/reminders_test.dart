@@ -69,8 +69,8 @@ void main() {
 
     test('come at their time, on their days, without the note', () {
       final daily = of('Read');
-      expect((daily.first.at.day, hm(daily.first.at)), (21, '21:00'));
-      expect((daily[1].at.day, hm(daily[1].at)), (22, '21:00'));
+      expect((daily.first.at.day, hm(daily.first.at)), (21, '9:00\u00A0PM'));
+      expect((daily[1].at.day, hm(daily[1].at)), (22, '9:00\u00A0PM'));
       expect(daily.first.opens, '/today');
       expect(
         '${daily.first.body}${daily.first.title}',
@@ -79,12 +79,12 @@ void main() {
       final some = of('Walk');
       expect({for (final r in some) r.at.weekday}, {1, 6});
       // 20 minutes after Isha on Saturday.
-      expect((some.first.at.day, hm(some.first.at)), (23, '18:25'));
+      expect((some.first.at.day, hm(some.first.at)), (23, '6:25\u00A0PM'));
     });
 
     test('keep their hour when the clocks change', () {
       final r = of('Read', s, DateTime.utc(2027, 3, 26, 12));
-      expect({for (final x in r.take(6)) hm(x.at)}, {'21:00'});
+      expect({for (final x in r.take(6)) hm(x.at)}, {'9:00\u00A0PM'});
       expect([for (final x in r.take(6)) x.at.day], [26, 27, 28, 29, 30, 31]);
     });
 
@@ -116,8 +116,8 @@ void main() {
     final p = plan(
       const Settings(reminders: {'isha'}, adjust: {Prayer.isha: 7}),
     );
-    expect(hm(p.first.at), '18:09');
-    expect(p.first.title, 'Isha, 18:09');
+    expect(hm(p.first.at), '6:09\u00A0PM');
+    expect(p.first.title, 'Isha, 6:09\u00A0PM');
     expect({for (final r in p) r.title.split(',').first}, {'Isha'});
   });
 
@@ -127,13 +127,13 @@ void main() {
     expect(
       [for (final r in p.take(4)) (r.at.day, hm(r.at), r.title)],
       [
-        (21, '17:03', 'Tomorrow: Second White Day fast'),
-        (22, '17:05', 'Tomorrow: Third White Day fast'),
-        (24, '17:08', 'Tomorrow: Monday fast'),
-        (27, '17:14', 'Tomorrow: Thursday fast'),
+        (21, '5:03\u00A0PM', 'Tomorrow: Second White Day fast'),
+        (22, '5:05\u00A0PM', 'Tomorrow: Third White Day fast'),
+        (24, '5:08\u00A0PM', 'Tomorrow: Monday fast'),
+        (27, '5:14\u00A0PM', 'Tomorrow: Thursday fast'),
       ],
     );
-    expect(p.first.body, 'Suhoor ends at 06:14.');
+    expect(p.first.body, 'Suhoor ends at 6:14\u00A0AM.');
     final ramadan = p.firstWhere((r) => r.title.contains('Ramadan'));
     expect((ramadan.at.month, ramadan.at.day), (2, 7));
   });
@@ -160,7 +160,7 @@ void main() {
   test('the suhoor alarm rings before every fast and on no other day', () {
     final p = plan(const Settings(reminders: {}, suhoorAlarm: true));
     expect([for (final r in p.take(4)) r.at.day], [22, 23, 25, 28]);
-    expect(hm(p.first.at), '05:29');
+    expect(hm(p.first.at), '5:29\u00A0AM');
   });
 
   test('the great days of the year are told the evening before', () {
