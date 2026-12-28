@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'amols.dart';
 import 'cities.dart';
 import 'hijri_date.dart';
+import 'jamaah.dart';
 import 'own_amol.dart';
 import 'prayer_way.dart';
 
@@ -101,7 +102,7 @@ class Settings extends Equatable {
     this.school = School.shafii,
     this.laterAsr = false,
     this.adjust = const {},
-    this.jamaah = defaultJamaah,
+    this.jamaah = const {},
     this.mine = const ['fasting', 'evening', 'witr'],
     this.retired = const [],
     this.own = const [],
@@ -113,6 +114,8 @@ class Settings extends Equatable {
     },
     this.suhoorAlarm = false,
     this.suhoorLead = 45,
+    this.earlyLead = 20,
+    this.jamaahLead = 20,
     this.hijriChosen,
     this.arabicSize = 2,
     this.pause,
@@ -123,13 +126,8 @@ class Settings extends Equatable {
     this.poses = true,
   });
 
-  static const defaultJamaah = {
-    Prayer.fajr: 20,
-    Prayer.dhuhr: 15,
-    Prayer.asr: 15,
-    Prayer.maghrib: 5,
-    Prayer.isha: 15,
-  };
+  /// How many minutes ahead an early reminder can come.
+  static const leads = [5, 10, 15, 20, 30, 45, 60];
 
   final bool onboarded, laterAsr, suhoorAlarm, vibrate;
 
@@ -145,8 +143,8 @@ class Settings extends Equatable {
   /// Minutes added to each prayer, from -30 to 30.
   final Map<Prayer, int> adjust;
 
-  /// Minutes from the adhan to the congregation.
-  final Map<Prayer, int> jamaah;
+  /// When the person's mosque starts. Empty until they say so.
+  final Map<Gathering, Jamaah> jamaah;
 
   /// The amols on the list, in order. There is no limit.
   final List<String> mine;
@@ -159,6 +157,9 @@ class Settings extends Equatable {
   final Look look;
   final Set<String> reminders;
   final int suhoorLead;
+
+  /// Minutes before a prayer or sunrise, and before a congregation.
+  final int earlyLead, jamaahLead;
 
   /// The person's own Hijri correction in days, or null to follow the city.
   final int? hijriChosen;
@@ -207,7 +208,7 @@ class Settings extends Equatable {
     School? school,
     bool? laterAsr,
     Map<Prayer, int>? adjust,
-    Map<Prayer, int>? jamaah,
+    Map<Gathering, Jamaah>? jamaah,
     List<String>? mine,
     List<String>? retired,
     List<OwnAmol>? own,
@@ -215,6 +216,8 @@ class Settings extends Equatable {
     Set<String>? reminders,
     bool? suhoorAlarm,
     int? suhoorLead,
+    int? earlyLead,
+    int? jamaahLead,
     int? Function()? hijriChosen,
     int? arabicSize,
     Pause? Function()? pause,
@@ -238,6 +241,8 @@ class Settings extends Equatable {
     reminders: reminders ?? this.reminders,
     suhoorAlarm: suhoorAlarm ?? this.suhoorAlarm,
     suhoorLead: suhoorLead ?? this.suhoorLead,
+    earlyLead: earlyLead ?? this.earlyLead,
+    jamaahLead: jamaahLead ?? this.jamaahLead,
     hijriChosen: hijriChosen == null ? this.hijriChosen : hijriChosen(),
     arabicSize: arabicSize ?? this.arabicSize,
     pause: pause == null ? this.pause : pause(),
@@ -255,7 +260,7 @@ class Settings extends Equatable {
     'school': school.name,
     'laterAsr': laterAsr,
     'adjust': {for (final e in adjust.entries) e.key.name: e.value},
-    'jamaah': {for (final e in jamaah.entries) e.key.name: e.value},
+    'jamaah': {for (final e in jamaah.entries) e.key.name: e.value.toJson()},
     // The key is older than the open list. Renaming it would lose the list.
     'three': mine,
     'retired': retired,
@@ -264,6 +269,8 @@ class Settings extends Equatable {
     'reminders': reminders.toList(),
     'suhoorAlarm': suhoorAlarm,
     'suhoorLead': suhoorLead,
+    'earlyLead': earlyLead,
+    'jamaahLead': jamaahLead,
     'hijriChosen': hijriChosen,
     'arabicSize': arabicSize,
     'pause': pause?.toJson(),
@@ -284,6 +291,7 @@ class Settings extends Equatable {
               if (m[p.name] is int) p: m[p.name] as int,
           }
         : or;
+    int lead(Object? n, int or) => n is int && leads.contains(n) ? n : or;
     final own = [
       for (final o in j['own'] as List? ?? const []) ?OwnAmol.fromJson(o),
     ];
@@ -304,7 +312,7 @@ class Settings extends Equatable {
       school: pick(School.values, j['school'], d.school),
       laterAsr: j['laterAsr'] as bool? ?? d.laterAsr,
       adjust: times(j['adjust'], d.adjust),
-      jamaah: times(j['jamaah'], d.jamaah),
+      jamaah: Jamaah.mapFromJson(j['jamaah']),
       mine: ids(j['three'], d.mine),
       retired: ids(j['retired'], d.retired),
       own: own,
@@ -313,6 +321,8 @@ class Settings extends Equatable {
           (j['reminders'] as List?)?.cast<String>().toSet() ?? d.reminders,
       suhoorAlarm: j['suhoorAlarm'] as bool? ?? d.suhoorAlarm,
       suhoorLead: j['suhoorLead'] as int? ?? d.suhoorLead,
+      earlyLead: lead(j['earlyLead'], d.earlyLead),
+      jamaahLead: lead(j['jamaahLead'], d.jamaahLead),
       // Older versions kept 0 also for people who never touched it.
       hijriChosen: switch (j) {
         {'hijriChosen': final int? days} => days,
@@ -337,6 +347,8 @@ class Settings extends Equatable {
     reminders,
     suhoorAlarm,
     suhoorLead,
+    earlyLead,
+    jamaahLead,
     hijriChosen,
     arabicSize,
     pause,

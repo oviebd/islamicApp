@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunnah/data/jamaah.dart';
 import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/hijri_date.dart';
 import 'package:sunnah/data/own_amol.dart';
@@ -141,17 +142,63 @@ void main() {
       verify: (b) => expect(b.state.adjustOf(Prayer.fajr), 30),
     );
     blocTest<SettingsBloc, Settings>(
-      'reset clears adjustments and jamaah',
+      'reset clears adjustments and keeps the times of the mosque',
       build: settings,
       act: (b) => b
         ..add(const PrayerAdjusted(Prayer.isha, 3))
-        ..add(const JamaahAdjusted(Prayer.isha, 5))
+        ..add(const JamaahSet(Gathering.isha, Jamaah.after(25)))
         ..add(const TimesReset()),
       verify: (b) {
         expect(b.state.adjust, isEmpty);
-        expect(b.state.jamaah, Settings.defaultJamaah);
+        expect(b.state.jamaah, {Gathering.isha: const Jamaah.after(25)});
       },
     );
+    blocTest<SettingsBloc, Settings>(
+      'a first jamaah time turns its reminder on, a change leaves it alone',
+      build: settings,
+      act: (b) => b
+        ..add(const JamaahSet(Gathering.asr, Jamaah.after(15)))
+        ..add(const JamaahSet(Gathering.isha, Jamaah.after(15)))
+        ..add(const ReminderToggled('jamaah-isha'))
+        ..add(const JamaahSet(Gathering.isha, Jamaah.at(1230)))
+        ..add(const JamaahSet(Gathering.fajr, Jamaah.after(20)))
+        ..add(const JamaahSet(Gathering.fajr, null)),
+      verify: (b) {
+        expect(b.state.jamaah.keys, {Gathering.asr, Gathering.isha});
+        expect(b.state.reminders.where((r) => r.startsWith('jamaah')), [
+          'jamaah-asr',
+        ]);
+      },
+    );
+
+    test('jamaah and lead times are kept, and old made-up ones dropped', () {
+      const s = Settings(
+        earlyLead: 10,
+        jamaahLead: 45,
+        jamaah: {
+          Gathering.jumuah: Jamaah.at(810),
+          Gathering.fajr: Jamaah.after(30),
+        },
+      );
+      expect(Settings.fromJson(s.toJson()), s);
+      final old = Settings.fromJson({
+        'jamaah': {
+          'fajr': 20, 'dhuhr': 15, 'asr': 25, 'maghrib': 5, 'isha': 15, //
+        },
+      });
+      expect(old.jamaah, {Gathering.asr: const Jamaah.after(25)});
+      expect((old.earlyLead, old.jamaahLead), (20, 20));
+      final odd = Settings.fromJson({
+        'earlyLead': 7,
+        'jamaahLead': 'x',
+        'jamaah': {
+          'fajr': {'at': 9999},
+          'asr': 'x',
+          'isha': {'after': -5},
+        },
+      });
+      expect(odd, const Settings());
+    });
 
     test('choices survive a restart', () async {
       final store = MemoryStore();

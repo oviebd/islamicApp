@@ -17,6 +17,8 @@ import 'package:sunnah/data/widget_repository.dart';
 /// Answers for the phone, so no system question covers the walk.
 class _Quiet implements ReminderRepository {
   @override
+  int get limit => 60;
+  @override
   Future<bool> allowed() async => false;
   @override
   Future<bool> ask() async => false;

@@ -12,6 +12,9 @@ abstract interface class ReminderRepository {
   Future<bool> ask();
   Future<bool> allowed();
 
+  /// How many reminders this phone can hold for the app.
+  int get limit;
+
   /// Shows one reminder now.
   Future<void> test();
 
@@ -93,6 +96,10 @@ class PhoneReminders implements ReminderRepository {
       (await _ios?.checkPermissions())?.isEnabled ??
       false;
 
+  /// An iPhone keeps 64 and drops the rest. Some Android phones fail at 500.
+  @override
+  int get limit => defaultTargetPlatform == TargetPlatform.android ? 300 : 60;
+
   @override
   Future<void> test() => _plugin.show(
     id: 9999,
@@ -132,6 +139,15 @@ class PhoneReminders implements ReminderRepository {
       android: AndroidNotificationDetails(
         'prayers',
         'Prayer times',
+        importance: Importance.high,
+        priority: Priority.high,
+      ),
+      iOS: DarwinNotificationDetails(),
+    ),
+    ReminderKind.early: const NotificationDetails(
+      android: AndroidNotificationDetails(
+        'early',
+        'Before a prayer or jamaah',
         importance: Importance.high,
         priority: Priority.high,
       ),

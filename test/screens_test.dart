@@ -228,7 +228,8 @@ void main() {
     expect(find.text('Iftar'), findsNothing);
     await shoot(t, 'day-day-eid');
     await tap(find.bySemanticsLabel('Previous day'));
-    expect(find.text('Iftar'), findsOneWidget);
+    // In the card, and in the plan of a fast day.
+    expect(find.text('Iftar'), findsNWidgets(2));
     await tap(find.bySemanticsLabel('Back'));
     expect(find.text('Ramadan 1448'), findsOneWidget);
     await tap(find.text('Coming up'));
@@ -572,6 +573,98 @@ void main() {
     await t.tap(find.text('Allow reminders'));
     await t.pumpAndSettle();
     expect(find.text('Send a test'), findsOneWidget);
+  });
+
+  testWidgets('jamaah: from Reminders to a time, and back to its switch', (
+    t,
+  ) async {
+    final phone = FakeReminders(allow: true), store = MemoryStore();
+    await openApp(
+      t,
+      start: '/centre',
+      reminders: phone,
+      store: store,
+      settings: const Settings(onboarded: true, reminders: {}),
+    );
+    Future<void> tap(String key) async {
+      final f = find.byKey(Key(key));
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap('remind-before-asr');
+    expect(phone.planned.first.title, 'Asr in 20 min');
+    await tap('early-lead-30');
+    expect(phone.planned.first.title, 'Asr in 30 min');
+    await tap('remind-before-asr');
+    expect(phone.planned, isEmpty);
+
+    await tap('set-jamaah-isha');
+    await tap('jamaah-isha-fixed');
+    expect(phone.planned.first.title, 'Isha jamaah in 20 min');
+    final before = phone.planned.first.at;
+    await tap('jamaah-isha-more');
+    expect(phone.planned.first.at.difference(before).inMinutes, 5);
+    await tap('jamaah-asr-fixed');
+    for (var i = 0; i < 40; i++) {
+      await tap('jamaah-asr-more');
+    }
+    expect(find.textContaining('Outside the time of Asr'), findsOneWidget);
+    await shoot(t, 'day-adjust-jamaah-late');
+    await tap('jamaah-asr-none');
+    final back = find.bySemanticsLabel('Back').last;
+    await t.ensureVisible(back);
+    await t.pumpAndSettle();
+    await t.tap(back);
+    await t.pumpAndSettle();
+    await shoot(t, 'day-centre-early');
+    await tap('jamaah-lead-10');
+    expect(phone.planned.first.title, 'Isha jamaah in 10 min');
+    expect(
+      t.widget<Text>(find.byKey(const Key('next-reminder'))).data,
+      startsWith('At 6:'),
+    );
+    await shoot(t, 'day-centre-leads');
+    await tap('remind-jamaah-isha');
+    expect(phone.planned, isEmpty);
+    expect(SettingsRepository(store).load().jamaah.keys.single.name, 'isha');
+  });
+
+  testWidgets('suhoor and iftar stand on Today and on every day', (t) async {
+    final card = find.byKey(const Key('fast-times'));
+    Finder inCard(String s) =>
+        find.descendant(of: card, matching: find.text(s, findRichText: true));
+    // Without any fast on the list.
+    const s = Settings(onboarded: true, mine: ['witr']);
+    await openApp(t, settings: s);
+    expect(inCard('6:15\u00A0AM'), findsOneWidget);
+    expect(inCard('4:33\u00A0PM'), findsOneWidget);
+    expect(inCard('Tomorrow'), findsNothing);
+    await openApp(t, settings: s, now: evening);
+    expect(inCard('Tomorrow'), findsOneWidget);
+    expect(inCard('6:14\u00A0AM'), findsOneWidget);
+    expect(inCard('4:35\u00A0PM'), findsOneWidget);
+    // After midnight the coming day is today.
+    await openApp(t, settings: s, now: DateTime.utc(2027, 1, 22, 2));
+    expect(inCard('Tomorrow'), findsNothing);
+    expect(inCard('6:14\u00A0AM'), findsOneWidget);
+    // Eid al-Adha, from the evening before.
+    await openApp(t, settings: s, now: DateTime.utc(2027, 5, 15, 22));
+    expect(inCard('No fasting tomorrow'), findsOneWidget);
+    await openApp(t, settings: s, now: DateTime.utc(2027, 5, 16, 12));
+    expect(inCard('No fasting today'), findsOneWidget);
+    await openApp(t, settings: s, start: '/day/2027-05-16');
+    expect(inCard('No fasting on this day'), findsOneWidget);
+    await openApp(t, settings: s, start: '/day/2027-01-22');
+    expect(inCard('6:14\u00A0AM'), findsOneWidget);
+    // A pause hides fasting.
+    await openApp(
+      t,
+      settings: s.copyWith(pause: () => const Pause(from: '2027-01-21')),
+    );
+    expect(card, findsNothing);
   });
 
   testWidgets('schools: the shadow lights the times one by one', (t) async {

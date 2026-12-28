@@ -2,12 +2,17 @@ import 'package:equatable/equatable.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'day_view.dart';
+import 'jamaah.dart';
 import 'own_amol.dart';
 import 'prayer_repository.dart';
 import 'settings.dart';
 import 'zikr.dart';
 
-enum ReminderKind { prayer, quiet, suhoor }
+/// [early] comes before a prayer, a sunrise or a congregation.
+enum ReminderKind { prayer, early, quiet, suhoor }
+
+/// The switch of the early reminder before a prayer, or before sunrise.
+String earlyId(Prayer? p) => 'before-${p?.name ?? 'sunrise'}';
 
 class Reminder extends Equatable {
   const Reminder(this.kind, this.at, this.title, this.body, this.opens);
@@ -23,8 +28,9 @@ class Reminder extends Equatable {
   List<Object?> get props => [kind, at, title, body, opens];
 }
 
-/// The next reminders from [now], soonest first. A phone keeps at most 64 for
-/// one app, so the list stops at [limit]; opening the app fills it up again.
+/// The next reminders from [now], soonest first. A phone keeps only so many for
+/// one app, so the list stops at [limit]. The last one then asks to open the
+/// app, which fills the list up again.
 List<Reminder> planReminders(
   DateTime now,
   Settings s,
@@ -50,17 +56,79 @@ List<Reminder> planReminders(
       if (at.isAfter(now)) out.add(Reminder(k, at, title, body, opens));
     }
 
-    for (final p in Prayer.values) {
-      if (!on(p.name)) continue;
+    final early = Duration(minutes: s.earlyLead);
+    if (on(earlyId(null))) {
       add(
-        ReminderKind.prayer,
-        d.of(p),
-        '${p.label}, ${hm(d.of(p))}',
-        p == Prayer.maghrib && facts.isFastDay
-            ? 'Time to break your fast'
-            : 'Prayer time in ${s.city.name}',
+        ReminderKind.early,
+        d.sunrise.subtract(early),
+        'Sunrise in ${s.earlyLead} min',
+        'Fajr time ends at ${hm(d.sunrise)}',
         '/today',
       );
+    }
+    for (final p in Prayer.values) {
+      final at = d.of(p);
+      final g = Gathering.values.firstWhere(
+        (g) => g.prayer == p && g.isOn(d.date.weekday),
+      );
+      final start = on(g.reminder) ? s.jamaah[g]?.on(d, p, next.fajr) : null;
+      final call = start?.subtract(Duration(minutes: s.jamaahLead));
+      final jamaah = g == Gathering.jumuah ? 'Jumuah' : 'jamaah';
+      // Two reminders for one prayer within ten minutes are said as one.
+      final joined =
+          on(earlyId(p)) &&
+          call != null &&
+          call.difference(at.subtract(early)).inMinutes.abs() <= 10;
+      // The same minute as the prayer itself: one line more, not one more
+      // reminder.
+      final withPrayer =
+          !joined && on(p.name) && call != null && call.isAtSameMomentAs(at);
+
+      if (on(earlyId(p))) {
+        final first = at.subtract(early);
+        final when = joined && call.isBefore(first) ? call : first;
+        add(
+          ReminderKind.early,
+          when,
+          joined
+              ? '${p.label} at ${hm(at)}, $jamaah at ${hm(start!)}'
+              : '${p.label} in ${s.earlyLead} min',
+          joined
+              ? '${p.label} starts in ${at.difference(when).inMinutes} min'
+              : switch (p) {
+                  Prayer.fajr when facts.isFastDay =>
+                    'Suhoor ends at ${hm(at)}',
+                  Prayer.maghrib when facts.isFastDay => 'Iftar at ${hm(at)}',
+                  _ => 'Starts at ${hm(at)}',
+                },
+          '/today',
+        );
+      }
+      if (call != null && !joined && !withPrayer) {
+        add(
+          ReminderKind.early,
+          call,
+          '${g == Gathering.jumuah ? 'Jumuah' : '${p.label} jamaah'}'
+              ' in ${s.jamaahLead} min',
+          'Starts at ${hm(start!)}',
+          '/today',
+        );
+      }
+      if (on(p.name)) {
+        final body = p == Prayer.maghrib && facts.isFastDay
+            ? 'Time to break your fast'
+            : 'Prayer time in ${s.city.name}';
+        add(
+          ReminderKind.prayer,
+          at,
+          '${p.label}, ${hm(at)}',
+          withPrayer
+              ? '$body. ${g == Gathering.jumuah ? 'Jumuah' : 'Jamaah'}'
+                    ' at ${hm(start!)}'
+              : body,
+          '/today',
+        );
+      }
     }
     for (final (id, at) in [
       ('morning', d.fajr.add(const Duration(minutes: 20))),
@@ -181,7 +249,17 @@ List<Reminder> planReminders(
     }
   }
   out.sort((a, b) => a.at.compareTo(b.at));
-  return out.take(limit).toList();
+  if (out.length <= limit) return out;
+  final kept = out.take(limit - 1).toList();
+  return kept..add(
+    Reminder(
+      ReminderKind.quiet,
+      kept.last.at.add(const Duration(minutes: 1)),
+      'Open the app to keep your reminders coming',
+      'The phone has reached the end of the ones it could hold.',
+      '/today',
+    ),
+  );
 }
 
 /// What to say the evening before [d], or nothing on an ordinary day.

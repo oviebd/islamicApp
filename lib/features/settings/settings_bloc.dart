@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../data/jamaah.dart';
 import '../../data/cities.dart';
 import '../../data/hijri_date.dart';
 import '../../data/own_amol.dart';
@@ -36,10 +37,21 @@ class PrayerAdjusted extends SettingsEvent {
   final int by;
 }
 
-class JamaahAdjusted extends SettingsEvent {
-  const JamaahAdjusted(this.prayer, this.by);
-  final Prayer prayer;
-  final int by;
+/// Says when the mosque starts, or with null that it is not known.
+class JamaahSet extends SettingsEvent {
+  const JamaahSet(this.gathering, this.time);
+  final Gathering gathering;
+  final Jamaah? time;
+}
+
+class EarlyLeadChosen extends SettingsEvent {
+  const EarlyLeadChosen(this.minutes);
+  final int minutes;
+}
+
+class JamaahLeadChosen extends SettingsEvent {
+  const JamaahLeadChosen(this.minutes);
+  final int minutes;
 }
 
 class TimesReset extends SettingsEvent {
@@ -195,16 +207,28 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
       final v = (state.adjustOf(e.prayer) + e.by).clamp(-30, 30);
       return _set(emit, state.copyWith(adjust: {...state.adjust, e.prayer: v}));
     });
-    on<JamaahAdjusted>((e, emit) {
-      final v = ((state.jamaah[e.prayer] ?? 0) + e.by).clamp(0, 60);
-      return _set(emit, state.copyWith(jamaah: {...state.jamaah, e.prayer: v}));
+    on<JamaahSet>((e, emit) {
+      final g = e.gathering, time = e.time;
+      final all = {...state.jamaah}, reminders = {...state.reminders};
+      if (time == null) {
+        all.remove(g);
+        reminders.remove(g.reminder);
+      } else {
+        // Whoever sets a time wants to hear of it. Moving it later leaves the
+        // switch as it is.
+        if (!all.containsKey(g)) reminders.add(g.reminder);
+        all[g] = time;
+      }
+      return _set(emit, state.copyWith(jamaah: all, reminders: reminders));
     });
-    on<TimesReset>(
-      (e, emit) => _set(
-        emit,
-        state.copyWith(adjust: const {}, jamaah: Settings.defaultJamaah),
-      ),
+    on<EarlyLeadChosen>(
+      (e, emit) => _set(emit, state.copyWith(earlyLead: e.minutes)),
     );
+    on<JamaahLeadChosen>(
+      (e, emit) => _set(emit, state.copyWith(jamaahLead: e.minutes)),
+    );
+    // The times of the mosque were typed in by hand, so they stay.
+    on<TimesReset>((e, emit) => _set(emit, state.copyWith(adjust: const {})));
     on<AmolToggled>((e, emit) {
       final m = state.mine;
       return _list(

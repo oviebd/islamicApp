@@ -24,6 +24,8 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Added on 28 December 2026: the Mihrab look**, at the owner's wish. Every screen was rebuilt with arches and cards; colours, texts and rules stayed. Format, analyze and 782 tests pass. The full walk on an iPhone 17 simulator passed, night and day; only the last integration test failed (the phone took 0 of 60 reminders), most likely because a fresh simulator has no notification permission; not checked. Never on a real phone or Android. Differences to know: the "Change" button left Today (My amols is under You); the Prayer tab shows the other prayers behind four tiles; the circle of moons has small touch targets (about 22 px on a 320 px phone), with the week of arches under it as the larger way; the arch on Today is tall, so only the first amol shows above the fold.
 
+**Early and jamaah reminders, and daily suhoor and iftar, also on 28 December 2026.** `lib/data/jamaah.dart` holds the times of a mosque, `planReminders` the rules, `lib/features/fasting/fast_times.dart` the card. The jamaah numbers of older versions were made up by the app, so those that were never changed load as not set. Analyze and 811 tests pass. On an iPhone 17 simulator the phone took all 60 and an early reminder arrived. On an Android emulator all 300 were taken, in 5 seconds on a debug build; every change of a setting plans them again, so watch the smoothness on a real phone and lower `PhoneReminders.limit` if it stutters. Arrival on Android and on any real phone was not checked.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.
@@ -49,7 +51,7 @@ Written by the Claude session that planned, designed and built the app in the cl
 - `pubspec.lock` is not in git, because `.gitignore` has `*.lock`. An app should commit it. The versions the tests used: `git show origin/results/checks:pubspec.lock > pubspec.lock`.
 - Android release signs with the debug key, and shrinking is off (`isMinifyEnabled = false`), because it can drop what the notification plugin needs. Add its rules and test before turning it on.
 - Android uses `USE_EXACT_ALARM`. Google Play reviews that permission.
-- A phone keeps about 64 planned notifications per app, so the app plans the next 60. Someone who does not open it for about a week stops getting reminders. The reminder centre says so.
+- A phone keeps about 64 planned notifications per app, so the app plans the next 60 (300 on Android). With the usual reminders that is about a week on iPhone, with every early and jamaah reminder on only three or four days. The last one asks to open the app. The reminder centre says so.
 - The sky animates all the time. Its cost was never measured on a real phone.
 - The reminder of the evening before has no "Set alarm" button yet. The design has one.
 

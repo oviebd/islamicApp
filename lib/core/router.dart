@@ -179,7 +179,11 @@ GoRouter buildRouter(SettingsBloc settings, {String? start}) {
               ),
             ),
           ),
-          page('/adjust', const AdjustScreen()),
+          with_(
+            '/adjust',
+            (s) =>
+                AdjustScreen(jamaah: s.uri.queryParameters['tab'] == 'jamaah'),
+          ),
         ],
       ),
     ],

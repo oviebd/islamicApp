@@ -48,6 +48,8 @@ Rest         You > Pause > Today (paused)
 | The evening before a special day | 30 minutes after Maghrib | On |
 | Suhoor alarm | 45 minutes before Fajr, can be changed | Off until set |
 | Prayer times | At each prayer, one switch each | On |
+| Before a prayer, before sunrise | 20 minutes before, or 5 to 60. One switch each; sunset is Maghrib | Off |
+| Before the jamaah | 20 minutes before, or 5 to 60. One switch each, Jumuah apart | On once a time is set |
 | Morning and evening adhkar | 20 minutes after Fajr and after Asr | On |
 | Sleep adhkar | Bedtime chosen by the person | Off |
 | Friday, the last hour | 60 minutes before Maghrib | On |
@@ -89,7 +91,7 @@ Everything that follows depends on where the person is.
 **Shows**
 
 - Use my location
-- A searchable city list
+- A searchable city list, each with the time there now, marked "Now"
 - Where the location is kept: on the phone only
 
 **Actions**
@@ -205,6 +207,7 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 - Hijri and Gregorian date. The Hijri day turns at Maghrib
 - The day ring: sun by day, moon by night, prayers as points
 - In the ring: the time now, the current prayer and its end, and the countdown to the next event (iftar, suhoor, or a prayer)
+- When suhoor ends and when iftar is, every day. After Maghrib, those of tomorrow
 - Your amols that belong to today, with a star to complete each
 - Special today: the dated amols of this day, the rarest first. Three, then all on a tap
 - Tomorrow, with one action
@@ -224,7 +227,8 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 - Fasting day: says Iftar in or Suhoor ends in
 - Between sunrise and Dhuhr it says No prayer time now. Isha shows no end, because the schools differ on it
 - The time is that of the chosen city. When the phone's clock differs, the city is named
-- Paused: fasting is hidden, zikr stays
+- Paused: fasting is hidden, zikr stays. The suhoor and iftar card goes too, unless it is a Ramadan day still fasted
+- On both Eids and 11 to 13 Dhul Hijjah the card says No fasting today
 - The day resets at Fajr, so witr still counts at night
 - One fast with two reasons is shown once, and its star counts for both
 - A night amol, such as tarawih, shows on the day whose Maghrib begins it
@@ -293,18 +297,20 @@ Match the mosque to the minute.
 
 - Minus and plus for each prayer, with the new time
 - Method and Asr choice
-- Jamaah time, if the person wants it
+- Jamaah time of the five prayers and Jumuah: not set, minutes after the adhan, or a fixed time
 
 **Actions**
 
 - Plus or minus: moves that prayer everywhere in the app
 - Method: change it and see all times move
-- Reset: back to the calculated times
+- Reset: back to the calculated times. The jamaah times stay
+- A first jamaah time turns its reminder on
 
 **Rules and states**
 
 - Limit of 30 minutes either way
 - Suhoor and iftar follow the adjusted Fajr and Maghrib
+- A fixed jamaah time outside the time of its prayer says so, and no reminder comes that day
 
 **Data:** Adjustments, method, school  
 **Leads to:** Prayer times
@@ -434,6 +440,7 @@ One plan for one day, in order of time.
 
 **Shows**
 
+- When suhoor ends and when iftar is, or that there is no fasting
 - A timeline from the evening before to Maghrib
 - Overlapping amols merged: one fast can count for two
 
@@ -729,19 +736,21 @@ Every reminder in one list. Nothing hidden.
 
 **Shows**
 
-- Prayers, adhkar, the evening before, suhoor
+- Prayers, before a prayer, before the jamaah, adhkar, the evening before, suhoor
 - The next reminder and its time
 - Reminders of your own amols, under "Yours"
 
 **Actions**
 
 - Switch each on or off
+- Choose how many minutes before, once for prayers and once for the jamaah
 - Send a test: a banner drops down
 
 **Rules and states**
 
 - Phone permission off: a line at the top explains how to turn it on
-- iPhone keeps 64 scheduled reminders, so the app refreshes them each day
+- iPhone keeps 64 scheduled reminders, so the app plans 60 there and 300 on Android, and refreshes them at each opening. A full list ends with a reminder to open the app
+- An early and a jamaah reminder of one prayer within ten minutes of each other come as one
 
 **Data:** Reminder settings  
 **Leads to:** Reminder, Fasting day

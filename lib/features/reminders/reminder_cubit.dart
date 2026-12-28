@@ -34,6 +34,8 @@ class ReminderCubit extends Cubit<bool?> {
     await sync();
   }
 
+  int get limit => _phone.limit;
+
   Future<void> test() => _phone.test();
 
   /// Plans again. Calls that come while it works lead to one more round.
@@ -51,7 +53,12 @@ class ReminderCubit extends Cubit<bool?> {
         emit(ok);
         await _phone.replace(
           ok && _settings.state.onboarded
-              ? planReminders(_clock.now(), _settings.state, _prayers)
+              ? planReminders(
+                  _clock.now(),
+                  _settings.state,
+                  _prayers,
+                  limit: _phone.limit,
+                )
               : const [],
         );
       } while (_again && !isClosed);

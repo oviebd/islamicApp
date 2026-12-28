@@ -1,3 +1,4 @@
+import 'package:sunnah/data/jamaah.dart';
 import 'package:sunnah/data/own_amol.dart';
 import 'package:sunnah/data/settings.dart';
 
@@ -23,6 +24,22 @@ const many = Settings(
   reminders: {'own-1', 'own-2', 'maghrib'},
 );
 
+// A mosque with every kind of time, one of them out of season.
+const mosque = Settings(
+  onboarded: true,
+  jamaah: {
+    Gathering.fajr: Jamaah.after(20),
+    Gathering.dhuhr: Jamaah.at(13 * 60 + 30),
+    Gathering.jumuah: Jamaah.at(13 * 60),
+    Gathering.asr: Jamaah.at(17 * 60 + 30),
+    Gathering.maghrib: Jamaah.after(5),
+  },
+  reminders: {
+    'before-fajr', 'before-sunrise', 'before-maghrib', 'jamaah-fajr', //
+    'jamaah-dhuhr', 'jamaah-asr', 'maghrib',
+  },
+);
+
 /// Every screen that gets a picture and must fit every phone: its address, and
 /// the settings it opens with.
 const pages = <String, (String, Settings)>{
@@ -35,6 +52,8 @@ const pages = <String, (String, Settings)>{
   'today': ('/today', Settings(onboarded: true)),
   'prayers': ('/prayers', Settings(onboarded: true)),
   'adjust': ('/adjust', Settings(onboarded: true)),
+  'adjust-jamaah': ('/adjust?tab=jamaah', mosque),
+  'centre-jamaah': ('/centre', mosque),
   'fasting': ('/fasting', Settings(onboarded: true)),
   'voluntary': ('/voluntary', Settings(onboarded: true)),
   'pause': ('/pause', Settings(onboarded: true)),

@@ -35,6 +35,9 @@ class FakeReminders implements ReminderRepository {
   void Function(String path)? tapped;
 
   @override
+  int get limit => 60;
+
+  @override
   Future<bool> allowed() async => allow;
 
   @override

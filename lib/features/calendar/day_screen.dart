@@ -17,6 +17,7 @@ import '../../data/hijri_date.dart';
 import '../../data/moon.dart';
 import '../amol/amol_rows.dart';
 import '../clock/day_cubit.dart';
+import '../fasting/fast_times.dart';
 import '../settings/settings_bloc.dart';
 import 'calendar_cubit.dart';
 import 'calendar_screen.dart';
@@ -132,6 +133,8 @@ class _DayScreenState extends State<DayScreen> {
           ),
         ),
         const SizedBox(height: 20),
+        FastTimes(key: const Key('fast-times'), day: p, hijri: h),
+        const SizedBox(height: 12),
         LaylCard(
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
           child: Column(

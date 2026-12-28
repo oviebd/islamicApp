@@ -7,10 +7,12 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/say.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/day_view.dart';
+import '../../data/jamaah.dart';
 import '../../data/prayer_repository.dart';
 import '../../data/reminders.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
+import '../prayers/adjust_screen.dart' show nextJamaah;
 import '../settings/settings_bloc.dart';
 import 'reminder_cubit.dart';
 
@@ -25,7 +27,13 @@ class CentreScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final allowed = context.watch<ReminderCubit>().state;
     final bloc = context.read<SettingsBloc>();
-    final plan = planReminders(v.now, s, context.read<PrayerRepository>());
+    final limit = context.read<ReminderCubit>().limit;
+    final plan = planReminders(
+      v.now,
+      s,
+      context.read<PrayerRepository>(),
+      limit: limit,
+    );
     final next = plan.firstOrNull;
     final d = v.today;
     String at(DateTime t, [int minutes = 0]) =>
@@ -46,6 +54,34 @@ class CentreScreen extends StatelessWidget {
         onTap: () => bloc.add(ReminderToggled(id)),
       ),
     );
+    Widget early(Prayer? p, String title, DateTime at) => row(
+      earlyId(p),
+      title,
+      '${hm(at.subtract(Duration(minutes: s.earlyLead)))}, before ${hm(at)}',
+    );
+    Widget jamaah(Gathering g) {
+      final time = s.jamaah[g];
+      void open() => context.push('/adjust?tab=jamaah');
+      if (time == null) {
+        return LinkRow(
+          key: Key('set-${g.reminder}'),
+          title: g.label,
+          sub: 'Set a time first',
+          onTap: open,
+        );
+      }
+      final start = nextJamaah(g, time, context.read<DayCubit>()).start;
+      return row(
+        g.reminder,
+        g.label,
+        start == null
+            ? 'The fixed time is outside the time of ${g.prayer.label} now, so '
+                  'no reminder comes'
+            : '${hm(start.subtract(Duration(minutes: s.jamaahLead)))}, '
+                  'before ${hm(start)}',
+      );
+    }
+
     return ScreenBody(
       children: [
         PageHeader(
@@ -94,6 +130,8 @@ class CentreScreen extends StatelessWidget {
                             ? 'Nothing is planned'
                             : next.kind == ReminderKind.prayer
                             ? next.title
+                            : next.kind == ReminderKind.early
+                            ? 'At ${hm(next.at)}: ${next.title}'
                             : '${next.title}, ${hm(next.at)}',
                         key: const Key('next-reminder'),
                         style: T.body(
@@ -151,6 +189,35 @@ class CentreScreen extends StatelessWidget {
             for (final p in Prayer.values) row(p.name, p.label, hm(d.of(p))),
           ],
         ),
+        const SectionHead('Before a prayer'),
+        Group(
+          joined: true,
+          children: [
+            _Leads(
+              name: 'early',
+              chosen: s.earlyLead,
+              onChosen: (n) => bloc.add(EarlyLeadChosen(n)),
+            ),
+            early(Prayer.fajr, 'Fajr', d.fajr),
+            early(null, 'Sunrise', d.sunrise),
+            early(Prayer.dhuhr, 'Dhuhr', d.dhuhr),
+            early(Prayer.asr, 'Asr', d.asr),
+            early(Prayer.maghrib, 'Maghrib (sunset)', d.maghrib),
+            early(Prayer.isha, 'Isha', d.isha),
+          ],
+        ),
+        const SectionHead('Before the jamaah'),
+        Group(
+          joined: true,
+          children: [
+            _Leads(
+              name: 'jamaah',
+              chosen: s.jamaahLead,
+              onChosen: (n) => bloc.add(JamaahLeadChosen(n)),
+            ),
+            for (final g in Gathering.values) jamaah(g),
+          ],
+        ),
         const SectionHead('Adhkar'),
         Group(
           joined: true,
@@ -189,12 +256,54 @@ class CentreScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          'A phone keeps the next 60 reminders of an app. '
-          '${plan.length < 60 || allowed != true ? '' : 'Yours are set until ${longDate(plan.last.at)}. '}'
+          'Your phone keeps the next $limit reminders of the app. The more you '
+          'turn on, the sooner they run out. '
+          '${plan.length < limit || allowed != true ? '' : 'Yours are set until ${longDate(plan.last.at)}. '}'
           'Open the app to set the next ones.',
           style: T.body(14, color: c.muted),
         ),
       ],
     );
   }
+}
+
+/// How long before, for a whole group of reminders.
+class _Leads extends StatelessWidget {
+  const _Leads({
+    required this.name,
+    required this.chosen,
+    required this.onChosen,
+  });
+
+  final String name;
+  final int chosen;
+  final ValueChanged<int> onChosen;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Minutes before',
+          style: T.body(15, color: Layl.of(context).muted),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final n in Settings.leads)
+              ChoiceChipButton(
+                '$n',
+                key: Key('$name-lead-$n'),
+                on: n == chosen,
+                onTap: () => onChosen(n),
+              ),
+          ],
+        ),
+      ],
+    ),
+  );
 }

@@ -312,6 +312,11 @@ class DayView extends Equatable {
   final double moonAltitude, moonLit, moonPhase;
   final tz.TZDateTime? moonrise;
 
+  /// The day whose suhoor and iftar matter now: this one until Maghrib, then
+  /// the next.
+  PrayerDay get fastDay => now.isBefore(today.maghrib) ? today : tomorrow;
+  DayFacts get fastFacts => now.isBefore(today.maghrib) ? facts : tomorrowFacts;
+
   Duration get left => next.at.difference(now);
 
   /// The prayer whose time it is, or null between sunrise and Dhuhr.

@@ -282,7 +282,7 @@ class _LocationState extends State<_Location> {
     final c = Layl.of(context);
     final repo = context.read<PrayerRepository>();
     final s = context.watch<SettingsBloc>().state;
-    final d = context.watch<DayCubit>().state.today.date;
+    final now = context.watch<DayCubit>().state.now;
     final p = widget.place;
     // The chosen city stays in sight when it is not one of the first six.
     final list = [
@@ -369,14 +369,16 @@ class _LocationState extends State<_Location> {
                   FocusManager.instance.primaryFocus?.unfocus();
                   context.read<SettingsBloc>().add(CityChosen(x));
                 },
-                trailing: Text(
-                  hm(
-                    repo
-                        .day(s.copyWith(city: x), d.year, d.month, d.day)
-                        .maghrib,
-                  ),
-                  semanticsLabel: 'Maghrib today',
-                  style: T.display(18, color: c.ink, height: 1.4),
+                trailing: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text('Now', style: T.body(12, color: c.muted)),
+                    Text(
+                      hm(repo.inCity(s.copyWith(city: x), now)),
+                      style: T.display(18, color: c.ink, height: 1.2),
+                    ),
+                  ],
                 ),
               ),
             ),

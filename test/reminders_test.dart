@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sunnah/core/app_clock.dart';
 import 'package:sunnah/data/day_view.dart';
+import 'package:sunnah/data/jamaah.dart';
 import 'package:sunnah/data/own_amol.dart';
 import 'package:sunnah/data/prayer_repository.dart';
 import 'package:sunnah/data/reminders.dart';
@@ -119,6 +120,163 @@ void main() {
     expect(hm(p.first.at), '6:09\u00A0PM');
     expect(p.first.title, 'Isha, 6:09\u00A0PM');
     expect({for (final r in p) r.title.split(',').first}, {'Isha'});
+  });
+
+  group('before a prayer', () {
+    const nb = '\u00A0';
+    List<(int, String, String)> of(List<Reminder> p, int n) => [
+      for (final r in p.take(n)) (r.at.day, hm(r.at), r.title),
+    ];
+
+    test('comes ahead by the chosen minutes, for the chosen ones only', () {
+      const s = Settings(
+        mine: [],
+        reminders: {'before-sunrise', 'before-maghrib'},
+      );
+      expect(of(plan(s), 3), [
+        (21, '4:13${nb}PM', 'Maghrib in 20 min'),
+        (22, '7:33${nb}AM', 'Sunrise in 20 min'),
+        (22, '4:15${nb}PM', 'Maghrib in 20 min'),
+      ]);
+      expect(plan(s)[1].body, 'Fajr time ends at 7:53${nb}AM');
+      expect(hm(plan(s.copyWith(earlyLead: 45)).first.at), '3:48${nb}PM');
+    });
+
+    test('on a fast day it names suhoor and iftar', () {
+      const s = Settings(reminders: {'before-fajr', 'before-maghrib'});
+      final p = plan(s);
+      expect(p[0].body, 'Iftar at 4:33${nb}PM');
+      expect(p[1].body, 'Suhoor ends at 6:14${nb}AM');
+    });
+
+    test('follows the adjustment, and is silent when nothing is on', () {
+      expect(
+        hm(
+          plan(
+            const Settings(
+              reminders: {'before-isha'},
+              adjust: {Prayer.isha: 7},
+            ),
+          ).first.at,
+        ),
+        '5:49${nb}PM',
+      );
+      expect(plan(const Settings(reminders: {})), isEmpty);
+    });
+
+    test('jamaah: needs a time and its switch', () {
+      const on = Settings(reminders: {'jamaah-isha'});
+      expect(plan(on), isEmpty);
+      const time = {Gathering.isha: Jamaah.at(19 * 60 + 30)};
+      expect(plan(const Settings(reminders: {}, jamaah: time)), isEmpty);
+      final p = plan(on.copyWith(jamaah: time));
+      expect(of(p, 1), [(21, '7:10${nb}PM', 'Isha jamaah in 20 min')]);
+      expect(p.first.body, 'Starts at 7:30${nb}PM');
+    });
+
+    test('jamaah: Jumuah on Friday, Dhuhr on the other days', () {
+      final p = plan(
+        const Settings(
+          reminders: {'jamaah-dhuhr', 'jamaah-jumuah'},
+          jamaah: {
+            Gathering.dhuhr: Jamaah.at(13 * 60),
+            Gathering.jumuah: Jamaah.at(13 * 60 + 30),
+          },
+        ),
+      );
+      expect(of(p, 2), [
+        (22, '1:10${nb}PM', 'Jumuah in 20 min'),
+        (23, '12:40${nb}PM', 'Dhuhr jamaah in 20 min'),
+      ]);
+    });
+
+    test('two within ten minutes are said once', () {
+      const s = Settings(
+        mine: [],
+        reminders: {'before-maghrib', 'jamaah-maghrib'},
+        jamaah: {Gathering.maghrib: Jamaah.after(5)},
+      );
+      final p = plan(s);
+      expect(of(p, 2), [
+        (21, '4:13${nb}PM', 'Maghrib at 4:33${nb}PM, jamaah at 4:38${nb}PM'),
+        (22, '4:15${nb}PM', 'Maghrib at 4:35${nb}PM, jamaah at 4:40${nb}PM'),
+      ]);
+      expect(p.first.body, 'Maghrib starts in 20 min');
+      final apart = plan(
+        s.copyWith(jamaah: {Gathering.maghrib: const Jamaah.after(15)}),
+      );
+      expect(
+        [for (final r in apart.take(2)) r.title],
+        ['Maghrib in 20 min', 'Maghrib jamaah in 20 min'],
+      );
+    });
+
+    test('jamaah at the minute of the prayer joins its reminder', () {
+      final p = plan(
+        const Settings(
+          reminders: {'fajr', 'jamaah-fajr'},
+          jamaah: {Gathering.fajr: Jamaah.after(20)},
+        ),
+      );
+      expect([for (final r in p.take(2)) r.at.day], [22, 23]);
+      expect(p.first.body, 'Prayer time in London. Jamaah at 6:34${nb}AM');
+    });
+
+    test('a fixed time out of season is left out, and comes back', () {
+      const s = Settings(
+        reminders: {'jamaah-asr'},
+        jamaah: {Gathering.asr: Jamaah.at(17 * 60)},
+      );
+      // Maghrib in London passes 5 PM early in February.
+      final p = plan(s);
+      expect(p.first.at.month, 2);
+      expect(hm(p.first.at), '4:40${nb}PM');
+    });
+
+    test('Isha after midnight belongs to the night before', () {
+      final june = DateTime.utc(2027, 6, 20, 12);
+      final d = repo.day(const Settings(), 2027, 6, 20);
+      final next = repo.day(const Settings(), 2027, 6, 21);
+      final at = const Jamaah.at(15).on(d, Prayer.isha, next.fajr);
+      expect((at!.day, hm(at)), (21, '12:15${nb}AM'));
+      final p = plan(
+        const Settings(
+          reminders: {'jamaah-isha'},
+          jamaah: {Gathering.isha: Jamaah.at(15)},
+        ),
+        june,
+      );
+      expect((p.first.at.day, hm(p.first.at)), (20, '11:55${nb}PM'));
+    });
+
+    test('a fixed time keeps its hour when the clocks change', () {
+      final p = plan(
+        const Settings(
+          reminders: {'jamaah-dhuhr'},
+          jamaah: {Gathering.dhuhr: Jamaah.at(13 * 60 + 30)},
+        ),
+        DateTime.utc(2027, 3, 26, 15),
+      );
+      expect({for (final r in p.take(6)) hm(r.at)}, {'1:10${nb}PM'});
+    });
+
+    test('a full phone ends with a word to open the app', () {
+      final all = Settings(
+        reminders: {
+          for (final p in Prayer.values) ...[p.name, earlyId(p)],
+          earlyId(null),
+        },
+      );
+      final p = plan(all);
+      expect(p, hasLength(60));
+      expect(p.last.title, 'Open the app to keep your reminders coming');
+      expect(p.last.at.isAfter(p[58].at), isTrue);
+      expect(planReminders(afternoon, all, repo, limit: 300), hasLength(300));
+      expect(
+        plan(const Settings(reminders: {'isha'})).last.title,
+        startsWith('Isha'),
+      );
+    });
   });
 
   test('the evening before: 30 minutes after Maghrib, special days only', () {

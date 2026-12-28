@@ -14,6 +14,7 @@ import '../../data/day_view.dart';
 import '../../data/settings.dart';
 import '../../data/zikr.dart';
 import '../clock/day_cubit.dart';
+import '../fasting/fast_times.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import '../zikr/zikr_bloc.dart';
@@ -63,6 +64,11 @@ class TodayScreen extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _PrayerArches(view: v),
+        // A pause hides fasting, unless it is a Ramadan day still fasted.
+        if (!v.fastFacts.resting || v.fastFacts.isFastDay) ...[
+          const SizedBox(height: 12),
+          FastTimes.now(v, key: const Key('fast-times')),
+        ],
         if (v.facts.resting) ...[
           const SizedBox(height: 12),
           LaylCard(
