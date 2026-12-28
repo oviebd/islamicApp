@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
@@ -63,25 +65,83 @@ class _PauseScreenState extends State<PauseScreen> {
           onBack: () => context.pop(),
         ),
         const SizedBox(height: 20),
-        Text(
-          'Rest without guilt. Nothing is counted as missed.',
-          style: T.body(17, color: c.soft),
+        HeroArch(
+          shoulder: 80,
+          star: null,
+          padding: const EdgeInsets.fromLTRB(24, 40, 24, 20),
+          child: Column(
+            children: [
+              LineIcon(LaylIcons.pause, size: 34, color: c.gold),
+              const SizedBox(height: 8),
+              Text(
+                'Rest without guilt.',
+                textAlign: TextAlign.center,
+                style: T.display(22, color: c.ink),
+              ),
+              Text(
+                'Nothing is counted as missed.',
+                textAlign: TextAlign.center,
+                style: T.body(16, color: c.soft),
+              ),
+            ],
+          ),
         ),
         if (!resting) ...[
           const SizedBox(height: 22),
           Text('Reason, if you like', style: head()),
           const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final w in _reasons)
-                ChoiceChipButton(
-                  w,
-                  on: _why == w,
-                  onTap: () => setState(() => _why = _why == w ? '' : w),
-                ),
-            ],
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, w) in _reasons.indexed) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  Expanded(
+                    child: Press(
+                      onTap: () => setState(() => _why = _why == w ? '' : w),
+                      selected: _why == w,
+                      child: ArchBox(
+                        shoulder: 44,
+                        radius: 12,
+                        inner: 4,
+                        on: _why == w,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 116),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(4, 38, 4, 10),
+                            child: Column(
+                              children: [
+                                LineIcon(
+                                  [
+                                    LaylIcons.drop,
+                                    LaylIcons.heart,
+                                    LaylIcons.travel,
+                                    LaylIcons.bed,
+                                  ][i],
+                                  size: 24,
+                                  color: c.gold,
+                                ),
+                                const SizedBox(height: 7),
+                                Text(
+                                  w,
+                                  textAlign: TextAlign.center,
+                                  style: T.body(
+                                    14,
+                                    color: _why == w ? c.gold : c.ink,
+                                    weight: FontWeight.w600,
+                                    height: 1.2,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           Text('It stays on this phone.', style: T.body(14, color: c.muted)),

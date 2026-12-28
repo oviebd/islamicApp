@@ -3,8 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
+import '../../core/widgets/star.dart';
 import '../../data/duas.dart';
 import '../../data/prayers.dart';
 import '../../data/zikr.dart';
@@ -39,6 +42,42 @@ class PrayerPage extends StatelessWidget {
         const SizedBox(height: 18),
         Text(g.about, style: T.body(17, color: c.ink, height: 1.5)),
         const SizedBox(height: 14),
+        Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            ArchBox(
+              shoulder: 94,
+              radius: 22,
+              inner: 8,
+              hero: true,
+              child: SizedBox(
+                width: double.infinity,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(32, 68, 32, 24),
+                  child: Column(
+                    children: [
+                      if (time != null) ...[
+                        Text(
+                          time,
+                          textAlign: TextAlign.center,
+                          style: T.number(
+                            23,
+                            color: c.ink,
+                            weight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                      ],
+                      _Sourced(g.when, centred: true),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const Positioned(top: 30, child: StarTip(size: 18)),
+          ],
+        ),
+        const SizedBox(height: 14),
         const LearnFromTeacher(),
         const SizedBox(height: 10),
         if (g.unlike.isNotEmpty) ...[
@@ -57,22 +96,6 @@ class PrayerPage extends StatelessWidget {
           ),
           const SizedBox(height: 10),
         ],
-        LaylCard(
-          color: c.cardOn,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (time != null) ...[
-                Text(
-                  time,
-                  style: T.number(20, color: c.ink, weight: FontWeight.w600),
-                ),
-                const SizedBox(height: 6),
-              ],
-              _Sourced(g.when),
-            ],
-          ),
-        ),
         if (g.rakahs.isNotEmpty) ...[
           SectionHead(switch (g.id) {
             'janazah' || 'absent' => 'Takbirs',
@@ -88,7 +111,13 @@ class PrayerPage extends StatelessWidget {
               for (final l in g.lines)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                  child: _Sourced(l),
+                  child: Row(
+                    children: [
+                      const StarMark(value: 1, size: 20, tick: false),
+                      const SizedBox(width: 14),
+                      Expanded(child: _Sourced(l)),
+                    ],
+                  ),
                 ),
             ],
           ),
@@ -111,23 +140,27 @@ class PrayerPage extends StatelessWidget {
           children: [
             if (g.group == GuideGroup.five)
               LinkRow(
+                leading: _niche(c, LaylIcons.zikr),
                 title: 'Adhkar after prayer',
                 sub: '${zikrSet('after').duas.length} steps, with a counter',
                 onTap: () => context.push('/count/${v.slotOf('after')}'),
               ),
             if (g.form case final f? when f.count > 0)
               LinkRow(
+                leading: _niche(c, LaylIcons.book),
                 title: 'Words of the prayer',
                 sub: 'All of them on one page, to learn',
                 onTap: () => context.push('/words'),
               ),
             if (g.form != null)
               LinkRow(
+                leading: _niche(c, LaylIcons.figure),
                 title: 'Your way of praying',
                 sub: 'Hands, sitting and finger in the pictures',
                 onTap: () => context.push('/way'),
               ),
             LinkRow(
+              leading: _niche(c, LaylIcons.flag),
               title: 'Report an error',
               onTap: () => context.push('/report?prayer=${g.id}'),
             ),
@@ -138,6 +171,9 @@ class PrayerPage extends StatelessWidget {
   }
 }
 
+Widget _niche(Layl c, String icon) =>
+    Niche(child: LineIcon(icon, color: c.gold, size: 22));
+
 /// The app never says which school holds what before a scholar has signed it.
 class SchoolsDiffer extends StatelessWidget {
   const SchoolsDiffer(this.on, {super.key});
@@ -147,18 +183,27 @@ class SchoolsDiffer extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Layl.of(context);
     return LaylCard(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      color: c.cardOn,
+      padding: const EdgeInsets.all(14),
+      child: Row(
         children: [
-          Text(
-            'The schools differ here',
-            style: T.body(15, color: c.gold, weight: FontWeight.w600),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            'On $on. Waiting for a reviewer.',
-            style: T.body(15, color: c.soft),
+          _niche(c, LaylIcons.scale),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'The schools differ here',
+                  style: T.body(16, color: c.gold, weight: FontWeight.w600),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'On $on. Waiting for a reviewer.',
+                  style: T.body(15, color: c.ink),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -167,17 +212,29 @@ class SchoolsDiffer extends StatelessWidget {
 }
 
 class _Sourced extends StatelessWidget {
-  const _Sourced(this.line);
+  const _Sourced(this.line, {this.centred = false});
   final Line line;
+  final bool centred;
 
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
+    final align = centred ? TextAlign.center : TextAlign.start;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: centred
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       children: [
-        Text(line.text, style: T.body(16, color: c.ink)),
-        Text(line.source, style: T.body(14, color: c.muted)),
+        Text(
+          line.text,
+          textAlign: align,
+          style: T.body(16, color: centred ? c.soft : c.ink),
+        ),
+        Text(
+          line.source,
+          textAlign: align,
+          style: T.body(14, color: c.muted),
+        ),
       ],
     );
   }
@@ -197,31 +254,38 @@ class _RakahRow extends StatelessWidget {
           for (final (i, r) in rakahs.indexed) ...[
             if (i > 0) const SizedBox(width: 8),
             Expanded(
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 72),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: r.fard ? c.cardOn : c.card,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: r.fard ? c.fill : c.line),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(r.count, style: T.display(23, color: c.ink)),
+              child: ArchBox(
+                shoulder: 50,
+                radius: 14,
+                inner: 5,
+                on: r.fard,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 118),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 44, 8, 10),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            r.count,
+                            style: T.display(26, color: c.ink),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          r.name,
+                          textAlign: TextAlign.center,
+                          style: T.body(
+                            14,
+                            color: r.fard ? c.gold : c.muted,
+                            weight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      r.name,
-                      textAlign: TextAlign.center,
-                      style: T.body(12, color: c.muted),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

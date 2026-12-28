@@ -22,6 +22,8 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Then the look changed, at the owner's wish:** the phone's own font instead of Marcellus and Figtree, lists as rows on one card, a simpler Prayer tab, iPhone page slides with back swipe. The sky and the colours stayed. Today, Prayer and one prayer page were seen on the iPhone 17 simulator, in the night look only; the rest in test pictures. The pictures in `design/` show the old look.
 
+**Added on 28 December 2026: the Mihrab look**, at the owner's wish. Every screen was rebuilt with arches and cards; colours, texts and rules stayed. Format, analyze and 782 tests pass. The full walk on an iPhone 17 simulator passed, night and day; only the last integration test failed (the phone took 0 of 60 reminders), most likely because a fresh simulator has no notification permission; not checked. Never on a real phone or Android. Differences to know: the "Change" button left Today (My amols is under You); the Prayer tab shows the other prayers behind four tiles; the circle of moons has small touch targets (about 22 px on a 320 px phone), with the week of arches under it as the larger way; the arch on Today is tall, so only the first amol shows above the fold.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.

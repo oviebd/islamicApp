@@ -86,6 +86,7 @@ class SettingsScreen extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Group(
+          joined: true,
           children: [
             for (final (name, value, path) in [
               ('City', s.city.name, '/location'),

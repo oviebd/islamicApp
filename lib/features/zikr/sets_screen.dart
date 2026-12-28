@@ -1,11 +1,11 @@
-import 'dart:math' as math;
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/zikr.dart';
@@ -53,77 +53,67 @@ class SetsScreen extends StatelessWidget {
         Press(
           key: Key('set-${now.id}'),
           onTap: () => context.push('/count/${v.slotOf(now.id)}'),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 186),
-            decoration: BoxDecoration(
-              color: c.card,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Positioned(
-                  right: 20,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: c.glow,
-                          blurRadius: 26,
-                          spreadRadius: 2,
-                        ),
-                      ],
+          child: ArchBox(
+            shoulder: 132,
+            radius: 24,
+            inner: 8,
+            hero: true,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 62, 24, 24),
+              child: SizedBox(
+                width: double.infinity,
+                child: Column(
+                  children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [BoxShadow(color: c.glow, blurRadius: 26)],
+                      ),
+                      child: _FillMoon(size: 72, phase: top.phase),
                     ),
-                    child: _FillMoon(size: 128, phase: top.phase),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 22, 156, 22),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Tag(top.done ? 'Done' : 'For this hour'),
+                    const SizedBox(height: 16),
+                    Text(
+                      top.done ? 'Done' : 'For this hour',
+                      style: T.body(14, color: c.gold, weight: FontWeight.w600),
+                    ),
+                    Text(
+                      now.name,
+                      textAlign: TextAlign.center,
+                      style: T.display(26, color: c.ink),
+                    ),
+                    Text(
+                      top.line,
+                      textAlign: TextAlign.center,
+                      style: T.body(16, color: c.soft),
+                    ),
+                    const SizedBox(height: 14),
+                    Container(
+                      constraints: const BoxConstraints(minHeight: 44),
+                      padding: const EdgeInsets.symmetric(horizontal: 34),
+                      decoration: BoxDecoration(
+                        color: c.fill,
+                        borderRadius: BorderRadius.circular(22),
                       ),
-                      const SizedBox(height: 12),
-                      Text(now.name, style: T.display(26, color: c.ink)),
-                      const SizedBox(height: 6),
-                      Text(top.line, style: T.body(15, color: c.soft)),
-                      const SizedBox(height: 14),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 44),
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: c.fill,
-                            borderRadius: BorderRadius.circular(22),
-                          ),
-                          child: Center(
-                            widthFactor: 1,
-                            heightFactor: 1,
-                            child: Text(
-                              top.go,
-                              style: T.body(
-                                15,
-                                color: Layl.onFill,
-                                weight: FontWeight.w600,
-                              ),
-                            ),
+                      child: Center(
+                        widthFactor: 1,
+                        heightFactor: 1,
+                        child: Text(
+                          top.go,
+                          style: T.body(
+                            16,
+                            color: Layl.onFill,
+                            weight: FontWeight.w600,
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SectionHead('All sets'),
         Rise(
           order: 0,
           child: Group(
@@ -131,17 +121,19 @@ class SetsScreen extends StatelessWidget {
               for (final s in zikrSets.where((s) => s.id != now.id))
                 LinkRow(
                   key: Key('set-${s.id}'),
-                  leading: _FillMoon(size: 38, phase: at(s).phase),
+                  leading: _niche(c, switch (s.id) {
+                    'after' => LaylIcons.prayer,
+                    'morning' => LaylIcons.sunup,
+                    'evening' => LaylIcons.sundown,
+                    _ => LaylIcons.bed,
+                  }),
                   title: s.name,
                   sub: at(s).line,
                   onTap: () => context.push('/count/${v.slotOf(s.id)}'),
                 ),
               LinkRow(
                 key: const Key('free'),
-                leading: CustomPaint(
-                  size: const Size.square(38),
-                  painter: _BeadsIcon(c.fill),
-                ),
+                leading: _niche(c, LaylIcons.ring),
                 title: 'Free counter',
                 sub: 'Any phrase, any number',
                 onTap: () => context.push('/free'),
@@ -153,6 +145,9 @@ class SetsScreen extends StatelessWidget {
     );
   }
 }
+
+Widget _niche(Layl c, String icon) =>
+    Niche(child: LineIcon(icon, color: c.gold, size: 22));
 
 /// A small moon that fills as the set is said.
 class _FillMoon extends StatelessWidget {
@@ -168,25 +163,4 @@ class _FillMoon extends StatelessWidget {
     curve: Curves.easeOutCubic,
     builder: (_, p, _) => MoonDisc(size: size, phase: p),
   );
-}
-
-class _BeadsIcon extends CustomPainter {
-  const _BeadsIcon(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.translate(size.width / 2, size.height / 2);
-    for (var i = 0; i < 11; i++) {
-      final a = i * math.pi / 5.5;
-      canvas.drawCircle(
-        Offset(17 * math.sin(a), -17 * math.cos(a)),
-        i == 0 ? 4.6 : 3.6,
-        Paint()..color = color,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_BeadsIcon old) => old.color != color;
 }

@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/say.dart';
 import '../../core/widgets/screen.dart';
+import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
 import '../settings/settings_bloc.dart';
 import 'add_amol.dart';
@@ -127,6 +129,7 @@ class _AllScreenState extends State<AllScreen> {
               for (final a in rows)
                 LinkRow(
                   key: Key('open-${a.id}'),
+                  leading: const Niche(child: StarMark(value: 0, size: 22)),
                   title: a.name,
                   sub: a.byItself
                       ? 'Shows by itself. ${a.when}'

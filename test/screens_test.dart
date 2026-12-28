@@ -84,6 +84,8 @@ void main() {
     final store = MemoryStore();
     await openApp(t, store: store);
     Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
       await t.tap(f);
       await t.pumpAndSettle();
     }
@@ -624,6 +626,8 @@ void main() {
       [for (final a in data()['amols'] as List) (a as Map)['done']],
       [false, false, true],
     );
+    await t.ensureVisible(find.bySemanticsLabel('Mark Evening adhkar done'));
+    await t.pumpAndSettle();
     await t.tap(find.bySemanticsLabel('Mark Evening adhkar done'));
     await t.pumpAndSettle();
     expect(
@@ -637,6 +641,8 @@ void main() {
   ) async {
     await openApp(t);
     Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
       await t.tap(f);
       await t.pumpAndSettle();
     }

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/zikr.dart';
@@ -73,63 +74,75 @@ class FreeScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        SizedBox(
-          height: 58,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              freePhrases[z.phrase].$2,
-              textDirection: TextDirection.rtl,
-              locale: const Locale('ar'),
-              style: T.arabic(36, color: c.ink, height: 1.6),
+        LaylCard(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+          child: SizedBox(
+            height: 58,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                freePhrases[z.phrase].$2,
+                textDirection: TextDirection.rtl,
+                locale: const Locale('ar'),
+                style: T.arabic(36, color: c.ink, height: 1.6),
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 330),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: Semantics(
-                button: true,
-                label: 'Count one',
-                value: '${z.free} $of',
-                child: Press(
-                  key: const Key('beads'),
-                  onTap: () {
-                    if (z.freeFull) return;
-                    if (context.read<SettingsBloc>().state.vibrate) {
-                      z.free + 1 == z.target
-                          ? HapticFeedback.mediumImpact()
-                          : HapticFeedback.selectionClick();
-                    }
-                    bloc.add(const FreeCounted());
-                  },
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(end: z.free.toDouble()),
-                    duration: Duration(milliseconds: still ? 0 : 350),
-                    curve: const Cubic(.3, 1.3, .5, 1),
-                    builder: (_, turn, child) => CustomPaint(
-                      painter: _BeadsPainter(z.free, turn, c),
-                      child: child,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          '${z.free}',
-                          key: const Key('free-count'),
-                          style: T.number(
-                            76,
-                            color: c.ink,
-                            weight: FontWeight.w200,
-                            height: 1,
-                          ),
+        const SizedBox(height: 14),
+        ArchBox(
+          shoulder: 140,
+          radius: 24,
+          inner: 8,
+          hero: true,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 50, 18, 16),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 330),
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: Semantics(
+                    button: true,
+                    label: 'Count one',
+                    value: '${z.free} $of',
+                    child: Press(
+                      key: const Key('beads'),
+                      onTap: () {
+                        if (z.freeFull) return;
+                        if (context.read<SettingsBloc>().state.vibrate) {
+                          z.free + 1 == z.target
+                              ? HapticFeedback.mediumImpact()
+                              : HapticFeedback.selectionClick();
+                        }
+                        bloc.add(const FreeCounted());
+                      },
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(end: z.free.toDouble()),
+                        duration: Duration(milliseconds: still ? 0 : 350),
+                        curve: const Cubic(.3, 1.3, .5, 1),
+                        builder: (_, turn, child) => CustomPaint(
+                          painter: _BeadsPainter(z.free, turn, c),
+                          child: child,
                         ),
-                        const SizedBox(height: 6),
-                        Text(of, style: T.body(16, color: c.soft)),
-                      ],
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              '${z.free}',
+                              key: const Key('free-count'),
+                              style: T.number(
+                                76,
+                                color: c.ink,
+                                weight: FontWeight.w200,
+                                height: 1,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(of, style: T.body(16, color: c.soft)),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),

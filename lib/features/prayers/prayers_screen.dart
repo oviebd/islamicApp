@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
@@ -59,6 +60,9 @@ class _PrayersScreenState extends State<PrayersScreen> {
             title: g.name,
             sub: guideTime(g.id, v) ?? g.about,
             on: false,
+            leading: Niche(
+              child: LineIcon(guideIcon(g), color: c.gold, size: 22),
+            ),
             onTap: () => context.push('/prayer/${g.id}'),
             trailing: const Chevron(),
           ),
@@ -80,11 +84,13 @@ class _PrayersScreenState extends State<PrayersScreen> {
         Group(
           children: [
             LinkRow(
+              leading: _icon(c, LaylIcons.tune),
               title: 'Adjust times',
               sub: '${s.city.name}, ${s.method.label}',
               onTap: () => context.push('/adjust'),
             ),
             LinkRow(
+              leading: _icon(c, LaylIcons.moon),
               title: 'Tonight',
               sub: 'Witr, tahajjud and the last third',
               onTap: () => context.push('/voluntary'),
@@ -92,25 +98,32 @@ class _PrayersScreenState extends State<PrayersScreen> {
           ],
         ),
         const SectionHead('Other prayers'),
+        for (final (i, row) in [
+          [GuideGroup.night, GuideGroup.friday],
+          [GuideGroup.occasion, GuideGroup.learn],
+        ].indexed) ...[
+          if (i > 0) const SizedBox(height: 12),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _GroupArch(row[0])),
+                const SizedBox(width: 10),
+                Expanded(child: _GroupArch(row[1])),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 12),
         Group(
           children: [
             LinkRow(
               key: const Key('all-prayers'),
+              leading: _icon(c, LaylIcons.search),
               title: 'All prayers',
               sub: 'Find one by its name',
               onTap: () => context.push('/guides'),
             ),
-            for (final g in [
-              GuideGroup.night,
-              GuideGroup.friday,
-              GuideGroup.occasion,
-            ])
-              LinkRow(
-                key: Key('guides-${g.name}'),
-                title: g.label,
-                sub: _names(g),
-                onTap: () => context.push('/guides/${g.name}'),
-              ),
           ],
         ),
         const SectionHead('Learn to pray'),
@@ -118,19 +131,105 @@ class _PrayersScreenState extends State<PrayersScreen> {
           children: [
             LinkRow(
               key: const Key('learn-prayer'),
+              leading: _icon(c, LaylIcons.figure),
               title: 'One full prayer',
               sub: 'Two rakahs, step by step',
               onTap: () => context.push('/how/fajr'),
             ),
             LinkRow(
+              leading: _icon(c, LaylIcons.book),
               title: 'Words of the prayer',
               sub: 'All of them on one page',
               onTap: () => context.push('/words'),
             ),
-            for (final g in _of(GuideGroup.learn)) _GuideRow(g, v),
           ],
         ),
       ],
+    );
+  }
+}
+
+Widget _icon(Layl c, String icon) =>
+    Niche(child: LineIcon(icon, color: c.gold, size: 22));
+
+/// The picture of a prayer of the day.
+String prayerIcon(Prayer? p) => switch (p) {
+  Prayer.fajr => LaylIcons.today,
+  null => LaylIcons.sunup,
+  Prayer.dhuhr => LaylIcons.sun,
+  Prayer.asr => LaylIcons.shadow,
+  Prayer.maghrib => LaylIcons.sundown,
+  Prayer.isha => LaylIcons.moon,
+};
+
+String guideIcon(PrayerGuide g) => switch (g.id) {
+  'witr' => LaylIcons.moon,
+  'tahajjud' => LaylIcons.bed,
+  'tarawih' => LaylIcons.today,
+  'duha' || 'eid' => LaylIcons.sun,
+  'ishraq' => LaylIcons.sunup,
+  'mosque' || 'jumuah' => LaylIcons.prayer,
+  'after-wudu' => LaylIcons.drop,
+  'between' => LaylIcons.clock,
+  'janazah' || 'absent' => LaylIcons.people,
+  'istikhara' || 'repentance' => LaylIcons.heart,
+  'rain' => LaylIcons.rain,
+  'travel' => LaylIcons.travel,
+  _ => switch (g.group) {
+    GuideGroup.learn => LaylIcons.book,
+    GuideGroup.five => LaylIcons.prayer,
+    _ => LaylIcons.star8,
+  },
+};
+
+/// One kind of prayer, as a way into its list.
+class _GroupArch extends StatelessWidget {
+  const _GroupArch(this.group);
+  final GuideGroup group;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return Press(
+      key: Key('guides-${group.name}'),
+      onTap: () => context.push('/guides/${group.name}'),
+      child: ArchBox(
+        shoulder: 66,
+        radius: 16,
+        inner: 6,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 158),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 44, 14, 14),
+            child: Column(
+              children: [
+                LineIcon(
+                  switch (group) {
+                    GuideGroup.night => LaylIcons.moon,
+                    GuideGroup.friday => LaylIcons.prayer,
+                    GuideGroup.occasion => LaylIcons.heart,
+                    _ => LaylIcons.book,
+                  },
+                  size: 28,
+                  color: c.gold,
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  group.label,
+                  textAlign: TextAlign.center,
+                  style: T.body(16, color: c.ink, weight: FontWeight.w600),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  _names(group),
+                  textAlign: TextAlign.center,
+                  style: T.body(13, color: c.muted),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -158,6 +257,7 @@ class _GuideRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LinkRow(
+    leading: _icon(Layl.of(context), guideIcon(guide)),
     title: guide.name,
     sub: guideTime(guide.id, v) ?? guide.about,
     onTap: () => context.push('/prayer/${guide.id}'),
@@ -203,12 +303,22 @@ class _AllGuidesScreenState extends State<AllGuidesScreen> {
           controller: _search,
           onChanged: (_) => setState(() {}),
         ),
-        if (!asked)
-          for (final g in GuideGroup.values) ...[
-            SectionHead(g.label),
-            Group(children: [for (final x in _of(g)) _GuideRow(x, v)]),
-          ]
-        else ...[
+        if (!asked) ...[
+          SectionHead(GuideGroup.five.label),
+          Row(
+            children: [
+              for (final (i, g) in _of(GuideGroup.five).indexed) ...[
+                if (i > 0) const SizedBox(width: 6),
+                Expanded(child: _FiveArch(g, v)),
+              ],
+            ],
+          ),
+          for (final g in GuideGroup.values)
+            if (g != GuideGroup.five) ...[
+              SectionHead(g.label),
+              Group(children: [for (final x in _of(g)) _GuideRow(x, v)]),
+            ],
+        ] else ...[
           const SizedBox(height: 14),
           if (found.isEmpty)
             Text(
@@ -219,6 +329,46 @@ class _AllGuidesScreenState extends State<AllGuidesScreen> {
             Group(children: [for (final x in found) _GuideRow(x, v)]),
         ],
       ],
+    );
+  }
+}
+
+class _FiveArch extends StatelessWidget {
+  _FiveArch(this.guide, this.v) : super(key: Key('guide-${guide.id}'));
+  final PrayerGuide guide;
+  final DayView v;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context), p = Prayer.values.asNameMap()[guide.id];
+    final on = p != null && p == v.current;
+    return Press(
+      onTap: () => context.push('/prayer/${guide.id}'),
+      child: AspectRatio(
+        aspectRatio: 65 / 104,
+        child: ArchBox(
+          shoulder: 38,
+          radius: 10,
+          on: on,
+          inner: 3,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(4, 34, 4, 8),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                children: [
+                  LineIcon(prayerIcon(p), size: 22, color: c.gold),
+                  const SizedBox(height: 6),
+                  Text(
+                    guide.name,
+                    style: T.body(13, color: c.ink, weight: FontWeight.w600),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -257,51 +407,63 @@ class _Now extends StatelessWidget {
     // Between sunrise and Dhuhr, the way leads to Dhuhr.
     final to = p ?? Prayer.dhuhr;
     final city = context.read<DayCubit>().elsewhere;
-    return LaylCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Tag(p == null ? 'Between prayers' : 'Now'),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  '${hm(v.now)}${city == null ? '' : ' in $city'}',
-                  textAlign: TextAlign.right,
-                  style: T.body(15, color: c.soft, weight: FontWeight.w600),
+    final at = '${hm(v.now)}${city == null ? '' : ' in $city'}';
+    return Stack(
+      alignment: Alignment.topCenter,
+      children: [
+        ArchBox(
+          shoulder: 120,
+          radius: 24,
+          inner: 8,
+          hero: true,
+          child: CustomPaint(
+            painter: KhatamPainter(c.lattice, radius: 82),
+            child: SizedBox(
+              width: double.infinity,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 84, 20, 26),
+                child: Column(
+                  children: [
+                    Text(
+                      '${p == null ? 'Between prayers' : 'Now'}, $at',
+                      textAlign: TextAlign.center,
+                      style: T.body(14, color: c.gold, weight: FontWeight.w600),
+                    ),
+                    Text(
+                      p == null ? 'No prayer time now' : v.nameOf(p),
+                      key: const Key('now'),
+                      textAlign: TextAlign.center,
+                      style: T.display(p == null ? 30 : 44, color: c.ink),
+                    ),
+                    Text(
+                      switch ((p, p == null ? null : v.endOf(p))) {
+                        (null, _) =>
+                          '${v.nameOf(to)} at ${hm(v.today.dhuhr)}, in '
+                              '${countdown(v.left)}',
+                        (_, null) =>
+                          'Since ${hm(v.today.of(to))}. Fajr in '
+                              '${countdown(v.left)}',
+                        (_, final end?) =>
+                          '${hm(v.today.of(to))} to ${hm(end)}, '
+                              '${countdown(v.left)} left',
+                      },
+                      textAlign: TextAlign.center,
+                      style: T.body(16, color: c.soft),
+                    ),
+                    const SizedBox(height: 14),
+                    ChoiceChipButton(
+                      'How to pray ${v.nameOf(to)}',
+                      on: true,
+                      onTap: () => context.push('/prayer/${guideIdOf(to, v)}'),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            p == null ? 'No prayer time now' : v.nameOf(p),
-            key: const Key('now'),
-            style: T.display(28, color: c.ink),
-          ),
-          const SizedBox(height: 4),
-          Text(switch ((p, p == null ? null : v.endOf(p))) {
-            (null, _) =>
-              '${v.nameOf(to)} at ${hm(v.today.dhuhr)}, in '
-                  '${countdown(v.left)}',
-            (_, null) =>
-              'Since ${hm(v.today.of(to))}. Fajr in ${countdown(v.left)}',
-            (_, final end?) =>
-              '${hm(v.today.of(to))} to ${hm(end)}, '
-                  '${countdown(v.left)} left',
-          }, style: T.body(16, color: c.soft)),
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ChoiceChipButton(
-              'How to pray ${v.nameOf(to)}',
-              on: true,
-              onTap: () => context.push('/prayer/${guideIdOf(to, v)}'),
             ),
           ),
-        ],
-      ),
+        ),
+        const Positioned(top: 40, child: StarTip()),
+      ],
     );
   }
 }
@@ -386,7 +548,7 @@ class _Row extends StatelessWidget {
     final on = p != null && settings.reminders.contains(p.name);
     final ink = p == null ? c.muted : c.ink;
     return ColoredBox(
-      color: current ? c.cardOn : c.card,
+      color: current ? c.cardOn : c.cardOn.withValues(alpha: 0),
       child: Row(
         children: [
           Expanded(
@@ -395,10 +557,20 @@ class _Row extends StatelessWidget {
                   ? null
                   : () => context.push('/prayer/$guide'),
               child: Container(
-                constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.only(left: 16),
+                constraints: const BoxConstraints(minHeight: 62),
+                padding: const EdgeInsets.fromLTRB(12, 6, 0, 6),
                 child: Row(
                   children: [
+                    Niche(
+                      width: 40,
+                      height: 48,
+                      child: LineIcon(
+                        prayerIcon(p),
+                        size: 22,
+                        color: p == null ? c.muted : c.gold,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text.rich(
                         TextSpan(
@@ -412,19 +584,16 @@ class _Row extends StatelessWidget {
                               ),
                           ],
                         ),
-                        style: T.body(
-                          17,
-                          color: ink,
-                          weight: current ? FontWeight.w600 : FontWeight.w400,
-                        ),
+                        style: T.body(17, color: ink, weight: FontWeight.w600),
                       ),
                     ),
+                    const SizedBox(width: 6),
                     Text(
                       hm(at),
                       style: T.number(
                         17,
                         color: current ? c.gold : ink,
-                        weight: current ? FontWeight.w600 : FontWeight.w400,
+                        weight: current ? FontWeight.w700 : FontWeight.w500,
                       ),
                     ),
                   ],

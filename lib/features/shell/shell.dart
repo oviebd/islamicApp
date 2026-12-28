@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/sky.dart';
 import '../onboarding/onboarding.dart';
@@ -133,15 +134,50 @@ class _TabBar extends StatelessWidget {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => context.go(tabPaths[i]),
                       child: SizedBox(
-                        height: 52,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            LineIcon(icon, size: 24, color: color),
-                            const SizedBox(height: 4),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
+                        height: 54,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                width: 46,
+                                height: 32,
+                                child: AnimatedSwitcher(
+                                  duration: Duration(
+                                    milliseconds:
+                                        MediaQuery.disableAnimationsOf(context)
+                                        ? 0
+                                        : 250,
+                                  ),
+                                  child: ArchBox(
+                                    key: ValueKey(on),
+                                    shoulder: 16,
+                                    radius: 6,
+                                    inner: 0,
+                                    lift: false,
+                                    colors: on
+                                        ? [c.cardOn, c.cardOn]
+                                        : const [
+                                            Colors.transparent,
+                                            Colors.transparent,
+                                          ],
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(bottom: 3),
+                                      child: Align(
+                                        alignment: Alignment.bottomCenter,
+                                        child: LineIcon(
+                                          icon,
+                                          size: 23,
+                                          color: color,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
                                 name,
                                 style: T.body(
                                   12,
@@ -151,8 +187,8 @@ class _TabBar extends StatelessWidget {
                                       : FontWeight.w500,
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),

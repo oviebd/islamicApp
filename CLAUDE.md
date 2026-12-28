@@ -37,7 +37,8 @@ Needs Flutter 3.50.4 / Dart 3.14.4 or newer.
 - Import `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`.
 - Never call `DateTime.now()` in features or rules. Use `AppClock` or the `now` you are given.
 - Colours come from `Layl.of(context)`, text styles from `T.body`, `T.display` (titles), `T.number` (times and counts) and `T.arabic`. The letters are the phone's own: San Francisco on iPhone, Roboto on Android.
-- Lists are `LinkRow`s inside a `Group`, under a `SectionHead`. No bare lines on the sky, and no outlines around cards. Every screen must work in day and night, and at 320 px width with large text.
+- The look is Mihrab. Each `LinkRow` in a `Group` is its own card; only Settings, the reminder centre and the licence lists pass `joined: true`. Lists stand under a `SectionHead`, and no bare lines on the sky.
+- Arches come from `core/widgets/arch.dart`: `HeroArch` at the head of a screen, `ArchBox` for tiles, `IconNiche` before a row. The thin gold line inside an arch is the only outline; cards have none. Every screen must work in day and night, and at 320 px width with large text.
 - Respect `MediaQuery.disableAnimationsOf(context)`.
 - Write times with `hm()` or `TimeText`. All are 12-hour.
 - `DayView.current` is the prayer whose time it is, null between sunrise and Dhuhr. `DayView.latest` is only for the adhkar after prayer.

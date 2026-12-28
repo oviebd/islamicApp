@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
@@ -62,19 +63,44 @@ class AmolScreen extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: 20),
-        Align(alignment: Alignment.centerLeft, child: Tag(season)),
-        const SizedBox(height: 10),
-        Text(a.name, style: T.display(30, color: c.ink)),
-        const SizedBox(height: 6),
-        Text(a.when, style: T.body(16, color: c.muted)),
-        if (a.what.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Text(a.what, style: T.body(17, color: c.ink, height: 1.5)),
-        ],
-        if (a.why.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(a.why, style: T.body(17, color: c.soft, height: 1.5)),
+        const SizedBox(height: 14),
+        HeroArch(
+          shoulder: 96,
+          star: 30,
+          padding: const EdgeInsets.fromLTRB(24, 68, 24, 22),
+          child: Column(
+            children: [
+              Tag(season),
+              const SizedBox(height: 10),
+              Text(
+                a.name,
+                textAlign: TextAlign.center,
+                style: T.display(28, color: c.ink, height: 1.18),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                a.when,
+                textAlign: TextAlign.center,
+                style: T.body(16, color: c.soft),
+              ),
+            ],
+          ),
+        ),
+        if (a.what.isNotEmpty || a.why.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          LaylCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (a.what.isNotEmpty)
+                  Text(a.what, style: T.body(17, color: c.ink, height: 1.5)),
+                if (a.why.isNotEmpty) ...[
+                  if (a.what.isNotEmpty) const SizedBox(height: 8),
+                  Text(a.why, style: T.body(17, color: c.soft, height: 1.5)),
+                ],
+              ],
+            ),
+          ),
         ],
         if (a.kind == AmolKind.zikr) ...[
           const SizedBox(height: 12),
@@ -98,6 +124,7 @@ class AmolScreen extends StatelessWidget {
           children: [
             if (a.remind.isNotEmpty)
               LinkRow(
+                leading: const IconNiche(LaylIcons.bell),
                 title: 'Remind me',
                 sub: own && !mine ? 'Rests until it is on your list' : a.remind,
                 trailing: a.reminds && (mine || !own)
@@ -113,6 +140,7 @@ class AmolScreen extends StatelessWidget {
               ),
             if (!own)
               LinkRow(
+                leading: const IconNiche(LaylIcons.flag),
                 title: 'Report an error',
                 onTap: () => context.push('/report?amol=$id'),
               ),
@@ -177,6 +205,7 @@ class AmolScreen extends StatelessWidget {
       Group(
         children: [
           LinkRow(
+            leading: const IconNiche(LaylIcons.scale),
             title: 'Your school',
             sub: s.school == School.notSure
                 ? 'All four. Waiting for reviewers'
@@ -208,6 +237,7 @@ class _OnItsDays extends StatelessWidget {
       children: [
         LinkRow(
           key: const Key('its-day'),
+          leading: const IconNiche(LaylIcons.calendar),
           title: 'Shows by itself on its days',
           sub: d == null
               ? 'You do not need to add it'

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
@@ -27,37 +28,28 @@ class DuaPage extends StatelessWidget {
           ? OutlineButton('Saved. Take out', onTap: save)
           : GoldButton('Save', onTap: save),
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            RoundButton(
-              icon: LaylIcons.back,
-              iconSize: 22,
-              label: 'Back',
-              onTap: () => context.pop(),
-            ),
-            RoundButton(
-              icon: LaylIcons.share,
-              label: 'Share',
-              onTap: () => context.read<ShareRepository>().text(
-                d.asText,
-                subject: d.name,
-              ),
-            ),
-          ],
+        PageHeader(
+          title: d.name,
+          sub: d.when,
+          onBack: () => context.pop(),
+          action: RoundButton(
+            icon: LaylIcons.share,
+            label: 'Share',
+            onTap: () =>
+                context.read<ShareRepository>().text(d.asText, subject: d.name),
+          ),
         ),
-        const SizedBox(height: 20),
-        Text(d.name, style: T.display(28, color: c.ink)),
-        const SizedBox(height: 6),
-        if (d.when.isNotEmpty) Text(d.when, style: T.body(16, color: c.muted)),
-        const SizedBox(height: 16),
-        DuaText(d),
+        const SizedBox(height: 18),
+        DuaText(d, hero: true),
         const SizedBox(height: 14),
         const NotReviewed(),
         const SizedBox(height: 8),
         Group(
           children: [
             LinkRow(
+              leading: Niche(
+                child: LineIcon(LaylIcons.flag, color: c.gold, size: 22),
+              ),
               title: 'Report an error',
               onTap: () => context.push('/report?dua=${d.id}'),
             ),

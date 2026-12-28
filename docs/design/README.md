@@ -1,6 +1,8 @@
 # Design
 
-Theme "Layl": a real night sky, and a light day look. Calm, soft, slow motion. The owner approved this design.
+Theme "Layl": a real night sky, and a light day look. Calm, soft, slow motion.
+
+**Since 28 December 2026 the layout is "Mihrab"**, chosen by the owner: the same colours, with pointed arches, a card for each thing, and a circle of moons for the calendar. Its canvas, 41 screens night and day, is https://claude.ai/artifact/Wb1oqciuGvp78UwFjCtYzq (private to the owner; it also holds the three directions not chosen). Everything below is the earlier design: still right for colours, texts and what each screen does, not for how it looks. `flutter test` shows the present look in `build/shots`.
 
 | Folder | What it holds |
 |---|---|

@@ -109,12 +109,13 @@ class GoldButton extends StatelessWidget {
     onTap: onTap,
     child: Container(
       constraints: const BoxConstraints(
-        minHeight: 52,
+        minHeight: 54,
         minWidth: double.infinity,
       ),
       decoration: BoxDecoration(
         color: Layl.of(context).fill,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(27),
+        boxShadow: [Layl.of(context).shadow],
       ),
       child: Center(
         heightFactor: 1,
@@ -148,11 +149,12 @@ class OutlineButton extends StatelessWidget {
     return Press(
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 52),
+        constraints: const BoxConstraints(minHeight: 54),
         padding: EdgeInsets.symmetric(horizontal: pad),
         decoration: BoxDecoration(
           color: c.control,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: BorderRadius.circular(27),
+          boxShadow: c.isDay ? [c.shadow] : null,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -270,11 +272,12 @@ class Segments extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Layl.of(context), n = labels.length;
     return Container(
-      height: 44,
+      height: 48,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: c.control,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: c.isDay ? [c.shadow] : null,
       ),
       child: Stack(
         children: [
@@ -288,7 +291,7 @@ class Segments extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: c.fill,
-                  borderRadius: BorderRadius.circular(19),
+                  borderRadius: BorderRadius.circular(21),
                 ),
               ),
             ),
@@ -402,7 +405,7 @@ class SectionHead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 28, bottom: 10, left: 4, right: 4),
+    padding: const EdgeInsets.only(top: 22, bottom: 10, left: 4, right: 4),
     child: Semantics(
       header: true,
       child: Text(text, style: T.display(20, color: Layl.of(context).ink)),
@@ -410,17 +413,30 @@ class SectionHead extends StatelessWidget {
   );
 }
 
-/// Rows that belong together, on one card with thin lines between them.
+/// Rows that belong together. Each has its own card, or, when [joined], they
+/// share one with thin lines between them, as in a list of settings.
 class Group extends StatelessWidget {
-  const Group({super.key, required this.children, this.footer, this.color});
+  const Group({
+    super.key,
+    required this.children,
+    this.footer,
+    this.color,
+    this.joined = false,
+  });
 
   final List<Widget> children;
 
   /// Another colour, where the group stands on a sheet.
   final Color? color;
+  final bool joined;
 
   /// A short explanation under the card.
   final InlineSpan? footer;
+
+  Widget _card(Layl c, Widget child) => DecoratedBox(
+    decoration: c.surface(color: color),
+    child: ClipRRect(borderRadius: BorderRadius.circular(20), child: child),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -430,11 +446,10 @@ class Group extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: ColoredBox(
-            color: color ?? c.card,
-            child: Column(
+        if (joined)
+          _card(
+            c,
+            Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final (i, row) in children.indexed) ...[
@@ -448,8 +463,16 @@ class Group extends StatelessWidget {
                 ],
               ],
             ),
-          ),
-        ),
+          )
+        else
+          for (final (i, row) in children.indexed) ...[
+            if (i > 0) const SizedBox(height: 10),
+            KeyedSubtree(
+              // Keeps a row's state with it when the list moves.
+              key: row.key == null ? null : ValueKey((row.key,)),
+              child: _card(c, row),
+            ),
+          ],
         if (footer != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -533,7 +556,10 @@ class LinkRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(title, style: T.body(17, color: c.ink)),
+                  Text(
+                    title,
+                    style: T.body(17, color: c.ink, weight: FontWeight.w600),
+                  ),
                   if (sub != null) ...[
                     const SizedBox(height: 2),
                     Text(sub!, style: T.body(15, color: c.muted)),
@@ -735,11 +761,9 @@ class LaylCard extends StatelessWidget {
     final c = Layl.of(context);
     return Container(
       padding: padding,
-      decoration: BoxDecoration(
-        color: color ?? c.card,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: shadow,
-      ),
+      decoration: c
+          .surface(color: color)
+          .copyWith(boxShadow: shadow ?? [c.shadow]),
       child: child,
     );
   }
@@ -754,6 +778,7 @@ class PickTile extends StatelessWidget {
     required this.on,
     required this.onTap,
     this.trailing,
+    this.leading,
     this.minHeight = 60,
     this.titleSize = 17,
   });
@@ -761,7 +786,7 @@ class PickTile extends StatelessWidget {
   final String title, sub;
   final bool on;
   final VoidCallback onTap;
-  final Widget? trailing;
+  final Widget? trailing, leading;
   final double minHeight, titleSize;
 
   @override
@@ -777,13 +802,10 @@ class PickTile extends StatelessWidget {
           horizontal: 14,
           vertical: minHeight < 60 ? 6 : 9,
         ),
-        decoration: BoxDecoration(
-          color: on ? c.cardOn : c.card,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: on ? c.fill : c.card),
-        ),
+        decoration: c.surface(on: on),
         child: Row(
           children: [
+            if (leading != null) ...[leading!, const SizedBox(width: 14)],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -817,8 +839,10 @@ class PageHeader extends StatelessWidget {
     required this.sub,
     required this.onBack,
     this.action,
+    this.titleSize = 24,
   });
 
+  final double titleSize;
   final String title, sub;
   final VoidCallback onBack;
   final Widget? action;
@@ -839,7 +863,7 @@ class PageHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: T.display(22, color: c.ink)),
+              Text(title, style: T.display(titleSize, color: c.ink)),
               Text(sub, style: T.body(14, color: c.soft)),
             ],
           ),

@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
-import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/day_view.dart';
 import '../clock/day_cubit.dart';
@@ -97,39 +97,67 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
           onBack: () => context.pop(),
         ),
         const SizedBox(height: 20),
-        LaylCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Isha ${hm(isha)}', style: T.body(14, color: c.muted)),
-                  Text('Fajr ${hm(fajr)}', style: T.body(14, color: c.muted)),
-                ],
-              ),
-              const SizedBox(height: 10),
-              _NightBar(
-                third: at(last),
-                now: between(isha, fajr) ? at(v.now).clamp(.02, .98) : null,
-              ),
-              const SizedBox(height: 8),
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'Last third from ${hm(last)}. ',
-                      style: T.body(15, color: c.ink, weight: FontWeight.w600),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(
+            width: 350,
+            height: 274,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _NightArch(
+                      at(last),
+                      between(isha, fajr) ? at(v.now).clamp(.02, .98) : null,
+                      c,
                     ),
-                    const TextSpan(
-                      text: 'The best part of the night for prayer and dua.',
-                    ),
-                  ],
+                  ),
                 ),
-                style: T.body(15, color: c.soft),
-              ),
-            ],
+                Positioned(
+                  left: 70,
+                  right: 70,
+                  top: 96,
+                  bottom: 34,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: SizedBox(
+                      width: 210,
+                      child: Column(
+                        children: [
+                          LineIcon(LaylIcons.moon, size: 26, color: c.gold),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Last third from',
+                            style: T.body(15, color: c.soft),
+                          ),
+                          Text(
+                            hm(last),
+                            style: T.number(
+                              34,
+                              color: c.ink,
+                              weight: FontWeight.w300,
+                            ),
+                          ),
+                          Text(
+                            'The best part of the night for prayer and dua.',
+                            textAlign: TextAlign.center,
+                            style: T.body(14, color: c.soft),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Isha ${hm(isha)}', style: T.body(14, color: c.muted)),
+            Text('Fajr ${hm(fajr)}', style: T.body(14, color: c.muted)),
+          ],
         ),
         const SizedBox(height: 14),
         for (final (i, p) in list.indexed) ...[
@@ -151,58 +179,36 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
   }
 }
 
-class _NightBar extends StatelessWidget {
-  const _NightBar({required this.third, required this.now});
+/// The night as an arch from Isha to Fajr, its last third in gold.
+class _NightArch extends CustomPainter {
+  _NightArch(this.third, this.now, this.c);
   final double third;
   final double? now;
+  final Layl c;
 
   @override
-  Widget build(BuildContext context) {
-    final c = Layl.of(context);
-    return LayoutBuilder(
-      builder: (_, box) => SizedBox(
-        height: 16,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: c.ring,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-            ),
-            Positioned(
-              left: box.maxWidth * third,
-              right: 0,
-              top: 0,
-              bottom: 0,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: c.fill,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-            ),
-            if (now case final now?)
-              Positioned(
-                left: box.maxWidth * now - 16,
-                top: -8,
-                child: Container(
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                    color: c.sheet,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const MoonDisc(size: 26),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final path = archTrail(const Rect.fromLTWH(30, 30, 290, 236), 130);
+    final m = path.computeMetrics().first;
+    Paint line(Color color, double w) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..color = color;
+    canvas
+      ..drawPath(path, line(c.ring, 5))
+      ..drawPath(m.extractPath(m.length * third, m.length), line(c.fill, 6));
+    if (now case final now?) {
+      final at = m.getTangentForOffset(m.length * now)!.position;
+      canvas
+        ..drawCircle(at, 8, Paint()..color = c.bg)
+        ..drawCircle(at, 8, line(c.fill, 2.5));
+    }
   }
+
+  @override
+  bool shouldRepaint(_NightArch old) =>
+      old.third != third || old.now != now || old.c != c;
 }
 
 class _PrayerCard extends StatelessWidget {
@@ -226,7 +232,7 @@ class _PrayerCard extends StatelessWidget {
     final time = Duration(milliseconds: still ? 0 : 320);
     return LaylCard(
       color: p.now ? c.cardOn : null,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -240,6 +246,13 @@ class _PrayerCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Row(
                   children: [
+                    IconNiche(switch (p.id) {
+                      'tahajjud' => LaylIcons.bed,
+                      'witr' => LaylIcons.moon,
+                      'duha' => LaylIcons.sunup,
+                      _ => LaylIcons.prayer,
+                    }),
+                    const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

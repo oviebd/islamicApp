@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_clock.dart';
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
@@ -19,6 +20,7 @@ import '../../data/prayer_repository.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../prayers/adjust_screen.dart';
+import '../prayers/prayers_screen.dart' show prayerIcon;
 import '../reminders/reminder_cubit.dart';
 import '../settings/settings_bloc.dart';
 import 'place_bloc.dart';
@@ -35,8 +37,8 @@ void _next(BuildContext context, String path) {
       : context.push(path);
 }
 
-/// The sun climbs its arc, one step at a time. It sits above the pages, so it
-/// travels while they change.
+/// One small arch for each step, lit as far as the person has come. It sits
+/// above the pages, so it changes while they move.
 class OnboardingHeader extends StatelessWidget {
   const OnboardingHeader({super.key, required this.step, required this.arc});
 
@@ -50,9 +52,9 @@ class OnboardingHeader extends StatelessWidget {
     final c = Layl.of(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        24,
+        20,
         math.max(54, MediaQuery.paddingOf(context).top + 8),
-        24,
+        20,
         0,
       ),
       child: Row(
@@ -63,61 +65,42 @@ class OnboardingHeader extends StatelessWidget {
             label: 'Back',
             onTap: () => context.pop(),
           ),
-          const SizedBox(width: 20),
-          if (arc)
-            Flexible(
+          if (arc) ...[
+            Expanded(
               child: Semantics(
                 label: 'Step $step of 5',
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: step / 6),
-                  duration: Duration(milliseconds: still ? 0 : 800),
-                  curve: const Cubic(.4, 0, .2, 1),
-                  builder: (_, t, _) => CustomPaint(
-                    size: const Size(250, 44),
-                    painter: _ArcPainter(t, c),
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 1; i <= 5; i++)
+                      AnimatedOpacity(
+                        duration: Duration(milliseconds: still ? 0 : 500),
+                        opacity: i <= step ? 1 : .55,
+                        child: Container(
+                          width: 26,
+                          height: 32,
+                          margin: const EdgeInsets.symmetric(horizontal: 4),
+                          child: ArchBox(
+                            shoulder: 14,
+                            radius: 4,
+                            inner: 0,
+                            lift: false,
+                            colors: i <= step
+                                ? [c.fill, c.fill]
+                                : [c.ring, c.ring],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
+            const SizedBox(width: 44),
+          ],
         ],
       ),
     );
   }
-}
-
-class _ArcPainter extends CustomPainter {
-  _ArcPainter(this.t, this.c);
-  final double t;
-  final Layl c;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 250, 1);
-    final path = Path()
-      ..moveTo(6, 40)
-      ..quadraticBezierTo(118, -16, 230, 40);
-    Paint p(Color color, double w) => Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(path, p(c.ring, 2)..strokeCap = StrokeCap.butt);
-    final x = 6 + 224 * t;
-    final y = (1 - t) * (1 - t) * 40 + 2 * t * (1 - t) * -16 + t * t * 40;
-    canvas.save();
-    canvas.clipRect(Rect.fromLTRB(-4, -10, x, 60));
-    canvas.drawPath(path, p(c.fill, 3));
-    canvas.restore();
-    canvas.drawCircle(
-      Offset(x, y),
-      9,
-      Paint()..color = const Color(0xFFF2AE2E),
-    );
-    canvas.drawCircle(Offset(x, y), 9, p(Colors.white, 3));
-  }
-
-  @override
-  bool shouldRepaint(_ArcPainter old) => old.t != t || old.c != c;
 }
 
 const _headerSpace = SizedBox(height: 66);
@@ -167,47 +150,35 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Expanded(
             child: LayoutBuilder(
               builder: (_, box) {
-                final size = math.min(236.0, box.maxHeight - 60);
+                final size = math.min(190.0, box.maxHeight * .5);
                 if (size < 80) return const SizedBox();
-                return Align(
-                  alignment: Alignment.topCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 44),
-                    child: AnimatedBuilder(
-                      animation: _float,
-                      builder: (_, child) => Transform.translate(
-                        offset: Offset(
-                          0,
-                          5 - 10 * Curves.easeInOut.transform(_float.value),
-                        ),
-                        child: child,
-                      ),
-                      child: SizedBox.square(
-                        dimension: size,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Positioned.fill(
-                              left: -34,
-                              top: -34,
-                              right: -34,
-                              bottom: -34,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: RadialGradient(
-                                    radius: .707,
-                                    colors: [
-                                      c.glow,
-                                      c.glow.withValues(alpha: 0),
-                                    ],
-                                    stops: const [.4, .7],
-                                  ),
-                                ),
-                              ),
+                return HeroArch(
+                  shoulder: math.min(200, box.maxHeight * .42),
+                  star: 40,
+                  padding: EdgeInsets.zero,
+                  child: CustomPaint(
+                    painter: KhatamPainter(c.goldline, radius: size * .68),
+                    child: SizedBox(
+                      height: box.maxHeight,
+                      child: Center(
+                        child: AnimatedBuilder(
+                          animation: _float,
+                          builder: (_, child) => Transform.translate(
+                            offset: Offset(
+                              0,
+                              5 - 10 * Curves.easeInOut.transform(_float.value),
                             ),
-                            MoonDisc(size: size, pale: c.isDay),
-                          ],
+                            child: child,
+                          ),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(color: c.glow, blurRadius: 60),
+                              ],
+                            ),
+                            child: MoonDisc(size: size, pale: c.isDay),
+                          ),
                         ),
                       ),
                     ),
@@ -216,11 +187,13 @@ class _WelcomeScreenState extends State<WelcomeScreen>
               },
             ),
           ),
+          const SizedBox(height: 24),
           Rise(
             order: 0,
             child: Text(
               'The Sunnah,\non time',
-              style: T.display(42, color: c.ink, height: 1.08),
+              textAlign: TextAlign.center,
+              style: T.display(38, color: c.ink, height: 1.12),
             ),
           ),
           const SizedBox(height: 14),
@@ -229,7 +202,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
             child: Text(
               'Prayer times, small amols, and a quiet word the evening '
               'before a special day.',
-              style: T.body(17, color: c.soft, height: 1.5),
+              textAlign: TextAlign.center,
+              style: T.body(17, color: c.soft, height: 1.45),
             ),
           ),
           const SizedBox(height: 30),
@@ -254,6 +228,10 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     );
   }
 }
+
+/// The star of a choice, filled once it is chosen.
+Widget _pickNiche(bool on) =>
+    Niche(child: StarMark(value: on ? 1 : 0, size: 22, tick: false));
 
 class LocationScreen extends StatelessWidget {
   const LocationScreen({super.key});
@@ -350,12 +328,12 @@ class _LocationState extends State<_Location> {
         Text('Or find a city', style: T.body(14, color: c.soft)),
         const SizedBox(height: 6),
         Container(
-          height: 46,
-          padding: const EdgeInsets.symmetric(horizontal: 15),
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
           decoration: BoxDecoration(
-            color: c.card,
-            borderRadius: BorderRadius.circular(23),
-            border: Border.all(color: c.edge),
+            color: c.control,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [c.shadow],
           ),
           alignment: Alignment.center,
           child: TextField(
@@ -382,6 +360,7 @@ class _LocationState extends State<_Location> {
               child: PickTile(
                 key: Key('city-${x.id}'),
                 minHeight: 54,
+                leading: _pickNiche(s.city.id == x.id),
                 title: x.name,
                 sub: x.country,
                 on: s.city.id == x.id,
@@ -452,22 +431,28 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
         const SizedBox(height: 8),
         Text('${s.city.name}, today', style: T.body(16, color: c.soft)),
         const SizedBox(height: 20),
-        LaylCard(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+        HeroArch(
+          shoulder: 170,
+          star: 44,
+          padding: const EdgeInsets.fromLTRB(28, 100, 28, 22),
           child: Column(
             children: [
               for (final p in Prayer.values)
                 Container(
-                  height: 50,
-                  decoration: p == Prayer.fajr
-                      ? null
-                      : BoxDecoration(
-                          border: Border(top: BorderSide(color: c.line)),
-                        ),
+                  constraints: const BoxConstraints(minHeight: 50),
                   child: Row(
                     children: [
+                      LineIcon(prayerIcon(p), size: 22, color: c.gold),
+                      const SizedBox(width: 14),
                       Expanded(
-                        child: Text(p.label, style: T.body(17, color: c.ink)),
+                        child: Text(
+                          p.label,
+                          style: T.body(
+                            17,
+                            color: c.ink,
+                            weight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                       Text(
                         hm(d.of(p)),
@@ -535,6 +520,7 @@ class SchoolScreen extends StatelessWidget {
                 key: Key('school-${x.name}'),
                 title: x.label,
                 titleSize: 16,
+                leading: _pickNiche(s.school == x),
                 sub: switch (x) {
                   School.hanafi => 'Later Asr',
                   School.notSure => 'We show all four views equally',
@@ -545,18 +531,21 @@ class SchoolScreen extends StatelessWidget {
               ),
             ),
           ),
-        const SizedBox(height: 20),
-        Row(
-          children: [
-            Expanded(
-              child: Text('Asr today', style: T.body(16, color: c.soft)),
-            ),
-            Text(
-              hm(d.asr),
-              key: const Key('asr-today'),
-              style: T.number(30, color: c.gold, height: 1.4),
-            ),
-          ],
+        const SizedBox(height: 18),
+        HeroArch(
+          shoulder: 62,
+          star: null,
+          padding: const EdgeInsets.fromLTRB(20, 40, 20, 16),
+          child: Column(
+            children: [
+              Text('Asr today', style: T.body(14, color: c.ink)),
+              Text(
+                hm(d.asr),
+                key: const Key('asr-today'),
+                style: T.number(34, color: c.gold, height: 1.3),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -621,6 +610,10 @@ class PickScreen extends StatelessWidget {
               order: i,
               child: PickTile(
                 key: Key('pick-${a.id}'),
+                leading: _pickNiche(s.mine.contains(a.id)),
+                trailing: s.mine.contains(a.id)
+                    ? LineIcon(LaylIcons.check, size: 22, color: c.gold)
+                    : null,
                 title: a.name,
                 sub: a.when,
                 on: s.mine.contains(a.id),
@@ -678,67 +671,49 @@ class RemindersScreen extends StatelessWidget {
           style: T.body(16, color: c.soft),
         ),
         const SizedBox(height: 22),
-        LaylCard(
-          color: c.sheet,
-          shadow: const [
-            BoxShadow(
-              color: Color.fromRGBO(11, 16, 38, .18),
-              blurRadius: 34,
-              offset: Offset(0, 14),
-            ),
-          ],
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        HeroArch(
+          shoulder: 76,
+          star: null,
+          padding: const EdgeInsets.fromLTRB(26, 34, 26, 20),
+          child: Column(
             children: [
-              const MoonDisc(size: 36),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'White Days start tomorrow',
-                            style: T.body(
-                              16,
-                              color: c.ink,
-                              weight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          hm(v.today.maghrib.add(const Duration(minutes: 30))),
-                          style: T.body(12, color: c.muted),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Suhoor ends at ${hm(v.today.fajr)}. Shall I wake you?',
-                      style: T.body(15, color: c.soft),
-                    ),
-                  ],
-                ),
+              const MoonDisc(size: 34),
+              const SizedBox(height: 8),
+              Text(
+                'White Days start tomorrow',
+                textAlign: TextAlign.center,
+                style: T.body(18, color: c.ink, weight: FontWeight.w600),
+              ),
+              Text(
+                'Suhoor ends at ${hm(v.today.fajr)}. Shall I wake you?',
+                textAlign: TextAlign.center,
+                style: T.body(15, color: c.ink),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                hm(v.today.maghrib.add(const Duration(minutes: 30))),
+                style: T.body(13, color: c.gold, weight: FontWeight.w600),
               ),
             ],
           ),
         ),
         const SizedBox(height: 22),
         _Switch(
+          icon: LaylIcons.moon,
           title: 'The evening before',
           sub: 'Fasts, White Days, Friday, special nights',
           on: s.reminders.contains('evening-before'),
           onTap: () => bloc.add(const ReminderToggled('evening-before')),
         ),
         _Switch(
+          icon: LaylIcons.prayer,
           title: 'Prayer times',
           sub: 'At each prayer',
           on: prayers,
           onTap: () => bloc.add(AllPrayerRemindersSet(on: !prayers)),
         ),
         _Switch(
+          icon: LaylIcons.zikr,
           title: 'Morning and evening zikr',
           sub: 'After Fajr and after Asr',
           on: zikr,
@@ -751,42 +726,29 @@ class RemindersScreen extends StatelessWidget {
 
 class _Switch extends StatelessWidget {
   const _Switch({
+    required this.icon,
     required this.title,
     required this.sub,
     required this.on,
     required this.onTap,
   });
 
-  final String title, sub;
+  final String icon, title, sub;
   final bool on;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final c = Layl.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: c.line)),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: T.body(16, color: c.ink, weight: FontWeight.w600),
-                ),
-                Text(sub, style: T.body(14, color: c.muted)),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          LaylSwitch(on: on, label: title, onTap: onTap),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Group(
+      children: [
+        LinkRow(
+          leading: IconNiche(icon),
+          title: title,
+          sub: sub,
+          trailing: LaylSwitch(on: on, label: title, onTap: onTap),
+        ),
+      ],
+    ),
+  );
 }

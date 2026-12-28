@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../data/zikr.dart';
@@ -144,62 +145,84 @@ class _CounterScreenState extends State<CounterScreen>
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: AnimatedSwitcher(
-              duration: Duration(milliseconds: still ? 0 : 450),
-              switchInCurve: const Interval(.3, 1, curve: Curves.easeOut),
-              switchOutCurve: const Interval(.6, 1),
-              child: _Words(key: ValueKey(i), dua: d, size: math.max(18, size)),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Center(
-            child: Semantics(
-              button: true,
-              label: 'Count one',
-              value: '$said of ${d.times}',
-              child: Press(
-                key: const Key('moon'),
-                onTap: _tap,
-                child: AnimatedContainer(
-                  duration: Duration(milliseconds: still ? 0 : 500),
-                  curve: Curves.easeInOut,
-                  width: moon,
-                  height: moon,
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(end: part),
-                    duration: Duration(milliseconds: still ? 0 : 420),
-                    curve: Curves.easeOutCubic,
-                    builder: (_, p, _) => _CountingMoon(part: p, ring: _ring),
-                  ),
+            child: LaylCard(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+              child: AnimatedSwitcher(
+                duration: Duration(milliseconds: still ? 0 : 450),
+                switchInCurve: const Interval(.3, 1, curve: Curves.easeOut),
+                switchOutCurve: const Interval(.6, 1),
+                child: _Words(
+                  key: ValueKey(i),
+                  dua: d,
+                  size: math.max(18, size),
                 ),
               ),
             ),
           ),
           const SizedBox(height: 10),
-          Text(
-            '$said',
-            key: const Key('count'),
-            textAlign: TextAlign.center,
-            style: T.number(
-              56,
-              color: c.ink,
-              weight: FontWeight.w300,
-              height: 1,
+          ArchBox(
+            // A short screen keeps its room for the words.
+            shoulder: high < 700 ? 40 : 110,
+            radius: 24,
+            inner: 8,
+            hero: true,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16, high < 700 ? 12 : 30, 16, 10),
+              child: Column(
+                children: [
+                  Center(
+                    child: Semantics(
+                      button: true,
+                      label: 'Count one',
+                      value: '$said of ${d.times}',
+                      child: Press(
+                        key: const Key('moon'),
+                        onTap: _tap,
+                        child: AnimatedContainer(
+                          duration: Duration(milliseconds: still ? 0 : 500),
+                          curve: Curves.easeInOut,
+                          width: moon,
+                          height: moon,
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween(end: part),
+                            duration: Duration(milliseconds: still ? 0 : 420),
+                            curve: Curves.easeOutCubic,
+                            builder: (_, p, _) =>
+                                _CountingMoon(part: p, ring: _ring),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    '$said',
+                    key: const Key('count'),
+                    textAlign: TextAlign.center,
+                    style: T.number(
+                      56,
+                      color: c.ink,
+                      weight: FontWeight.w300,
+                      height: 1,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    full
+                        ? 'Full'
+                        : said > 0
+                        ? '${d.times - said} more'
+                        : d.times == 1
+                        ? '1 time. Tap when said'
+                        : '${d.times} times',
+                    textAlign: TextAlign.center,
+                    style: T.body(16, color: c.soft),
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            full
-                ? 'Full'
-                : said > 0
-                ? '${d.times - said} more'
-                : d.times == 1
-                ? '1 time. Tap when said'
-                : '${d.times} times',
-            textAlign: TextAlign.center,
-            style: T.body(16, color: c.soft),
-          ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(child: OutlineButton('Undo one', onTap: _undo, pad: 8)),

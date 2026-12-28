@@ -1,15 +1,16 @@
-import 'dart:math' as math;
-
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
 import '../../data/day_view.dart';
+import '../../data/moon.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
@@ -122,10 +123,11 @@ class FastingScreen extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 342),
-            child: AspectRatio(
-              aspectRatio: 342 / 196,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: 350,
+              height: 330,
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -137,21 +139,25 @@ class FastingScreen extends StatelessWidget {
                           CustomPaint(painter: _FastArc(p, by, c)),
                     ),
                   ),
-                  Align(
-                    alignment: const Alignment(0, .22),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(what, style: T.body(15, color: c.soft)),
-                        Text(
-                          countdown(target.difference(v.now)),
-                          style: T.number(
-                            42,
-                            color: c.ink,
-                            weight: FontWeight.w300,
+                  Positioned(
+                    left: 60,
+                    right: 60,
+                    top: 160,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        children: [
+                          Text(what, style: T.body(16, color: c.soft)),
+                          Text(
+                            countdown(target.difference(v.now)),
+                            style: T.number(
+                              44,
+                              color: c.ink,
+                              weight: FontWeight.w300,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -159,7 +165,6 @@ class FastingScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 4),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -171,19 +176,23 @@ class FastingScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text(title, style: T.display(20, color: c.ink, height: 1.2)),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: T.display(22, color: c.ink, height: 1.25),
+        ),
         const SizedBox(height: 4),
-        Text(why, style: T.body(16, color: c.soft)),
+        Text(
+          why,
+          textAlign: TextAlign.center,
+          style: T.body(16, color: c.soft),
+        ),
         if (canKeep) ...[
           const SizedBox(height: 12),
           AnimatedContainer(
             duration: const Duration(milliseconds: 350),
-            padding: const EdgeInsets.fromLTRB(6, 8, 14, 8),
-            decoration: BoxDecoration(
-              color: kept ? c.cardOn : c.card,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: kept ? c.fill : c.line),
-            ),
+            padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+            decoration: c.surface(on: kept),
             child: Row(
               children: [
                 StarButton(
@@ -258,11 +267,17 @@ class FastingScreen extends StatelessWidget {
             ),
           ),
         ],
-        const SizedBox(height: 12),
+        const SectionHead('Next fasts'),
         Group(
           children: [
             for (final (d, x) in list)
               LinkRow(
+                leading: Niche(
+                  child: MoonDisc(
+                    size: 24,
+                    phase: Moon.phase(d.add(const Duration(hours: 18))),
+                  ),
+                ),
                 title: x.fastName!,
                 sub: '${longDate(d)}, ${x.hijri.day} ${x.hijri.monthName}',
                 onTap: () => context.push('/day/${dayKeyOf(d)}'),
@@ -278,7 +293,7 @@ class FastingScreen extends StatelessWidget {
   }
 }
 
-/// The sun travels from Fajr to Maghrib over the fast.
+/// The sun travels from Fajr to Maghrib over the fast, along an arch.
 class _FastArc extends CustomPainter {
   _FastArc(this.part, this.up, this.c);
   final double part;
@@ -287,34 +302,22 @@ class _FastArc extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 342);
-    const at = Offset(171, 176);
-    final box = Rect.fromCircle(center: at, radius: 150);
-    final line = Paint()
+    final path = archTrail(const Rect.fromLTWH(31, 26, 288, 262), 150);
+    KhatamPainter(
+      c.lattice,
+      radius: 74,
+      center: const Offset(175, 205),
+    ).paint(canvas, size);
+    Paint line(Color color, double w) => Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..color = c.ring;
-    canvas.drawArc(box, math.pi, math.pi, false, line);
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..color = color;
+    canvas.drawPath(path, line(c.ring, 4));
     final p = part.clamp(0.0, 1.0);
-    if (p > 0) {
-      canvas.drawArc(
-        box,
-        math.pi,
-        math.pi * p,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 5
-          ..strokeCap = StrokeCap.round
-          ..color = c.fill,
-      );
-    }
-    canvas.drawLine(
-      const Offset(0, 177),
-      const Offset(342, 177),
-      Paint()..color = c.line,
-    );
-    final sun = at + Offset.fromDirection(math.pi + math.pi * p, 150);
+    final m = path.computeMetrics().first;
+    if (p > 0) canvas.drawPath(m.extractPath(0, m.length * p), line(c.fill, 5));
+    final sun = m.getTangentForOffset(m.length * p)!.position;
     final a = up ? 1.0 : .35;
     canvas
       ..drawCircle(

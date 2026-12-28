@@ -106,6 +106,7 @@ class SourcesScreen extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Group(
+          joined: true,
           children: [
             for (final (name, from) in _data) LinkRow(title: name, value: from),
             LinkRow(

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
@@ -67,51 +68,65 @@ class _SaidScreenState extends State<SaidScreen>
         ],
       ),
       children: [
-        SizedBox(
-          height: side * 1.25,
-          child: AnimatedBuilder(
-            animation: _a,
-            builder: (_, _) => Stack(
-              alignment: Alignment.center,
+        ArchBox(
+          shoulder: 200,
+          radius: 26,
+          inner: 9,
+          hero: true,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 40, 16, 30),
+            child: Column(
               children: [
-                CustomPaint(
-                  size: Size.square(side),
-                  painter: _SquaresPainter(_a.value * 2.6, c.gold),
-                ),
-                Opacity(
-                  opacity: grow.value.clamp(0, 1),
-                  child: Transform.scale(
-                    scale: .7 + .3 * grow.value,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: c.glow,
-                            blurRadius: 60,
-                            spreadRadius: 4,
+                const StarTip(),
+                SizedBox(
+                  height: side * 1.05,
+                  child: AnimatedBuilder(
+                    animation: _a,
+                    builder: (_, _) => Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        CustomPaint(
+                          size: Size.square(side),
+                          painter: _SquaresPainter(_a.value * 2.6, c.gold),
+                        ),
+                        Opacity(
+                          opacity: grow.value.clamp(0, 1),
+                          child: Transform.scale(
+                            scale: .7 + .3 * grow.value,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: c.glow,
+                                    blurRadius: 60,
+                                    spreadRadius: 4,
+                                  ),
+                                ],
+                              ),
+                              child: MoonDisc(size: side / 2, pale: c.isDay),
+                            ),
                           ),
-                        ],
-                      ),
-                      child: MoonDisc(size: side / 2, pale: c.isDay),
+                        ),
+                      ],
                     ),
                   ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '${set.name}, said',
+                  textAlign: TextAlign.center,
+                  style: T.display(32, color: c.ink),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  next,
+                  textAlign: TextAlign.center,
+                  style: T.body(17, color: c.soft),
                 ),
               ],
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          '${set.name}, said',
-          textAlign: TextAlign.center,
-          style: T.display(32, color: c.ink),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          next,
-          textAlign: TextAlign.center,
-          style: T.body(17, color: c.soft),
         ),
       ],
     );

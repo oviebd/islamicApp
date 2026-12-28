@@ -3,9 +3,12 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
+
+const _ringRadius = 106.0;
 
 /// Noon is at the top, midnight at the bottom. One turn is 24 hours.
 class DayRing extends StatefulWidget {
@@ -55,10 +58,12 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final c = Layl.of(context), v = widget.view, city = widget.elsewhere;
     final still = MediaQuery.disableAnimationsOf(context);
-    return Center(
+    // Drawn at the size of the design and scaled down on a narrow phone.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
       child: SizedBox(
-        width: 342,
-        height: 288,
+        width: 350,
+        height: 448,
         child: TweenAnimationBuilder<double>(
           tween: Tween(end: minutes(v, v.now)),
           duration: Duration(milliseconds: still ? 0 : 1500),
@@ -66,17 +71,22 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
           builder: (context, now, _) {
             final a = (now - 720) / 4 * math.pi / 180;
             final marker = Offset(
-              171 + 112 * math.sin(a),
-              150 - 112 * math.cos(a),
+              175 + _ringRadius * math.sin(a),
+              254 - _ringRadius * math.cos(a),
             );
             return Stack(
               clipBehavior: Clip.none,
               children: [
-                Positioned(
-                  left: 0,
-                  top: 0,
-                  width: 342,
-                  height: 292,
+                const Positioned.fill(
+                  child: ArchBox(
+                    shoulder: 190,
+                    radius: 24,
+                    inner: 8,
+                    hero: true,
+                  ),
+                ),
+                const Positioned(left: 164, top: 46, child: StarTip()),
+                Positioned.fill(
                   child: RepaintBoundary(
                     child: CustomPaint(painter: _RingPainter(v, c, now, _slow)),
                   ),
@@ -87,8 +97,8 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
                   child: _Marker(day: v.isDaylight, turn: _slow),
                 ),
                 Positioned(
-                  left: 76,
-                  top: 88,
+                  left: 80,
+                  top: 193,
                   width: 190,
                   child: Semantics(
                     button: true,
@@ -146,9 +156,12 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
                   ),
                 ),
                 Positioned(
-                  right: -6,
-                  bottom: -4,
-                  child: _MoonPill(view: v, onTap: widget.onMoon),
+                  left: 24,
+                  right: 24,
+                  bottom: 8,
+                  child: Center(
+                    child: _MoonPill(view: v, onTap: widget.onMoon),
+                  ),
                 ),
               ],
             );
@@ -263,39 +276,27 @@ class _MoonPill extends StatelessWidget {
       button: true,
       child: GestureDetector(
         onTap: onTap,
-        child: Container(
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
           height: 44,
-          padding: const EdgeInsets.fromLTRB(9, 0, 14, 0),
-          decoration: BoxDecoration(
-            color: c.sheet,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: c.edge),
-          ),
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               MoonDisc(
                 size: 26,
                 phase: view.moonLit > .97 ? 180 : view.moonPhase,
               ),
               const SizedBox(width: 8),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    view.moonLine,
-                    style: T.body(
-                      12,
-                      color: c.ink,
-                      weight: FontWeight.w600,
-                      height: 1.25,
-                    ),
-                  ),
-                  Text(
-                    '${(view.moonLit * 100).round()}% lit',
-                    style: T.body(12, color: c.muted, height: 1.25),
-                  ),
-                ],
+              Text(
+                view.moonLine,
+                textScaler: TextScaler.noScaling,
+                style: T.body(14, color: c.ink, weight: FontWeight.w600),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '${(view.moonLit * 100).round()}% lit',
+                textScaler: TextScaler.noScaling,
+                style: T.body(14, color: c.muted),
               ),
             ],
           ),
@@ -313,8 +314,8 @@ class _RingPainter extends CustomPainter {
   final double now;
   final Animation<double> turn;
 
-  static const _o = Offset(171, 150);
-  static const _r = 112.0;
+  static const _o = Offset(175, 254);
+  static const _r = _ringRadius;
 
   double _angle(double minutes) => (minutes - 720) / 4 * math.pi / 180;
   Offset _at(double minutes, double r) =>
@@ -403,10 +404,10 @@ class _RingPainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      final l = _at(at, name == 'Last third' ? 126 : 130);
-      final dx = l.dx > 188
+      final l = _at(at, _r + (name == 'Last third' ? 15 : 18));
+      final dx = l.dx > _o.dx + 17
           ? 0.0
-          : l.dx < 154
+          : l.dx < _o.dx - 17
           ? -t.width
           : -t.width / 2;
       final base = t.computeDistanceToActualBaseline(TextBaseline.alphabetic);

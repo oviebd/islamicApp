@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
@@ -32,9 +33,10 @@ class DayMoon extends StatelessWidget {
     required this.phase,
     required this.size,
     this.white = false,
+    this.glow = false,
   });
   final double phase, size;
-  final bool white;
+  final bool white, glow;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +45,9 @@ class DayMoon extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         boxShadow: [
+          // The chosen day's ring goes under the others.
+          if (glow) BoxShadow(color: c.glow, blurRadius: 18, spreadRadius: 6),
+          if (glow) BoxShadow(color: c.ink, spreadRadius: 4.5),
           BoxShadow(
             color: white ? c.fill : c.ring,
             spreadRadius: white ? 2.5 : 1,
@@ -148,51 +153,288 @@ class CalendarScreen extends StatelessWidget {
         ],
       );
     }
-    final safe = MediaQuery.paddingOf(context);
-    return LayoutBuilder(
-      builder: (_, box) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  24,
-                  math.max(54, safe.top + 8),
-                  24,
-                  8,
-                ),
-                child: Column(
-                  children: [
-                    ...head,
-                    const SizedBox(height: 10),
-                    GestureDetector(
-                      onHorizontalDragEnd: (e) {
-                        final x = e.primaryVelocity ?? 0;
-                        if (x.abs() > 120) move(x < 0 ? next() : before());
-                      },
-                      child: _Month(
-                        month: month,
-                        chosen: day,
-                        today: today,
-                        onChoose: cubit.choose,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _DayPanel(day: day),
-            ],
+    return ScreenBody(
+      tab: true,
+      children: [
+        ...head,
+        const SizedBox(height: 12),
+        GestureDetector(
+          onHorizontalDragEnd: (e) {
+            final x = e.primaryVelocity ?? 0;
+            if (x.abs() > 120) move(x < 0 ? next() : before());
+          },
+          child: MoonWheel(
+            month: month,
+            chosen: day,
+            today: today,
+            onChoose: cubit.choose,
           ),
         ),
+        const SizedBox(height: 12),
+        _Week(month: month, chosen: day, today: today, onChoose: cubit.choose),
+        const SizedBox(height: 12),
+        _DayPanel(day: day),
+      ],
+    );
+  }
+}
+
+/// About six in the evening at the city.
+DateTime _evening(DateTime d, double lon) =>
+    d.add(Duration(minutes: 18 * 60 - (lon * 4).round()));
+
+/// Gold for a fast or a day of its own, blue for Friday, or nothing.
+Color? _dayColor(Layl c, DayPlan plan, HijriDate h) => switch (plan.mark) {
+  // A single day, not a whole month, earns the dot.
+  DayMark.none when amolsOn(h).any((a) => a.span < 28) => c.gold,
+  DayMark.none => null,
+  DayMark.friday => c.blue,
+  _ => c.gold,
+};
+
+/// The month as a ring of its moons, the chosen day in the middle.
+class MoonWheel extends StatelessWidget {
+  const MoonWheel({
+    super.key,
+    required this.month,
+    required this.chosen,
+    required this.today,
+    required this.onChoose,
+  });
+
+  final HijriMonth month;
+  final DateTime chosen, today;
+  final ValueChanged<DateTime> onChoose;
+
+  static const _size = Size(374, 452);
+  static const _centre = Offset(187, 246);
+  static const _radius = 143.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final s = context.watch<SettingsBloc>().state;
+    final lon = s.city.lon;
+    Offset at(int n, double r) {
+      final a = (n - .5) * 2 * math.pi / month.length;
+      return _centre + Offset(math.sin(a), -math.cos(a)) * r;
+    }
+
+    final h = HijriDate.of(
+      chosen.year,
+      chosen.month,
+      chosen.day,
+      shift: s.hijriShift,
+    );
+    final p = context.read<DayCubit>().dayOf(chosen);
+    final lit = (Moon.lit(p.maghrib) * 100).round();
+    final rise = Moon.rise(p.date, s.city.lat, s.city.lon);
+
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: SizedBox.fromSize(
+        size: _size,
+        child: Stack(
+          children: [
+            const Positioned.fill(
+              child: ArchBox(shoulder: 176, radius: 24, hero: true),
+            ),
+            Positioned.fill(child: CustomPaint(painter: _WheelPainter(c))),
+            const Positioned(left: 176, top: 33, child: StarTip()),
+            for (var n = 1; n <= month.length; n++) ..._day(c, n, at, lon),
+            Positioned(
+              left: _centre.dx - 85,
+              top: _centre.dy - 90,
+              width: 170,
+              height: 180,
+              child: Press(
+                key: const Key('to-moon'),
+                onTap: () => context.push('/moon'),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    children: [
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          boxShadow: [BoxShadow(color: c.glow, blurRadius: 34)],
+                        ),
+                        child: MoonDisc(
+                          size: 80,
+                          phase: Moon.phase(_evening(chosen, lon)),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        '${h.day} ${h.monthName}',
+                        textScaler: TextScaler.noScaling,
+                        style: T.body(
+                          20,
+                          color: c.ink,
+                          weight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        longDate(chosen),
+                        textScaler: TextScaler.noScaling,
+                        style: T.body(
+                          14,
+                          color: c.gold,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        '${lit < 1 ? 'New moon' : '$lit%'}'
+                        '${rise == null ? '' : ', rises ${hm(context.read<DayCubit>().inCity(rise))}'}',
+                        textScaler: TextScaler.noScaling,
+                        style: T.body(13, color: c.muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const Positioned(left: 0, right: 0, bottom: 17, child: _Legend()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _day(
+    Layl c,
+    int n,
+    Offset Function(int, double) at,
+    double lon,
+  ) {
+    final d = month.date(n);
+    final h = HijriDate(month.year, month.month, n);
+    final plan = DayPlan.of(h, d.weekday), on = d == chosen;
+    final white = h.isWhiteDay;
+    final size = white ? 27.0 : 23.0;
+    final color = _dayColor(c, plan, h);
+    final moon = at(n, _radius), number = at(n, _radius - (white ? 29 : 26));
+    return [
+      Positioned(
+        left: moon.dx - 15,
+        top: moon.dy - 15,
+        width: 30,
+        height: 30,
+        child: Press(
+          key: Key('day-$n'),
+          onTap: () => onChoose(d),
+          label: '${longDate(d)}, ${plan.title}',
+          selected: on,
+          excludeChild: true,
+          child: Center(
+            child: DayMoon(
+              phase: Moon.phase(_evening(d, lon)),
+              size: size,
+              white: white,
+              glow: on,
+            ),
+          ),
+        ),
+      ),
+      Positioned(
+        left: number.dx - 12,
+        top: number.dy - 9,
+        width: 24,
+        height: 18,
+        child: ExcludeSemantics(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => onChoose(d),
+            child: Center(
+              child: Text(
+                '$n',
+                textScaler: TextScaler.noScaling,
+                style: T.body(
+                  12,
+                  height: 1.2,
+                  color: color ?? (d == today ? c.ink : c.muted),
+                  weight: color != null || on || d == today
+                      ? FontWeight.w700
+                      : FontWeight.w400,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+}
+
+class _WheelPainter extends CustomPainter {
+  _WheelPainter(this.c);
+  final Layl c;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawCircle(
+      MoonWheel._centre,
+      MoonWheel._radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 32
+        ..color = c.lattice.withValues(alpha: c.lattice.a * .7),
+    );
+    KhatamPainter(
+      c.lattice,
+      radius: 98,
+      center: MoonWheel._centre,
+    ).paint(canvas, size);
+  }
+
+  @override
+  bool shouldRepaint(_WheelPainter old) => old.c != c;
+}
+
+class _Legend extends StatelessWidget {
+  const _Legend();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    Widget item(String text, Color color, {bool ring = false}) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: ring ? 11 : 7,
+          height: ring ? 11 : 7,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: ring ? null : color,
+            border: ring ? Border.all(color: color, width: 2) : null,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          text,
+          textScaler: TextScaler.noScaling,
+          style: T.body(12, color: c.muted),
+        ),
+      ],
+    );
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          item('Fast or special', c.gold),
+          const SizedBox(width: 16),
+          item('Friday', c.blue),
+          const SizedBox(width: 16),
+          item('White Day', c.fill, ring: true),
+        ],
       ),
     );
   }
 }
 
-class _Month extends StatelessWidget {
-  const _Month({
+/// The week of the chosen day, as seven small arches.
+class _Week extends StatelessWidget {
+  const _Week({
     required this.month,
     required this.chosen,
     required this.today,
@@ -206,98 +448,81 @@ class _Month extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
-    final gap = month.first.weekday - 1;
-    final rows = ((gap + month.length) / 7).ceil();
-    final small = rows > 5, moon = small ? 22.0 : 27.0;
-    final city = context.select<SettingsBloc, double>((b) => b.state.city.lon);
-    return Column(
+    final s = context.watch<SettingsBloc>().state;
+    final monday = DateTime.utc(
+      chosen.year,
+      chosen.month,
+      chosen.day - (chosen.weekday - 1),
+    );
+    return Row(
       children: [
-        ExcludeSemantics(
-          child: Row(
-            children: [
-              for (final w in ['M', 'T', 'W', 'T', 'F', 'S', 'S'])
-                Expanded(
-                  child: Text(
-                    w,
-                    textAlign: TextAlign.center,
-                    style: T.body(12, color: c.muted),
-                  ),
-                ),
-            ],
+        for (var w = 0; w < 7; w++) ...[
+          if (w > 0) const SizedBox(width: 5),
+          Expanded(
+            child: _cell(
+              c,
+              DateTime.utc(monday.year, monday.month, monday.day + w),
+              w,
+              s.hijriShift,
+            ),
           ),
-        ),
-        const SizedBox(height: 2),
-        for (var r = 0; r < rows; r++)
-          Row(
-            children: [
-              for (var w = 0; w < 7; w++)
-                Expanded(
-                  child: switch (r * 7 + w - gap + 1) {
-                    final n when n < 1 || n > month.length => const SizedBox(),
-                    final n => _cell(c, n, moon, city, small),
-                  },
-                ),
-            ],
-          ),
+        ],
       ],
     );
   }
 
-  Widget _cell(Layl c, int n, double moon, double lon, bool small) {
-    final d = month.date(n);
-    final h = HijriDate(month.year, month.month, n);
+  Widget _cell(Layl c, DateTime d, int w, int shift) {
+    final h = HijriDate.of(d.year, d.month, d.day, shift: shift);
     final plan = DayPlan.of(h, d.weekday), on = d == chosen;
-    // About six in the evening at the city.
-    final evening = d.add(Duration(minutes: 18 * 60 - (lon * 4).round()));
+    final color = _dayColor(c, plan, h);
+    final ink = on ? Layl.onFill : c.ink;
     return Press(
-      key: Key('day-$n'),
       onTap: () => onChoose(d),
-      label: '${longDate(d)}, ${plan.title}',
+      label: '${h.day} ${h.monthName}, week',
       selected: on,
       excludeChild: true,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        height: small ? 48 : 56,
-        padding: EdgeInsets.only(top: small ? 3 : 5),
-        decoration: BoxDecoration(
-          color: on ? c.cell : c.cell.withValues(alpha: 0),
-          borderRadius: BorderRadius.circular(15),
-        ),
-        child: Column(
-          children: [
-            DayMoon(
-              phase: Moon.phase(evening),
-              size: moon,
-              white: h.isWhiteDay,
-            ),
-            const SizedBox(height: 3),
-            Text(
-              '$n',
-              textScaler: TextScaler.noScaling,
-              style: T.body(
-                12,
-                height: 1.2,
-                color: d == today ? c.gold : c.ink,
-                weight: on || d == today ? FontWeight.w600 : FontWeight.w500,
+      child: AspectRatio(
+        aspectRatio: 46 / 84,
+        child: ArchBox(
+          shoulder: 28,
+          radius: 9,
+          inner: 0,
+          colors: on ? [c.fill, c.fill] : null,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 22, bottom: 6),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                children: [
+                  Text(
+                    weekdays[w][0],
+                    style: T.body(12, color: on ? ink : c.muted),
+                  ),
+                  Text(
+                    '${h.day}',
+                    style: T.number(
+                      17,
+                      color: d == today && !on ? c.gold : ink,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Container(
+                    width: 5,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: color == null
+                          ? Colors.transparent
+                          : on
+                          ? Layl.onFill
+                          : color,
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 1),
-            Container(
-              width: 5,
-              height: 5,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: switch (plan.mark) {
-                  // A single day, not a whole month, earns the dot.
-                  DayMark.none when amolsOn(h).any((a) => a.span < 28) =>
-                    c.gold,
-                  DayMark.none => Colors.transparent,
-                  DayMark.friday => c.blue,
-                  _ => c.gold,
-                },
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -314,101 +539,75 @@ class _DayPanel extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final h = HijriDate.of(day.year, day.month, day.day, shift: s.hijriShift);
     final plan = DayPlan.of(h, day.weekday);
-    final p = context.read<DayCubit>().dayOf(day);
-    final lit = (Moon.lit(p.maghrib) * 100).round();
-    final rise = Moon.rise(p.date, s.city.lat, s.city.lon);
     final reminds = dayReminds(day, plan, s);
     final list = amolsOn(h);
-    final safe = MediaQuery.paddingOf(context).bottom;
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(24, 16, 24, 82 + math.max(14, safe)),
-      decoration: BoxDecoration(
-        color: c.sheet,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-        border: Border(top: BorderSide(color: c.line)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LaylCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Text(
-                  longDate(day),
-                  style: T.body(15, color: c.gold, weight: FontWeight.w600),
-                ),
+              Text(
+                plan.title,
+                style: T.display(20, color: c.ink, height: 1.25),
               ),
-              Press(
-                key: const Key('to-moon'),
-                onTap: () => context.push('/moon'),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    'Moon ${lit < 1 ? 'new' : '$lit%'}'
-                    '${rise == null ? '' : ', rises ${hm(context.read<DayCubit>().inCity(rise))}'}',
-                    style: T.body(15, color: c.muted, weight: FontWeight.w500),
-                  ),
+              const SizedBox(height: 6),
+              Text.rich(
+                TextSpan(
+                  text: plan.sub,
+                  children: [
+                    if (plan.source != null)
+                      TextSpan(
+                        text: ' ${plan.source}',
+                        style: TextStyle(color: c.muted),
+                      ),
+                  ],
                 ),
+                style: T.body(15, color: c.soft),
               ),
             ],
           ),
-          Text(plan.title, style: T.display(22, color: c.ink, height: 1.2)),
-          const SizedBox(height: 5),
-          ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 42),
-            child: Text.rich(
-              TextSpan(
-                text: plan.sub,
-                children: [
-                  if (plan.source != null)
-                    TextSpan(
-                      text: ' ${plan.source}',
-                      style: TextStyle(color: c.muted),
-                    ),
-                ],
-              ),
-              style: T.body(16, color: c.soft),
-            ),
-          ),
-          const SizedBox(height: 8),
-          AmolRows(list.take(3).toList(), color: c.bg),
-          if (list.length > 3)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Transform.translate(
-                offset: const Offset(-12, 0),
-                child: TextLink(
-                  'All ${list.length} of this day',
-                  size: 14,
-                  onTap: () => context.push('/day/${dayKeyOf(day)}'),
-                ),
-              ),
-            ),
+        ),
+        if (list.isNotEmpty) ...[
           const SizedBox(height: 10),
-          Group(
-            color: c.bg,
-            children: [
-              LinkRow(
-                title: 'Remind me the evening before',
-                trailing: LaylSwitch(
-                  key: const Key('day-remind'),
-                  on: reminds,
-                  label: 'Remind me the evening before',
-                  onTap: () => context.read<SettingsBloc>().add(
-                    DayReminderSet(dayKeyOf(day), on: !reminds),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          GoldButton(
-            'Open this day',
-            onTap: () => context.push('/day/${dayKeyOf(day)}'),
-          ),
+          AmolRows(list.take(3).toList()),
         ],
-      ),
+        if (list.length > 3)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Transform.translate(
+              offset: const Offset(-12, 0),
+              child: TextLink(
+                'All ${list.length} of this day',
+                size: 14,
+                onTap: () => context.push('/day/${dayKeyOf(day)}'),
+              ),
+            ),
+          ),
+        const SizedBox(height: 10),
+        Group(
+          children: [
+            LinkRow(
+              leading: Niche(child: LineIcon(LaylIcons.bell, color: c.gold)),
+              title: 'Remind me the evening before',
+              trailing: LaylSwitch(
+                key: const Key('day-remind'),
+                on: reminds,
+                label: 'Remind me the evening before',
+                onTap: () => context.read<SettingsBloc>().add(
+                  DayReminderSet(dayKeyOf(day), on: !reminds),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        GoldButton(
+          'Open this day',
+          onTap: () => context.push('/day/${dayKeyOf(day)}'),
+        ),
+      ],
     );
   }
 }
@@ -427,21 +626,35 @@ class _ComingUp extends StatelessWidget {
       final plan = DayPlan.of(h, d.weekday);
       if (plan.isSpecial) list.add((d, h, plan));
     }
+    Widget row(DateTime d, HijriDate h, DayPlan plan) => LinkRow(
+      leading: Niche(
+        width: 46,
+        height: 54,
+        child: DayMoon(
+          phase: Moon.phase(d.add(const Duration(hours: 18))),
+          size: 26,
+          white: h.isWhiteDay,
+        ),
+      ),
+      title: plan.title,
+      sub: '${h.day} ${h.monthName}, ${longDate(d)}',
+      onTap: () => context.push('/day/${dayKeyOf(d)}'),
+    );
+    final months = <int>{for (final (d, _, _) in list) d.month};
     return Rise(
       order: 0,
-      child: Group(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (d, h, plan) in list)
-            LinkRow(
-              leading: DayMoon(
-                phase: Moon.phase(d.add(const Duration(hours: 18))),
-                size: 38,
-                white: h.isWhiteDay,
-              ),
-              title: plan.title,
-              sub: '${h.day} ${h.monthName}, ${longDate(d)}',
-              onTap: () => context.push('/day/${dayKeyOf(d)}'),
+          for (final m in months) ...[
+            SectionHead(monthNames[m - 1]),
+            Group(
+              children: [
+                for (final (d, h, plan) in list)
+                  if (d.month == m) row(d, h, plan),
+              ],
             ),
+          ],
         ],
       ),
     );

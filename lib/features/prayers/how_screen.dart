@@ -101,14 +101,17 @@ class _HowScreenState extends State<HowScreen> {
           const SizedBox(height: 8),
         ],
         // "Second rakah" already says it.
-        if (rakah != null && form.count > 1 && !s.name.endsWith('rakah')) ...[
-          Text(
-            'Rakah $rakah of ${form.count}',
-            style: T.body(15, color: c.gold, weight: FontWeight.w600),
-          ),
-          const SizedBox(height: 2),
-        ],
-        Text(s.name, style: T.display(28, color: c.ink)),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 10,
+          runSpacing: 6,
+          children: [
+            Text(s.name, style: T.display(28, color: c.ink)),
+            if (rakah != null && form.count > 1 && !s.name.endsWith('rakah'))
+              Tag('Rakah $rakah of ${form.count}'),
+          ],
+        ),
         if (poses != null) ...[const SizedBox(height: 10), PoseCard(poses)],
         const SizedBox(height: 8),
         Text(s.act, style: T.body(17, color: c.ink, height: 1.5)),

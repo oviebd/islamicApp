@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
@@ -60,34 +61,40 @@ class TodayScreen extends StatelessWidget {
           onTimes: () => context.go('/prayers'),
           onMoon: () => context.push('/moon'),
         ),
+        const SizedBox(height: 12),
+        _PrayerArches(view: v),
         if (v.facts.resting) ...[
           const SizedBox(height: 12),
           LaylCard(
-            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            color: c.cardOn,
             child: Row(
               children: [
+                Niche(child: LineIcon(LaylIcons.pause, color: c.gold)),
+                const SizedBox(width: 14),
                 Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Paused. ',
-                          style: T.body(
-                            15,
-                            color: c.ink,
-                            weight: FontWeight.w600,
-                          ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Paused',
+                        style: T.body(
+                          17,
+                          color: c.ink,
+                          weight: FontWeight.w600,
                         ),
-                        const TextSpan(text: 'Zikr and dua stay with you.'),
-                      ],
-                    ),
-                    style: T.body(15, color: c.soft),
+                      ),
+                      Text(
+                        'Zikr and dua stay with you.',
+                        style: T.body(14, color: c.muted),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(width: 8),
                 ChoiceChipButton(
                   'End pause',
-                  on: false,
+                  on: true,
                   onTap: () =>
                       context.read<SettingsBloc>().add(const PauseEnded()),
                 ),
@@ -96,31 +103,22 @@ class TodayScreen extends StatelessWidget {
           ),
         ],
         Padding(
-          padding: const EdgeInsets.only(top: 8, bottom: 6),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Your amols for today',
-                    style: T.display(20, color: c.ink, height: 1.2),
-                  ),
+          padding: const EdgeInsets.only(top: 14, bottom: 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Your amols for today',
+                  style: T.display(20, color: c.ink, height: 1.2),
                 ),
-                RoundButton(
-                  key: const Key('add-amol'),
-                  icon: LaylIcons.plus,
-                  label: 'Add an amol',
-                  onTap: () => context.push('/all'),
-                ),
-                const SizedBox(width: 8),
-                ChoiceChipButton(
-                  'Change',
-                  on: false,
-                  onTap: () => context.push('/my-amols'),
-                ),
-              ],
-            ),
+              ),
+              RoundButton(
+                key: const Key('add-amol'),
+                icon: LaylIcons.plus,
+                label: 'Add an amol',
+                onTap: () => context.push('/all'),
+              ),
+            ],
           ),
         ),
         Rise(
@@ -136,6 +134,68 @@ class TodayScreen extends StatelessWidget {
         const _ByItself(),
         const SizedBox(height: 14),
         _Tomorrow(view: v, settings: s),
+      ],
+    );
+  }
+}
+
+/// The five prayers as small arches, the one of this hour lit.
+class _PrayerArches extends StatelessWidget {
+  const _PrayerArches({required this.view});
+  final DayView view;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return Row(
+      children: [
+        for (final (i, p) in Prayer.values.indexed) ...[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(
+            child: Press(
+              key: Key('arch-${p.name}'),
+              onTap: () => context.go('/prayers'),
+              label: '${p.label} ${hm(view.today.of(p))}',
+              selected: p == view.current,
+              excludeChild: true,
+              child: AspectRatio(
+                aspectRatio: 65 / 92,
+                child: ArchBox(
+                  shoulder: 36,
+                  radius: 10,
+                  inner: 0,
+                  colors: p == view.current ? [c.fill, c.fill] : null,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(3, 30, 3, 10),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.bottomCenter,
+                      child: Column(
+                        children: [
+                          Text(
+                            p.label,
+                            style: T.body(
+                              13,
+                              color: p == view.current ? Layl.onFill : c.ink,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            hm(view.today.of(p)),
+                            style: T.number(
+                              12,
+                              color: p == view.current ? Layl.onFill : c.muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -363,17 +423,26 @@ class _AmolRow extends StatelessWidget {
       opacity: resting ? .55 : 1,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 350),
-        constraints: const BoxConstraints(minHeight: 68),
-        padding: const EdgeInsets.only(left: 6, right: 14),
-        color: done ? c.cardOn : c.card,
+        constraints: const BoxConstraints(minHeight: 76),
+        padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
+        color: done ? c.cardOn : c.cardOn.withValues(alpha: 0),
         child: Row(
           children: [
-            StarButton(
-              done: done,
-              label: 'Mark $title done',
-              onTap: resting ? null : onTick,
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                const Niche(width: 46, height: 54, child: SizedBox()),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: StarButton(
+                    done: done,
+                    label: 'Mark $title done',
+                    onTap: resting ? null : onTick,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 12),
             Expanded(
               child: Press(
                 onTap: onOpen,

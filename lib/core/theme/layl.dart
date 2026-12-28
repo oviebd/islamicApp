@@ -41,6 +41,45 @@ class Layl extends ThemeExtension<Layl> {
   /// Behind a button that stands on a card.
   Color get onCard => isDay ? const Color(0xFFEAF0F9) : const Color(0xFF374483);
 
+  /// The top of a card, lighter than its foot.
+  Color get cardTop => isDay ? card : const Color(0xFF2A3569);
+
+  /// The thin gold line inside an arch.
+  Color get goldline => isDay
+      ? const Color.fromRGBO(237, 187, 76, .9)
+      : const Color.fromRGBO(233, 200, 119, .45);
+
+  /// The fill of the large arch at the head of a screen.
+  List<Color> get hero =>
+      isDay ? const [Color(0xFFFFFFFF), Color(0xFFE3EEFA)] : [control, shade];
+
+  BoxShadow get shadow => isDay
+      ? const BoxShadow(
+          color: Color.fromRGBO(47, 98, 184, .16),
+          offset: Offset(0, 8),
+          blurRadius: 22,
+        )
+      : const BoxShadow(
+          color: Color.fromRGBO(4, 7, 22, .45),
+          offset: Offset(0, 10),
+          blurRadius: 24,
+        );
+
+  /// A card: soft top to bottom, lifted from the sky.
+  BoxDecoration surface({bool on = false, double radius = 20, Color? color}) =>
+      BoxDecoration(
+        color: color ?? (on ? cardOn : null),
+        gradient: color != null || on
+            ? null
+            : LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [cardTop, card],
+              ),
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: [shadow],
+      );
+
   /// Text on a gold button, the same in both looks.
   static const onFill = Color(0xFF1A1A2E);
 

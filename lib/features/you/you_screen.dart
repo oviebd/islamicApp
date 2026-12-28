@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/day_view.dart';
 import '../../data/settings.dart';
@@ -92,87 +94,143 @@ class _You extends StatelessWidget {
         const SizedBox(height: 18),
         LaylCard(
           padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
-          child: Column(
+          child: Stack(
             children: [
-              Row(
-                children: [
-                  const SizedBox(width: 96),
-                  for (var i = 0; i < 7; i++)
-                    Expanded(
-                      child: Text(
-                        weekdays[i][0],
-                        textAlign: TextAlign.center,
-                        style: T.body(
-                          12,
-                          color: i == now ? c.gold : c.muted,
-                          weight: i == now ? FontWeight.w600 : FontWeight.w400,
+              // Today's column stands in its own arch.
+              if (s.mine.isNotEmpty)
+                Positioned.fill(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(width: 96),
+                      for (var i = 0; i < 7; i++)
+                        Expanded(
+                          child: i != now
+                              ? const SizedBox()
+                              : ArchBox(
+                                  shoulder: 24,
+                                  radius: 10,
+                                  inner: 0,
+                                  lift: false,
+                                  colors: [c.cardOn, c.cardOn],
+                                ),
                         ),
+                    ],
+                  ),
+                ),
+              Column(
+                children: [
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      const SizedBox(width: 96),
+                      for (var i = 0; i < 7; i++)
+                        Expanded(
+                          child: Text(
+                            weekdays[i][0],
+                            textAlign: TextAlign.center,
+                            style: T.body(
+                              12,
+                              color: i == now ? c.gold : c.muted,
+                              weight: i == now
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  for (final id in s.mine)
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 96,
+                          child: Text(
+                            s.amol(id).short,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: T.body(
+                              14,
+                              color: c.ink,
+                              weight: FontWeight.w600,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
+                        for (var i = 0; i < 7; i++)
+                          Expanded(
+                            child: DayStar(
+                              key: Key('week-$id-$i'),
+                              week: w,
+                              id: id,
+                              day: from + i,
+                              label: '${s.amol(id).name}, ${weekdays[i]}',
+                            ),
+                          ),
+                      ],
+                    ),
+                  if (s.mine.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        'Choose one small deed to begin.',
+                        style: T.body(16, color: c.soft),
                       ),
                     ),
                 ],
               ),
-              for (final id in s.mine)
-                Row(
-                  children: [
-                    SizedBox(
-                      width: 96,
-                      child: Text(
-                        s.amol(id).short,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: T.body(
-                          14,
-                          color: c.ink,
-                          weight: FontWeight.w600,
-                          height: 1.2,
-                        ),
-                      ),
-                    ),
-                    for (var i = 0; i < 7; i++)
-                      Expanded(
-                        child: DayStar(
-                          key: Key('week-$id-$i'),
-                          week: w,
-                          id: id,
-                          day: from + i,
-                          label: '${s.amol(id).name}, ${weekdays[i]}',
-                        ),
-                      ),
-                  ],
-                ),
-              if (s.mine.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    'Choose one small deed to begin.',
-                    style: T.body(16, color: c.soft),
-                  ),
-                ),
             ],
           ),
         ),
         const SizedBox(height: 16),
         Text(
           weekLine(w, s, v.today.date),
-          style: T.body(17, color: c.soft, height: 1.5),
+          textAlign: TextAlign.center,
+          style: T.body(17, color: c.ink, height: 1.5),
         ),
         const SizedBox(height: 14),
         Group(
           children: [
-            for (final (title, sub, path) in [
-              ('My amols', '${s.mine.length} chosen', '/my-amols'),
-              ('Reminders', 'Every reminder in one list', '/centre'),
+            for (final (title, sub, path, icon) in [
+              (
+                'My amols',
+                '${s.mine.length} chosen',
+                '/my-amols',
+                LaylIcons.star8,
+              ),
+              (
+                'Reminders',
+                'Every reminder in one list',
+                '/centre',
+                LaylIcons.bell,
+              ),
               (
                 'Pause',
                 v.facts.resting
                     ? 'You are resting now'
                     : 'Period, illness, travel, or a hard week',
                 '/pause',
+                LaylIcons.pause,
               ),
-              ('Settings', 'Look, city, method, Arabic size', '/settings'),
-              ('Sources and reviewers', 'Who checked what', '/sources'),
+              (
+                'Settings',
+                'Look, city, method, Arabic size',
+                '/settings',
+                LaylIcons.tune,
+              ),
+              (
+                'Sources and reviewers',
+                'Who checked what',
+                '/sources',
+                LaylIcons.book,
+              ),
             ])
-              LinkRow(title: title, sub: sub, onTap: () => context.push(path)),
+              LinkRow(
+                leading: IconNiche(icon),
+                title: title,
+                sub: sub,
+                onTap: () => context.push(path),
+              ),
           ],
         ),
       ],

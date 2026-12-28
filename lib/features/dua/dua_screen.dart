@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
+import '../../core/widgets/star.dart';
 import '../../data/duas.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
@@ -63,25 +65,182 @@ class _DuaScreenState extends State<DuaScreen> {
             _Card(dua: d, tag: 'For this hour'),
             const SizedBox(height: 10),
           ],
-          _Card(dua: duaOfDay(v), tag: 'Dua of the day'),
+          _OfDay(dua: duaOfDay(v)),
           if (saved.isNotEmpty) ...[
             const SectionHead('Saved'),
             Group(children: [for (final d in saved) DuaRow(d)]),
           ],
           const SectionHead('All duas'),
-          Group(
-            children: [
-              for (final g in duaGroups)
-                LinkRow(
-                  key: Key('group-${g.id}'),
-                  title: g.name,
-                  value: '${g.duas.length}',
-                  onTap: () => context.push('/duas/${g.id}'),
-                ),
+          _Groups(
+            // The Quran group is long to name, and stands by itself below.
+            duaGroups.where((g) => g.id != 'from-the-quran').toList(),
+          ),
+          for (final g in duaGroups)
+            if (g.id == 'from-the-quran') ...[
+              const SizedBox(height: 10),
+              Group(
+                children: [
+                  LinkRow(
+                    key: Key('group-${g.id}'),
+                    leading: _groupNiche(c, g.id),
+                    title: g.name,
+                    sub: '${g.duas.length} duas',
+                    onTap: () => context.push('/duas/${g.id}'),
+                  ),
+                ],
+              ),
             ],
+        ],
+      ],
+    );
+  }
+}
+
+String duaGroupIcon(String id) => switch (id) {
+  'waking-and-night' => LaylIcons.today,
+  'bathroom-and-wudu' => LaylIcons.drop,
+  'clothes' => LaylIcons.clothes,
+  'home' => LaylIcons.home,
+  'adhan-and-mosque' => LaylIcons.prayer,
+  'food-and-drink' => LaylIcons.food,
+  'travel' => LaylIcons.travel,
+  'people' => LaylIcons.people,
+  'illness-and-loss' => LaylIcons.heart,
+  'worry-and-hardship' => LaylIcons.lantern,
+  'weather-and-sky' => LaylIcons.rain,
+  'from-the-quran' => LaylIcons.book,
+  _ => LaylIcons.star8,
+};
+
+Widget _groupNiche(Layl c, String id) =>
+    Niche(child: LineIcon(duaGroupIcon(id), color: c.gold, size: 22));
+
+/// The moments, three arches in a row.
+class _Groups extends StatelessWidget {
+  const _Groups(this.groups);
+  final List<DuaGroup> groups;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < groups.length; i += 3) ...[
+          if (i > 0) const SizedBox(height: 12),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var j = i; j < i + 3; j++) ...[
+                  if (j > i) const SizedBox(width: 10),
+                  Expanded(
+                    child: j < groups.length
+                        ? _tile(context, c, groups[j])
+                        : const SizedBox(),
+                  ),
+                ],
+              ],
+            ),
           ),
         ],
       ],
+    );
+  }
+
+  Widget _tile(BuildContext context, Layl c, DuaGroup g) => Press(
+    key: Key('group-${g.id}'),
+    onTap: () => context.push('/duas/${g.id}'),
+    child: ArchBox(
+      shoulder: 54,
+      radius: 14,
+      inner: 5,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 142),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(7, 36, 7, 12),
+          child: Column(
+            children: [
+              LineIcon(duaGroupIcon(g.id), size: 28, color: c.gold),
+              const SizedBox(height: 7),
+              Text(
+                g.name,
+                textAlign: TextAlign.center,
+                style: T.body(
+                  14,
+                  color: c.ink,
+                  weight: FontWeight.w600,
+                  height: 1.2,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text('${g.duas.length} duas', style: T.body(12, color: c.muted)),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The dua of the day, under the arch.
+class _OfDay extends StatelessWidget {
+  const _OfDay({required this.dua});
+  final DailyDua dua;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return Press(
+      key: Key('now-${dua.id}'),
+      onTap: () => context.push('/dua/${dua.id}'),
+      child: Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          ArchBox(
+            shoulder: 112,
+            radius: 22,
+            inner: 8,
+            hero: true,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(32, 62, 32, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Dua of the day',
+                    textAlign: TextAlign.center,
+                    style: T.body(13, color: c.gold, weight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    dua.name,
+                    textAlign: TextAlign.center,
+                    style: T.display(20, color: c.ink),
+                  ),
+                  Text(
+                    dua.arabic,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    locale: const Locale('ar'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: T.arabic(23, color: c.ink),
+                  ),
+                  Text(
+                    dua.meaning,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: T.body(14, color: c.soft),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const Positioned(top: 30, child: StarTip(size: 18)),
+        ],
+      ),
     );
   }
 }
@@ -133,6 +292,7 @@ class DuaRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LinkRow(
+    leading: const Niche(child: StarMark(value: 0, size: 22)),
     title: dua.name,
     sub: dua.when.isEmpty ? null : dua.when,
     onTap: () => context.push('/dua/${dua.id}'),
@@ -155,8 +315,71 @@ class DuaGroupScreen extends StatelessWidget {
           onBack: () => context.pop(),
         ),
         const SizedBox(height: 14),
-        Group(children: [for (final d in g.duas) DuaRow(d)]),
+        for (final (i, d) in g.duas.indexed) ...[
+          if (i > 0) const SizedBox(height: 12),
+          _DuaCard(d, icon: duaGroupIcon(g.id)),
+        ],
       ],
+    );
+  }
+}
+
+/// One dua of a moment, with its first line of Arabic.
+class _DuaCard extends StatelessWidget {
+  _DuaCard(this.dua, {required this.icon}) : super(key: Key('dua-${dua.id}'));
+  final DailyDua dua;
+  final String icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return Press(
+      onTap: () => context.push('/dua/${dua.id}'),
+      child: LaylCard(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Niche(child: LineIcon(icon, color: c.gold, size: 20)),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        dua.name,
+                        style: T.body(
+                          17,
+                          color: c.ink,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                      if (dua.when.isNotEmpty)
+                        Text(dua.when, style: T.body(14, color: c.muted)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              dua.arabic,
+              textDirection: TextDirection.rtl,
+              locale: const Locale('ar'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: T.arabic(21, color: c.ink),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              dua.source,
+              style: T.body(13, color: c.gold, weight: FontWeight.w600),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

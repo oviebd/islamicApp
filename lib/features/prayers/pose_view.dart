@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/pose.dart';
 import '../../data/duas.dart';
 import '../../data/prayer_poses.dart';
@@ -18,18 +20,28 @@ class LearnFromTeacher extends StatelessWidget {
     final c = Layl.of(context);
     return LaylCard(
       color: c.cardOn,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Learn to pray from a scholar or a teacher.',
-            style: T.body(17, color: c.ink, weight: FontWeight.w600),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'This app only gives you a first idea. If your teacher shows you '
-            'something else, follow your teacher.',
-            style: T.body(16, color: c.ink),
+          Niche(child: LineIcon(LaylIcons.people, color: c.gold, size: 22)),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Learn to pray from a scholar or a teacher.',
+                  style: T.body(17, color: c.ink, weight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'This app only gives you a first idea. If your teacher '
+                  'shows you something else, follow your teacher.',
+                  style: T.body(15, color: c.ink),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -270,11 +282,14 @@ class _PoseGridState extends State<PoseGrid>
       selected: on,
       child: Container(
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: on ? c.cardOn : c.card,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: on ? c.fill : c.card, width: 2),
-        ),
+        decoration: c
+            .surface(on: on)
+            .copyWith(
+              border: Border.all(
+                color: on ? c.fill : Colors.transparent,
+                width: 2,
+              ),
+            ),
         child: cell,
       ),
     );

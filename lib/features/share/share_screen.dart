@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/screen.dart';
@@ -192,6 +193,13 @@ class ShareCard extends StatelessWidget {
               child: CustomPaint(painter: _SquaresPainter(l.line)),
             ),
             Positioned(
+              left: 14,
+              top: 14,
+              right: 14,
+              bottom: 14,
+              child: CustomPaint(painter: _FramePainter(l.line)),
+            ),
+            Positioned(
               left: 85,
               top: 52,
               child: Container(
@@ -245,6 +253,23 @@ class ShareCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _FramePainter extends CustomPainter {
+  const _FramePainter(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawPath(
+    archPath(size, shoulder: 130),
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = color,
+  );
+
+  @override
+  bool shouldRepaint(_FramePainter old) => old.color != color;
 }
 
 class _SquaresPainter extends CustomPainter {

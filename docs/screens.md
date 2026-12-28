@@ -213,8 +213,7 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 - Tap the star: mark an amol done
 - Tap the name: open the amol or its zikr set
 - Plus: All amols, to add one
-- Change: My amols
-- Tap the ring: the Prayer tab
+- Tap the ring, or one of the five prayer arches under it: the Prayer tab
 - Tap the moon: Moon tonight
 - Set alarm: the suhoor alarm is set
 - Sun or moon button: change the look
@@ -241,7 +240,7 @@ What is prayed now, the full day and month, and a way into every prayer.
 
 - Both dates, and the current prayer with its times and what is left
 - What belongs to today: Jumuah, Eid, tarawih
-- Every other prayer in groups: night and day, Friday and Eid, on occasion, learn
+- Every other prayer behind four tiles: night and day, Friday and Eid, on occasion, learn
 - Five prayers and sunrise, with the current one lit
 - Times when voluntary prayer is not prayed (Muslim 831)
 - Month: 30 days in a table
@@ -409,7 +408,8 @@ See the lunar month at a glance, each day with its real moon.
 
 **Shows**
 
-- 30 moons. White Days ringed in gold, fasts and Fridays marked
+- A circle of moons, one for each day of the month, with tonight's in the middle. White Days ringed in gold, fasts and Fridays marked
+- Under it, the chosen week as seven arches, which are easier to tap
 - The chosen day below, with source, and its dated amols with every reference
 
 **Actions**

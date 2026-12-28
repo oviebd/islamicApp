@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
+import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
 import '../amol/add_amol.dart';
 import '../settings/settings_bloc.dart';
@@ -39,6 +41,8 @@ class MyAmolsScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
+                        const Niche(child: StarMark(value: 0, size: 22)),
+                        const SizedBox(width: 12),
                         Expanded(child: _Name(s.amol(id))),
                         if (i > 0)
                           RoundButton(
@@ -113,6 +117,7 @@ class MyAmolsScreen extends StatelessWidget {
             children: [
               for (final id in s.retired)
                 LinkRow(
+                  leading: const Niche(child: StarMark(value: 0, size: 22)),
                   title: s.amol(id).name,
                   sub: s.amol(id).kind == AmolKind.own
                       ? 'Yours. ${s.amol(id).when}'

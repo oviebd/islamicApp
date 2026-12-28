@@ -119,6 +119,7 @@ class CentreScreen extends StatelessWidget {
           ),
         const SectionHead('Special days'),
         Group(
+          joined: true,
           children: [
             row(
               'evening-before',
@@ -141,12 +142,14 @@ class CentreScreen extends StatelessWidget {
         ),
         const SectionHead('Prayers'),
         Group(
+          joined: true,
           children: [
             for (final p in Prayer.values) row(p.name, p.label, hm(d.of(p))),
           ],
         ),
         const SectionHead('Adhkar'),
         Group(
+          joined: true,
           children: [
             row('morning', 'Morning', 'After Fajr, ${at(d.fajr, 20)}'),
             row('evening', 'Evening', 'After Asr, ${at(d.asr, 20)}'),
@@ -156,6 +159,7 @@ class CentreScreen extends StatelessWidget {
         if (own.isNotEmpty) ...[
           const SectionHead('Yours'),
           Group(
+            joined: true,
             children: [
               for (final o in own)
                 row(o.id, o.name, '${o.when}. ${o.remindLine}'),
@@ -164,6 +168,7 @@ class CentreScreen extends StatelessWidget {
         ],
         const SectionHead('Voluntary prayers'),
         Group(
+          joined: true,
           children: [
             row(
               'duha',

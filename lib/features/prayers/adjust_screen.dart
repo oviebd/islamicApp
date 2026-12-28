@@ -12,6 +12,7 @@ import '../../data/prayer_repository.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
+import 'prayers_screen.dart' show prayerIcon;
 
 class AdjustScreen extends StatefulWidget {
   const AdjustScreen({super.key});
@@ -127,6 +128,8 @@ class _Stepper extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
       child: Row(
         children: [
+          LineIcon(prayerIcon(prayer), size: 22, color: c.gold),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

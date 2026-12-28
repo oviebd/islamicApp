@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
@@ -77,6 +78,7 @@ class _DayScreenState extends State<DayScreen> {
       children: [
         PageHeader(
           title: '$h',
+          titleSize: 19,
           sub: fullDate(_day),
           onBack: () => context.pop(),
           action: Row(
@@ -99,34 +101,35 @@ class _DayScreenState extends State<DayScreen> {
           ),
         ),
         const SizedBox(height: 22),
-        Row(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(color: c.glow, blurRadius: 22, spreadRadius: 2),
-                ],
+        HeroArch(
+          shoulder: 110,
+          star: null,
+          padding: const EdgeInsets.fromLTRB(28, 42, 28, 24),
+          child: Column(
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [BoxShadow(color: c.glow, blurRadius: 34)],
+                ),
+                child: MoonDisc(size: 80, phase: Moon.phase(p.maghrib)),
               ),
-              child: MoonDisc(size: 74, phase: Moon.phase(p.maghrib)),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    plan.title,
-                    style: T.display(22, color: c.ink, height: 1.2),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(plan.sub, style: T.body(15, color: c.soft)),
-                  if (plan.source != null)
-                    Text(plan.source!, style: T.body(14, color: c.muted)),
-                ],
+              const SizedBox(height: 14),
+              Text(
+                plan.title,
+                textAlign: TextAlign.center,
+                style: T.display(22, color: c.ink, height: 1.2),
               ),
-            ),
-          ],
+              const SizedBox(height: 4),
+              Text(
+                plan.sub,
+                textAlign: TextAlign.center,
+                style: T.body(15, color: c.soft),
+              ),
+              if (plan.source != null)
+                Text(plan.source!, style: T.body(14, color: c.muted)),
+            ],
+          ),
         ),
         const SizedBox(height: 20),
         LaylCard(
