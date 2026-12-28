@@ -56,7 +56,7 @@ class _AllScreenState extends State<AllScreen> {
     void pick(String id) {
       if (swap == null) return toggleAmol(context, id);
       context.read<SettingsBloc>().add(AmolSwapped(out: swap, add: id));
-      say(context, 'Swapped');
+      say(context, 'Replaced');
       context.pop();
     }
 
@@ -70,10 +70,10 @@ class _AllScreenState extends State<AllScreen> {
     return ScreenBody(
       children: [
         PageHeader(
-          title: swap == null ? 'All amols' : 'Swap',
+          title: swap == null ? 'All amols' : 'Replace',
           sub: swap == null
               ? '${amols.length} with references, and your own'
-              : 'What takes the place of ${s.amol(swap).name}?',
+              : 'Choose what replaces ${s.amol(swap).name}',
           onBack: () => context.pop(),
         ),
         const SizedBox(height: 18),
@@ -189,7 +189,7 @@ class _AddButton extends StatelessWidget {
     final c = Layl.of(context);
     return Press(
       onTap: onTap,
-      label: on ? 'Take out $name' : 'Add $name',
+      label: on ? 'Remove $name' : 'Add $name',
       selected: on,
       excludeChild: true,
       child: AnimatedContainer(

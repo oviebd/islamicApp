@@ -17,7 +17,7 @@ void main() {
       planReminders(now ?? afternoon, s, repo);
   // Friday morning has a reminder of its own; these tests are about evenings.
   List<Reminder> eves(Settings s, [DateTime? now]) =>
-      plan(s, now).where((r) => r.title != 'Friday bath').toList();
+      plan(s, now).where((r) => r.title != 'Friday ghusl (full bath)').toList();
   const only = Settings(
     onboarded: true,
     reminders: {

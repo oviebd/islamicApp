@@ -81,10 +81,12 @@ class FastingScreen extends StatelessWidget {
         : by
         ? name
         : 'Tomorrow, $name';
-    final why = f.resting
-        ? 'You are resting. Nothing is counted as missed.'
+    final why = f.makeUp != null
+        ? f.makeUp!
+        : f.resting && !f.hijri.isRamadan
+        ? 'Voluntary fasts are paused.'
         : f.hijri.isEid
-        ? 'It is Eid. Eat, and be glad.'
+        ? 'Eid Mubarak. There is no fasting today.'
         : f.hijri.noFasting
         ? 'These are days of eating and drinking. Muslim 1141'
         : name == null
@@ -93,15 +95,15 @@ class FastingScreen extends StatelessWidget {
         ? 'Make the intention tonight and set your alarm.'
         : f.isWhiteDay && f.isMondayOrThursday
         ? 'One fast, two reasons. Both are counted.'
-        : 'May it be accepted.';
+        : 'May Allah accept it.';
 
     final ids = fastIds(v.facts);
     final canKeep =
         ids.isNotEmpty && v.facts.isFastDay && !v.now.isBefore(v.today.asr);
     final kept = ids.isNotEmpty && done.containsAll(ids);
     final keepLine = by
-        ? 'I kept this fast'
-        : 'I kept ${weekdays[v.facts.weekday - 1]}’s fast';
+        ? 'I fasted today'
+        : 'I fasted on ${weekdays[v.facts.weekday - 1]}';
     final list = nextFasts(day.date, s);
     final note = [
       day.date,

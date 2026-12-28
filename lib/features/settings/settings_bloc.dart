@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/cities.dart';
+import '../../data/hijri_date.dart';
 import '../../data/own_amol.dart';
 import '../../data/prayer_way.dart';
 import '../../data/settings.dart';
@@ -126,7 +127,8 @@ class ArabicSizeChosen extends SettingsEvent {
   final int size;
 }
 
-/// Follows the local sighting, by at most one day either way.
+/// Follows the local sighting, by at most one day either way from what is usual
+/// in the city. The usual one is not kept as a choice, so it follows the city.
 class HijriShifted extends SettingsEvent {
   const HijriShifted(this.days);
   final int days;
@@ -288,9 +290,14 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
     on<ArabicSizeChosen>(
       (e, emit) => _set(emit, state.copyWith(arabicSize: e.size.clamp(0, 4))),
     );
-    on<HijriShifted>(
-      (e, emit) => _set(emit, state.copyWith(hijriShift: e.days.clamp(-1, 1))),
-    );
+    on<HijriShifted>((e, emit) {
+      if (!state.canShiftHijri(e.days)) return null;
+      final usual = e.days == usualHijriShift(state.city.country);
+      return _set(
+        emit,
+        state.copyWith(hijriChosen: () => usual ? null : e.days),
+      );
+    });
     on<VibrateToggled>(
       (e, emit) => _set(emit, state.copyWith(vibrate: !state.vibrate)),
     );

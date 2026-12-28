@@ -12,7 +12,7 @@ void toggleAmol(BuildContext context, String id) {
   if (place < 0) return say(context, 'Added to your amols');
   say(
     context,
-    'Taken out. Its history is kept.',
+    'Removed. Its history is kept.',
     undo: () => bloc.add(AmolPutBack(id, place)),
   );
 }

@@ -50,7 +50,8 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
         name: 'Tahajjud',
         when: '${hm(last)} to ${hm(fajr)} is best',
         now: between(last, fajr),
-        what: 'Pray after sleeping, in pairs, then make dua.',
+        what:
+            'Sleep, then get up and pray two rakahs at a time, then make dua.',
         why:
             'The best prayer after the obligatory ones. Dua is answered in the '
             'last third of the night.',
@@ -62,9 +63,9 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
         when: '${hm(isha)} to ${hm(fajr)}',
         now: between(isha, fajr),
         what:
-            'Make an odd-numbered prayer the last one of the night. Pray it '
-            'before sleep if you may not wake.',
-        why: 'The prayer that closes the night.',
+            'Make witr (an odd number of rakahs) your last prayer. Pray it '
+            'before you sleep if you may not wake up.',
+        why: 'It is the last prayer of the night.',
         source: 'Bukhari 998',
       ),
       (
@@ -76,7 +77,7 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
           v.today.dhuhr.subtract(const Duration(minutes: 10)),
         ),
         what: 'Pray at least two rakahs in the forenoon.',
-        why: 'It counts as charity for every joint of the body.',
+        why: 'It counts as the charity due for every joint of your body.',
         source: 'Muslim 720',
       ),
       (
@@ -85,7 +86,7 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
         when: 'Around the five prayers',
         now: false,
         what: 'Pray 12 voluntary rakahs over the day and night.',
-        why: 'A house in Paradise.',
+        why: 'Allah builds a house in Paradise for whoever prays them.',
         source: 'Muslim 728',
       ),
     ];

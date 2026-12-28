@@ -4,10 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
-import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/settings.dart';
-import '../clock/day_cubit.dart';
+import 'hijri_card.dart';
 import 'settings_bloc.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -19,9 +18,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Layl.of(context);
     final s = context.watch<SettingsBloc>().state;
-    final v = context.watch<DayCubit>().state;
     final bloc = context.read<SettingsBloc>();
-    final shift = s.hijriShift;
     TextStyle head() => T.body(16, color: c.ink, weight: FontWeight.w600);
     return ScreenBody(
       children: [
@@ -85,6 +82,8 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
+        const HijriCard(),
+        const SizedBox(height: 12),
         Group(
           joined: true,
           children: [
@@ -98,41 +97,6 @@ class SettingsScreen extends StatelessWidget {
                 value: value,
                 onTap: () => context.push(path),
               ),
-            LinkRow(
-              title: 'Hijri date correction',
-              sub: 'Today is ${v.hijri.day} ${v.hijri.monthName}',
-              trailing: Row(
-                children: [
-                  RoundButton(
-                    key: const Key('hijri-less'),
-                    inCard: true,
-                    icon: LaylIcons.minus,
-                    label: 'One day earlier',
-                    onTap: () => bloc.add(HijriShifted(shift - 1)),
-                  ),
-                  SizedBox(
-                    width: 34,
-                    child: Text(
-                      shift > 0
-                          ? '+$shift'
-                          : shift < 0
-                          ? '−${-shift}'
-                          : '0',
-                      key: const Key('hijri-shift'),
-                      textAlign: TextAlign.center,
-                      style: T.number(19, color: c.ink),
-                    ),
-                  ),
-                  RoundButton(
-                    key: const Key('hijri-more'),
-                    inCard: true,
-                    icon: LaylIcons.plus,
-                    label: 'One day later',
-                    onTap: () => bloc.add(HijriShifted(shift + 1)),
-                  ),
-                ],
-              ),
-            ),
             LinkRow(
               title: 'Your way of praying',
               sub: 'Hands, sitting and finger in the pictures',

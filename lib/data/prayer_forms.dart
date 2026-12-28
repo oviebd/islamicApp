@@ -36,7 +36,7 @@ class PrayerStep {
 abstract final class Moves {
   static const beforeStart = PrayerStep(
     'Before you start',
-    'Make wudu, face the qibla, and know in your heart which prayer you pray.',
+    'Make wudu, face the qibla (the direction of the Kaaba), and intend in your heart the prayer you are about to pray.',
     'Bukhari 6251, Bukhari 1',
   );
 
@@ -67,8 +67,7 @@ abstract final class Moves {
 
   static const bowing = PrayerStep(
     'Bowing',
-    'Say Allahu akbar and bow. Hands on the knees, back straight, until you '
-        'are calm.',
+    'Say Allahu akbar and bow. Put your hands on your knees, keep your back straight, and stay until your body is still.',
     'Bukhari 789, Bukhari 828',
     words: ['p-ruku', 'p-ruku-2'],
     differ: 'raising the hands before and after bowing',
@@ -77,7 +76,7 @@ abstract final class Moves {
 
   static const standingUp = PrayerStep(
     'Standing up',
-    'Say the first words as you rise. Stand straight, then say the praise.',
+    'Say the first words as you rise from bowing. When you are standing straight, say the words of praise.',
     'Bukhari 795',
     words: ['p-rise', 'p-rise-2', 'p-rise-3'],
     play: Play.rise,
@@ -95,7 +94,7 @@ abstract final class Moves {
 
   static const sittingBetween = PrayerStep(
     'Sitting between',
-    'Say Allahu akbar and sit up until you are calm.',
+    'Say Allahu akbar, sit up, and stay sitting until your body is still.',
     'Bukhari 789, Bukhari 6251',
     words: ['p-between', 'p-between-2'],
     differ: 'how to sit',
@@ -104,7 +103,7 @@ abstract final class Moves {
 
   static const prostrateAgain = PrayerStep(
     'Prostrate again',
-    'The same as before. This completes one rakah.',
+    'Prostrate a second time, in the same way. This completes one rakah.',
     'Bukhari 6251',
     words: ['p-sujud'],
     play: Play.prostrateAgain,
@@ -151,7 +150,7 @@ abstract final class Moves {
 
   static const lastSitting = PrayerStep(
     'Last sitting',
-    'Sit and say the tashahhud, then salawat, then seek refuge and make dua.',
+    'Sit and say the tashahhud, then salawat on the Prophet ﷺ. Then ask Allah for protection and make dua.',
     'Bukhari 1202, Bukhari 3370, Muslim 588',
     words: [
       'p-tashahhud',
@@ -390,7 +389,7 @@ class PrayerForm {
   static const _endOfJanazah = [
     PrayerStep(
       'A short pause',
-      'After the fourth takbir, wait a moment.',
+      'After the fourth takbir, pause for a moment.',
       'Ibn Majah 1503, graders differ',
       only: true,
     ),
@@ -474,7 +473,7 @@ class PrayerForm {
       ...ending,
       PrayerStep(
         'After the prayer',
-        'Remember Allah, make dua and ask Him to forgive you.',
+        'Remember Allah, make dua and ask Him for forgiveness.',
         'Bukhari 1059',
         only: true,
       ),

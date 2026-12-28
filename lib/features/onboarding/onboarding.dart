@@ -22,6 +22,7 @@ import '../clock/day_cubit.dart';
 import '../prayers/adjust_screen.dart';
 import '../prayers/prayers_screen.dart' show prayerIcon;
 import '../reminders/reminder_cubit.dart';
+import '../settings/hijri_card.dart';
 import '../settings/settings_bloc.dart';
 import 'place_bloc.dart';
 
@@ -200,7 +201,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Rise(
             order: 1,
             child: Text(
-              'Prayer times, small amols, and a quiet word the evening '
+              'Prayer times, small amols, and a gentle reminder the evening '
               'before a special day.',
               textAlign: TextAlign.center,
               style: T.body(17, color: c.soft, height: 1.45),
@@ -407,7 +408,8 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
   Widget build(BuildContext context) {
     final c = Layl.of(context);
     final s = context.watch<SettingsBloc>().state;
-    final d = context.watch<DayCubit>().state.today;
+    final v = context.watch<DayCubit>().state;
+    final d = v.today, hijri = v.hijri;
     return ScreenBody(
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
@@ -429,7 +431,11 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
         _headerSpace,
         Text('Do these match your mosque?', style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
-        Text('${s.city.name}, today', style: T.body(16, color: c.soft)),
+        Text(
+          '${s.city.name}, today, $hijri',
+          key: const Key('check-day'),
+          style: T.body(16, color: c.soft),
+        ),
         const SizedBox(height: 20),
         HeroArch(
           shoulder: 170,
@@ -487,6 +493,8 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
               ],
             ),
           ),
+        const SizedBox(height: 16),
+        const HijriCard(),
       ],
     );
   }
@@ -572,7 +580,8 @@ class PickScreen extends StatelessWidget {
         Text.rich(
           TextSpan(
             text:
-                'One is enough. The most beloved deeds are the regular ones. ',
+                'An amol is a good deed you keep up. One is enough. Allah loves '
+                'regular deeds most, even if small. ',
             children: [
               TextSpan(
                 text: 'Bukhari 6464',
@@ -662,7 +671,7 @@ class RemindersScreen extends StatelessWidget {
       children: [
         _headerSpace,
         Text(
-          'A quiet word, the evening before',
+          'A gentle reminder the evening before',
           style: T.display(26, color: c.ink),
         ),
         const SizedBox(height: 8),
@@ -685,7 +694,7 @@ class RemindersScreen extends StatelessWidget {
                 style: T.body(18, color: c.ink, weight: FontWeight.w600),
               ),
               Text(
-                'Suhoor ends at ${hm(v.today.fajr)}. Shall I wake you?',
+                'Suhoor ends at ${hm(v.today.fajr)}. Would you like an alarm?',
                 textAlign: TextAlign.center,
                 style: T.body(15, color: c.ink),
               ),

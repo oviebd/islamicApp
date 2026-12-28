@@ -19,7 +19,7 @@
      "name": "Waking in the night",
      "when": "When you wake during the night",
      "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ. الْحَمْدُ لِلَّهِ، وَسُبْحَانَ اللَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
-     "meaning": "No god but Allah, alone, without partner. His is the kingdom and the praise, and He can do all things. Praise be to Allah, glory be to Allah, no god but Allah, Allah is the greatest, and there is no power or strength except through Allah.",
+     "meaning": "There is no god but Allah, alone, without partner. His is the kingdom and His is the praise, and He has power over all things. Praise be to Allah, glory be to Allah, there is no god but Allah, Allah is the greatest, and there is no power or strength except through Allah.",
      "source": "Bukhari 1154",
      "grades": "",
      "note": "The hadith adds: whoever then asks forgiveness or makes dua is answered."
@@ -34,7 +34,7 @@
      "name": "Before entering the toilet",
      "when": "Before you go in",
      "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
-     "meaning": "O Allah, I seek refuge in You from evil, and from evil beings.",
+     "meaning": "O Allah, I seek refuge in You from all evil things and evil beings.",
      "source": "Bukhari 142",
      "grades": "",
      "note": ""
@@ -184,7 +184,7 @@
      "name": "After eating, a second dua",
      "when": "When the food is taken away",
      "arabic": "الْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا",
-     "meaning": "Praise be to Allah, praise that is plentiful, pure and blessed, never enough, never left behind and never done without, our Lord.",
+     "meaning": "Much praise, pure and blessed, be to Allah: praise that is never enough, never abandoned and never something we can do without, our Lord.",
      "source": "Bukhari 5458",
      "grades": "",
      "note": ""
@@ -339,7 +339,7 @@
      "name": "Visiting the sick",
      "when": "At the bedside",
      "arabic": "لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
-     "meaning": "No harm. It is a cleansing, if Allah wills.",
+     "meaning": "Do not worry. It is a purification, if Allah wills.",
      "source": "Bukhari 5656",
      "grades": "",
      "note": ""
@@ -424,7 +424,7 @@
      "name": "In distress",
      "when": "In a hard moment",
      "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
-     "meaning": "No god but Allah, the Mighty, the Forbearing. No god but Allah, Lord of the mighty Throne. No god but Allah, Lord of the heavens, Lord of the earth and Lord of the noble Throne.",
+     "meaning": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth and Lord of the noble Throne.",
      "source": "Bukhari 6346",
      "grades": "",
      "note": ""
@@ -454,7 +454,7 @@
      "name": "Anger",
      "when": "When you feel anger rise",
      "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
-     "meaning": "I seek refuge in Allah from Shaytan, the outcast.",
+     "meaning": "I seek refuge in Allah from Shaytan, the rejected one.",
      "source": "Muslim 2610",
      "grades": "",
      "note": ""
@@ -599,7 +599,7 @@
      "name": "Good in both worlds",
      "when": "Any time",
      "arabic": "رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ",
-     "meaning": "Our Lord, give us good in this world and good in the next, and keep us from the punishment of the Fire.",
+     "meaning": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
      "source": "Quran 2:201",
      "grades": "",
      "note": ""
@@ -609,7 +609,7 @@
      "name": "Staying guided",
      "when": "Any time",
      "arabic": "رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ",
-     "meaning": "Our Lord, do not let our hearts turn after You guided us, and give us mercy from You. You are the Giver.",
+     "meaning": "Our Lord, do not let our hearts deviate after You have guided us, and grant us Your mercy; for You are the Munificent Bestower.",
      "source": "Quran 3:8",
      "grades": "",
      "note": ""
@@ -619,7 +619,7 @@
      "name": "The dua of Adam and Hawwa",
      "when": "Asking forgiveness",
      "arabic": "رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ",
-     "meaning": "Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on us, we will be among the losers.",
+     "meaning": "Our Lord, we have wronged ourselves; if You do not forgive us and have mercy upon us, we will surely be among the losers.",
      "source": "Quran 7:23",
      "grades": "",
      "note": ""
@@ -629,7 +629,7 @@
      "name": "Prayer and family",
      "when": "For yourself, parents and children",
      "arabic": "رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِيۚ رَبَّنَا وَتَقَبَّلۡ دُعَآءِ رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ",
-     "meaning": "My Lord, make me one who keeps up prayer, and my children too. Our Lord, accept my dua. Our Lord, forgive me, my parents and the believers on the day of reckoning.",
+     "meaning": "My Lord, make me steadfast in prayer and [likewise] some of my offspring. Our Lord, accept my supplication. Our Lord, forgive me, my parents, and the believers on the Day when the reckoning will take place.",
      "source": "Quran 14:40-41",
      "grades": "",
      "note": ""
@@ -639,7 +639,7 @@
      "name": "For your parents",
      "when": "Any time",
      "arabic": "رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا",
-     "meaning": "My Lord, have mercy on them as they raised me when I was small.",
+     "meaning": "My Lord, have mercy upon them as they raised me when I was small.",
      "source": "Quran 17:24",
      "grades": "",
      "note": ""
@@ -649,7 +649,7 @@
      "name": "Before something hard",
      "when": "Exam, talk, interview",
      "arabic": "رَبِّ ٱشۡرَحۡ لِي صَدۡرِي وَيَسِّرۡ لِيٓ أَمۡرِي وَٱحۡلُلۡ عُقۡدَةٗ مِّن لِّسَانِي يَفۡقَهُواْ قَوۡلِي",
-     "meaning": "My Lord, open my heart, make my task easy, and untie the knot in my tongue, so they understand what I say.",
+     "meaning": "My Lord, reassure my heart for me, and ease my task for me, and loosen the knot from my tongue, so that they may understand my speech.",
      "source": "Quran 20:25-28",
      "grades": "",
      "note": ""
@@ -669,7 +669,7 @@
      "name": "For spouse and children",
      "when": "Any time",
      "arabic": "رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا",
-     "meaning": "Our Lord, give us joy in our spouses and children, and make us an example for those who are mindful of You.",
+     "meaning": "Our Lord, let our spouses and children be a source of joy for us, and make us good examples for the righteous.",
      "source": "Quran 25:74",
      "grades": "",
      "note": ""
@@ -679,7 +679,7 @@
      "name": "Trust",
      "when": "When you are afraid",
      "arabic": "حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِيلُ",
-     "meaning": "Allah is enough for us, and He is the best to rely on.",
+     "meaning": "Allah is Sufficient for us, and He is the best Disposer of affairs.",
      "source": "Quran 3:173",
      "grades": "",
      "note": ""
@@ -712,7 +712,7 @@
    "arabic": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ مَٰلِكِ يَوۡمِ ٱلدِّينِ إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
    "source": "Quran 1:1-7",
    "grades": "",
-   "meaning": "In the name of Allah, the Most Merciful, the Giver of mercy. Praise be to Allah, Lord of all worlds, the Most Merciful, the Giver of mercy, Master of the Day of Judgement. You alone we worship, and You alone we ask for help. Guide us on the straight path: the path of those You have blessed, not of those who earned anger, nor of those who went astray.",
+   "meaning": "In the name of Allah, the Most Compassionate, the Most Merciful. All praise is due to Allah, the Lord of the worlds, the Most Compassionate, the Most Merciful, Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path, the path of those whom You have blessed; not of those who incurred Your wrath, or of those who went astray.",
    "note": ""
   },
   {

@@ -68,7 +68,7 @@ The document came first. These are deliberate:
 |---|---|---|
 | Prayer times | `adhan` package, 6 methods | Reference tables for 6 cities, `test/fixtures/prayer_times.json`. Also order and date at places all over the world, and at the date line |
 | Moon, sun, crescent | `lib/data/moon.dart`, after Meeus and Yallop | Tables made with Astronomy Engine, `test/fixtures/moon.json` |
-| Hijri dates | Umm al-Qura, `hijri` package | The user can shift by one day for local sighting |
+| Hijri dates | Umm al-Qura, `hijri` package | Bangladesh starts a day later (`usualHijriShift`). Compared with the announced Rajab 1448 and Dhul Hijjah 1447 only. The user can shift by one day either way from there |
 | Cities | GeoNames, CC BY 4.0, 5000 people or more | Rebuilt with `tool/cities.py` |
 | Adhkar | Arabic from hadith datasets | Compared letter by letter with `test/fixtures/zikr.json` |
 | Amols | 20 in the app, from a list of 102 | Every number looked up in a public hadith text. **No scholar has reviewed any of it** |

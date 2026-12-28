@@ -42,6 +42,11 @@ class HijriDate extends Equatable {
   String toString() => '$day $monthName $year';
 }
 
+/// Days between the Umm al-Qura date and the usual local one. Bangladesh goes by
+/// its own sighting, which is most often a day later. A country joins only after
+/// its past months were compared with what was announced there.
+int usualHijriShift(String country) => country.endsWith('Bangladesh') ? -1 : 0;
+
 /// One lunar month, as days of the civil calendar.
 class HijriMonth extends Equatable {
   const HijriMonth(this.first, this.length, this.year, this.month);

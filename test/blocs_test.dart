@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sunnah/data/cities.dart';
+import 'package:sunnah/data/hijri_date.dart';
 import 'package:sunnah/data/own_amol.dart';
 import 'package:sunnah/data/settings.dart';
 import 'package:sunnah/features/settings/settings_bloc.dart';
@@ -165,6 +166,46 @@ void main() {
       expect(b.state.city.name, 'Dhaka');
       expect(b.state.onboarded, isTrue);
       await b.close();
+    });
+
+    test('the Hijri date follows the city until the person sets it', () async {
+      final store = MemoryStore();
+      final dhaka = cities.firstWhere((c) => c.id == 'dhaka');
+      final a = settings(store);
+      Future<int> after(SettingsEvent e) async {
+        a.add(e);
+        await pumpEventQueue();
+        return a.state.hijriShift;
+      }
+
+      expect(a.state.hijriShift, 0);
+      expect(await after(CityChosen(dhaka)), -1);
+      expect(await after(const CityChosen(london)), 0);
+      await after(CityChosen(dhaka));
+      expect(await after(const HijriShifted(-2)), -2);
+      expect(await after(const HijriShifted(-3)), -2);
+      expect(await after(const HijriShifted(0)), 0);
+      expect(await after(const HijriShifted(1)), 0);
+      await a.close();
+      // A chosen 0 is kept, not taken for "never touched".
+      expect(SettingsRepository(store).load().hijriShift, 0);
+    });
+
+    test('a Hijri correction from an older version', () {
+      final dhaka = cities.firstWhere((c) => c.id == 'dhaka').toJson();
+      int shift(int old) =>
+          Settings.fromJson({'city': dhaka, 'hijriShift': old}).hijriShift;
+      expect((shift(0), shift(1), shift(-1)), (-1, 1, -1));
+    });
+
+    test('Bangladesh as announced: Rajab and Dhul Hijjah', () {
+      final s = usualHijriShift('Dhaka, Bangladesh');
+      expect(HijriDate.of(2026, 12, 11, shift: s), const HijriDate(1448, 7, 1));
+      expect(
+        HijriDate.of(2026, 5, 28, shift: s),
+        const HijriDate(1447, 12, 10),
+      );
+      expect(usualHijriShift('Saudi Arabia'), 0);
     });
 
     test('broken storage falls back to defaults', () {

@@ -61,7 +61,9 @@ class _PauseScreenState extends State<PauseScreen> {
       children: [
         PageHeader(
           title: 'Pause',
-          sub: resting ? 'You are resting now' : 'Step back for a while',
+          sub: resting
+              ? 'Paused now'
+              : 'Set extra good deeds aside for a while',
           onBack: () => context.pop(),
         ),
         const SizedBox(height: 20),
@@ -74,12 +76,13 @@ class _PauseScreenState extends State<PauseScreen> {
               LineIcon(LaylIcons.pause, size: 34, color: c.gold),
               const SizedBox(height: 8),
               Text(
-                'Rest without guilt.',
+                'Pause your extra deeds',
                 textAlign: TextAlign.center,
                 style: T.display(22, color: c.ink),
               ),
               Text(
-                'Nothing is counted as missed.',
+                'This does not change your obligatory prayers or '
+                'Ramadan fasts.',
                 textAlign: TextAlign.center,
                 style: T.body(16, color: c.soft),
               ),
@@ -145,6 +148,10 @@ class _PauseScreenState extends State<PauseScreen> {
           ),
           const SizedBox(height: 8),
           Text('It stays on this phone.', style: T.body(14, color: c.muted)),
+          if (Pause.makeUp(_why) case final note?) ...[
+            const SizedBox(height: 6),
+            Text(note, style: T.body(15, color: c.soft)),
+          ],
           const SizedBox(height: 20),
           Text('How long', style: head()),
           const SizedBox(height: 10),
@@ -160,11 +167,12 @@ class _PauseScreenState extends State<PauseScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               half(
-                'Steps back',
-                'Fasting\nPrayer amols\nYour own amols\nSuhoor alarm',
+                'Paused',
+                'Voluntary fasts\nVoluntary prayers\nYour own amols\n'
+                    'Their alarms',
               ),
               const SizedBox(width: 12),
-              half('Stays', 'Zikr sets\nDua\nMoon and dates', c.gold),
+              half('Still here', 'Ramadan\nDhikr\nDua\nMoon and dates', c.gold),
             ],
           ),
         ),

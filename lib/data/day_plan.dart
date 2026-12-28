@@ -23,7 +23,7 @@ class DayPlan extends Equatable {
     if (h.isEid) {
       return DayPlan(
         h.month == 10 ? 'Eid al-Fitr' : 'Eid al-Adha',
-        'The prayer, takbir and good food. No fasting today.',
+        'The Eid prayer, takbir and good food. There is no fasting today.',
         DayMark.great,
         source: 'Bukhari 1990',
       );
@@ -31,7 +31,7 @@ class DayPlan extends Equatable {
     if (h.noFasting) {
       return const DayPlan(
         'Days of Tashriq',
-        'Days of eating, drinking and remembering Allah. No fasting.',
+        'Days of eating, drinking and remembering Allah. There is no fasting.',
         DayMark.great,
         source: 'Muslim 1141',
       );
@@ -41,7 +41,7 @@ class DayPlan extends Equatable {
         'Ramadan, day ${h.day}',
         h.day < 20
             ? 'Fast from Fajr to Maghrib.'
-            : 'The last ten nights. Seek the Night in the odd ones.',
+            : 'The last ten nights. Look for Laylat al-Qadr in the odd nights.',
         DayMark.fast,
         source: h.day < 20 ? null : 'Bukhari 2017',
       );
@@ -49,7 +49,8 @@ class DayPlan extends Equatable {
     if (h.isArafah) {
       return const DayPlan(
         'The Day of Arafah',
-        'Fast, if you are not on Hajj. It expiates two years.',
+        'Fast, if you are not on Hajj. It expiates the sins of the year '
+            'before and the year after.',
         DayMark.great,
         source: 'Muslim 1162',
       );
@@ -57,7 +58,7 @@ class DayPlan extends Equatable {
     if (h.month == 12 && h.day < 9) {
       return DayPlan(
         'Dhul Hijjah, day ${h.day}',
-        'No days have better deeds than these ten.',
+        'Good deeds in these ten days are better than in any others.',
         week ? DayMark.fast : DayMark.great,
         source: 'Bukhari 969',
       );
@@ -73,7 +74,7 @@ class DayPlan extends Equatable {
     if (h.isWhiteDay && week) {
       return DayPlan(
         '$day and White Day fast',
-        'One fast covers both. Suhoor is the only change to plan.',
+        'One fast covers both. Just plan your suhoor.',
         DayMark.fast,
         source: 'Tirmidhi 761',
       );
@@ -82,7 +83,7 @@ class DayPlan extends Equatable {
       return DayPlan(
         friday ? 'White Day fast and Friday' : 'White Day fast',
         friday
-            ? 'Fast, bathe, go early and send more salawat.'
+            ? 'Fast, take ghusl, go early and send more salawat.'
             : 'The 13th, 14th and 15th of each lunar month.',
         DayMark.fast,
         source: 'Tirmidhi 761',
@@ -91,15 +92,15 @@ class DayPlan extends Equatable {
     if (week) {
       return DayPlan(
         '$day fast',
-        'Deeds are presented on Monday and Thursday.',
+        'Deeds are presented to Allah on Mondays and Thursdays.',
         DayMark.fast,
         source: 'Tirmidhi 747',
       );
     }
     if (friday) {
       return const DayPlan(
-        'Friday sunnahs',
-        'Bathe, go early, and make dua before Maghrib.',
+        'Sunnahs of Friday',
+        'Take ghusl, go early, and make dua before Maghrib.',
         DayMark.friday,
         source: 'Bukhari 883',
       );
@@ -113,7 +114,7 @@ class DayPlan extends Equatable {
     }
     return const DayPlan(
       'Your amols, nothing extra',
-      'An ordinary day. Small and regular is the whole plan.',
+      'An ordinary day. Small deeds done regularly are loved most.',
       DayMark.none,
     );
   }
@@ -157,7 +158,7 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
         before.maghrib,
         'The night of the ${h.day}',
         h.day.isOdd
-            ? 'An odd night. Pray, and ask for pardon'
+            ? 'An odd night. Pray, and ask to be forgiven'
             : 'Pray more, and wake the family',
         amol: 'ten',
         big: h.day.isOdd,
@@ -191,8 +192,8 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
     else if (friday) ...[
       DayLine(
         d.dhuhr.subtract(const Duration(hours: 1)),
-        'Bathe and go early',
-        'Perfume, and listen in silence',
+        'Take ghusl and go early',
+        'Wear perfume, and listen to the khutbah quietly',
         amol: 'friday',
         big: true,
       ),

@@ -67,7 +67,7 @@ class _DayScreenState extends State<DayScreen> {
         context,
         reminds
             ? 'No reminder for this day'
-            : 'You will hear the evening before',
+            : 'You will be reminded the evening before',
       );
     }
 

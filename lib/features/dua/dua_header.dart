@@ -19,14 +19,14 @@ class DuaHeader extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text('Dua and zikr', style: T.display(32, color: c.ink)),
+              child: Text('Dua and dhikr', style: T.display(32, color: c.ink)),
             ),
             const LookButton(),
           ],
         ),
         const SizedBox(height: 14),
         Segments(
-          labels: const ['Duas', 'Zikr'],
+          labels: const ['Duas', 'Dhikr'],
           index: zikr ? 1 : 0,
           onChanged: (i) => context.go(i == 0 ? '/dua' : '/zikr'),
         ),

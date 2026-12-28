@@ -47,7 +47,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small"/>
         </receiver>
-        <receiver android:name=".WideWidget" android:exported="true" android:label="Next prayer and your three">
+        <receiver android:name=".WideWidget" android:exported="true" android:label="Next prayer and your amols">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>

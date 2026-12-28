@@ -114,7 +114,8 @@ class NotReviewed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    'Waiting for a scholar to review it. The English is our own.',
+    'Waiting for a scholar to review it. Quran meanings are from the '
+    'Rowwad Translation Center; the other English is our own.',
     style: T.body(14, color: Layl.of(context).muted),
   );
 }

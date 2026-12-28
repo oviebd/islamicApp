@@ -93,8 +93,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.dhuhr.subtract(const Duration(hours: 2)),
-          'Friday bath',
-          'Bathe, use perfume and go early. Dhuhr is at ${hm(d.dhuhr)}.',
+          'Friday ghusl (full bath)',
+          'Take a full bath (ghusl), wear perfume and go early. Dhuhr is at ${hm(d.dhuhr)}.',
           '/amol/friday',
         );
       }
@@ -217,7 +217,7 @@ List<Reminder> planReminders(
               : h.day == 23
               ? 'rd'
               : 'th'}',
-      body: 'An odd night of the last ten. Pray, and ask for pardon.',
+      body: 'An odd night of the last ten. Pray, and ask Allah to forgive you.',
       opens: '/amol/ten',
     );
   }
@@ -240,7 +240,7 @@ List<Reminder> planReminders(
   if (h.month == 12 && h.day == 1 && on('dhul')) {
     return (
       title: 'The first ten days of Dhul Hijjah start tomorrow',
-      body: 'No days have better deeds.',
+      body: 'Good deeds on these days are better than on any others.',
       opens: '/amol/dhul',
     );
   }
@@ -287,7 +287,7 @@ List<Reminder> planReminders(
   if (d.isFriday && (on('friday') || asked == true)) {
     return (
       title: 'Tomorrow is Friday',
-      body: 'Bathe, go early, more salawat.',
+      body: 'Take ghusl, go early and send more salawat.',
       opens: opens,
     );
   }

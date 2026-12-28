@@ -86,7 +86,7 @@ abstract class SunnahWidget(private val wide: Boolean) : AppWidgetProvider() {
             val open = c.packageManager.getLaunchIntentForPackage(c.packageName)
             v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 0, open, FLAGS))
             if (event == null) {
-                v.setTextViewText(R.id.lead, "Open Sunnah")
+                v.setTextViewText(R.id.lead, "Open the app")
                 v.setTextViewText(R.id.next, "to fill this in")
                 v.setViewVisibility(R.id.left, View.GONE)
             } else {

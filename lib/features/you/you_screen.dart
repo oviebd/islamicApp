@@ -20,7 +20,7 @@ import 'week_cubit.dart';
 String weekLine(WeekState w, Settings s, DateTime today) {
   final from = w.thisWeek, now = from + today.weekday - 1;
   if (DayFacts.of(w.day(now), s).resting) {
-    return 'You are resting. These days stay blank, not missed.';
+    return 'Paused. These days are left blank.';
   }
   (String, int, int)? best;
   for (final id in s.mine) {
@@ -207,7 +207,7 @@ class _You extends StatelessWidget {
               (
                 'Pause',
                 v.facts.resting
-                    ? 'You are resting now'
+                    ? 'Paused now'
                     : 'Period, illness, travel, or a hard week',
                 '/pause',
                 LaylIcons.pause,

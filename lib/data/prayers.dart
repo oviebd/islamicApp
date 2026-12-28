@@ -106,20 +106,20 @@ const prayerGuides = [
     'fajr',
     'Fajr',
     GuideGroup.five,
-    about: 'Two rakahs before sunrise, recited aloud.',
+    about: 'Two rakahs before sunrise. The Quran is recited aloud.',
     when: Line('From dawn until sunrise.', 'Muslim 612, Muslim 614'),
     rakahs: [
       (name: 'Sunnah', count: '2', fard: false),
       (name: 'Fard', count: '2', fard: true),
     ],
     lines: [
-      Line('It is recited aloud.', 'Bukhari 773'),
+      Line('The Quran is recited aloud.', 'Bukhari 773'),
       Line(
-        'If you caught one rakah before sunrise, you caught Fajr.',
+        'If you pray one rakah before sunrise, you have caught Fajr in its time.',
         'Bukhari 579',
       ),
       Line(
-        'The two sunnah rakahs before it are the ones the Prophet ﷺ kept most.',
+        'Of all voluntary prayers, the Prophet ﷺ was most careful about the two rakahs before Fajr.',
         'Bukhari 1163',
       ),
     ],
@@ -130,7 +130,7 @@ const prayerGuides = [
     'dhuhr',
     'Dhuhr',
     GuideGroup.five,
-    about: 'Four rakahs after midday, recited quietly.',
+    about: 'Four rakahs after midday. The Quran is recited quietly.',
     when: Line(
       'From when the sun passes its highest point until Asr begins.',
       'Muslim 612, Muslim 614',
@@ -141,10 +141,13 @@ const prayerGuides = [
       (name: 'Sunnah', count: '2', fard: false),
     ],
     lines: [
-      Line('It is recited quietly.', 'Bukhari 760'),
-      Line('Before it, four sunnah rakahs in one hadith.', 'Tirmidhi 415'),
-      Line('Before it, two in another.', 'Bukhari 1180'),
-      Line('On a journey the fard is two.', 'Muslim 687'),
+      Line('The Quran is recited quietly.', 'Bukhari 760'),
+      Line('One hadith mentions four sunnah rakahs before it.', 'Tirmidhi 415'),
+      Line('Another hadith mentions two before it.', 'Bukhari 1180'),
+      Line(
+        'On a journey the obligatory (fard) prayer is two rakahs.',
+        'Muslim 687',
+      ),
     ],
     differ: 'how many sunnah rakahs come before it',
     form: PrayerForm.four,
@@ -154,7 +157,7 @@ const prayerGuides = [
     'asr',
     'Asr',
     GuideGroup.five,
-    about: 'Four rakahs in the afternoon, recited quietly.',
+    about: 'Four rakahs in the afternoon. The Quran is recited quietly.',
     when: Line(
       'From the end of Dhuhr until the sun turns yellow.',
       'Muslim 612, Muslim 614',
@@ -164,13 +167,16 @@ const prayerGuides = [
       (name: 'Fard', count: '4', fard: true),
     ],
     lines: [
-      Line('It is recited quietly.', 'Bukhari 760'),
+      Line('The Quran is recited quietly.', 'Bukhari 760'),
       Line(
-        'If you caught one rakah before sunset, you caught Asr.',
+        'If you pray one rakah before sunset, you have caught Asr in its time.',
         'Bukhari 579',
       ),
       Line('Four rakahs before it are recommended.', 'Tirmidhi 430'),
-      Line('On a journey the fard is two.', 'Muslim 687'),
+      Line(
+        'On a journey the obligatory (fard) prayer is two rakahs.',
+        'Muslim 687',
+      ),
     ],
     differ: 'when Asr begins. You can choose it in Adjust times',
     form: PrayerForm.four,
@@ -182,7 +188,7 @@ const prayerGuides = [
     GuideGroup.five,
     about: 'Three rakahs after sunset.',
     when: Line(
-      'From sunset until the twilight is gone.',
+      'From sunset until the light in the sky (twilight) is gone.',
       'Muslim 612, Muslim 614',
     ),
     rakahs: [
@@ -190,8 +196,11 @@ const prayerGuides = [
       (name: 'Sunnah', count: '2', fard: false),
     ],
     lines: [
-      Line('The Prophet ﷺ was heard reciting in it.', 'Bukhari 765'),
-      Line('It stays three on a journey.', 'Bukhari 1092'),
+      Line(
+        'The Prophet ﷺ was heard reciting the Quran in this prayer.',
+        'Bukhari 765',
+      ),
+      Line('It is still three rakahs on a journey.', 'Bukhari 1092'),
       Line('Two sunnah rakahs after it.', 'Tirmidhi 415'),
     ],
     differ: 'which twilight ends it, the red or the white',
@@ -204,7 +213,7 @@ const prayerGuides = [
     GuideGroup.five,
     about: 'Four rakahs at night. Witr comes after it.',
     when: Line(
-      'From when the twilight is gone. The hadith names half the night.',
+      'It begins when the twilight is gone. The hadith mentions half of the night as its end.',
       'Muslim 612, Muslim 614',
     ),
     rakahs: [
@@ -213,9 +222,12 @@ const prayerGuides = [
       (name: 'Witr', count: 'odd', fard: false),
     ],
     lines: [
-      Line('It is recited aloud.', 'Bukhari 766'),
+      Line('The Quran is recited aloud.', 'Bukhari 766'),
       Line('Two sunnah rakahs after it.', 'Tirmidhi 415'),
-      Line('On a journey the fard is two.', 'Muslim 687'),
+      Line(
+        'On a journey the obligatory (fard) prayer is two rakahs.',
+        'Muslim 687',
+      ),
     ],
     differ: 'when its time ends',
     form: PrayerForm.four,
@@ -225,11 +237,11 @@ const prayerGuides = [
     'witr',
     'Witr',
     GuideGroup.night,
-    about: 'An odd number that closes the night.',
+    about: 'An odd number of rakahs, prayed last at night.',
     when: Line('At the end of the night prayer, before Fajr.', 'Muslim 754'),
     rakahs: [(name: 'Odd', count: '1, 3, 5 or more', fard: false)],
     lines: [
-      Line('Make it the last prayer of the night.', 'Bukhari 998'),
+      Line('Make witr your last prayer of the night.', 'Bukhari 998'),
       Line('One, three or five rakahs, as you wish.', 'Abu Dawud 1422'),
       Line(
         'With three, recite al-A’la, al-Kafirun and al-Ikhlas.',
@@ -248,7 +260,7 @@ const prayerGuides = [
     'tahajjud',
     'Tahajjud',
     GuideGroup.night,
-    about: 'The night prayer, the best one after the fard.',
+    about: 'The night prayer. It is the best prayer after the obligatory ones.',
     when: Line(
       'In the night. In its last third, dua is answered.',
       'Bukhari 1145',
@@ -290,8 +302,11 @@ const prayerGuides = [
     'duha',
     'Duha',
     GuideGroup.night,
-    about: 'A forenoon prayer that counts as charity for every joint.',
-    when: Line('In the forenoon. Best when the heat has grown.', 'Muslim 748'),
+    about: 'A morning prayer. It counts as the charity due for every joint of your body.',
+    when: Line(
+      'In the morning after sunrise. It is best when the day has grown hot.',
+      'Muslim 748',
+    ),
     rakahs: [(name: 'In pairs', count: '2, 4 or more', fard: false)],
     lines: [
       Line('Two rakahs are enough.', 'Muslim 720'),
@@ -310,8 +325,7 @@ const prayerGuides = [
     rakahs: [(name: 'Voluntary', count: '2', fard: false)],
     lines: [
       Line(
-        'Pray Fajr in congregation, stay and remember Allah until sunrise, '
-            'then pray. The graders differ on this hadith.',
+        'Pray Fajr in congregation, stay and remember Allah until the sun has risen, then pray. Hadith scholars grade this hadith differently.',
         'Tirmidhi 586',
       ),
     ],
@@ -374,11 +388,14 @@ const prayerGuides = [
     ],
     lines: [
       Line('It is two rakahs.', 'Nasa’i 1420'),
-      Line('Bathe before it.', 'Bukhari 877'),
+      Line('Take a full bath (ghusl) before it.', 'Bukhari 877'),
       Line('Come early.', 'Bukhari 929'),
-      Line('Pray what you can, then listen in silence.', 'Muslim 857'),
-      Line('After it, pray four.', 'Muslim 881'),
-      Line('Or two, at home.', 'Bukhari 937'),
+      Line(
+        'Pray as many rakahs as you can, then listen to the khutbah in silence.',
+        'Muslim 857',
+      ),
+      Line('After it, pray four rakahs.', 'Muslim 881'),
+      Line('Or pray two rakahs at home.', 'Bukhari 937'),
     ],
     differ: 'who must attend, and how many people it needs',
     form: PrayerForm.two,
@@ -452,7 +469,7 @@ const prayerGuides = [
     'istikhara',
     'Istikhara',
     GuideGroup.occasion,
-    about: 'Asking Allah for what is best, before a decision.',
+    about: 'Before a decision, ask Allah to choose what is best for you.',
     when: Line('Before you decide on something.', 'Bukhari 1166'),
     rakahs: [(name: 'Voluntary', count: '2', fard: false)],
     lines: [
@@ -468,7 +485,7 @@ const prayerGuides = [
     'repentance',
     'Repentance',
     GuideGroup.occasion,
-    about: 'Two rakahs to turn back to Allah.',
+    about: 'Two rakahs to turn back to Allah after a sin.',
     when: Line('After a sin.', 'Abu Dawud 1521'),
     rakahs: [(name: 'Voluntary', count: '2', fard: false)],
     lines: [
@@ -501,7 +518,7 @@ const prayerGuides = [
     'rain',
     'Rain',
     GuideGroup.occasion,
-    about: 'Asking Allah for rain, with dua and two rakahs.',
+    about: 'A dua and two rakahs to ask Allah for rain.',
     when: Line('When you ask Allah for rain.', 'Bukhari 1012'),
     rakahs: [(name: 'Aloud', count: '2', fard: false)],
     lines: [
@@ -520,7 +537,7 @@ const prayerGuides = [
     'travel',
     'On a journey',
     GuideGroup.occasion,
-    about: 'Prayers of four become two.',
+    about: 'While travelling, prayers of four rakahs become two.',
     when: Line('While you travel.', 'Muslim 686'),
     rakahs: [
       (name: 'Dhuhr, Asr, Isha', count: '2', fard: true),
@@ -529,7 +546,7 @@ const prayerGuides = [
     ],
     lines: [
       Line('Prayers of four are shortened to two.', 'Bukhari 1090'),
-      Line('Maghrib stays three.', 'Bukhari 1092'),
+      Line('Maghrib is still three rakahs.', 'Bukhari 1092'),
       Line('The Prophet ﷺ joined Dhuhr with Asr.', 'Bukhari 1111'),
       Line('And Maghrib with Isha.', 'Bukhari 1092'),
     ],
@@ -579,7 +596,7 @@ const prayerGuides = [
     'ill',
     'Praying when ill',
     GuideGroup.learn,
-    about: 'Sitting or lying down, when you cannot stand.',
+    about: 'How to pray sitting or lying down, when you cannot stand.',
     when: Line('When you cannot pray standing.', 'Bukhari 1117'),
     lines: [
       Line('Stand if you can. If not, sit.', 'Bukhari 1117'),
@@ -596,18 +613,16 @@ const prayerGuides = [
     'forgetting',
     'Forgetting in prayer',
     GuideGroup.learn,
-    about: 'Two prostrations that mend what you forgot.',
+    about: 'Two prostrations that make up for a mistake in prayer.',
     when: Line('When you added, left out or doubted something.', 'Muslim 572'),
     rakahs: [(name: 'Prostrations', count: '2', fard: false)],
     lines: [
       Line(
-        'Not sure if you prayed three or four: go with what you are sure of, '
-            'then prostrate twice before the salam.',
+        'If you are not sure whether you prayed three rakahs or four, count the number you are sure of. Then prostrate twice before the salam.',
         'Muslim 571',
       ),
       Line(
-        'Another hadith: aim at what is right, complete it, say the salam, '
-            'then prostrate twice.',
+        'Another hadith: decide what is most likely right, finish the prayer, say the salam, then prostrate twice.',
         'Abu Dawud 1020',
       ),
       Line(
@@ -632,26 +647,25 @@ const prayerGuides = [
   ),
   PrayerGuide(
     'mistakes',
-    'When something goes wrong',
+    'Mistakes and missed prayers',
     GuideGroup.learn,
-    about: 'Doubt, forgetting, a missed prayer, illness.',
+    about: 'What to do if you are unsure, forget, miss a prayer or are ill.',
     when: Line(
-      'Missed by sleep or forgetting: pray as soon as you remember.',
+      'If you missed a prayer because you slept or forgot, pray it as soon as you remember.',
       'Bukhari 597',
     ),
     lines: [
       Line(
-        'Not sure if you prayed three or four: go with what you are sure of, '
-            'then prostrate twice before the salam.',
+        'If you are not sure whether you prayed three rakahs or four, count the number you are sure of. Then prostrate twice before the salam.',
         'Muslim 571',
       ),
       Line(
-        'Forgot the first sitting and already stood straight: carry on.',
+        'If you forgot the first sitting and are already standing straight, carry on.',
         'Abu Dawud 1036',
       ),
       Line('Then prostrate twice at the end.', 'Bukhari 1224'),
       Line(
-        'Cannot stand: sit. If you cannot sit, lie on your side.',
+        'If you cannot stand, pray sitting. If you cannot sit, pray lying on your side.',
         'Bukhari 1117',
       ),
       Line(
@@ -663,9 +677,9 @@ const prayerGuides = [
   ),
   PrayerGuide(
     'waits',
-    'When prayer waits',
+    'Times without voluntary prayer',
     GuideGroup.learn,
-    about: 'Moments when voluntary prayer is not prayed.',
+    about: 'Times of the day when voluntary prayers are not prayed.',
     when: Line(
       'While the sun rises, at its highest point, and while it sets.',
       'Muslim 831',

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/location_repository.dart';
 import 'package:sunnah/data/prayers.dart';
 import 'package:sunnah/data/settings.dart';
@@ -29,7 +30,7 @@ void main() {
     expect(find.text('London'), findsNothing);
     await tap(find.byKey(const Key('city-dhaka')));
     await tap(find.text('Continue'));
-    expect(find.text('Dhaka, today'), findsOneWidget);
+    expect(find.text('Dhaka, today, 13 Sha’ban 1448'), findsOneWidget);
     final before = t.widget<Text>(find.byKey(const Key('check-fajr'))).data;
     await tap(find.text('Not quite'));
     await tap(find.text('North America'));
@@ -123,11 +124,11 @@ void main() {
     expect(find.text('58 more'), findsOneWidget);
     await shoot(t, 'day-counter-42');
     await tap(find.text('Finish'));
-    expect(find.text('Evening adhkar, said'), findsOneWidget);
+    expect(find.text('Evening adhkar completed'), findsOneWidget);
     await tap(find.text('Back to Today'));
     expect(find.text('Said for today'), findsOneWidget);
     await tap(find.byKey(const Key('tab-/dua')));
-    await tap(find.text('Zikr'));
+    await tap(find.text('Dhikr'));
     expect(find.text('Say it again'), findsOneWidget);
     await shoot(t, 'day-sets-done');
     await tap(find.byKey(const Key('free')));
@@ -187,10 +188,10 @@ void main() {
     await tap(find.text('Travel'));
     await tap(find.text('3 days'));
     await tap(find.text('Start pause'));
-    expect(find.text('Resting while you are paused'), findsNWidgets(2));
+    expect(find.text('Paused for now'), findsNWidgets(2));
     expect(find.textContaining('Maghrib in'), findsOneWidget);
     await tap(find.bySemanticsLabel('Mark Witr done'));
-    expect(find.text('Resting while you are paused'), findsNWidgets(2));
+    expect(find.text('Paused for now'), findsNWidgets(2));
     expect(
       phone.planned.where((r) => r.at.day == 21 && r.body.contains('fast')),
       isEmpty,
@@ -255,7 +256,7 @@ void main() {
     await tap(find.text('Add to my amols'));
     expect(find.byKey(const Key('kept')), findsOneWidget);
     expect(mine(), ['fasting', 'evening', 'witr', 'a017']);
-    expect(find.text('On your list. Take out'), findsOneWidget);
+    expect(find.text('On your list. Remove'), findsOneWidget);
     await tap(find.bySemanticsLabel('Back'));
     await t.enterText(find.byKey(const Key('amol-search')), 'zzz');
     await t.pumpAndSettle();
@@ -273,21 +274,21 @@ void main() {
     expect(mine(), ['evening', 'fasting', 'a017', 'witr']);
 
     // Going back from a swap leaves everything as it was.
-    await tap(find.text('Swap').at(1));
+    await tap(find.text('Replace').at(1));
     expect(
-      find.text('What takes the place of Monday and Thursday fast?'),
+      find.text('Choose what replaces Monday and Thursday fast'),
       findsOneWidget,
     );
     expect(find.byKey(const Key('open-witr')), findsNothing);
     await shoot(t, 'day-swap');
     await tap(find.bySemanticsLabel('Back'));
     expect(mine(), ['evening', 'fasting', 'a017', 'witr']);
-    await tap(find.text('Swap').at(1));
+    await tap(find.text('Replace').at(1));
     await tap(find.byKey(const Key('add-duha')));
     expect(mine(), ['evening', 'duha', 'a017', 'witr']);
     expect(find.text('My amols'), findsOneWidget);
 
-    await tap(find.text('Retire').first);
+    await tap(find.text('Remove').first);
     expect(mine(), ['duha', 'a017', 'witr']);
     await shoot(t, 'day-retired');
     await tap(find.bySemanticsLabel('Undo'));
@@ -459,6 +460,27 @@ void main() {
     expect(find.textContaining('this one will not come'), findsOneWidget);
   });
 
+  testWidgets('the first open shows the Hijri date and lets it be set', (
+    t,
+  ) async {
+    final store = MemoryStore();
+    final dhaka = cities.firstWhere((c) => c.id == 'dhaka');
+    await openApp(
+      t,
+      store: store,
+      start: '/times-check',
+      settings: Settings(city: dhaka),
+    );
+    final before = t.widget<Text>(find.byKey(const Key('hijri-today'))).data;
+    final more = find.byKey(const Key('hijri-more'));
+    await t.ensureVisible(more);
+    await t.tap(more);
+    await t.pumpAndSettle();
+    final after = t.widget<Text>(find.byKey(const Key('hijri-today'))).data;
+    expect(after, isNot(before));
+    expect(SettingsRepository(store).load().hijriShift, 0);
+  });
+
   testWidgets('settings change what they should', (t) async {
     final store = MemoryStore();
     await openApp(t, store: store, start: '/settings');
@@ -468,11 +490,12 @@ void main() {
       await t.pumpAndSettle();
     }
 
-    expect(find.text('Today is 13 Sha’ban'), findsOneWidget);
+    expect(find.text('13 Sha’ban 1448'), findsOneWidget);
     await tap(find.byKey(const Key('hijri-less')));
-    expect(find.text('Today is 12 Sha’ban'), findsOneWidget);
+    expect(find.text('12 Sha’ban 1448'), findsOneWidget);
     await tap(find.byKey(const Key('hijri-less')));
-    expect(find.text('−1'), findsOneWidget);
+    // One day is the limit.
+    expect(find.text('12 Sha’ban 1448'), findsOneWidget);
     await tap(find.byKey(const Key('vibrate')));
     await tap(find.text('Night'));
     final s = SettingsRepository(store).load();
@@ -605,7 +628,7 @@ void main() {
       (day: '2027-01-20', id: 'evening'),
     ]);
     await openApp(t, store: store, widgets: w);
-    expect(find.text('Prayed. Sleep well'), findsOneWidget);
+    expect(find.text('Witr prayed'), findsOneWidget);
     expect(store.read('done:2027-01-20'), '["witr","evening"]');
     Map<String, dynamic> data() => jsonDecode(w.saved!) as Map<String, dynamic>;
     final events = (data()['events'] as List).cast<Map<String, dynamic>>();
@@ -692,7 +715,7 @@ void main() {
     expect(find.text('Bukhari 1032'), findsOneWidget);
     expect(find.textContaining('Waiting for a scholar'), findsOneWidget);
     await tap(find.text('Save'));
-    expect(find.text('Saved. Take out'), findsOneWidget);
+    expect(find.text('Saved. Remove'), findsOneWidget);
     expect(SettingsRepository(store).load().savedDuas, ['rain']);
     await tap(find.bySemanticsLabel('Share'));
     expect(share.sent.single, contains('Bukhari 1032'));
@@ -701,7 +724,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Saved'), findsOneWidget);
     await tap(find.byKey(const Key('dua-rain')));
-    await tap(find.text('Saved. Take out'));
+    await tap(find.text('Saved. Remove'));
     expect(SettingsRepository(store).load().savedDuas, isEmpty);
     await tap(find.text('Report an error'));
     await tap(find.text('The translation'));

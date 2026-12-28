@@ -22,8 +22,8 @@ class SourcesScreen extends StatelessWidget {
     ('Stars', 'd3-celestial, BSD'),
     ('Moon picture', 'NASA’s Scientific Visualization Studio'),
     ('Cities', 'GeoNames, CC BY 4.0'),
-    ('Quran text', 'quranenc.com'),
-    ('Translation', 'Pickthall, 1930'),
+    ('Quran text', 'QuranEnc.com'),
+    ('Quran meanings', 'Rowwad Translation Center, v1.0.22, QuranEnc.com'),
   ];
 
   @override

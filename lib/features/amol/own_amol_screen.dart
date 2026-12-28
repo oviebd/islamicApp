@@ -110,7 +110,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
               const SizedBox(height: 6),
               Text(
                 'It leaves your lists and its reminder stops. This cannot be '
-                'undone. To rest it for a while, retire it instead.',
+                'undone. To stop it for a while, remove it from your list instead.',
                 style: T.body(16, color: c.soft),
               ),
               const SizedBox(height: 18),

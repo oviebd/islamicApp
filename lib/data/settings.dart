@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'amols.dart';
 import 'cities.dart';
+import 'hijri_date.dart';
 import 'own_amol.dart';
 import 'prayer_way.dart';
 
@@ -47,6 +48,16 @@ enum Look { auto, day, night }
 /// Time off, for a reason that stays on the phone and may be left out.
 class Pause extends Equatable {
   const Pause({required this.from, this.days = 0, this.why = ''});
+
+  /// What to know about Ramadan fasts missed for [why], or null. Muslim 335
+  /// for a period, Quran 2:185 for illness and travel.
+  static String? makeUp(String why) => switch (why) {
+    'Period' => 'Missed Ramadan fasts are made up later. Muslim 335',
+    'Illness' || 'Travel' =>
+      'If you do not fast because of illness or travel, make up those days '
+          'later. Quran 2:185',
+    _ => null,
+  };
 
   /// The first to-do day of the pause, for example 2027-01-21.
   final String from;
@@ -102,7 +113,7 @@ class Settings extends Equatable {
     },
     this.suhoorAlarm = false,
     this.suhoorLead = 45,
-    this.hijriShift = 0,
+    this.hijriChosen,
     this.arabicSize = 2,
     this.pause,
     this.days = const {},
@@ -147,7 +158,16 @@ class Settings extends Equatable {
   final List<OwnAmol> own;
   final Look look;
   final Set<String> reminders;
-  final int suhoorLead, hijriShift;
+  final int suhoorLead;
+
+  /// The person's own Hijri correction in days, or null to follow the city.
+  final int? hijriChosen;
+
+  int get hijriShift => hijriChosen ?? usualHijriShift(city.country);
+
+  /// By at most one day either way from what is usual in the city.
+  bool canShiftHijri(int days) =>
+      (days - usualHijriShift(city.country)).abs() <= 1;
 
   /// 0 smallest, 2 normal, 4 largest.
   final int arabicSize;
@@ -195,7 +215,7 @@ class Settings extends Equatable {
     Set<String>? reminders,
     bool? suhoorAlarm,
     int? suhoorLead,
-    int? hijriShift,
+    int? Function()? hijriChosen,
     int? arabicSize,
     Pause? Function()? pause,
     Map<String, bool>? days,
@@ -218,7 +238,7 @@ class Settings extends Equatable {
     reminders: reminders ?? this.reminders,
     suhoorAlarm: suhoorAlarm ?? this.suhoorAlarm,
     suhoorLead: suhoorLead ?? this.suhoorLead,
-    hijriShift: hijriShift ?? this.hijriShift,
+    hijriChosen: hijriChosen == null ? this.hijriChosen : hijriChosen(),
     arabicSize: arabicSize ?? this.arabicSize,
     pause: pause == null ? this.pause : pause(),
     days: days ?? this.days,
@@ -244,7 +264,7 @@ class Settings extends Equatable {
     'reminders': reminders.toList(),
     'suhoorAlarm': suhoorAlarm,
     'suhoorLead': suhoorLead,
-    'hijriShift': hijriShift,
+    'hijriChosen': hijriChosen,
     'arabicSize': arabicSize,
     'pause': pause?.toJson(),
     'days': days,
@@ -293,7 +313,12 @@ class Settings extends Equatable {
           (j['reminders'] as List?)?.cast<String>().toSet() ?? d.reminders,
       suhoorAlarm: j['suhoorAlarm'] as bool? ?? d.suhoorAlarm,
       suhoorLead: j['suhoorLead'] as int? ?? d.suhoorLead,
-      hijriShift: j['hijriShift'] as int? ?? d.hijriShift,
+      // Older versions kept 0 also for people who never touched it.
+      hijriChosen: switch (j) {
+        {'hijriChosen': final int? days} => days,
+        {'hijriShift': final int days} when days != 0 => days,
+        _ => null,
+      },
       arabicSize: j['arabicSize'] as int? ?? d.arabicSize,
       pause: Pause.fromJson(j['pause']),
       days: (j['days'] as Map?)?.cast<String, bool>() ?? d.days,
@@ -312,7 +337,7 @@ class Settings extends Equatable {
     reminders,
     suhoorAlarm,
     suhoorLead,
-    hijriShift,
+    hijriChosen,
     arabicSize,
     pause,
     days,

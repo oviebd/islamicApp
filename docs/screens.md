@@ -113,6 +113,7 @@ Win trust early. A person who sees wrong times leaves.
 
 - Today's five times for the chosen city
 - The question: do these match your mosque?
+- Today's Hijri date, with a day earlier and a day later
 
 **Actions**
 
@@ -422,7 +423,7 @@ See the lunar month at a glance, each day with its real moon.
 
 **Rules and states**
 
-- Month start follows the calendar chosen in Settings, with a one-day correction
+- Months follow Umm al-Qura, a day later in Bangladesh, with a one-day correction in Settings
 
 **Data:** Hijri calendar, moon phase, amol dates  
 **Leads to:** Day, All amols, Moon tonight
@@ -752,13 +753,13 @@ One page. No menus inside menus.
 **Shows**
 
 - Look, Arabic size, city, method, school
-- Hijri calendar and a one-day correction
+- Today's Hijri date, a one-day correction, and a friendly line on why to check it now and then
 
 **Actions**
 
 - Look: Auto, Day or Night. Auto follows sunrise and Maghrib
 - Arabic size: see it change
-- Hijri correction: the calendar moves by a day
+- Hijri date, − or +: the calendar and the special days move by a day
 
 **Rules and states**
 

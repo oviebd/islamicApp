@@ -80,12 +80,12 @@ class MyAmolsScreen extends StatelessWidget {
                               onTap: () => context.push('/own/$id'),
                             ),
                           TextLink(
-                            'Swap',
+                            'Replace',
                             size: 14,
                             onTap: () => context.push('/all?swap=$id'),
                           ),
                           TextLink(
-                            'Retire',
+                            'Remove',
                             size: 14,
                             color: c.muted,
                             onTap: () => toggleAmol(context, id),
@@ -112,7 +112,7 @@ class MyAmolsScreen extends StatelessWidget {
           style: T.body(15, color: c.muted),
         ),
         if (s.retired.isNotEmpty) ...[
-          const SectionHead('Retired'),
+          const SectionHead('Removed from your list'),
           Group(
             children: [
               for (final id in s.retired)

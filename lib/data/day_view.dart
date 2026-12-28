@@ -43,6 +43,7 @@ class DayFacts extends Equatable {
     this.own = const {},
     this.tonight,
     this.resting = false,
+    this.why = '',
   });
 
   factory DayFacts.of(DateTime date, Settings s) => DayFacts(
@@ -60,6 +61,7 @@ class DayFacts extends Equatable {
       shift: s.hijriShift,
     ),
     resting: s.pause?.covers(dayKeyOf(date)) ?? false,
+    why: s.pause?.covers(dayKeyOf(date)) ?? false ? s.pause!.why : '',
   );
 
   /// 1 is Monday.
@@ -75,8 +77,21 @@ class DayFacts extends Equatable {
   /// The weekdays of each amol the person wrote.
   final Map<String, Set<int>> own;
 
-  /// Inside a pause: nothing to fast and nothing to miss.
+  /// Inside a pause: voluntary deeds step back. Ramadan stays, except for a
+  /// period, when there is no fasting.
   final bool resting;
+
+  /// The reason given for the pause, or nothing.
+  final String why;
+
+  bool get _noRamadanFast => why == 'Period';
+
+  /// Whether this amol steps back on this day.
+  bool rests(Amol a) =>
+      resting && !a.staysInPause && !(a.id == 'ramadan' && !_noRamadanFast);
+
+  /// What to say about missed days, in a pause during Ramadan.
+  String? get makeUp => resting && hijri.isRamadan ? Pause.makeUp(why) : null;
 
   bool get isWhiteDay => hijri.isWhiteDay;
   bool get isMondayOrThursday => weekday == 1 || weekday == 4;
@@ -89,10 +104,10 @@ class DayFacts extends Equatable {
   /// Why this person would fast on this day, by amol. Sha’ban and the six of
   /// Shawwal have no fixed days, so they never decide it.
   List<String> get fastReasons => [
-    if (!resting && !hijri.noFasting)
-      if (hijri.isRamadan)
-        'ramadan'
-      else ...[
+    if (!hijri.noFasting)
+      if (hijri.isRamadan) ...[
+        if (!_noRamadanFast) 'ramadan',
+      ] else if (!resting) ...[
         if (_regular && isMondayOrThursday) 'fasting',
         if (_regular && isWhiteDay) 'white-days',
         if (_regular && hijri.isAshura) 'ashura',
@@ -156,13 +171,21 @@ class DayFacts extends Equatable {
       for (final a in all)
         if (a.kind != AmolKind.note &&
             (a.kind != AmolKind.fast || a == fast) &&
-            (!resting || a.staysInPause))
+            !rests(a))
           a,
     ]..sort((a, b) => a.span.compareTo(b.span));
   }
 
   @override
-  List<Object?> get props => [weekday, hijri, tonight, fasts, own, resting];
+  List<Object?> get props => [
+    weekday,
+    hijri,
+    tonight,
+    fasts,
+    own,
+    resting,
+    why,
+  ];
 }
 
 final _nextDays = <String, DateTime?>{};

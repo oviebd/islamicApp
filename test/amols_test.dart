@@ -122,14 +122,27 @@ void main() {
     expect(eve.has('a065'), isFalse, reason: 'no tarawih on the night of Eid');
   });
 
-  test('a pause leaves only remembrance', () {
-    final s = Settings(
-      mine: const ['witr'],
-      pause: const Pause(from: '2027-01-01'),
+  test('a pause leaves remembrance and Ramadan', () {
+    DayFacts at(String why) => DayFacts.of(
+      DateTime.utc(2027, 2, 8),
+      Settings(
+        mine: const ['witr'],
+        pause: Pause(from: '2027-01-01', why: why),
+      ),
     );
-    final f = DayFacts.of(DateTime.utc(2027, 2, 8), s);
-    expect(f.resting, isTrue);
-    expect([for (final a in f.byItself(s.mine)) a.id], ['a068']);
+    List<String> shown(DayFacts f) => [
+      for (final a in f.byItself(const ['witr'])) a.id,
+    ];
+    for (final why in ['', 'A hard week', 'Illness', 'Travel']) {
+      expect(at(why).resting, isTrue);
+      expect(shown(at(why)), containsAll(['ramadan', 'a068']), reason: why);
+      expect(at(why).fastReasons, ['ramadan'], reason: why);
+    }
+    expect(shown(at('Period')), ['a068']);
+    expect(at('Period').fastReasons, isEmpty);
+    expect(at('Period').makeUp, contains('made up later'));
+    expect(at('Travel').makeUp, contains('Quran 2:185'));
+    expect(at('A hard week').makeUp, isNull);
   });
 
   test('an older list lets go of dated amols and keeps the rest', () {

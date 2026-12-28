@@ -3,6 +3,7 @@
 | File | What it is |
 |---|---|
 | `handoff.md` | Start here: what is built, what was never tested, what comes next |
+| `wording.md` | How the app speaks: tone, one spelling per word, and the terms to explain |
 | `screens.md` | The app spec: all 40 screens with purpose, actions and rules, and the rules that hold everywhere |
 | `ui-flow.md` | How the screens connect, with the routes in the code |
 | `plan-prayer-dua.md` | The plan for time, dates, prayer and duas. Phases A to C are built, D (review) is open |

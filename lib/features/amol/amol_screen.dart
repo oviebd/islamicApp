@@ -37,7 +37,7 @@ class AmolScreen extends StatelessWidget {
       bottom: !a.canPick
           ? null
           : mine
-          ? OutlineButton('On your list. Take out', onTap: toggle)
+          ? OutlineButton('On your list. Remove', onTap: toggle)
           : GoldButton('Add to my amols', onTap: toggle),
       children: [
         Row(

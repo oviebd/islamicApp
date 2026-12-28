@@ -67,7 +67,7 @@ class CentreScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   'Allow them here. If nothing happens, open the phone settings, '
-                  'find Sunnah, and turn on notifications.',
+                  'find the Sunnah app, and turn on notifications.',
                   style: T.body(15, color: c.soft),
                 ),
                 const SizedBox(height: 10),
@@ -135,7 +135,11 @@ class CentreScreen extends StatelessWidget {
                 onTap: () => bloc.add(const SuhoorAlarmToggled()),
               ),
             ),
-            row('friday', 'Friday bath', 'Two hours before Dhuhr on Friday'),
+            row(
+              'friday',
+              'Friday ghusl (full bath)',
+              'Two hours before Dhuhr on Friday',
+            ),
             row('hour', 'Friday, the hour of dua', 'One hour before Maghrib'),
             row('salawat', 'More salawat on Friday', 'Friday morning'),
           ],
@@ -187,7 +191,7 @@ class CentreScreen extends StatelessWidget {
         Text(
           'A phone keeps the next 60 reminders of an app. '
           '${plan.length < 60 || allowed != true ? '' : 'Yours are set until ${longDate(plan.last.at)}. '}'
-          'Opening Sunnah fills them up again.',
+          'Open the app to set the next ones.',
           style: T.body(14, color: c.muted),
         ),
       ],

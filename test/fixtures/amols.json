@@ -6,8 +6,8 @@
   "bangla": "তাহাজ্জুদ",
   "group": "Daily prayer",
   "when": "Night, best in the last third",
-  "what": "Pray after sleeping, in pairs, then make dua.",
-  "why": "The best prayer after the obligatory ones. Allah answers dua in the last third of the night.",
+  "what": "Sleep, then get up and pray two rakahs at a time, then make dua.",
+  "why": "It is the best prayer after the obligatory ones. In the last third of the night Allah answers those who call on Him.",
   "sources": [
    "Muslim 1163a",
    "Bukhari 1145"
@@ -29,8 +29,8 @@
   "bangla": "বিতর",
   "group": "Daily prayer",
   "when": "After Isha until Fajr",
-  "what": "Make an odd-numbered prayer the last one of the night. Pray it before sleep if you may not wake up.",
-  "why": "The prayer that closes the night.",
+  "what": "Make witr (an odd number of rakahs) your last prayer of the night. Pray it before you sleep if you may not wake up.",
+  "why": "It is the last prayer of the night.",
   "sources": [
    "Bukhari 998",
    "Muslim 755a",
@@ -54,7 +54,7 @@
   "group": "Daily prayer",
   "when": "Around the five prayers",
   "what": "Pray 12 voluntary rakahs over the day and night.",
-  "why": "A house in Paradise.",
+  "why": "Allah builds a house in Paradise for whoever prays them.",
   "sources": [
    "Muslim 728a"
   ],
@@ -75,8 +75,8 @@
   "bangla": "ফজরের দুই রাকাত সুন্নাত",
   "group": "Daily prayer",
   "when": "Between Fajr adhan and the fard",
-  "what": "Pray two light rakahs. Surah al-Kafirun and al-Ikhlas were recited in them.",
-  "why": "Better than the world and what is in it.",
+  "what": "Pray two short rakahs. The Prophet ﷺ recited al-Kafirun and al-Ikhlas in them.",
+  "why": "These two rakahs are better than this world and everything in it.",
   "sources": [
    "Muslim 725a",
    "Muslim 726"
@@ -98,8 +98,8 @@
   "bangla": "যোহরের আগে-পরে চার রাকাত",
   "group": "Daily prayer",
   "when": "Before and after Dhuhr",
-  "what": "Pray four rakahs before and four after.",
-  "why": "Protection from the Fire.",
+  "what": "Pray four rakahs before Dhuhr and four after it.",
+  "why": "Whoever keeps them up is kept away from the Fire.",
   "sources": [
    "Tirmidhi 428",
    "Abu Dawud 1269"
@@ -121,8 +121,8 @@
   "bangla": "আসরের আগে চার রাকাত",
   "group": "Daily prayer",
   "when": "Before Asr",
-  "what": "Pray four rakahs before the fard.",
-  "why": "A dua for mercy from the Prophet ﷺ.",
+  "what": "Pray four rakahs before the obligatory prayer.",
+  "why": "The Prophet ﷺ asked Allah to have mercy on whoever prays them.",
   "sources": [
    "Tirmidhi 430",
    "Abu Dawud 1271"
@@ -144,8 +144,8 @@
   "bangla": "চাশত / দুহা",
   "group": "Daily prayer",
   "when": "After sunrise until before noon",
-  "what": "Pray at least two rakahs in the forenoon.",
-  "why": "Counts as charity for every joint of the body.",
+  "what": "Pray at least two rakahs between sunrise and noon.",
+  "why": "They count as the charity due for every joint of your body.",
   "sources": [
    "Muslim 720",
    "Bukhari 1981",
@@ -168,8 +168,8 @@
   "bangla": "ফজরের পর যিকির, তারপর ইশরাক",
   "group": "Daily prayer",
   "when": "Fajr until after sunrise",
-  "what": "Pray Fajr in congregation, stay in dhikr until the sun is up, then pray two rakahs.",
-  "why": "Reward like a Hajj and an Umrah.",
+  "what": "Pray Fajr in congregation, sit and remember Allah until the sun has risen, then pray two rakahs.",
+  "why": "The reward is like that of a Hajj and an Umrah.",
   "sources": [
    "Tirmidhi 586",
    "Muslim 670a"
@@ -192,7 +192,7 @@
   "group": "Daily prayer",
   "when": "Between the two calls",
   "what": "Pray two rakahs if you wish.",
-  "why": "Left open to anyone who wants to.",
+  "why": "This prayer is for whoever wishes to pray it.",
   "sources": [
    "Bukhari 624"
   ],
@@ -214,7 +214,7 @@
   "group": "Daily prayer",
   "when": "Between the two calls",
   "what": "Make dua.",
-  "why": "A dua here is not turned back.",
+  "why": "A dua made at this time is not turned away.",
   "sources": [
    "Abu Dawud 521",
    "Tirmidhi 212"
@@ -236,8 +236,8 @@
   "bangla": "আজানের জবাব ও দোয়া",
   "group": "Daily prayer",
   "when": "At every adhan",
-  "what": "Repeat after the muadhin, send salawat, then say the dua for al-wasilah.",
-  "why": "The Prophet’s ﷺ intercession.",
+  "what": "Repeat the words of the adhan, send salawat on the Prophet ﷺ, then ask Allah to give him al-wasilah, a high place in Paradise.",
+  "why": "Whoever does this will have the Prophet’s ﷺ intercession.",
   "sources": [
    "Muslim 384",
    "Bukhari 614"
@@ -259,8 +259,8 @@
   "bangla": "জামাতে নামাজ",
   "group": "Daily prayer",
   "when": "Five daily prayers",
-  "what": "Pray in congregation.",
-  "why": "27 times the reward. Fajr in congregation is like praying all night.",
+  "what": "Pray with others, in congregation.",
+  "why": "It is 27 times better than praying alone. Praying Fajr in congregation is like praying the whole night.",
   "sources": [
    "Bukhari 645",
    "Muslim 656a"
@@ -283,7 +283,7 @@
   "group": "Daily prayer",
   "when": "Five daily prayers",
   "what": "Come early and stand in the first row.",
-  "why": "People would draw lots for it if they knew its reward.",
+  "why": "If people knew its reward, they would draw lots to get it.",
   "sources": [
    "Bukhari 615"
   ],
@@ -304,8 +304,8 @@
   "bangla": "তাহিয়্যাতুল মসজিদ",
   "group": "Daily prayer",
   "when": "On entering, before sitting",
-  "what": "Pray two rakahs.",
-  "why": "Greeting of the mosque.",
+  "what": "Pray two rakahs before you sit down.",
+  "why": "They are the greeting of the mosque.",
   "sources": [
    "Bukhari 444"
   ],
@@ -326,8 +326,8 @@
   "bangla": "তাহিয়্যাতুল ওযু",
   "group": "Daily prayer",
   "when": "After wudu",
-  "what": "Pray what you can after each wudu.",
-  "why": "The habit for which Bilal’s footsteps were heard in Paradise.",
+  "what": "After wudu, pray as much as you are able to.",
+  "why": "For this habit, the Prophet ﷺ heard Bilal’s footsteps ahead of him in Paradise.",
   "sources": [
    "Bukhari 1149"
   ],
@@ -348,8 +348,8 @@
   "bangla": "ওযুর পরের দোয়া",
   "group": "Daily prayer",
   "when": "After wudu",
-  "what": "Say the testimony of faith.",
-  "why": "The eight gates of Paradise open.",
+  "what": "Say the testimony of faith (the shahadah).",
+  "why": "The eight gates of Paradise are opened for you.",
   "sources": [
    "Muslim 234a"
   ],
@@ -370,8 +370,8 @@
   "bangla": "মিসওয়াক",
   "group": "Daily prayer",
   "when": "Before prayer and on waking at night",
-  "what": "Clean the teeth.",
-  "why": "The Prophet ﷺ nearly made it an order for every prayer.",
+  "what": "Clean your teeth with a siwak.",
+  "why": "The Prophet ﷺ almost ordered it for every prayer, but did not want to make things hard.",
   "sources": [
    "Bukhari 887",
    "Bukhari 245"
@@ -389,12 +389,12 @@
  {
   "doc": "A018",
   "id": "a018",
-  "name": "Extra dua in sujood",
+  "name": "Extra dua in prostration",
   "bangla": "সিজদায় বেশি দোয়া",
   "group": "Daily prayer",
   "when": "In prostration",
-  "what": "Make more dua.",
-  "why": "The closest a person is to the Lord.",
+  "what": "Make more dua while you are in prostration.",
+  "why": "A servant is closest to their Lord in prostration.",
   "sources": [
    "Muslim 482"
   ],
@@ -402,7 +402,7 @@
   "grades": "",
   "rule": "daily",
   "kind": "prayer",
-  "short": "Sujood dua",
+  "short": "Prostration dua",
   "season": "daily",
   "dates": [],
   "days": [],
@@ -411,12 +411,12 @@
  {
   "doc": "A019",
   "id": "a019",
-  "name": "Istighfar x3, then Allahumma antas-salam",
+  "name": "Istighfar 3 times, then Allahumma antas-salam",
   "bangla": "নামাজের পর ৩ বার ইস্তিগফার",
   "group": "After each prayer",
   "when": "After salam",
-  "what": "Say Astaghfirullah three times, then the dua.",
-  "why": "What the Prophet ﷺ did on finishing prayer.",
+  "what": "Say Astaghfirullah (I ask Allah to forgive me) three times, then say the dua.",
+  "why": "The Prophet ﷺ did this when he finished a prayer.",
   "sources": [
    "Muslim 591"
   ],
@@ -437,8 +437,8 @@
   "bangla": "৩৩ বার তাসবিহ",
   "group": "After each prayer",
   "when": "After salam",
-  "what": "SubhanAllah, Alhamdulillah and Allahu akbar 33 times each, then the tahlil once.",
-  "why": "Sins forgiven, even if like the foam of the sea.",
+  "what": "Say SubhanAllah, Alhamdulillah and Allahu akbar 33 times each. Then complete 100 by saying La ilaha illallah once, with its full words.",
+  "why": "Your sins are forgiven, even if they are as many as the foam of the sea.",
   "sources": [
    "Muslim 597a"
   ],
@@ -460,7 +460,7 @@
   "group": "After each prayer",
   "when": "After salam",
   "what": "Recite both surahs after every prayer.",
-  "why": "A direct instruction to Uqbah ibn Amir.",
+  "why": "The Prophet ﷺ told Uqbah ibn Amir to do this.",
   "sources": [
    "Abu Dawud 1523",
    "Tirmidhi 2903"
@@ -482,8 +482,8 @@
   "bangla": "সাইয়্যেদুল ইস্তিগফার",
   "group": "Morning and evening",
   "when": "Morning and evening",
-  "what": "Say it once with certainty.",
-  "why": "Paradise for whoever dies that day or night.",
+  "what": "Say it once, believing in it firmly.",
+  "why": "Whoever says it and dies that day or night is among the people of Paradise.",
   "sources": [
    "Bukhari 6306"
   ],
@@ -500,12 +500,12 @@
  {
   "doc": "A023",
   "id": "a023",
-  "name": "Three Quls x3",
+  "name": "Three Quls, three times each",
   "bangla": "তিন কুল ৩ বার",
   "group": "Morning and evening",
   "when": "Morning and evening",
-  "what": "Al-Ikhlas, al-Falaq and an-Nas, three times each.",
-  "why": "Enough for you against everything.",
+  "what": "Recite al-Ikhlas, al-Falaq and an-Nas three times each.",
+  "why": "They are enough to protect you from everything.",
   "sources": [
    "Abu Dawud 5082",
    "Tirmidhi 3575"
@@ -523,12 +523,12 @@
  {
   "doc": "A024",
   "id": "a024",
-  "name": "Subhan Allahi wa bihamdihi x100",
+  "name": "Subhan Allahi wa bihamdihi, 100 times",
   "bangla": "সুবহানাল্লাহি ওয়া বিহামদিহি ১০০ বার",
   "group": "Morning and evening",
   "when": "Morning and evening",
   "what": "Say it 100 times.",
-  "why": "No one brings better on the Day, except who does the same or more.",
+  "why": "On the Day of Judgement, no one will bring anything better, except someone who said the same or more.",
   "sources": [
    "Muslim 2692"
   ],
@@ -545,12 +545,12 @@
  {
   "doc": "A025",
   "id": "a025",
-  "name": "Bismillahilladhi la yadurru x3",
+  "name": "Bismillahilladhi la yadurru, 3 times",
   "bangla": "বিসমিল্লাহিল্লাযি ৩ বার",
   "group": "Morning and evening",
   "when": "Morning and evening",
   "what": "Say it three times.",
-  "why": "Nothing will harm the person.",
+  "why": "Nothing will harm the one who says it.",
   "sources": [
    "Tirmidhi 3388",
    "Abu Dawud 5088"
@@ -572,8 +572,8 @@
   "bangla": "আসবাহনা / আমসাইনা",
   "group": "Morning and evening",
   "when": "Morning and evening",
-  "what": "Say the dua that begins with entering the evening or morning.",
-  "why": "The Prophet’s ﷺ own evening practice.",
+  "what": "Say the dua that begins, “We have reached the evening” or “We have reached the morning”.",
+  "why": "The Prophet ﷺ used to say it.",
   "sources": [
    "Muslim 2723a"
   ],
@@ -594,8 +594,8 @@
   "bangla": "রাদিতু বিল্লাহি রব্বান",
   "group": "Morning and evening",
   "when": "Morning and evening",
-  "what": "Say you are pleased with Allah as Lord, Islam as religion and Muhammad ﷺ as Prophet.",
-  "why": "Allah will please the person.",
+  "what": "Say that you are pleased with Allah as your Lord, Islam as your religion and Muhammad ﷺ as your Prophet.",
+  "why": "Allah will surely please whoever says it.",
   "sources": [
    "Abu Dawud 5072",
    "Tirmidhi 3389"
@@ -613,12 +613,12 @@
  {
   "doc": "A028",
   "id": "a028",
-  "name": "Allahumma afini fi badani x3",
+  "name": "Allahumma afini fi badani, 3 times",
   "bangla": "আল্লাহুম্মা আফিনি ৩ বার",
   "group": "Morning and evening",
   "when": "Morning and evening",
-  "what": "Ask for health of body, hearing and sight.",
-  "why": "A practice reported from the Prophet ﷺ.",
+  "what": "Ask Allah to keep your body, hearing and sight healthy.",
+  "why": "It is reported that the Prophet ﷺ used to say it.",
   "sources": [
    "Abu Dawud 5090"
   ],
@@ -639,8 +639,8 @@
   "bangla": "আউযু বিকালিমাতিল্লাহ",
   "group": "Morning and evening",
   "when": "Evening",
-  "what": "Seek refuge in the perfect words of Allah.",
-  "why": "Protection from harm that night.",
+  "what": "Ask Allah to protect you by His perfect words.",
+  "why": "You are protected from harm that night.",
   "sources": [
    "Muslim 2709a"
   ],
@@ -661,8 +661,8 @@
   "bangla": "সুবহানাল্লাহি আদাদা খালকিহি",
   "group": "Morning and evening",
   "when": "Morning",
-  "what": "Say the short phrase the Prophet ﷺ taught Juwayriyah, three times.",
-  "why": "Outweighs a whole morning of dhikr.",
+  "what": "Say, three times, the short words the Prophet ﷺ taught Juwayriyah.",
+  "why": "Said three times, they weigh more than a whole morning of dhikr.",
   "sources": [
    "Muslim 2726a"
   ],
@@ -679,12 +679,12 @@
  {
   "doc": "A031",
   "id": "a031",
-  "name": "La ilaha illallah wahdahu x100",
+  "name": "La ilaha illallah wahdahu, 100 times",
   "bangla": "লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু ১০০ বার",
   "group": "Any time in the day",
   "when": "Once a day",
   "what": "Say it 100 times.",
-  "why": "Like freeing ten slaves, and a guard from Shaytan that day.",
+  "why": "It is like freeing ten slaves, and it protects you from Shaytan that day.",
   "sources": [
    "Bukhari 3293",
    "Muslim 2691"
@@ -706,8 +706,8 @@
   "bangla": "ইস্তিগফার ৭০ থেকে ১০০ বার",
   "group": "Any time in the day",
   "when": "Every day",
-  "what": "Ask forgiveness.",
-  "why": "The Prophet’s ﷺ daily habit.",
+  "what": "Ask Allah to forgive you, many times.",
+  "why": "The Prophet ﷺ did this every day.",
   "sources": [
    "Bukhari 6307",
    "Muslim 2702a"
@@ -729,11 +729,11 @@
   "bangla": "দরুদ শরিফ",
   "group": "Any time in the day",
   "when": "Every day",
-  "what": "Send salawat.",
-  "why": "Ten blessings from Allah for each one.",
+  "what": "Send salawat: ask Allah to bless the Prophet ﷺ.",
+  "why": "For each one, Allah blesses you ten times.",
   "sources": [
    "Muslim 408",
-   "Qur’an 33:56"
+   "Quran 33:56"
   ],
   "strength": "Bukhari or Muslim",
   "grades": "",
@@ -753,7 +753,7 @@
   "group": "Any time in the day",
   "when": "Any time",
   "what": "Say both phrases.",
-  "why": "Light on the tongue, heavy on the scale.",
+  "why": "They are light to say, heavy on the scale of good deeds and loved by Allah.",
   "sources": [
    "Bukhari 6682"
   ],
@@ -775,7 +775,7 @@
   "group": "Any time in the day",
   "when": "Any time",
   "what": "Say it often.",
-  "why": "A treasure of Paradise.",
+  "why": "It is one of the treasures of Paradise.",
   "sources": [
    "Bukhari 4205"
   ],
@@ -792,12 +792,12 @@
  {
   "doc": "A036",
   "id": "a036",
-  "name": "Recite the Qur’an daily",
+  "name": "Recite the Quran daily",
   "bangla": "প্রতিদিন কুরআন তিলাওয়াত",
   "group": "Any time in the day",
   "when": "Every day",
-  "what": "Read a set portion, even a small one.",
-  "why": "Reward for every letter.",
+  "what": "Read a set amount each day, even a small one.",
+  "why": "You are rewarded for every letter.",
   "sources": [
    "Tirmidhi 2910",
    "Bukhari 5027"
@@ -806,7 +806,7 @@
   "grades": "Tirmidhi 2910: al-Albani Sahih, Zubair Ali Zai Isnaad Hasan, Bashshar Awwad Hasan Sahih, Shakir Sahih",
   "rule": "daily",
   "kind": "deed",
-  "short": "Qur’an",
+  "short": "Quran",
   "season": "daily",
   "dates": [],
   "days": [],
@@ -819,8 +819,8 @@
   "bangla": "প্রতিদিন সদকা",
   "group": "Any time in the day",
   "when": "Every day",
-  "what": "Give something, or do a kind act if you cannot.",
-  "why": "An angel prays for the one who gives.",
+  "what": "Give something. If you cannot, do a kind act.",
+  "why": "Every day an angel asks Allah to repay the one who gives.",
   "sources": [
    "Bukhari 1442",
    "Muslim 1009",
@@ -843,8 +843,8 @@
   "bangla": "ওযু করে ঘুমানো",
   "group": "Before sleep and at night",
   "when": "Bedtime",
-  "what": "Make wudu, lie on the right side and say the dua.",
-  "why": "Dying that night is dying on the natural faith.",
+  "what": "Make wudu, lie on your right side and say the dua.",
+  "why": "If you die that night, you die upon the true faith (fitrah).",
   "sources": [
    "Bukhari 247"
   ],
@@ -866,7 +866,7 @@
   "group": "Before sleep and at night",
   "when": "Bedtime",
   "what": "Recite it once.",
-  "why": "A guard from Allah until morning.",
+  "why": "Allah protects you until morning.",
   "sources": [
    "Bukhari 2311",
    "Bukhari 5010"
@@ -888,8 +888,8 @@
   "bangla": "তিন কুল পড়ে শরীর মোছা",
   "group": "Before sleep and at night",
   "when": "Bedtime",
-  "what": "Recite into cupped hands, blow, then wipe over the body.",
-  "why": "The Prophet’s ﷺ nightly practice.",
+  "what": "Recite them into your cupped hands, blow into them, then wipe over your body. Do this three times.",
+  "why": "The Prophet ﷺ did this every night.",
   "sources": [
    "Bukhari 5017"
   ],
@@ -910,8 +910,8 @@
   "bangla": "তাসবিহে ফাতেমি",
   "group": "Before sleep and at night",
   "when": "Bedtime",
-  "what": "SubhanAllah 33, Alhamdulillah 33, Allahu akbar 34.",
-  "why": "Better than having a servant.",
+  "what": "Say SubhanAllah 33 times, Alhamdulillah 33 times and Allahu akbar 34 times.",
+  "why": "The Prophet ﷺ said it is better for you than having a servant.",
   "sources": [
    "Bukhari 5362",
    "Muslim 2727a"
@@ -933,8 +933,8 @@
   "bangla": "ঘুমানো ও জাগার দোয়া",
   "group": "Before sleep and at night",
   "when": "Bedtime and on waking",
-  "what": "Say the short dua at each.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Say the short dua before you sleep, and the other one when you wake.",
+  "why": "The Prophet ﷺ used to say them.",
   "sources": [
    "Bukhari 6312",
    "Bukhari 6324"
@@ -956,8 +956,8 @@
   "bangla": "বিছানা ঝেড়ে দোয়া",
   "group": "Before sleep and at night",
   "when": "Bedtime",
-  "what": "Shake out the bedding, then say the dua.",
-  "why": "You do not know what came onto it.",
+  "what": "Shake out your bedding, then say the dua.",
+  "why": "You do not know what has got into it since you left it.",
   "sources": [
    "Bukhari 6320"
   ],
@@ -978,8 +978,8 @@
   "bangla": "ঘুমের আগে সূরা কাফিরুন",
   "group": "Before sleep and at night",
   "when": "Bedtime",
-  "what": "Recite it and sleep at its end.",
-  "why": "A declaration of freedom from shirk.",
+  "what": "Recite it, and go to sleep after finishing it.",
+  "why": "It is a clear rejection of worshipping anything besides Allah.",
   "sources": [
    "Abu Dawud 5055"
   ],
@@ -1001,7 +1001,7 @@
   "group": "Before sleep and at night",
   "when": "Night",
   "what": "Recite them.",
-  "why": "Enough for the person that night.",
+  "why": "They are enough for you that night.",
   "sources": [
    "Bukhari 5009"
   ],
@@ -1022,8 +1022,8 @@
   "bangla": "সূরা মুলক",
   "group": "Before sleep and at night",
   "when": "Night, by common practice",
-  "what": "Recite the 30 verses.",
-  "why": "Intercedes until the person is forgiven.",
+  "what": "Recite its 30 verses.",
+  "why": "It pleads for the one who recites it until they are forgiven.",
   "sources": [
    "Tirmidhi 2891"
   ],
@@ -1044,8 +1044,8 @@
   "bangla": "রাতে দশ আয়াত",
   "group": "Before sleep and at night",
   "when": "Night prayer",
-  "what": "Recite at least ten verses in prayer.",
-  "why": "Not written among the heedless.",
+  "what": "Recite at least ten verses in your prayer at night.",
+  "why": "You will not be counted among the heedless.",
   "sources": [
    "Abu Dawud 1398"
   ],
@@ -1066,8 +1066,8 @@
   "bangla": "রাতে ঘুম ভাঙলে যিকির",
   "group": "Before sleep and at night",
   "when": "On waking at night",
-  "what": "Say the tahlil and tasbih, then make dua.",
-  "why": "The dua is answered, and prayer after it is accepted.",
+  "what": "Say the words of praise in the hadith, then make dua.",
+  "why": "The dua is answered, and if you then make wudu and pray, the prayer is accepted.",
   "sources": [
    "Bukhari 1154"
   ],
@@ -1088,8 +1088,8 @@
   "bangla": "সোম ও বৃহস্পতিবারের রোজা",
   "group": "Weekly",
   "when": "Monday and Thursday",
-  "what": "Fast.",
-  "why": "Deeds are presented on these days. The Prophet ﷺ was born on a Monday.",
+  "what": "Fast on Mondays and Thursdays.",
+  "why": "Deeds are presented to Allah on these days. The Prophet ﷺ was born on a Monday.",
   "sources": [
    "Tirmidhi 747",
    "Tirmidhi 745",
@@ -1115,8 +1115,8 @@
   "bangla": "জুমার গোসল, সুগন্ধি, আগে যাওয়া",
   "group": "Weekly",
   "when": "Friday before Jumuah",
-  "what": "Bathe, use perfume, go early and listen in silence.",
-  "why": "Sins forgiven until the next Friday.",
+  "what": "Take a full bath (ghusl), wear perfume, go early and listen to the khutbah quietly.",
+  "why": "Sins between this Friday and the next are forgiven.",
   "sources": [
    "Bukhari 883",
    "Bukhari 881",
@@ -1127,7 +1127,7 @@
   "grades": "",
   "rule": "weekday:FRI",
   "kind": "deed",
-  "short": "Friday bath",
+  "short": "Friday ghusl",
   "season": "weekly",
   "dates": [],
   "days": [
@@ -1142,8 +1142,8 @@
   "bangla": "জুমার দিনে বেশি দরুদ",
   "group": "Weekly",
   "when": "Friday",
-  "what": "Send more salawat.",
-  "why": "It is presented to the Prophet ﷺ.",
+  "what": "Send more salawat on the Prophet ﷺ.",
+  "why": "Your salawat is presented to him.",
   "sources": [
    "Abu Dawud 1047"
   ],
@@ -1167,7 +1167,7 @@
   "group": "Weekly",
   "when": "Friday, seek it after Asr",
   "what": "Make dua in the last hour before Maghrib.",
-  "why": "Allah gives what is asked.",
+  "why": "There is an hour on Friday when Allah gives what a Muslim asks.",
   "sources": [
    "Bukhari 935",
    "Abu Dawud 1048"
@@ -1192,7 +1192,7 @@
   "group": "Weekly",
   "when": "Thursday Maghrib to Friday Maghrib",
   "what": "Recite the surah.",
-  "why": "A light between the two Fridays.",
+  "why": "It gives you light from one Friday to the next.",
   "sources": [
    "al-Hakim and al-Bayhaqi, from Abu Said al-Khudri"
   ],
@@ -1215,8 +1215,8 @@
   "bangla": "জুমার ফজরে সাজদাহ ও ইনসান",
   "group": "Weekly",
   "when": "Friday Fajr",
-  "what": "Recite them in the two rakahs.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Recite as-Sajdah in the first rakah and al-Insan in the second.",
+  "why": "The Prophet ﷺ used to recite them.",
   "sources": [
    "Bukhari 891"
   ],
@@ -1240,7 +1240,7 @@
   "group": "Weekly",
   "when": "After Jumuah",
   "what": "Pray four rakahs.",
-  "why": "An instruction from the Prophet ﷺ.",
+  "why": "The Prophet ﷺ told us to.",
   "sources": [
    "Muslim 881a"
   ],
@@ -1286,8 +1286,8 @@
   "bangla": "আইয়ামে বীজের রোজা",
   "group": "Monthly",
   "when": "13, 14 and 15 of each Hijri month",
-  "what": "Fast the three days.",
-  "why": "Three days a month counts like fasting always.",
+  "what": "Fast these three days.",
+  "why": "Fasting three days a month is like fasting all the time.",
   "sources": [
    "Tirmidhi 761",
    "Bukhari 1979"
@@ -1315,8 +1315,8 @@
   "bangla": "মাসে তিন রোজা",
   "group": "Monthly",
   "when": "Any three days",
-  "what": "Fast any three days.",
-  "why": "Advice given to Abu Hurayrah.",
+  "what": "Fast any three days of the month.",
+  "why": "The Prophet ﷺ advised Abu Hurayrah to do this.",
   "sources": [
    "Bukhari 1981"
   ],
@@ -1337,8 +1337,8 @@
   "bangla": "নতুন চাঁদ দেখার দোয়া",
   "group": "Monthly",
   "when": "First evening of the Hijri month",
-  "what": "Say the dua.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Say the dua when you see the new crescent.",
+  "why": "The Prophet ﷺ used to say it.",
   "sources": [
    "Tirmidhi 3451"
   ],
@@ -1365,8 +1365,8 @@
   "bangla": "দাউদ (আ.)-এর রোজা",
   "group": "Monthly",
   "when": "Every other day",
-  "what": "Fast one day, leave one day.",
-  "why": "The most beloved voluntary fast.",
+  "what": "Fast one day and do not fast the next.",
+  "why": "It is the voluntary fast that Allah loves most.",
   "sources": [
    "Bukhari 1131"
   ],
@@ -1385,10 +1385,10 @@
   "id": "a061",
   "name": "Fasting in Muharram",
   "bangla": "মুহাররমের রোজা",
-  "group": "Yearly: Muharram to Shaban",
+  "group": "Yearly: Muharram to Sha’ban",
   "when": "Muharram",
-  "what": "Fast more than usual.",
-  "why": "The best fast after Ramadan.",
+  "what": "Fast more than you usually do.",
+  "why": "It is the best fasting after Ramadan.",
   "sources": [
    "Muslim 1163a"
   ],
@@ -1413,10 +1413,10 @@
   "id": "ashura",
   "name": "Ashura, with the 9th",
   "bangla": "আশুরা ও তাসুআ",
-  "group": "Yearly: Muharram to Shaban",
+  "group": "Yearly: Muharram to Sha’ban",
   "when": "9 and 10 Muharram",
-  "what": "Fast both days.",
-  "why": "Expiates the past year.",
+  "what": "Fast on both days.",
+  "why": "Fasting on Ashura expiates the sins of the year before.",
   "sources": [
    "Muslim 1162b",
    "Muslim 1134a",
@@ -1441,12 +1441,12 @@
  {
   "doc": "A063",
   "id": "shaban",
-  "name": "Fasting in Shaban",
+  "name": "Fasting in Sha’ban",
   "bangla": "শাবানের রোজা",
-  "group": "Yearly: Muharram to Shaban",
-  "when": "Shaban",
-  "what": "Fast often in the month.",
-  "why": "No month outside Ramadan had more of his ﷺ fasts.",
+  "group": "Yearly: Muharram to Sha’ban",
+  "when": "Sha’ban",
+  "what": "Fast often in this month.",
+  "why": "The Prophet ﷺ fasted more in it than in any month except Ramadan.",
   "sources": [
    "Bukhari 1969"
   ],
@@ -1454,7 +1454,7 @@
   "grades": "",
   "rule": "hijri_month:8",
   "kind": "fast",
-  "short": "Shaban",
+  "short": "Sha’ban",
   "season": "yearly",
   "dates": [
    [
@@ -1473,11 +1473,11 @@
   "bangla": "ঈমানের সাথে রমজানের রোজা",
   "group": "Yearly: Ramadan",
   "when": "Ramadan",
-  "what": "Fast, hoping for the reward.",
-  "why": "Past sins forgiven.",
+  "what": "Fast with faith, hoping for Allah’s reward.",
+  "why": "Your past sins are forgiven.",
   "sources": [
    "Bukhari 38",
-   "Qur’an 2:185"
+   "Quran 2:185"
   ],
   "strength": "Bukhari or Muslim",
   "grades": "",
@@ -1502,8 +1502,8 @@
   "bangla": "তারাবিহ",
   "group": "Yearly: Ramadan",
   "when": "Ramadan nights",
-  "what": "Pray at night, with the imam until he finishes if you can.",
-  "why": "Past sins forgiven, and the reward of a full night.",
+  "what": "Pray at night. If you can, stay with the imam until he finishes.",
+  "why": "Past sins are forgiven. Staying until the imam finishes counts as praying the whole night.",
   "sources": [
    "Bukhari 37",
    "Tirmidhi 806"
@@ -1561,8 +1561,8 @@
   "bangla": "সময় হলেই ইফতার, খেজুর দিয়ে",
   "group": "Yearly: Ramadan",
   "when": "Maghrib",
-  "what": "Do not delay. Use dates, or water.",
-  "why": "People stay upon good while they hasten it.",
+  "what": "Break your fast without delay, with dates or water.",
+  "why": "People stay upon good as long as they do not delay it.",
   "sources": [
    "Bukhari 1957",
    "Abu Dawud 2356",
@@ -1591,8 +1591,8 @@
   "bangla": "ইফতারের দোয়া",
   "group": "Yearly: Ramadan",
   "when": "After breaking the fast",
-  "what": "Say the dua about thirst leaving.",
-  "why": "Reported by Ibn Umar.",
+  "what": "Say the dua that begins, “The thirst is gone”.",
+  "why": "Ibn Umar reported that the Prophet ﷺ said it.",
   "sources": [
    "Abu Dawud 2357"
   ],
@@ -1619,8 +1619,8 @@
   "bangla": "রোজাদারকে ইফতার করানো",
   "group": "Yearly: Ramadan",
   "when": "Ramadan",
-  "what": "Provide iftar.",
-  "why": "The same reward, with nothing taken from theirs.",
+  "what": "Give a fasting person food to break their fast.",
+  "why": "You get the same reward as theirs, and theirs is not made less.",
   "sources": [
    "Tirmidhi 807"
   ],
@@ -1643,12 +1643,12 @@
  {
   "doc": "A070",
   "id": "a070",
-  "name": "Qur’an and generosity in Ramadan",
+  "name": "Quran and generosity in Ramadan",
   "bangla": "রমজানে কুরআন ও দান",
   "group": "Yearly: Ramadan",
   "when": "Ramadan",
-  "what": "Review the Qur’an and give more.",
-  "why": "He ﷺ reviewed it nightly with Jibril.",
+  "what": "Read and review the Quran, and give more in charity.",
+  "why": "The Prophet ﷺ reviewed the Quran with Jibril every night of Ramadan.",
   "sources": [
    "Bukhari 6"
   ],
@@ -1656,7 +1656,7 @@
   "grades": "",
   "rule": "hijri_month:9",
   "kind": "deed",
-  "short": "Qur’an, giving",
+  "short": "Quran, giving",
   "season": "yearly",
   "dates": [
    [
@@ -1675,8 +1675,8 @@
   "bangla": "রমজানে উমরাহ",
   "group": "Yearly: Ramadan",
   "when": "Ramadan",
-  "what": "Perform Umrah if able.",
-  "why": "Equal to a Hajj in reward.",
+  "what": "Perform Umrah, if you are able to.",
+  "why": "Its reward is equal to that of a Hajj.",
   "sources": [
    "Bukhari 1782"
   ],
@@ -1703,13 +1703,13 @@
   "bangla": "শেষ দশ রাত ও লাইলাতুল কদর",
   "group": "Yearly: Ramadan",
   "when": "21 to 30 Ramadan, seek the odd nights",
-  "what": "Pray more, wake the family, seek the Night in the odd nights.",
-  "why": "Past sins forgiven.",
+  "what": "Pray more, wake your family, and look for Laylat al-Qadr in the odd nights.",
+  "why": "Whoever prays on that night with faith, hoping for reward, has their past sins forgiven.",
   "sources": [
    "Bukhari 2024",
    "Bukhari 2017",
    "Bukhari 1901",
-   "Qur’an 97"
+   "Quran 97"
   ],
   "strength": "Bukhari or Muslim",
   "grades": "",
@@ -1734,8 +1734,8 @@
   "bangla": "লাইলাতুল কদরের দোয়া",
   "group": "Yearly: Ramadan",
   "when": "Last ten nights",
-  "what": "Say the dua taught to Aishah, asking for pardon.",
-  "why": "What the Prophet ﷺ told her to say.",
+  "what": "Say the dua the Prophet ﷺ taught Aishah, asking Allah to pardon you.",
+  "why": "The Prophet ﷺ told her to say it on that night.",
   "sources": [
    "Tirmidhi 3513",
    "Ibn Majah 3850"
@@ -1763,8 +1763,8 @@
   "bangla": "ইতিকাফ",
   "group": "Yearly: Ramadan",
   "when": "Last ten days of Ramadan",
-  "what": "Stay in the mosque for worship.",
-  "why": "His ﷺ practice until he died.",
+  "what": "Stay in the mosque to worship (itikaf).",
+  "why": "The Prophet ﷺ did this every year until he passed away.",
   "sources": [
    "Bukhari 2026"
   ],
@@ -1791,8 +1791,8 @@
   "bangla": "সদকাতুল ফিতর",
   "group": "Yearly: Ramadan",
   "when": "Before the Eid prayer",
-  "what": "Give it for each member of the household.",
-  "why": "Made obligatory on every Muslim.",
+  "what": "Give it for each person in your household, before the Eid prayer.",
+  "why": "It is an obligation on every Muslim.",
   "sources": [
    "Bukhari 1503"
   ],
@@ -1819,8 +1819,8 @@
   "bangla": "ঈদুল ফিতরে আগে খেজুর",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "Before the Eid prayer",
-  "what": "Eat an odd number of dates.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Eat an odd number of dates before you go to pray.",
+  "why": "The Prophet ﷺ did this.",
   "sources": [
    "Bukhari 953"
   ],
@@ -1847,8 +1847,8 @@
   "bangla": "ঈদের নামাজ, ভিন্ন পথে ফেরা",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "Both Eids",
-  "what": "Attend with the family, then go home by another way.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Attend with your family, then go home by a different road.",
+  "why": "The Prophet ﷺ did this.",
   "sources": [
    "Bukhari 986",
    "Bukhari 974"
@@ -1881,8 +1881,8 @@
   "bangla": "শাওয়ালের ছয় রোজা",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "Any six days after 1 Shawwal",
-  "what": "Fast six days in the month.",
-  "why": "Like fasting all year.",
+  "what": "Fast six days in Shawwal.",
+  "why": "With Ramadan, it is like fasting all year.",
   "sources": [
    "Muslim 1164a"
   ],
@@ -1909,8 +1909,8 @@
   "bangla": "জিলহজের প্রথম দশ দিন",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "1 to 10 Dhul Hijjah",
-  "what": "Do more good deeds, and fast the first nine.",
-  "why": "No days have better deeds.",
+  "what": "Do more good deeds, and fast on the first nine days.",
+  "why": "Good deeds on these days are better than on any others.",
   "sources": [
    "Bukhari 969",
    "Abu Dawud 2438",
@@ -1939,8 +1939,8 @@
   "bangla": "আরাফার দিনের রোজা",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "9 Dhul Hijjah",
-  "what": "Fast, if not on Hajj.",
-  "why": "Expiates the year before and the year after.",
+  "what": "Fast on this day, if you are not on Hajj.",
+  "why": "It expiates the sins of the year before and the year after.",
   "sources": [
    "Muslim 1162a"
   ],
@@ -1967,7 +1967,7 @@
   "bangla": "আরাফার দিনের দোয়া",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "9 Dhul Hijjah",
-  "what": "Make dua and repeat the tahlil.",
+  "what": "Make dua, and often say La ilaha illallah with its full words.",
   "why": "The best dua is the dua of this day.",
   "sources": [
    "Tirmidhi 3585"
@@ -1995,8 +1995,8 @@
   "bangla": "কুরবানির আগে চুল-নখ না কাটা",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "1 Dhul Hijjah until the sacrifice",
-  "what": "Leave hair and nails if you plan to sacrifice.",
-  "why": "An instruction to the one sacrificing.",
+  "what": "If you plan to sacrifice an animal, do not cut your hair or nails until you have done it.",
+  "why": "The Prophet ﷺ told the one who will sacrifice to do this.",
   "sources": [
    "Muslim 1977c"
   ],
@@ -2024,11 +2024,11 @@
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "10 to 12 or 13 Dhul Hijjah",
   "what": "Sacrifice an animal after the Eid prayer.",
-  "why": "The Prophet’s ﷺ practice.",
+  "why": "The Prophet ﷺ did this.",
   "sources": [
    "Bukhari 5558",
    "Ibn Majah 3123",
-   "Qur’an 108:2"
+   "Quran 108:2"
   ],
   "strength": "Bukhari or Muslim",
   "grades": "Ibn Majah 3123: al-Albani Hasan, Zubair Ali Zai Isnaad Hasan",
@@ -2053,8 +2053,8 @@
   "bangla": "ঈদুল আযহায় নামাজের পর খাওয়া",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "10 Dhul Hijjah",
-  "what": "Wait to eat until after the prayer.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Do not eat until after the Eid prayer.",
+  "why": "The Prophet ﷺ did this.",
   "sources": [
    "Tirmidhi 542"
   ],
@@ -2081,12 +2081,12 @@
   "bangla": "তাশরিকের দিনে যিকির",
   "group": "Yearly: Shawwal to Dhul Hijjah",
   "when": "11, 12, 13 Dhul Hijjah",
-  "what": "Say takbir and other dhikr. Do not fast.",
-  "why": "Days of eating, drinking and remembering Allah.",
+  "what": "Say takbir and other dhikr. Do not fast on these days.",
+  "why": "They are days of eating, drinking and remembering Allah.",
   "sources": [
    "Muslim 1141b",
    "Bukhari 1997",
-   "Qur’an 2:203"
+   "Quran 2:203"
   ],
   "strength": "Bukhari or Muslim",
   "grades": "",
@@ -2145,7 +2145,7 @@
   "group": "On occasion",
   "when": "Before a decision",
   "what": "Pray two rakahs, then say the dua.",
-  "why": "Asking Allah to choose what is best.",
+  "why": "You ask Allah to choose what is best for you.",
   "sources": [
    "Bukhari 1166"
   ],
@@ -2166,7 +2166,7 @@
   "bangla": "সালাতুত তাওবা",
   "group": "On occasion",
   "when": "After a sin",
-  "what": "Make wudu, pray two rakahs and ask forgiveness.",
+  "what": "Make wudu, pray two rakahs and ask Allah to forgive you.",
   "why": "Allah forgives.",
   "sources": [
    "Abu Dawud 1521",
@@ -2189,8 +2189,8 @@
   "bangla": "সূর্যগ্রহণ-চন্দ্রগ্রহণের নামাজ",
   "group": "On occasion",
   "when": "During an eclipse",
-  "what": "Pray, make dua and give charity.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Pray, make dua and give in charity.",
+  "why": "The Prophet ﷺ did this.",
   "sources": [
    "Bukhari 1044"
   ],
@@ -2211,8 +2211,8 @@
   "bangla": "বৃষ্টির দোয়া",
   "group": "On occasion",
   "when": "When it rains",
-  "what": "Ask for it to be beneficial.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Ask Allah to make it a rain that brings good.",
+  "why": "The Prophet ﷺ used to say this.",
   "sources": [
    "Bukhari 1032"
   ],
@@ -2233,8 +2233,8 @@
   "bangla": "সফরের দোয়া",
   "group": "On occasion",
   "when": "On setting out",
-  "what": "Say takbir three times, then the dua.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Say Allahu akbar three times, then the dua.",
+  "why": "The Prophet ﷺ used to say it.",
   "sources": [
    "Muslim 1342"
   ],
@@ -2255,8 +2255,8 @@
   "bangla": "ঘরে ঢোকা ও বের হওয়ার দোয়া",
   "group": "On occasion",
   "when": "At the door",
-  "what": "Mention Allah on entering. Say the dua on leaving.",
-  "why": "Shaytan finds no place to stay.",
+  "what": "Say Allah’s name when you go in. Say the dua when you go out.",
+  "why": "It keeps Shaytan away.",
   "sources": [
    "Muslim 2018a",
    "Abu Dawud 5095",
@@ -2279,8 +2279,8 @@
   "bangla": "মসজিদে ঢোকা ও বের হওয়ার দোয়া",
   "group": "On occasion",
   "when": "At the door",
-  "what": "Say the dua for mercy, and for bounty on leaving.",
-  "why": "An instruction from the Prophet ﷺ.",
+  "what": "Ask Allah for mercy when you go in, and for His bounty when you come out.",
+  "why": "The Prophet ﷺ taught us to say these.",
   "sources": [
    "Muslim 713a"
   ],
@@ -2301,8 +2301,8 @@
   "bangla": "খাওয়ার আগে-পরে দোয়া",
   "group": "On occasion",
   "when": "Meals",
-  "what": "Say bismillah and eat with the right hand. Praise Allah after.",
-  "why": "Past sins forgiven for the praise after.",
+  "what": "Say Bismillah and eat with your right hand. When you finish, praise Allah.",
+  "why": "Past sins are forgiven for the one who praises Allah after eating.",
   "sources": [
    "Bukhari 5376",
    "Abu Dawud 4023"
@@ -2324,8 +2324,8 @@
   "bangla": "টয়লেটে ঢোকার দোয়া",
   "group": "On occasion",
   "when": "Before entering",
-  "what": "Say the dua for refuge.",
-  "why": "The Prophet’s ﷺ practice.",
+  "what": "Ask Allah to protect you from evil and evil beings.",
+  "why": "The Prophet ﷺ used to say it.",
   "sources": [
    "Bukhari 142"
   ],
@@ -2346,8 +2346,8 @@
   "bangla": "মজলিস শেষের দোয়া",
   "group": "On occasion",
   "when": "Before leaving",
-  "what": "Say the kaffarah of the gathering.",
-  "why": "What was said there is forgiven.",
+  "what": "Say the dua that makes up for idle talk (kaffarah).",
+  "why": "Idle talk in that gathering is forgiven.",
   "sources": [
    "Tirmidhi 3433"
   ],
@@ -2368,8 +2368,8 @@
   "bangla": "রোগী দেখতে যাওয়া",
   "group": "On occasion",
   "when": "When someone is ill",
-  "what": "Visit them.",
-  "why": "In the garden of Paradise until returning.",
+  "what": "Go and see them.",
+  "why": "Until you return, you are as if in a garden of Paradise.",
   "sources": [
    "Muslim 2568a"
   ],
@@ -2390,8 +2390,8 @@
   "bangla": "জানাজা ও দাফনে শরিক হওয়া",
   "group": "On occasion",
   "when": "When someone dies",
-  "what": "Pray, and stay until the burial.",
-  "why": "One qirat for each.",
+  "what": "Pray the funeral prayer, and stay until the burial.",
+  "why": "The prayer earns one qirat, a reward like a great mountain. Staying until the burial earns two.",
   "sources": [
    "Bukhari 1325"
   ],
@@ -2412,8 +2412,8 @@
   "bangla": "কবর জিয়ারত",
   "group": "On occasion",
   "when": "Any time",
-  "what": "Visit, and remember the Hereafter.",
-  "why": "A reminder of the Hereafter.",
+  "what": "Visit them and remember the life after death.",
+  "why": "It reminds you of the Hereafter.",
   "sources": [
    "Tirmidhi 1054",
    "Muslim 977a"
@@ -2435,8 +2435,8 @@
   "bangla": "আত্মীয়তার সম্পর্ক রাখা",
   "group": "On occasion",
   "when": "Any time",
-  "what": "Call or visit relatives.",
-  "why": "More provision and a longer life.",
+  "what": "Call or visit your relatives.",
+  "why": "Allah gives more provision and a longer life.",
   "sources": [
    "Bukhari 5986"
   ],
@@ -2457,8 +2457,8 @@
   "bangla": "আকিকা",
   "group": "On occasion",
   "when": "7th day after birth",
-  "what": "Sacrifice, shave the head and name the child.",
-  "why": "An instruction for the newborn.",
+  "what": "For a newborn, sacrifice an animal, shave the head and give the child a name.",
+  "why": "The Prophet ﷺ taught this for a newborn.",
   "sources": [
    "Abu Dawud 2838"
   ],
@@ -2479,8 +2479,8 @@
   "bangla": "অল্প কিন্তু নিয়মিত",
   "group": "Principle",
   "when": "Always",
-  "what": "Choose one to three amols and keep them.",
-  "why": "The most beloved deeds are the regular ones.",
+  "what": "Choose a few amols that you can keep up.",
+  "why": "The deeds Allah loves most are the regular ones, even if small.",
   "sources": [
    "Bukhari 6464",
    "Muslim 783b"

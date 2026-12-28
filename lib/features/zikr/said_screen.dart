@@ -50,8 +50,7 @@ class _SaidScreenState extends State<SaidScreen>
     final next = switch (set.id) {
       'morning' => 'The evening set opens at Asr, ${hm(v.today.asr)}.',
       'evening' => 'The sleep set opens after Isha, ${hm(v.today.isha)}.',
-      'sleep' =>
-        'Sleep in peace. Morning opens at Fajr, ${hm(v.tomorrow.fajr)}.',
+      'sleep' => 'Morning adhkar open at Fajr, ${hm(v.tomorrow.fajr)}.',
       _ => 'It waits for you after the next prayer.',
     };
     final grow = CurvedAnimation(
@@ -114,7 +113,7 @@ class _SaidScreenState extends State<SaidScreen>
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  '${set.name}, said',
+                  '${set.name} completed',
                   textAlign: TextAlign.center,
                   style: T.display(32, color: c.ink),
                 ),

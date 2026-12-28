@@ -11,8 +11,8 @@ enum Season { daily, weekly, monthly, yearly, occasion }
 /// Goes by the strongest source, as in the review document.
 enum Grade {
   agreed('Found in Bukhari or Muslim'),
-  sound('Sound. The graders agree'),
-  differ('Graders differ'),
+  sound('Authentic. Hadith scholars agree'),
+  differ('Hadith scholars grade it differently'),
   scholars('Scholars differ');
 
   const Grade(this.line);
@@ -102,7 +102,7 @@ const zikrAmols = [
     'After Fajr',
     AmolKind.zikr,
     Season.daily,
-    group: 'Zikr sets, with a counter',
+    group: 'Dhikr sets, with a counter',
     what: 'Five short duas said in the morning.',
     why: 'The day begins with remembrance.',
     sources: ['Muslim 2723', 'Bukhari 6306'],
@@ -114,7 +114,7 @@ const zikrAmols = [
     'After Asr, until Maghrib',
     AmolKind.zikr,
     Season.daily,
-    group: 'Zikr sets, with a counter',
+    group: 'Dhikr sets, with a counter',
     what: 'Six short duas said in the evening.',
     why: 'Protection for the night, and words the Prophet ﷺ said each evening.',
     sources: ['Muslim 2723', 'Muslim 2692'],
@@ -122,13 +122,13 @@ const zikrAmols = [
   ),
   Amol(
     'after',
-    'Zikr after prayer',
+    'Dhikr after prayer',
     'After each salam',
     AmolKind.zikr,
     Season.daily,
-    group: 'Zikr sets, with a counter',
-    what: 'Istighfar three times, a short dua, then the tasbih of 33.',
-    why: 'Sins forgiven, even if they are like the foam of the sea.',
+    group: 'Dhikr sets, with a counter',
+    what: 'Ask forgiveness three times, say a short dua, then say SubhanAllah, Alhamdulillah and Allahu akbar 33 times each.',
+    why: 'Your sins are forgiven, even if they are as many as the foam of the sea.',
     sources: ['Muslim 591', 'Muslim 597'],
     remind: 'Comes with the prayer times',
     reminds: false,
@@ -139,9 +139,9 @@ const zikrAmols = [
     'Before sleep',
     AmolKind.zikr,
     Season.daily,
-    group: 'Zikr sets, with a counter',
+    group: 'Dhikr sets, with a counter',
     what: 'Ayat al-Kursi, the last verses of al-Baqarah, three surahs and tasbih.',
-    why: 'A guard from Allah until morning.',
+    why: 'Allah protects you until morning.',
     sources: ['Bukhari 2311', 'Bukhari 5009'],
     remind: '1 hour after Isha',
   ),

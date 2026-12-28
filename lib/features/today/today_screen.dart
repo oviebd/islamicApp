@@ -85,7 +85,7 @@ class TodayScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Zikr and dua stay with you.',
+                        v.facts.makeUp ?? 'Dhikr and dua are still here.',
                         style: T.body(14, color: c.muted),
                       ),
                     ],
@@ -229,7 +229,7 @@ class _TodayAmol extends StatelessWidget {
         said: a.kind == AmolKind.zikr ? zikr.of(slot).dua : 0,
       ),
       done: done,
-      resting: v.facts.resting && !a.staysInPause,
+      resting: v.facts.rests(a),
       onTick: () {
         if (s.vibrate) HapticFeedback.lightImpact();
         context.read<TodayBloc>().add(AmolsMarked(all, done: !done));
@@ -366,7 +366,7 @@ String amolLine(
           ? 'Opens at ${hm(opens)}'
           : '$all short duas, open since $since';
     case 'witr':
-      if (done) return 'Prayed. Sleep well';
+      if (done) return 'Witr prayed';
       return before(v.today.isha)
           ? 'After Isha at ${hm(v.today.isha)}, before you sleep'
           : 'Any time now, before you sleep';
@@ -461,7 +461,7 @@ class _AmolRow extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        resting ? 'Resting while you are paused' : sub,
+                        resting ? 'Paused for now' : sub,
                         style: T.body(14, color: c.muted),
                       ),
                     ],
@@ -499,7 +499,7 @@ class _Tomorrow extends StatelessWidget {
               ? 'Ramadan. '
               : ''}Suhoor ends ${hm(fajr)}.'
         : f.isFriday
-        ? 'Bathe, go early, more salawat.'
+        ? 'Take ghusl, go early and send more salawat.'
         : 'Fajr at ${hm(fajr)}.';
     return LaylCard(
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),

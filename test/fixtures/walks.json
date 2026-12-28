@@ -2,7 +2,7 @@
  "fajr": [
   {
    "name": "Before you start",
-   "act": "Make wudu, face the qibla, and know in your heart which prayer you pray.",
+   "act": "Make wudu, face the qibla (the direction of the Kaaba), and intend in your heart the prayer you are about to pray.",
    "source": "Bukhari 6251, Bukhari 1",
    "words": [],
    "differ": ""
@@ -35,7 +35,7 @@
   },
   {
    "name": "Bowing",
-   "act": "Say Allahu akbar and bow. Hands on the knees, back straight, until you are calm.",
+   "act": "Say Allahu akbar and bow. Put your hands on your knees, keep your back straight, and stay until your body is still.",
    "source": "Bukhari 789, Bukhari 828",
    "words": [
     "p-ruku",
@@ -45,7 +45,7 @@
   },
   {
    "name": "Standing up",
-   "act": "Say the first words as you rise. Stand straight, then say the praise.",
+   "act": "Say the first words as you rise from bowing. When you are standing straight, say the words of praise.",
    "source": "Bukhari 795",
    "words": [
     "p-rise",
@@ -66,7 +66,7 @@
   },
   {
    "name": "Sitting between",
-   "act": "Say Allahu akbar and sit up until you are calm.",
+   "act": "Say Allahu akbar, sit up, and stay sitting until your body is still.",
    "source": "Bukhari 789, Bukhari 6251",
    "words": [
     "p-between",
@@ -76,7 +76,7 @@
   },
   {
    "name": "Prostrate again",
-   "act": "The same as before. This completes one rakah.",
+   "act": "Prostrate a second time, in the same way. This completes one rakah.",
    "source": "Bukhari 6251",
    "words": [
     "p-sujud"
@@ -92,7 +92,7 @@
   },
   {
    "name": "Last sitting",
-   "act": "Sit and say the tashahhud, then salawat, then seek refuge and make dua.",
+   "act": "Sit and say the tashahhud, then salawat on the Prophet ﷺ. Then ask Allah for protection and make dua.",
    "source": "Bukhari 1202, Bukhari 3370, Muslim 588",
    "words": [
     "p-tashahhud",
@@ -116,7 +116,7 @@
  "dhuhr": [
   {
    "name": "Before you start",
-   "act": "Make wudu, face the qibla, and know in your heart which prayer you pray.",
+   "act": "Make wudu, face the qibla (the direction of the Kaaba), and intend in your heart the prayer you are about to pray.",
    "source": "Bukhari 6251, Bukhari 1",
    "words": [],
    "differ": ""
@@ -149,7 +149,7 @@
   },
   {
    "name": "Bowing",
-   "act": "Say Allahu akbar and bow. Hands on the knees, back straight, until you are calm.",
+   "act": "Say Allahu akbar and bow. Put your hands on your knees, keep your back straight, and stay until your body is still.",
    "source": "Bukhari 789, Bukhari 828",
    "words": [
     "p-ruku",
@@ -159,7 +159,7 @@
   },
   {
    "name": "Standing up",
-   "act": "Say the first words as you rise. Stand straight, then say the praise.",
+   "act": "Say the first words as you rise from bowing. When you are standing straight, say the words of praise.",
    "source": "Bukhari 795",
    "words": [
     "p-rise",
@@ -180,7 +180,7 @@
   },
   {
    "name": "Sitting between",
-   "act": "Say Allahu akbar and sit up until you are calm.",
+   "act": "Say Allahu akbar, sit up, and stay sitting until your body is still.",
    "source": "Bukhari 789, Bukhari 6251",
    "words": [
     "p-between",
@@ -190,7 +190,7 @@
   },
   {
    "name": "Prostrate again",
-   "act": "The same as before. This completes one rakah.",
+   "act": "Prostrate a second time, in the same way. This completes one rakah.",
    "source": "Bukhari 6251",
    "words": [
     "p-sujud"
@@ -223,7 +223,7 @@
   },
   {
    "name": "Last sitting",
-   "act": "Sit and say the tashahhud, then salawat, then seek refuge and make dua.",
+   "act": "Sit and say the tashahhud, then salawat on the Prophet ﷺ. Then ask Allah for protection and make dua.",
    "source": "Bukhari 1202, Bukhari 3370, Muslim 588",
    "words": [
     "p-tashahhud",
@@ -247,7 +247,7 @@
  "asr": [
   {
    "name": "Before you start",
-   "act": "Make wudu, face the qibla, and know in your heart which prayer you pray.",
+   "act": "Make wudu, face the qibla (the direction of the Kaaba), and intend in your heart the prayer you are about to pray.",
    "source": "Bukhari 6251, Bukhari 1",
    "words": [],
    "differ": ""
@@ -280,7 +280,7 @@
   },
   {
    "name": "Bowing",
-   "act": "Say Allahu akbar and bow. Hands on the knees, back straight, until you are calm.",
+   "act": "Say Allahu akbar and bow. Put your hands on your knees, keep your back straight, and stay until your body is still.",
    "source": "Bukhari 789, Bukhari 828",
    "words": [
     "p-ruku",
@@ -290,7 +290,7 @@
   },
   {
    "name": "Standing up",
-   "act": "Say the first words as you rise. Stand straight, then say the praise.",
+   "act": "Say the first words as you rise from bowing. When you are standing straight, say the words of praise.",
    "source": "Bukhari 795",
    "words": [
     "p-rise",
@@ -311,7 +311,7 @@
   },
   {
    "name": "Sitting between",
-   "act": "Say Allahu akbar and sit up until you are calm.",
+   "act": "Say Allahu akbar, sit up, and stay sitting until your body is still.",
    "source": "Bukhari 789, Bukhari 6251",
    "words": [
     "p-between",
@@ -321,7 +321,7 @@
   },
   {
    "name": "Prostrate again",
-   "act": "The same as before. This completes one rakah.",
+   "act": "Prostrate a second time, in the same way. This completes one rakah.",
    "source": "Bukhari 6251",
    "words": [
     "p-sujud"
@@ -354,7 +354,7 @@
   },
   {
    "name": "Last sitting",
-   "act": "Sit and say the tashahhud, then salawat, then seek refuge and make dua.",
+   "act": "Sit and say the tashahhud, then salawat on the Prophet ﷺ. Then ask Allah for protection and make dua.",
    "source": "Bukhari 1202, Bukhari 3370, Muslim 588",
    "words": [
     "p-tashahhud",
@@ -378,7 +378,7 @@
  "maghrib": [
   {
    "name": "Before you start",
-   "act": "Make wudu, face the qibla, and know in your heart which prayer you pray.",
+   "act": "Make wudu, face the qibla (the direction of the Kaaba), and intend in your heart the prayer you are about to pray.",
    "source": "Bukhari 6251, Bukhari 1",
    "words": [],
    "differ": ""
@@ -411,7 +411,7 @@
   },
   {
    "name": "Bowing",
-   "act": "Say Allahu akbar and bow. Hands on the knees, back straight, until you are calm.",
+   "act": "Say Allahu akbar and bow. Put your hands on your knees, keep your back straight, and stay until your body is still.",
    "source": "Bukhari 789, Bukhari 828",
    "words": [
     "p-ruku",
@@ -421,7 +421,7 @@
   },
   {
    "name": "Standing up",
-   "act": "Say the first words as you rise. Stand straight, then say the praise.",
+   "act": "Say the first words as you rise from bowing. When you are standing straight, say the words of praise.",
    "source": "Bukhari 795",
    "words": [
     "p-rise",
@@ -442,7 +442,7 @@
   },
   {
    "name": "Sitting between",
-   "act": "Say Allahu akbar and sit up until you are calm.",
+   "act": "Say Allahu akbar, sit up, and stay sitting until your body is still.",
    "source": "Bukhari 789, Bukhari 6251",
    "words": [
     "p-between",
@@ -452,7 +452,7 @@
   },
   {
    "name": "Prostrate again",
-   "act": "The same as before. This completes one rakah.",
+   "act": "Prostrate a second time, in the same way. This completes one rakah.",
    "source": "Bukhari 6251",
    "words": [
     "p-sujud"
@@ -485,7 +485,7 @@
   },
   {
    "name": "Last sitting",
-   "act": "Sit and say the tashahhud, then salawat, then seek refuge and make dua.",
+   "act": "Sit and say the tashahhud, then salawat on the Prophet ﷺ. Then ask Allah for protection and make dua.",
    "source": "Bukhari 1202, Bukhari 3370, Muslim 588",
    "words": [
     "p-tashahhud",
@@ -509,7 +509,7 @@
  "isha": [
   {
    "name": "Before you start",
-   "act": "Make wudu, face the qibla, and know in your heart which prayer you pray.",
+   "act": "Make wudu, face the qibla (the direction of the Kaaba), and intend in your heart the prayer you are about to pray.",
    "source": "Bukhari 6251, Bukhari 1",
    "words": [],
    "differ": ""
@@ -542,7 +542,7 @@
   },
   {
    "name": "Bowing",
-   "act": "Say Allahu akbar and bow. Hands on the knees, back straight, until you are calm.",
+   "act": "Say Allahu akbar and bow. Put your hands on your knees, keep your back straight, and stay until your body is still.",
    "source": "Bukhari 789, Bukhari 828",
    "words": [
     "p-ruku",
@@ -552,7 +552,7 @@
   },
   {
    "name": "Standing up",
-   "act": "Say the first words as you rise. Stand straight, then say the praise.",
+   "act": "Say the first words as you rise from bowing. When you are standing straight, say the words of praise.",
    "source": "Bukhari 795",
    "words": [
     "p-rise",
@@ -573,7 +573,7 @@
   },
   {
    "name": "Sitting between",
-   "act": "Say Allahu akbar and sit up until you are calm.",
+   "act": "Say Allahu akbar, sit up, and stay sitting until your body is still.",
    "source": "Bukhari 789, Bukhari 6251",
    "words": [
     "p-between",
@@ -583,7 +583,7 @@
   },
   {
    "name": "Prostrate again",
-   "act": "The same as before. This completes one rakah.",
+   "act": "Prostrate a second time, in the same way. This completes one rakah.",
    "source": "Bukhari 6251",
    "words": [
     "p-sujud"
@@ -616,7 +616,7 @@
   },
   {
    "name": "Last sitting",
-   "act": "Sit and say the tashahhud, then salawat, then seek refuge and make dua.",
+   "act": "Sit and say the tashahhud, then salawat on the Prophet ﷺ. Then ask Allah for protection and make dua.",
    "source": "Bukhari 1202, Bukhari 3370, Muslim 588",
    "words": [
     "p-tashahhud",
@@ -640,7 +640,7 @@
  "jumuah": [
   {
    "name": "Before you start",
-   "act": "Make wudu, face the qibla, and know in your heart which prayer you pray.",
+   "act": "Make wudu, face the qibla (the direction of the Kaaba), and intend in your heart the prayer you are about to pray.",
    "source": "Bukhari 6251, Bukhari 1",
    "words": [],
    "differ": ""
@@ -673,7 +673,7 @@
   },
   {
    "name": "Bowing",
-   "act": "Say Allahu akbar and bow. Hands on the knees, back straight, until you are calm.",
+   "act": "Say Allahu akbar and bow. Put your hands on your knees, keep your back straight, and stay until your body is still.",
    "source": "Bukhari 789, Bukhari 828",
    "words": [
     "p-ruku",
@@ -683,7 +683,7 @@
   },
   {
    "name": "Standing up",
-   "act": "Say the first words as you rise. Stand straight, then say the praise.",
+   "act": "Say the first words as you rise from bowing. When you are standing straight, say the words of praise.",
    "source": "Bukhari 795",
    "words": [
     "p-rise",
@@ -704,7 +704,7 @@
   },
   {
    "name": "Sitting between",
-   "act": "Say Allahu akbar and sit up until you are calm.",
+   "act": "Say Allahu akbar, sit up, and stay sitting until your body is still.",
    "source": "Bukhari 789, Bukhari 6251",
    "words": [
     "p-between",
@@ -714,7 +714,7 @@
   },
   {
    "name": "Prostrate again",
-   "act": "The same as before. This completes one rakah.",
+   "act": "Prostrate a second time, in the same way. This completes one rakah.",
    "source": "Bukhari 6251",
    "words": [
     "p-sujud"
@@ -730,7 +730,7 @@
   },
   {
    "name": "Last sitting",
-   "act": "Sit and say the tashahhud, then salawat, then seek refuge and make dua.",
+   "act": "Sit and say the tashahhud, then salawat on the Prophet ﷺ. Then ask Allah for protection and make dua.",
    "source": "Bukhari 1202, Bukhari 3370, Muslim 588",
    "words": [
     "p-tashahhud",

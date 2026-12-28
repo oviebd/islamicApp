@@ -122,7 +122,7 @@ void main() {
     await back();
     await tap(find.byKey(const Key('tab-/dua')));
     await shot('13-dua');
-    await tap(find.text('Zikr'));
+    await tap(find.text('Dhikr'));
     await shot('13-zikr');
     await tap(find.byKey(const Key('set-after')));
     for (var i = 0; i < 2; i++) {

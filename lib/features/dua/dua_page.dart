@@ -25,7 +25,7 @@ class DuaPage extends StatelessWidget {
     void save() => context.read<SettingsBloc>().add(DuaSaved(d.id));
     return ScreenBody(
       bottom: saved
-          ? OutlineButton('Saved. Take out', onTap: save)
+          ? OutlineButton('Saved. Remove', onTap: save)
           : GoldButton('Save', onTap: save),
       children: [
         PageHeader(

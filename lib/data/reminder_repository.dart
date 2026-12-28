@@ -97,7 +97,7 @@ class PhoneReminders implements ReminderRepository {
   Future<void> test() => _plugin.show(
     id: 9999,
     title: 'Reminders work',
-    body: 'This is how Sunnah will speak to you.',
+    body: 'Reminders from the app will look like this.',
     notificationDetails: details[ReminderKind.quiet],
     payload: '/today',
   );
