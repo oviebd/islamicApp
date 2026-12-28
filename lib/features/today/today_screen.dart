@@ -7,6 +7,7 @@ import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
+import '../../core/widgets/room.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
@@ -18,6 +19,7 @@ import '../../data/zikr.dart';
 import '../calendar/special_rows.dart';
 import '../clock/day_cubit.dart';
 import '../fasting/fast_times.dart';
+import '../prayers/prayers_screen.dart' show prayerIcon;
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import '../zikr/zikr_bloc.dart';
@@ -34,131 +36,199 @@ class TodayScreen extends StatelessWidget {
     final c = Layl.of(context);
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
-    return ScreenBody(
-      tab: true,
-      header: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final l = context.l10n, room = Room.of(context);
+    final header = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${v.hijri}',
+                style: T.display(room.isTablet ? 32 : 26, color: c.ink),
+              ),
+              const SizedBox(height: 4),
+              Text(v.dateLine, style: T.body(15, color: c.muted)),
+            ],
+          ),
+        ),
+        // On a tablet both are at the foot of the rail.
+        if (!room.isTablet) ...[
+          const SizedBox(width: 8),
+          const LookButton(onTab: true),
+          const SizedBox(width: 8),
+          RoundButton(
+            icon: LaylIcons.bell,
+            label: l.reminders,
+            onTap: () => context.push('/centre'),
+          ),
+        ],
+      ],
+    );
+    final ring = DayRing(
+      view: v,
+      elsewhere: context.read<DayCubit>().elsewhere,
+      onTimes: () => context.go('/prayers'),
+      onMoon: () => context.push('/moon'),
+    );
+    // A pause hides fasting, unless it is a Ramadan day still fasted.
+    final fast = [
+      if (!v.fastFacts.resting || v.fastFacts.isFastDay) ...[
+        const SizedBox(height: 12),
+        FastTimes.now(v, key: const Key('fast-times')),
+      ],
+    ];
+    final columns = room.isTablet ? 2 : 1;
+    final amols = [
+      if (v.facts.resting) ...[const SizedBox(height: 12), const _Paused()],
+      Padding(
+        padding: const EdgeInsets.only(top: 14, bottom: 8),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                l.amolsToday,
+                style: T.display(20, color: c.ink, height: 1.2),
+              ),
+            ),
+            RoundButton(
+              key: const Key('add-amol'),
+              icon: LaylIcons.plus,
+              label: l.addAmol,
+              onTap: () => context.push('/all'),
+            ),
+          ],
+        ),
+      ),
+      Rise(
+        order: 0,
+        child: Group(
+          columns: columns,
+          children: [for (final id in s.mine) _TodayAmol(id)],
+        ),
+      ),
+      if (s.mine.isEmpty)
+        OutlineButton(
+          l.addAmol,
+          icon: LaylIcons.plus,
+          onTap: () => context.push('/all'),
+        ),
+      _ByItself(columns: columns),
+      const SizedBox(height: 14),
+      _Tomorrow(view: v, settings: s),
+      _Ahead(view: v),
+    ];
+    return switch (room) {
+      Room.phone => ScreenBody(
+        tab: true,
+        header: header,
         children: [
+          const SizedBox(height: 12),
+          ring,
+          const SizedBox(height: 12),
+          _Now(view: v, settings: s),
+          const SizedBox(height: 12),
+          _PrayerArches(view: v),
+          ...fast,
+          ...amols,
+        ],
+      ),
+      Room.upright => ScreenBody(
+        tab: true,
+        wide: true,
+        header: header,
+        children: [
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(flex: 4, child: ring),
+              const SizedBox(width: 20),
+              Expanded(
+                flex: 3,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Now(view: v, settings: s),
+                    ...fast,
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          _PrayerArches(view: v),
+          ...amols,
+        ],
+      ),
+      Room.side => TwoPanes(
+        header: header,
+        left: [
+          const SizedBox(height: 18),
+          ring,
+          const SizedBox(height: 14),
+          _PrayerArches(view: v),
+        ],
+        right: [
+          const SizedBox(height: 18),
+          _Now(view: v, settings: s, columns: 2),
+          ...fast,
+          ...amols,
+        ],
+      ),
+    };
+  }
+}
+
+/// Said while the extra deeds rest, with the way back.
+class _Paused extends StatelessWidget {
+  const _Paused();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final v = context.watch<DayCubit>().state;
+    return LaylCard(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      color: c.cardOn,
+      child: Row(
+        children: [
+          Niche(child: LineIcon(LaylIcons.pause, color: c.gold)),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${v.hijri}', style: T.display(26, color: c.ink)),
-                const SizedBox(height: 4),
-                Text(v.dateLine, style: T.body(15, color: c.muted)),
+                Text(
+                  context.l10n.paused,
+                  style: T.body(17, color: c.ink, weight: FontWeight.w600),
+                ),
+                Text(
+                  v.facts.makeUp ?? context.l10n.pausedSub,
+                  style: T.body(14, color: c.muted),
+                ),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          const LookButton(),
-          const SizedBox(width: 8),
-          RoundButton(
-            icon: LaylIcons.bell,
-            label: context.l10n.reminders,
-            onTap: () => context.push('/centre'),
+          ChoiceChipButton(
+            context.l10n.endPause,
+            on: true,
+            onTap: () => context.read<SettingsBloc>().add(const PauseEnded()),
           ),
         ],
       ),
-      children: [
-        const SizedBox(height: 12),
-        DayRing(
-          view: v,
-          elsewhere: context.read<DayCubit>().elsewhere,
-          onTimes: () => context.go('/prayers'),
-          onMoon: () => context.push('/moon'),
-        ),
-        const SizedBox(height: 12),
-        _Now(view: v, settings: s),
-        const SizedBox(height: 12),
-        _PrayerArches(view: v),
-        // A pause hides fasting, unless it is a Ramadan day still fasted.
-        if (!v.fastFacts.resting || v.fastFacts.isFastDay) ...[
-          const SizedBox(height: 12),
-          FastTimes.now(v, key: const Key('fast-times')),
-        ],
-        if (v.facts.resting) ...[
-          const SizedBox(height: 12),
-          LaylCard(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            color: c.cardOn,
-            child: Row(
-              children: [
-                Niche(child: LineIcon(LaylIcons.pause, color: c.gold)),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.paused,
-                        style: T.body(
-                          17,
-                          color: c.ink,
-                          weight: FontWeight.w600,
-                        ),
-                      ),
-                      Text(
-                        v.facts.makeUp ?? context.l10n.pausedSub,
-                        style: T.body(14, color: c.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                ChoiceChipButton(
-                  context.l10n.endPause,
-                  on: true,
-                  onTap: () =>
-                      context.read<SettingsBloc>().add(const PauseEnded()),
-                ),
-              ],
-            ),
-          ),
-        ],
-        Padding(
-          padding: const EdgeInsets.only(top: 14, bottom: 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.l10n.amolsToday,
-                  style: T.display(20, color: c.ink, height: 1.2),
-                ),
-              ),
-              RoundButton(
-                key: const Key('add-amol'),
-                icon: LaylIcons.plus,
-                label: context.l10n.addAmol,
-                onTap: () => context.push('/all'),
-              ),
-            ],
-          ),
-        ),
-        Rise(
-          order: 0,
-          child: Group(children: [for (final id in s.mine) _TodayAmol(id)]),
-        ),
-        if (s.mine.isEmpty)
-          OutlineButton(
-            context.l10n.addAmol,
-            icon: LaylIcons.plus,
-            onTap: () => context.push('/all'),
-          ),
-        const _ByItself(),
-        const SizedBox(height: 14),
-        _Tomorrow(view: v, settings: s),
-        _Ahead(view: v),
-      ],
     );
   }
 }
 
 /// What fits this minute: a prayer, a dua when one does, and a dhikr.
 class _Now extends StatelessWidget {
-  const _Now({required this.view, required this.settings});
+  const _Now({required this.view, required this.settings, this.columns = 1});
 
   final DayView view;
   final Settings settings;
+  final int columns;
 
   @override
   Widget build(BuildContext context) {
@@ -166,6 +236,7 @@ class _Now extends StatelessWidget {
     final done = context.watch<TodayBloc>().state.done;
     return Group(
       key: const Key('now-card'),
+      columns: columns,
       children: [
         for (final line in nowFor(view, settings, done: done))
           LinkRow(
@@ -198,7 +269,10 @@ class _PrayerArches extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), tablet = Room.of(context).isTablet;
+    Widget sized(Widget child) => tablet
+        ? SizedBox(height: 100, child: child)
+        : AspectRatio(aspectRatio: 65 / 92, child: child);
     return Row(
       children: [
         for (final (i, p) in Prayer.values.indexed) ...[
@@ -210,20 +284,27 @@ class _PrayerArches extends StatelessWidget {
               label: '${p.label} ${hm(view.today.of(p))}',
               selected: p == view.current,
               excludeChild: true,
-              child: AspectRatio(
-                aspectRatio: 65 / 92,
-                child: ArchBox(
+              child: sized(
+                ArchBox(
                   shoulder: 36,
                   radius: 10,
                   inner: 0,
                   colors: p == view.current ? [c.fill, c.fill] : null,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(3, 30, 3, 10),
+                    padding: EdgeInsets.fromLTRB(3, tablet ? 26 : 30, 3, 10),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.bottomCenter,
                       child: Column(
                         children: [
+                          if (tablet) ...[
+                            LineIcon(
+                              prayerIcon(p),
+                              size: 20,
+                              color: p == view.current ? Layl.onFill : c.gold,
+                            ),
+                            const SizedBox(height: 4),
+                          ],
                           Text(
                             p.label,
                             style: T.body(
@@ -301,7 +382,8 @@ const _voluntary = {'tahajjud', 'witr', 'duha', 'rawatib'};
 
 /// What belongs to this date. Nobody has to pick it.
 class _ByItself extends StatefulWidget {
-  const _ByItself();
+  const _ByItself({required this.columns});
+  final int columns;
 
   @override
   State<_ByItself> createState() => _ByItselfState();
@@ -331,6 +413,7 @@ class _ByItselfState extends State<_ByItself> {
         Rise(
           order: 1,
           child: Group(
+            columns: widget.columns,
             children: [
               for (final a in list.take(_all ? list.length : _few))
                 _TodayAmol(a.id),

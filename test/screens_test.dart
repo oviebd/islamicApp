@@ -813,6 +813,29 @@ void main() {
     expect(find.text('10 December to 8 January'), findsOneWidget);
   });
 
+  testWidgets('calendar: the day turns at Maghrib, as on Today', (t) async {
+    // In London on this day Maghrib is at 4:33 PM.
+    for (final (now, day, line) in [
+      (afternoon, '13 Sha’ban', 'Thursday 21 January'),
+      (evening, '14 Sha’ban', 'Thursday night, 21 January'),
+      // After midnight and before Fajr, the plain date has caught up.
+      (DateTime.utc(2027, 1, 22, 2), '14 Sha’ban', 'Friday 22 January'),
+    ]) {
+      await openApp(t, now: now);
+      expect(find.text('$day 1448'), findsOneWidget);
+      await openApp(t, start: '/calendar', now: now);
+      expect(find.text(day), findsOneWidget, reason: '$now');
+      expect(find.text(line), findsOneWidget, reason: '$now');
+    }
+    // On the last evening of a month, the next month is shown.
+    await openApp(t, start: '/calendar', now: DateTime.utc(2027, 2, 7, 20, 30));
+    expect(find.text('Ramadan 1448'), findsOneWidget);
+    // The plain list still says tomorrow.
+    await t.tap(find.text('Coming up'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Tomorrow'), findsWidgets);
+  });
+
   testWidgets('prayer duas are in the Dua tab and its search', (t) async {
     await openApp(t, start: '/dua');
     Future<void> tap(Finder f) async {

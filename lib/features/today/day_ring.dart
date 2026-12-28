@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/moon_disc.dart';
+import '../../core/widgets/room.dart';
 import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
 import '../../data/waits.dart';
@@ -60,9 +61,10 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final c = Layl.of(context), v = widget.view, city = widget.elsewhere;
     final still = MediaQuery.disableAnimationsOf(context);
-    // Drawn at the size of the design and scaled down on a narrow phone.
+    // Drawn at the size of the design, scaled down on a narrow phone and up on
+    // a tablet.
     return FittedBox(
-      fit: BoxFit.scaleDown,
+      fit: Room.of(context).isTablet ? BoxFit.contain : BoxFit.scaleDown,
       child: SizedBox(
         width: 350,
         height: 448,

@@ -28,6 +28,8 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Now, waiting moments, special days and the iPhone widget, on 28 December 2026** (`plan-now-and-month.md`). `lib/data/waits.dart`, `special_days.dart` and `now.dart` hold the rules. The minutes of the waiting moments are not reviewed. The Android widgets drew themselves on an emulator. The iPhone widget (`ios/SunnahWidget/`, App Group `group.com.ashtoy.sunnah`) was built and placed on an iPhone 17 simulator, small and medium. A real iPhone needs a signing team with that App Group for both `com.ashtoy.sunnah` and `com.ashtoy.sunnah.widget`. It has no Lock Screen size and its stars cannot be tapped.
 
+**Tablet layout, first part, on 28 December 2026.** `lib/core/widgets/room.dart` decides by the window; the rules are in `screens.md` under Tablets. Built: the side rail, Today and Prayer. Every other screen is one column of 640 beside the rail; Welcome, Counter and Moon still stretch over the whole window. Still to build: the two-column layouts of the other screens, and a word for "phone" that suits a tablet. With it, the calendar now moves to the next Hijri day at Maghrib, as Today did.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.
@@ -49,7 +51,7 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 - Report an error opens the share sheet, because there is no address yet. Ask the owner for one, then use it in `lib/features/you/report_screen.dart`.
 - The first open does not pick a calculation method by country. It starts with Moonsighting, and the user checks the times on the next screen. The product plan has a table of defaults per country.
-- iPhone still allows landscape, but every screen was designed for portrait.
+- iPhone still allows landscape, but every phone screen was designed for portrait.
 - `pubspec.lock` is not in git, because `.gitignore` has `*.lock`. An app should commit it. The versions the tests used: `git show origin/results/checks:pubspec.lock > pubspec.lock`.
 - Android release signs with the debug key, and shrinking is off (`isMinifyEnabled = false`), because it can drop what the notification plugin needs. Add its rules and test before turning it on.
 - Android uses `USE_EXACT_ALARM`. Google Play reviews that permission.

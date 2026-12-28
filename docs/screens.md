@@ -10,6 +10,21 @@ Working plan for the design and the build. Theme: Layl, night and day. Date: 26 
 - A tab keeps its place. Other screens slide in over a sky that never moves, and go back the same way.
 - Everything works without an account and without internet. Prayer times, Hijri dates and the moon are calculated on the phone.
 
+### Tablets
+
+The window decides, not the device. The code is `Room` in `lib/core/widgets/room.dart`.
+
+| Window | Layout |
+|---|---|
+| Under 600 wide, or under 480 high | The phone layout with the tab bar. Also a narrow half of an iPad, and a phone on its side |
+| 600 to 999 wide | A rail of tabs on the left, two columns where they fit |
+| 1000 wide and up | The rail, and two columns that scroll apart |
+
+- The rail is 92 wide and replaces the tab bar. Reminders and the look button stand at its foot, not at the head of the tabs. It leaves for the first steps, the counters and the moon.
+- **Today:** the ring grows. On its side it stays while the amols scroll. Amols stand two in a row.
+- **Prayer:** the current prayer and the other prayers on the left, the times on the right. Upright, the month takes the whole width. Adjust times is a button at the top.
+- Every other screen is one column, at most 640 wide, until its own tablet layout is built.
+
 ### Main flows
 
 ```text
@@ -436,6 +451,7 @@ See the lunar month at a glance, each day with its real moon.
 
 **Rules and states**
 
+- From Maghrib the next Hijri day is today, and the middle of the circle names the evening it began in. Coming up counts plain days
 - Months follow Umm al-Qura, a day later in Bangladesh, with a one-day correction in Settings
 
 **Data:** Hijri calendar, moon phase, amol dates  

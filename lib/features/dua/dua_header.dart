@@ -25,7 +25,7 @@ class DuaHeader extends StatelessWidget {
                 style: T.display(32, color: c.ink),
               ),
             ),
-            const LookButton(),
+            const LookButton(onTab: true),
           ],
         ),
         const SizedBox(height: 14),

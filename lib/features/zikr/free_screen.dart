@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/room.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/zikr.dart';
 import '../settings/settings_bloc.dart';
@@ -60,22 +61,15 @@ class FreeScreen extends StatelessWidget {
       ),
       children: [
         const SizedBox(height: 18),
-        SizedBox(
-          height: 44,
-          child: OverflowBox(
-            maxWidth: MediaQuery.sizeOf(context).width,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              itemCount: freePhrases.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (_, i) => ChoiceChipButton(
-                freePhrases[i].$1.tx,
+        ChipRow(
+          children: [
+            for (final (i, phrase) in freePhrases.indexed)
+              ChoiceChipButton(
+                phrase.$1.tx,
                 on: i == z.phrase,
                 onTap: () => bloc.add(PhraseChosen(i)),
               ),
-            ),
-          ),
+          ],
         ),
         const SizedBox(height: 16),
         LaylCard(

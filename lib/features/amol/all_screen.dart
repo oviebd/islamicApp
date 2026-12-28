@@ -7,6 +7,7 @@ import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/say.dart';
+import '../../core/widgets/room.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
@@ -89,33 +90,22 @@ class _AllScreenState extends State<AllScreen> {
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
-        SizedBox(
-          height: 44,
-          child: OverflowBox(
-            maxWidth: MediaQuery.sizeOf(context).width,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              children: [
-                for (final (name, v) in [
-                  (l.all, null),
-                  (l.daily, Season.daily),
-                  (l.weekly, Season.weekly),
-                  (l.monthly, Season.monthly),
-                  (l.yearly, Season.yearly),
-                  (l.onOccasion, Season.occasion),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChipButton(
-                      name,
-                      on: _season == v,
-                      onTap: () => setState(() => _season = v),
-                    ),
-                  ),
-              ],
-            ),
-          ),
+        ChipRow(
+          children: [
+            for (final (name, v) in [
+              (l.all, null),
+              (l.daily, Season.daily),
+              (l.weekly, Season.weekly),
+              (l.monthly, Season.monthly),
+              (l.yearly, Season.yearly),
+              (l.onOccasion, Season.occasion),
+            ])
+              ChoiceChipButton(
+                name,
+                on: _season == v,
+                onTap: () => setState(() => _season = v),
+              ),
+          ],
         ),
         const SizedBox(height: 14),
         OutlineButton(

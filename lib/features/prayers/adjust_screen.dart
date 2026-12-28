@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
+import '../../core/widgets/room.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
@@ -349,18 +350,6 @@ class MethodChips extends StatelessWidget {
         ),
     ];
     if (!scroll) return Wrap(spacing: 8, runSpacing: 8, children: chips);
-    return SizedBox(
-      height: 44,
-      child: OverflowBox(
-        maxWidth: MediaQuery.sizeOf(context).width,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          itemCount: chips.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 8),
-          itemBuilder: (_, i) => chips[i],
-        ),
-      ),
-    );
+    return ChipRow(children: chips);
   }
 }

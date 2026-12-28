@@ -9,6 +9,7 @@ import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
+import '../../core/widgets/room.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/amols.dart';
 import '../../data/day_plan.dart';
@@ -73,10 +74,17 @@ class CalendarScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final state = context.watch<CalendarCubit>().state;
     final cubit = context.read<CalendarCubit>();
-    final d = v.today.date;
+    final d = v.now;
     final today = DateTime.utc(d.year, d.month, d.day);
-    final day = state.day ?? today;
-    final month = HijriMonth.of(state.list ? today : day, shift: s.hijriShift);
+    // The Hijri day turns at Maghrib, so the month is a day ahead by then.
+    // "Coming up" counts plain days, and stays with the plain date.
+    final n = v.fastDay.date;
+    final hijriToday = DateTime.utc(n.year, n.month, n.day);
+    final day = state.day ?? hijriToday;
+    final month = HijriMonth.of(
+      state.list ? hijriToday : day,
+      shift: s.hijriShift,
+    );
 
     void move(HijriMonth m) => cubit.choose(m.date(1));
     Widget arrow(String icon, String label, HijriMonth Function() to) =>
@@ -126,7 +134,7 @@ class CalendarScreen extends StatelessWidget {
               onTap: () => context.push('/all'),
             ),
             const SizedBox(width: 8),
-            const LookButton(),
+            const LookButton(onTab: true),
           ],
         ),
         const SizedBox(height: 14),
@@ -192,12 +200,18 @@ class CalendarScreen extends StatelessWidget {
           child: MoonWheel(
             month: month,
             chosen: day,
-            today: today,
+            today: hijriToday,
+            tonight: hijriToday == today ? null : today,
             onChoose: cubit.choose,
           ),
         ),
         const SizedBox(height: 12),
-        _Week(month: month, chosen: day, today: today, onChoose: cubit.choose),
+        _Week(
+          month: month,
+          chosen: day,
+          today: hijriToday,
+          onChoose: cubit.choose,
+        ),
         const SizedBox(height: 12),
         _DayPanel(day: day),
         _OfMonth(month: month, onChoose: cubit.choose),
@@ -230,10 +244,14 @@ class MoonWheel extends StatelessWidget {
     required this.chosen,
     required this.today,
     required this.onChoose,
+    this.tonight,
   });
 
   final HijriMonth month;
   final DateTime chosen, today;
+
+  /// Between Maghrib and midnight, the plain date on which [today] began.
+  final DateTime? tonight;
   final ValueChanged<DateTime> onChoose;
 
   static const _size = Size(374, 452);
@@ -256,7 +274,9 @@ class MoonWheel extends StatelessWidget {
       chosen.day,
       shift: s.hijriShift,
     );
-    final p = context.read<DayCubit>().dayOf(chosen);
+    // In the first evening of today, the moon and the date are of that evening.
+    final eve = chosen == today ? tonight : null, shown = eve ?? chosen;
+    final p = context.read<DayCubit>().dayOf(shown);
     final lit = (Moon.lit(p.maghrib) * 100).round();
     final rise = Moon.rise(p.date, s.city.lat, s.city.lon);
 
@@ -291,7 +311,7 @@ class MoonWheel extends StatelessWidget {
                         ),
                         child: MoonDisc(
                           size: 80,
-                          phase: Moon.phase(_evening(chosen, lon)),
+                          phase: Moon.phase(_evening(shown, lon)),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -305,7 +325,13 @@ class MoonWheel extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        longDate(chosen),
+                        eve == null
+                            ? longDate(chosen)
+                            : tr.longDate(
+                                tr.dayNight(weekdays[eve.weekday - 1]),
+                                digits(eve.day),
+                                monthNames[eve.month - 1],
+                              ),
                         textScaler: TextScaler.noScaling,
                         style: T.body(
                           14,
@@ -494,6 +520,7 @@ class _Week extends StatelessWidget {
               DateTime.utc(monday.year, monday.month, monday.day + w),
               w,
               s.hijriShift,
+              tablet: Room.of(context).isTablet,
             ),
           ),
         ],
@@ -501,19 +528,21 @@ class _Week extends StatelessWidget {
     );
   }
 
-  Widget _cell(Layl c, DateTime d, int w, int shift) {
+  Widget _cell(Layl c, DateTime d, int w, int shift, {required bool tablet}) {
     final h = HijriDate.of(d.year, d.month, d.day, shift: shift);
     final plan = DayPlan.of(h, d.weekday), on = d == chosen;
     final color = _dayColor(c, plan, h);
     final ink = on ? Layl.onFill : c.ink;
+    Widget sized(Widget child) => tablet
+        ? SizedBox(height: 88, child: child)
+        : AspectRatio(aspectRatio: 46 / 84, child: child);
     return Press(
       onTap: () => onChoose(d),
       label: tr.weekOf(tr.hijriDay(digits(h.day), h.monthName)),
       selected: on,
       excludeChild: true,
-      child: AspectRatio(
-        aspectRatio: 46 / 84,
-        child: ArchBox(
+      child: sized(
+        ArchBox(
           shoulder: 28,
           radius: 9,
           inner: 0,

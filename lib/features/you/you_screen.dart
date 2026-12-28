@@ -95,7 +95,7 @@ class _You extends StatelessWidget {
               ],
             ),
           ),
-          const LookButton(),
+          const LookButton(onTab: true),
         ],
       ),
       children: [

@@ -423,9 +423,13 @@ class Group extends StatelessWidget {
     this.footer,
     this.color,
     this.joined = false,
+    this.columns = 1,
   });
 
   final List<Widget> children;
+
+  /// How many cards stand side by side, where there is room for it.
+  final int columns;
 
   /// Another colour, where the group stands on a sheet.
   final Color? color;
@@ -465,6 +469,25 @@ class Group extends StatelessWidget {
               ],
             ),
           )
+        else if (columns > 1)
+          for (var i = 0; i < children.length; i += columns) ...[
+            if (i > 0) const SizedBox(height: 10),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var n = i; n < i + columns; n++) ...[
+                    if (n > i) const SizedBox(width: 12),
+                    Expanded(
+                      child: n < children.length
+                          ? _card(c, children[n])
+                          : const SizedBox(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ]
         else
           for (final (i, row) in children.indexed) ...[
             if (i > 0) const SizedBox(height: 10),

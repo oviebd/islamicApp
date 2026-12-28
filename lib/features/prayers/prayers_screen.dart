@@ -6,6 +6,7 @@ import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
+import '../../core/widgets/room.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/clock_text.dart';
 import '../../data/day_view.dart';
@@ -35,133 +36,182 @@ class _PrayersScreenState extends State<PrayersScreen> {
     final c = Layl.of(context);
     final s = context.watch<SettingsBloc>().state;
     final v = context.watch<DayCubit>().state;
-    return ScreenBody(
-      tab: true,
-      header: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l10n.prayerHead,
-                  style: T.display(32, color: c.ink),
-                ),
-                const SizedBox(height: 4),
-                Text(v.dateLine, style: T.body(15, color: c.muted)),
-                Text('${v.hijri}', style: T.body(15, color: c.muted)),
-              ],
-            ),
-          ),
-          const LookButton(),
-        ],
-      ),
+    final l = context.l10n, room = Room.of(context), tablet = room.isTablet;
+    final header = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 18),
-        _Now(v),
-        if (v.waitLine case final line?) ...[
-          const SizedBox(height: 10),
-          WaitCard(line),
-        ],
-        // A pause hides fasting, unless it is a Ramadan day still fasted.
-        if (!v.fastFacts.resting || v.fastFacts.isFastDay) ...[
-          const SizedBox(height: 12),
-          FastTimes.now(v, key: const Key('fast-times')),
-        ],
-        for (final g in guidesOfToday(v)) ...[
-          const SizedBox(height: 8),
-          PickTile(
-            key: Key('today-${g.id}'),
-            title: g.name.tx,
-            sub: guideTime(g.id, v) ?? g.about.tx,
-            on: false,
-            leading: Niche(
-              child: LineIcon(guideIcon(g), color: c.gold, size: 22),
-            ),
-            onTap: () => context.push('/prayer/${g.id}'),
-            trailing: const Chevron(),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.prayerHead, style: T.display(32, color: c.ink)),
+              const SizedBox(height: 4),
+              Text(v.dateLine, style: T.body(15, color: c.muted)),
+              Text('${v.hijri}', style: T.body(15, color: c.muted)),
+            ],
           ),
-        ],
-        const SizedBox(height: 18),
-        Segments(
-          labels: [context.l10n.dayTab, context.l10n.monthTab],
-          index: _tab,
-          onChanged: (i) => setState(() => _tab = i),
         ),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 400),
-          layoutBuilder: (now, _) => now ?? const SizedBox(),
-          child: _tab == 0
-              ? const _Day(key: Key('day'))
-              : const _Month(key: Key('month')),
-        ),
-        const SizedBox(height: 20),
-        Group(
-          children: [
-            LinkRow(
-              leading: _icon(c, LaylIcons.tune),
-              title: context.l10n.adjustTimes,
-              sub: '${s.city.name.tx}, ${s.method.label}',
+        if (tablet)
+          IntrinsicWidth(
+            child: OutlineButton(
+              l.adjustTimes,
+              icon: LaylIcons.tune,
               onTap: () => context.push('/adjust'),
             ),
-            LinkRow(
-              leading: _icon(c, LaylIcons.moon),
-              title: context.l10n.tonight,
-              sub: context.l10n.witrTonight,
-              onTap: () => context.push('/voluntary'),
-            ),
-          ],
+          )
+        else
+          const LookButton(onTab: true),
+      ],
+    );
+    final now = [
+      _Now(v),
+      if (v.waitLine case final line?) ...[
+        const SizedBox(height: 10),
+        WaitCard(line),
+      ],
+      // A pause hides fasting, unless it is a Ramadan day still fasted.
+      if (!v.fastFacts.resting || v.fastFacts.isFastDay) ...[
+        const SizedBox(height: 12),
+        FastTimes.now(v, key: const Key('fast-times')),
+      ],
+      for (final g in guidesOfToday(v)) ...[
+        const SizedBox(height: 8),
+        PickTile(
+          key: Key('today-${g.id}'),
+          title: g.name.tx,
+          sub: guideTime(g.id, v) ?? g.about.tx,
+          on: false,
+          leading: Niche(
+            child: LineIcon(guideIcon(g), color: c.gold, size: 22),
+          ),
+          onTap: () => context.push('/prayer/${g.id}'),
+          trailing: const Chevron(),
         ),
-        SectionHead(context.l10n.voluntaryToday),
-        _Voluntary(v),
-        SectionHead(context.l10n.otherPrayers),
-        for (final (i, row) in [
-          [GuideGroup.night, GuideGroup.friday],
-          [GuideGroup.occasion, GuideGroup.learn],
-        ].indexed) ...[
-          if (i > 0) const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: _GroupArch(row[0])),
-                const SizedBox(width: 10),
-                Expanded(child: _GroupArch(row[1])),
-              ],
-            ),
+      ],
+    ];
+    final times = [
+      Segments(
+        labels: [l.dayTab, l.monthTab],
+        index: _tab,
+        onChanged: (i) => setState(() => _tab = i),
+      ),
+      AnimatedSwitcher(
+        duration: const Duration(milliseconds: 400),
+        layoutBuilder: (now, _) => now ?? const SizedBox(),
+        child: _tab == 0
+            ? const _Day(key: Key('day'))
+            : const _Month(key: Key('month')),
+      ),
+    ];
+    final tonight = LinkRow(
+      leading: _icon(c, LaylIcons.moon),
+      title: l.tonight,
+      sub: l.witrTonight,
+      onTap: () => context.push('/voluntary'),
+    );
+    final voluntary = [SectionHead(l.voluntaryToday), _Voluntary(v)];
+    final others = [
+      SectionHead(l.otherPrayers),
+      for (final (i, row) in [
+        [GuideGroup.night, GuideGroup.friday],
+        [GuideGroup.occasion, GuideGroup.learn],
+      ].indexed) ...[
+        if (i > 0) const SizedBox(height: 12),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _GroupArch(row[0])),
+              const SizedBox(width: 10),
+              Expanded(child: _GroupArch(row[1])),
+            ],
+          ),
+        ),
+      ],
+      const SizedBox(height: 12),
+      Group(
+        children: [
+          LinkRow(
+            key: const Key('all-prayers'),
+            leading: _icon(c, LaylIcons.search),
+            title: l.allPrayers,
+            sub: l.findByName,
+            onTap: () => context.push('/guides'),
           ),
         ],
-        const SizedBox(height: 12),
-        Group(
-          children: [
-            LinkRow(
-              key: const Key('all-prayers'),
-              leading: _icon(c, LaylIcons.search),
-              title: context.l10n.allPrayers,
-              sub: context.l10n.findByName,
-              onTap: () => context.push('/guides'),
-            ),
-          ],
-        ),
-        SectionHead(context.l10n.learnToPray),
-        Group(
-          children: [
-            LinkRow(
-              key: const Key('learn-prayer'),
-              leading: _icon(c, LaylIcons.figure),
-              title: context.l10n.oneFullPrayer,
-              sub: context.l10n.twoRakahsSteps,
-              onTap: () => context.push('/how/fajr'),
-            ),
-            LinkRow(
-              leading: _icon(c, LaylIcons.book),
-              title: context.l10n.wordsOfPrayer,
-              sub: context.l10n.allOnOne,
-              onTap: () => context.push('/words'),
-            ),
-          ],
-        ),
+      ),
+      SectionHead(l.learnToPray),
+      Group(
+        children: [
+          LinkRow(
+            key: const Key('learn-prayer'),
+            leading: _icon(c, LaylIcons.figure),
+            title: l.oneFullPrayer,
+            sub: l.twoRakahsSteps,
+            onTap: () => context.push('/how/fajr'),
+          ),
+          LinkRow(
+            leading: _icon(c, LaylIcons.book),
+            title: l.wordsOfPrayer,
+            sub: l.allOnOne,
+            onTap: () => context.push('/words'),
+          ),
+        ],
+      ),
+    ];
+    if (!tablet) {
+      return ScreenBody(
+        tab: true,
+        header: header,
+        children: [
+          const SizedBox(height: 18),
+          ...now,
+          const SizedBox(height: 18),
+          ...times,
+          const SizedBox(height: 20),
+          Group(
+            children: [
+              LinkRow(
+                leading: _icon(c, LaylIcons.tune),
+                title: l.adjustTimes,
+                sub: '${s.city.name.tx}, ${s.method.label}',
+                onTap: () => context.push('/adjust'),
+              ),
+              tonight,
+            ],
+          ),
+          ...voluntary,
+          ...others,
+        ],
+      );
+    }
+    // Upright, the month needs the whole width.
+    if (room == Room.upright && _tab == 1) {
+      return ScreenBody(
+        tab: true,
+        wide: true,
+        header: header,
+        children: [const SizedBox(height: 18), ...times],
+      );
+    }
+    return TwoPanes(
+      header: header,
+      leftFlex: _tab == 1
+          ? 4
+          : room == Room.upright
+          ? 6
+          : 5,
+      rightFlex: 7,
+      rightKey: ValueKey(_tab),
+      left: [const SizedBox(height: 18), ...now, ...others],
+      right: [
+        const SizedBox(height: 18),
+        ...times,
+        if (_tab == 0) ...[
+          ...voluntary,
+          const SizedBox(height: 10),
+          Group(children: [tonight]),
+        ],
       ],
     );
   }
@@ -209,7 +259,9 @@ class _WaitRow extends StatelessWidget {
           children: [
             SizedBox(
               width: 40,
-              child: LineIcon(LaylIcons.hourglass, size: 20, color: c.muted),
+              child: Center(
+                child: LineIcon(LaylIcons.hourglass, size: 20, color: c.muted),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
