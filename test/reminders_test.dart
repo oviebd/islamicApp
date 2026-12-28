@@ -6,6 +6,7 @@ import 'package:sunnah/data/own_amol.dart';
 import 'package:sunnah/data/prayer_repository.dart';
 import 'package:sunnah/data/reminders.dart';
 import 'package:sunnah/data/settings.dart';
+import 'package:sunnah/data/waits.dart';
 import 'package:sunnah/features/fasting/fasting_screen.dart';
 import 'package:sunnah/features/reminders/reminder_cubit.dart';
 import 'package:sunnah/features/settings/settings_bloc.dart';
@@ -353,10 +354,26 @@ void main() {
     final during = p.where((r) => r.at.isBefore(DateTime.utc(2027, 1, 24, 5)));
     expect(
       {for (final r in during) r.title},
-      {'Morning adhkar', 'Evening adhkar'},
+      {'Morning dhikr', 'Evening dhikr'},
     );
     expect(p.where((r) => r.title == 'Witr').first.at.day, 24);
     expect(p.where((r) => r.title == 'Suhoor').first.at.day, 25);
+  });
+
+  test('no voluntary prayer is announced while it waits', () {
+    const s = Settings(reminders: {'duha', 'ishraq', 'witr', 'tahajjud'});
+    final repo = PrayerRepository();
+    for (final r in planReminders(
+      DateTime.utc(2027, 1, 1),
+      s,
+      repo,
+      limit: 2000,
+    )) {
+      expect(
+        waitAt(repo.day(s, r.at.year, r.at.month, r.at.day), r.at),
+        isNull,
+      );
+    }
   });
 
   test('pause: which days it covers', () {

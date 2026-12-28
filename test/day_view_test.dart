@@ -4,6 +4,7 @@ import 'package:sunnah/data/day_view.dart';
 import 'package:sunnah/data/hijri_date.dart';
 import 'package:sunnah/data/prayer_repository.dart';
 import 'package:sunnah/data/settings.dart';
+import 'package:sunnah/data/waits.dart';
 import 'package:sunnah/features/today/today_screen.dart';
 
 void main() {
@@ -75,16 +76,37 @@ void main() {
       expect(on(at.add(min)), after, reason: '$at');
     }
     expect(at(22, 1, 30).current, Prayer.isha);
-    // The adhkar after prayer still belong to Fajr in the morning.
+    // The dhikr after prayer still belong to Fajr in the morning.
     expect(at(21, 10, 0).latest, Prayer.fajr);
   });
 
   test('the line for the current prayer', () {
     expect(at(21, 15, 5).currentLine, 'Asr until 4:33\u00A0PM');
-    expect(at(21, 10, 0).currentLine, 'No prayer time now');
+    expect(at(21, 10, 0).currentLine, 'Duha (chasht) until 12:07\u00A0PM');
+    expect(at(21, 8, 0).currentLine, 'Voluntary prayer waits');
     expect(at(21, 20, 30).currentLine, 'Isha time now');
     expect(at(21, 13, 0).currentLine, startsWith('Dhuhr until'));
     expect(at(22, 13, 0).currentLine, startsWith('Jumuah until'));
+  });
+
+  test('voluntary prayer waits at sunrise, noon and sunset', () {
+    final d = repo.day(s, 2027, 1, 21);
+    const min = Duration(minutes: 1);
+    DayView on(DateTime t) => DayView.at(t, s, repo);
+    for (final (kind, from, to) in [
+      (WaitKind.rising, d.sunrise, d.sunrise.add(afterSunrise)),
+      (WaitKind.highest, d.dhuhr.subtract(beforeNoon), d.dhuhr),
+      (WaitKind.setting, d.maghrib.subtract(beforeSunset), d.maghrib),
+    ]) {
+      expect(on(from.subtract(min)).wait, isNull, reason: '$kind');
+      expect(on(from).wait?.kind, kind);
+      expect(on(to.subtract(min)).wait?.kind, kind);
+      expect(on(to).wait, isNull, reason: '$kind');
+    }
+    expect(on(d.sunrise).isDuha, isFalse);
+    expect(on(d.sunrise.add(afterSunrise)).isDuha, isTrue);
+    expect(on(d.maghrib.subtract(min)).waitLine, contains('Bukhari 579'));
+    expect(on(d.sunrise).waitLine, isNot(contains('Asr')));
   });
 
   test('the current prayer is found in the far north, all year', () {

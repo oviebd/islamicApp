@@ -2,6 +2,7 @@ import 'day_view.dart';
 import 'duas.dart';
 import 'prayer_forms.dart';
 import 'settings.dart';
+import 'waits.dart';
 
 export 'prayer_forms.dart';
 
@@ -66,7 +67,7 @@ class PrayerGuide {
   /// Other names and spellings, for the search alone.
   final String also;
 
-  /// A prayer that the adhkar after prayer follow.
+  /// A prayer that the dhikr after prayer follow.
   bool get fard => form?.count != 0 && rakahs.any((r) => r.fard);
 
   List<String> get sources => {
@@ -300,7 +301,7 @@ const prayerGuides = [
   ),
   PrayerGuide(
     'duha',
-    'Duha',
+    'Duha (chasht)',
     GuideGroup.night,
     about: 'A morning prayer. It counts as the charity due for every joint of your body.',
     when: Line(
@@ -696,8 +697,8 @@ const prayerGuides = [
 /// The time of a prayer on this to-do day, where the app can work it out.
 String? guideTime(String id, DayView v) {
   final d = v.today, fajr = v.tomorrow.fajr;
-  const wait = Duration(minutes: 20), noon = Duration(minutes: 10);
-  final high = d.sunrise.add(wait), before = d.dhuhr.subtract(noon);
+  final high = d.sunrise.add(afterSunrise);
+  final before = d.dhuhr.subtract(beforeNoon);
   return switch (id) {
     'isha' => 'From ${hm(d.isha)}',
     'fajr' || 'dhuhr' || 'asr' || 'maghrib' =>

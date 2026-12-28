@@ -4,8 +4,10 @@ import 'package:flutter/services.dart';
 
 import '../features/today/today_screen.dart' show amolTitle;
 import 'day_view.dart';
+import 'now.dart';
 import 'prayer_repository.dart';
 import 'settings.dart';
+import 'waits.dart';
 
 /// A star tapped on the home screen while the app was closed.
 typedef WidgetTap = ({String day, String id});
@@ -15,7 +17,8 @@ abstract interface class WidgetRepository {
   Future<List<WidgetTap>> takeTaps();
 }
 
-/// Android only for now. Elsewhere nobody answers, and that is fine.
+/// The widgets of Android and iPhone. Elsewhere nobody answers, and that is
+/// fine.
 class PhoneWidgets implements WidgetRepository {
   const PhoneWidgets();
   static const channel = MethodChannel('sunnah/widget');
@@ -55,6 +58,74 @@ List<String> _onWidget(DayView v, Settings s, Set<String> done) {
   ].take(3).toList();
 }
 
+/// What the widgets call "now", at each moment it may change in the next two
+/// days.
+List<Map<String, Object>> _nowChanges(
+  DayView v,
+  Settings s,
+  Set<String> done,
+  PrayerRepository repo,
+) {
+  const half = Duration(minutes: 30);
+  const second = Duration(seconds: 1);
+  final times = <DateTime>[];
+  for (var i = 0; i < 3; i++) {
+    final date = v.today.date;
+    final d = repo.day(s, date.year, date.month, date.day + i);
+    final next = repo.day(s, date.year, date.month, date.day + i + 1);
+    times.addAll([
+      d.fajr,
+      d.sunrise,
+      d.sunrise.add(const Duration(hours: 1)),
+      for (final w in waitsOf(d)) ...[w.from, w.to],
+      d.asr,
+      d.maghrib.subtract(const Duration(hours: 1)),
+      d.maghrib.subtract(half),
+      d.maghrib,
+      d.maghrib.add(half),
+      d.isha,
+      d.maghrib.add(next.fajr.difference(d.maghrib) * (2 / 3)),
+    ]);
+  }
+  times.sort();
+  final out = <Map<String, Object>>[];
+  Map<String, Object> at(DateTime t, int from) {
+    final view = DayView.at(t, s, repo);
+    // What was marked belongs to the day it was marked on.
+    final lines = nowFor(
+      view,
+      s,
+      done: view.dayKey == v.dayKey ? done : const {},
+    );
+    final prayer = lines.first;
+    // A waiting moment is told short, to fit a widget.
+    final line = switch (view.wait) {
+      final w? when view.current == null =>
+        '${w.kind.label}, wait until ${hm(w.to)}',
+      _ =>
+        '${prayer.title}, ${_lower(view.current == null ? prayer.sub : _until(view))}',
+    };
+    return {'from': from, 'line': line, 'extra': lines[1].title};
+  }
+
+  out.add(at(v.now, v.now.millisecondsSinceEpoch));
+  for (final t in times.where((t) => t.isAfter(v.now))) {
+    final next = at(t.add(second), t.millisecondsSinceEpoch);
+    if (next['line'] != out.last['line'] ||
+        next['extra'] != out.last['extra']) {
+      out.add(next);
+    }
+  }
+  return out;
+}
+
+String _until(DayView v) => switch (v.endOf(v.current!)) {
+  null => 'time now',
+  final end => 'until ${hm(end)}',
+};
+
+String _lower(String s) => s.startsWith('Voluntary') ? 'v${s.substring(1)}' : s;
+
 /// Everything the widgets show for the next days, so they need no app running.
 String widgetData(
   DayView v,
@@ -80,6 +151,7 @@ String widgetData(
     'day': v.dayKey,
     'ends': v.tomorrow.fajr.millisecondsSinceEpoch,
     'events': events,
+    'now': _nowChanges(v, s, done, repo),
     'amols': [
       for (final id in _onWidget(v, s, done))
         {

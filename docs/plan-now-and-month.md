@@ -1,6 +1,6 @@
 # Plan: now, prohibited times and the special days of a month
 
-28 December 2026. **Nothing here is built yet.** It follows the owner's list of the same day.
+28 December 2026. **All phases are built.** iPhone's widget shows stars but cannot mark them, and it was seen only in the simulator. The 12 rakahs reminder comes just after Fajr begins. It follows the owner's list of the same day.
 
 ## 1. What was asked, and what is there today
 

@@ -49,7 +49,7 @@
    ]
   },
   "morning": {
-   "n": "Morning adhkar",
+   "n": "Morning dhikr",
    "w": "After Fajr",
    "s": [
     {
@@ -90,7 +90,7 @@
    ]
   },
   "evening": {
-   "n": "Evening adhkar",
+   "n": "Evening dhikr",
    "w": "After Asr",
    "s": [
     {
@@ -138,7 +138,7 @@
    ]
   },
   "sleep": {
-   "n": "Sleep adhkar",
+   "n": "Sleep dhikr",
    "w": "After Isha",
    "s": [
     {

@@ -16,11 +16,13 @@ import '../../data/day_view.dart';
 import '../../data/hijri_date.dart';
 import '../../data/moon.dart';
 import '../../data/settings.dart';
+import '../../data/special_days.dart';
 import '../amol/amol_rows.dart';
 import '../clock/day_cubit.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import 'calendar_cubit.dart';
+import 'special_rows.dart';
 
 /// Whether the evening before [d] is announced.
 bool dayReminds(DateTime d, DayPlan plan, Settings s) =>
@@ -74,10 +76,6 @@ class CalendarScreen extends StatelessWidget {
     final day = state.day ?? today;
     final month = HijriMonth.of(state.list ? today : day, shift: s.hijriShift);
 
-    var ramadan = month;
-    while (ramadan.month != 9) {
-      ramadan = ramadan.next(shift: s.hijriShift);
-    }
     void move(HijriMonth m) => cubit.choose(m.date(1));
     Widget arrow(String icon, String label, HijriMonth Function() to) =>
         RoundButton(
@@ -102,12 +100,14 @@ class CalendarScreen extends StatelessWidget {
                   style: T.display(32, color: c.ink),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  month.month == 9
-                      ? '${month.first.day} ${monthNames[month.first.month - 1]} is the first fast'
-                      : 'Ramadan from ${ramadan.first.day} ${monthNames[ramadan.first.month - 1]}',
-                  style: T.body(15, color: c.muted),
-                ),
+                Text(switch (month.month) {
+                  9 => '${_civil(month.first)} is the first fast',
+                  // Ramadan is told of in the month before it, and no sooner.
+                  8 =>
+                    'Ramadan from ${_civil(month.next(shift: s.hijriShift).first)}',
+                  _ =>
+                    '${_civil(month.first)} to ${_civil(month.date(month.length))}',
+                }, style: T.body(15, color: c.muted)),
               ],
             ),
           ),
@@ -149,7 +149,23 @@ class CalendarScreen extends StatelessWidget {
         children: [
           ...head,
           const SizedBox(height: 14),
-          _ComingUp(from: today),
+          Group(
+            children: [
+              LinkRow(
+                title: 'Weekly fasts and Fridays',
+                trailing: LaylSwitch(
+                  key: const Key('weekly-too'),
+                  on: state.weekly,
+                  label: 'Show weekly fasts and Fridays',
+                  onTap: () => cubit.showWeekly(!state.weekly),
+                ),
+              ),
+            ],
+          ),
+          if (state.weekly)
+            _ComingUp(from: today)
+          else
+            _SpecialAhead(from: today),
         ],
       );
     }
@@ -174,10 +190,14 @@ class CalendarScreen extends StatelessWidget {
         _Week(month: month, chosen: day, today: today, onChoose: cubit.choose),
         const SizedBox(height: 12),
         _DayPanel(day: day),
+        _OfMonth(month: month, onChoose: cubit.choose),
       ],
     );
   }
 }
+
+/// "8 February".
+String _civil(DateTime d) => '${d.day} ${monthNames[d.month - 1]}';
 
 /// About six in the evening at the city.
 DateTime _evening(DateTime d, double lon) =>
@@ -188,7 +208,7 @@ Color? _dayColor(Layl c, DayPlan plan, HijriDate h) => switch (plan.mark) {
   // A single day, not a whole month, earns the dot.
   DayMark.none when amolsOn(h).any((a) => a.span < 28) => c.gold,
   DayMark.none => null,
-  DayMark.friday => c.blue,
+  DayMark.friday => c.friday,
   _ => c.gold,
 };
 
@@ -423,7 +443,7 @@ class _Legend extends StatelessWidget {
         children: [
           item('Fast or special', c.gold),
           const SizedBox(width: 16),
-          item('Friday', c.blue),
+          item('Friday', c.friday),
           const SizedBox(width: 16),
           item('White Day', c.fill, ring: true),
         ],
@@ -608,6 +628,89 @@ class _DayPanel extends StatelessWidget {
           onTap: () => context.push('/day/${dayKeyOf(day)}'),
         ),
       ],
+    );
+  }
+}
+
+/// What is special in the shown month: what holds all of it first, then by
+/// date.
+class _OfMonth extends StatelessWidget {
+  const _OfMonth({required this.month, required this.onChoose});
+
+  final HijriMonth month;
+  final ValueChanged<DateTime> onChoose;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final s = context.watch<SettingsBloc>().state;
+    final list = specialDays(month.first, month.date(month.length), s);
+    // What began in the month before is not of this one.
+    list.removeWhere((d) => d.first.isBefore(month.first));
+    final ordered = [
+      ...list.where((d) => d.wholeMonth),
+      ...list.where((d) => !d.wholeMonth),
+    ];
+    return Column(
+      key: const Key('of-month'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHead('Special in ${month.name}'),
+        if (list.every((d) => d.everyMonth))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+            child: Text(
+              '${month.name} has no amol of its own in this app. The White Days '
+              'and the new moon dua come every month.',
+              style: T.body(15, color: c.soft),
+            ),
+          ),
+        Group(
+          children: [
+            for (final d in ordered)
+              SpecialRow(d, onTap: () => onChoose(d.first)),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// The special days of the coming year, without the weekly ones.
+class _SpecialAhead extends StatelessWidget {
+  const _SpecialAhead({required this.from});
+  final DateTime from;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.watch<SettingsBloc>().state;
+    final list = specialDays(
+      from,
+      from.add(const Duration(days: 385)),
+      s,
+    ).where((d) => !d.onlyNewMoon).take(30).toList();
+    final months = <int>{for (final d in list) d.starts.month};
+    return Rise(
+      order: 0,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final m in months) ...[
+            SectionHead(monthNames[m - 1]),
+            Group(
+              children: [
+                for (final d in list)
+                  if (d.starts.month == m)
+                    SpecialRow(
+                      d,
+                      today: from,
+                      onTap: () => context.push('/day/${dayKeyOf(d.first)}'),
+                    ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

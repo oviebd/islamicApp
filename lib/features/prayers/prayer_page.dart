@@ -141,7 +141,7 @@ class PrayerPage extends StatelessWidget {
             if (g.group == GuideGroup.five)
               LinkRow(
                 leading: _niche(c, LaylIcons.zikr),
-                title: 'Adhkar after prayer',
+                title: 'Dhikr after prayer',
                 sub: '${zikrSet('after').duas.length} steps, with a counter',
                 onTap: () => context.push('/count/${v.slotOf('after')}'),
               ),

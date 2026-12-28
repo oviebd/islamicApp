@@ -54,12 +54,27 @@ abstract class SunnahWidget(private val wide: Boolean) : AppWidgetProvider() {
             return null
         }
 
-        /** The countdown runs by itself; only the next name needs a wake-up. */
+        /** The line of this moment, and when it changes next. */
+        private fun nowLine(data: JSONObject?): Pair<JSONObject?, Long?> {
+            val list = data?.optJSONArray("now") ?: return null to null
+            val now = System.currentTimeMillis()
+            var line: JSONObject? = null
+            for (i in 0 until list.length()) {
+                val e = list.getJSONObject(i)
+                if (e.getLong("from") > now) return line to e.getLong("from")
+                line = e
+            }
+            return line to null
+        }
+
+        /** The countdown runs by itself; only the words need a wake-up. */
         private fun wakeAtNext(c: Context) {
             val m = AppWidgetManager.getInstance(c)
             val used = listOf(SmallWidget::class.java, WideWidget::class.java)
                 .any { m.getAppWidgetIds(ComponentName(c, it)).isNotEmpty() }
-            val at = next(WidgetData.load(c))?.getLong("at") ?: return
+            val data = WidgetData.load(c)
+            val event = next(data)?.getLong("at") ?: return
+            val at = minOf(event, nowLine(data).second ?: event)
             if (!used) return
             val alarms = c.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val intent = PendingIntent.getBroadcast(
@@ -96,6 +111,17 @@ abstract class SunnahWidget(private val wide: Boolean) : AppWidgetProvider() {
                 v.setChronometerCountDown(R.id.left, true)
                 val left = event.getLong("at") - System.currentTimeMillis()
                 v.setChronometer(R.id.left, SystemClock.elapsedRealtime() + left, null, true)
+            }
+            val line = nowLine(data).first
+            if (line == null) {
+                v.setViewVisibility(R.id.now, View.GONE)
+            } else {
+                val words = line.getString("line")
+                v.setViewVisibility(R.id.now, View.VISIBLE)
+                v.setTextViewText(
+                    R.id.now,
+                    if (wide) "$words · ${line.getString("extra")}" else words
+                )
             }
             if (wide) stars(c, v, data, day)
             return v

@@ -31,6 +31,8 @@ abstract final class LaylIcons {
   static const chevron = 'M6 9l6 6 6-6';
   static const less = 'M6 15l6-6 6 6';
   static const pause = 'M9 6v12M15 6v12';
+  static const hourglass =
+      'M7 4h10M7 20h10M8 4c0 5 8 6 8 8s-8 3-8 8M16 4c0 5-8 6-8 8s8 3 8 8';
   static final tune =
       'M4 7h9M17 7h3M4 17h3M11 17h9${_circle(15, 7, 2)}${_circle(9, 17, 2)}';
   static const flag = 'M6 21V4h11l-2.5 4L17 12H6';

@@ -1,6 +1,6 @@
 # Sunnah app
 
-Flutter app for iPhone and Android: prayer times, small daily deeds ("amols"), chosen from the app's list or written by the person, adhkar counters, duas, how to pray every prayer, a Hijri calendar, and a reminder the evening before special days. Global audience, English first, no server, no account. Everything stays on the phone.
+Flutter app for iPhone and Android: prayer times, small daily deeds ("amols"), chosen from the app's list or written by the person, dhikr counters, duas, how to pray every prayer, a Hijri calendar, and a reminder the evening before special days. Global audience, English first, no server, no account. Everything stays on the phone.
 
 **Read `docs/handoff.md` before the first task.** It says what is built, what was never tested, and what comes next. `docs/README.md` lists the rest: the spec (`screens.md`), the flow (`ui-flow.md`) and the design (`design/`).
 
@@ -41,7 +41,7 @@ Needs Flutter 3.50.4 / Dart 3.14.4 or newer.
 - Arches come from `core/widgets/arch.dart`: `HeroArch` at the head of a screen, `ArchBox` for tiles, `IconNiche` before a row. The thin gold line inside an arch is the only outline; cards have none. Every screen must work in day and night, and at 320 px width with large text.
 - Respect `MediaQuery.disableAnimationsOf(context)`.
 - Write times with `hm()` or `TimeText`. All are 12-hour.
-- `DayView.current` is the prayer whose time it is, null between sunrise and Dhuhr. `DayView.latest` is only for the adhkar after prayer.
+- `DayView.current` is the prayer whose time it is, null between sunrise and Dhuhr. `DayView.latest` is only for the dhikr after prayer.
 - A new screen gets a line in `test/pages.dart` and a flow in `test/screens_test.dart`. Look at the pictures before calling it done.
 
 ## Rules of the product (do not break)

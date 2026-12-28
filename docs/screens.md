@@ -17,7 +17,7 @@ First open   Welcome > Location > Prayer time check > School > Pick your amols >
 Daily        Today > star an amol          Today > Zikr set > Counter > Set complete > Today
 Plan ahead   Reminder (evening before) > Day > Set alarm > Suhoor alarm > Fasting day
 Learn        Calendar > Day > Amol > Four schools > Sources
-Pray         Prayer > How to pray > Step by step > Adhkar after prayer
+Pray         Prayer > How to pray > Step by step > Dhikr after prayer
 Dua          Dua > For this hour, or search > One dua > Save
 Fix times    Prayer > Adjust times
 Rest         You > Pause > Today (paused)
@@ -50,8 +50,12 @@ Rest         You > Pause > Today (paused)
 | Prayer times | At each prayer, one switch each | On |
 | Before a prayer, before sunrise | 20 minutes before, or 5 to 60. One switch each; sunset is Maghrib | Off |
 | Before the jamaah | 20 minutes before, or 5 to 60. One switch each, Jumuah apart | On once a time is set |
-| Morning and evening adhkar | 20 minutes after Fajr and after Asr | On |
-| Sleep adhkar | Bedtime chosen by the person | Off |
+| Morning and evening dhikr | 20 minutes after Fajr and after Asr | On |
+| Sleep dhikr | Bedtime chosen by the person | Off |
+| Short dhikr | 1 to 3 times a day, evenly between Duha and Isha, never in a waiting moment | Off |
+| Dua of the moment | At iftar on a fasting day, the new moon, the last ten nights | Off |
+| After sunrise (ishraq) | 20 minutes after sunrise | Off |
+| 12 rakahs of sunnah | 5 minutes after Fajr begins | Off |
 | Friday, the last hour | 60 minutes before Maghrib | On |
 
 ### What the app remembers
@@ -180,7 +184,7 @@ Explain the reason first, then ask the phone for permission.
 **Shows**
 
 - A sample of the evening-before reminder
-- Three switches: the evening before, prayer times, adhkar
+- Three switches: the evening before, prayer times, dhikr
 
 **Actions**
 
@@ -206,6 +210,7 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 
 - Hijri and Gregorian date. The Hijri day turns at Maghrib
 - The day ring: sun by day, moon by night, prayers as points
+- Under the ring, the "Now" card, from `nowFor` in `lib/data/now.dart`: the prayer (or the waiting moment), a dua when one fits, and a dhikr. The dhikr is the morning, evening or sleep set while open and not said, else one short dhikr that changes by the hour
 - In the ring: the time now, the current prayer and its end, and the countdown to the next event (iftar, suhoor, or a prayer)
 - When suhoor ends and when iftar is, every day. After Maghrib, those of tomorrow
 - Your amols that belong to today, with a star to complete each
@@ -247,6 +252,7 @@ What is prayed now, the full day and month, and a way into every prayer.
 - What belongs to today: Jumuah, Eid, tarawih
 - Every other prayer behind four tiles: night and day, Friday and Eid, on occasion, learn
 - Five prayers and sunrise, with the current one lit
+- When suhoor ends and when iftar is, as on Today
 - Times when voluntary prayer is not prayed (Muslim 831)
 - Month: 30 days in a table
 
@@ -275,7 +281,7 @@ When it is prayed, how many rakahs, how, and what is said.
 - Every prayer has a walk. The pages without one are wudu, when something goes wrong, and when prayer waits. Outside the five and Jumuah, a page starts with "What is different", and their own steps carry "Only in this prayer"
 - A step inside a rakah says which one: "Rakah 1 of 2". Witr shows the last rakah only, and says so
 - Praying when ill, and forgetting in prayer, are walks too. The figure sits, bends and lies; how to lie is left open
-- The last button is "Adhkar after it" for the obligatory prayers, and "Done" for the rest
+- The last button is "Dhikr after it" for the obligatory prayers, and "Done" for the rest
 - Each line has a numbered source that is in `content/prayers.md`; a test checks it
 - Where the schools differ, the page says on what, and never which school holds which view
 - Every page says it waits for a scholar
@@ -415,6 +421,7 @@ See the lunar month at a glance, each day with its real moon.
 
 **Shows**
 
+- Under the month name, its English dates. In Sha’ban, when Ramadan starts, and in Ramadan, the first fast
 - A circle of moons, one for each day of the month, with tonight's in the middle. White Days ringed in gold, fasts and Fridays marked
 - Under it, the chosen week as seven arches, which are easier to tap
 - The chosen day below, with source, and its dated amols with every reference
@@ -545,6 +552,8 @@ The right dua for this moment, and all others by group.
 
 **Shows**
 
+- Prayer duas: the words of the prayer pages, in two groups, also found by the search
+- A text that opens with the whole Bismillah ar-Rahman ar-Rahim shows it on its own line
 - For this hour, only when something fits: waking, iftar on a fasting day, the crescent, the last ten nights, waking at night
 - Dua of the day, saved duas, and 13 groups. Search in English
 - One dua: Arabic in the chosen size, meaning, when, source and grades
@@ -736,7 +745,7 @@ Every reminder in one list. Nothing hidden.
 
 **Shows**
 
-- Prayers, before a prayer, before the jamaah, adhkar, the evening before, suhoor
+- Prayers, before a prayer, before the jamaah, dhikr, the evening before, suhoor
 - The next reminder and its time
 - Reminders of your own amols, under "Yours"
 
@@ -824,21 +833,22 @@ Where most days are spent. The app speaks here first.
 
 #### Home widget
 
-Next prayer and three amols of today, without opening the app.
+What fits now, the next prayer and three amols of today, without opening the app.
 
 **Shows**
 
-- Small: countdown and moon
-- Wide: next prayer and up to three amols of today, the ones still open first
+- Small: the "now" line, countdown and (Android) moon
+- Wide: next prayer, the "now" line with its dua or dhikr, and up to three amols of today, the ones still open first
 
 **Actions**
 
 - Tap: open Today
-- Tap a star in the wide widget: mark it done
+- Tap a star in the wide widget: mark it done (Android only; on iPhone the stars only show, and a tap opens the app)
 
 **Rules and states**
 
 - Colours follow day and night
+- The words change by themselves for two days after the app was last open
 
 **Data:** Shared data from the app  
 **Leads to:** Today

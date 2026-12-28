@@ -98,7 +98,7 @@ const amols = [...zikrAmols, ...documentAmols];
 const zikrAmols = [
   Amol(
     'morning',
-    'Morning adhkar',
+    'Morning dhikr',
     'After Fajr',
     AmolKind.zikr,
     Season.daily,
@@ -110,7 +110,7 @@ const zikrAmols = [
   ),
   Amol(
     'evening',
-    'Evening adhkar',
+    'Evening dhikr',
     'After Asr, until Maghrib',
     AmolKind.zikr,
     Season.daily,
@@ -135,7 +135,7 @@ const zikrAmols = [
   ),
   Amol(
     'sleep',
-    'Sleep adhkar',
+    'Sleep dhikr',
     'Before sleep',
     AmolKind.zikr,
     Season.daily,

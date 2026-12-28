@@ -14,7 +14,7 @@ Written by the Claude session that planned, designed and built the app in the cl
 | 2 Habit: zikr, fasting, pause, voluntary, reminders | Done |
 | 3 Calendar, Day, Amol, All amols, Four schools, Moon | Done |
 | 4 You: week, my amols, reminder centre, settings, sources, report | Done |
-| 5 Outside the app | Android: two widgets, ringing suhoor alarm. Share card: both platforms. **iPhone: nothing native yet** |
+| 5 Outside the app | Android: two widgets, ringing suhoor alarm. Share card: both platforms. iPhone: home widgets only |
 | 6 Ready for stores | App icon and launch colours only |
 | 7 Quran, Reader, hifz, Pro | Not started. Planned after Ramadan |
 
@@ -26,6 +26,8 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Early and jamaah reminders, and daily suhoor and iftar, also on 28 December 2026.** `lib/data/jamaah.dart` holds the times of a mosque, `planReminders` the rules, `lib/features/fasting/fast_times.dart` the card. The jamaah numbers of older versions were made up by the app, so those that were never changed load as not set. Analyze and 811 tests pass. On an iPhone 17 simulator the phone took all 60 and an early reminder arrived. On an Android emulator all 300 were taken, in 5 seconds on a debug build; every change of a setting plans them again, so watch the smoothness on a real phone and lower `PhoneReminders.limit` if it stutters. Arrival on Android and on any real phone was not checked.
 
+**Now, waiting moments, special days and the iPhone widget, on 28 December 2026** (`plan-now-and-month.md`). `lib/data/waits.dart`, `special_days.dart` and `now.dart` hold the rules. The minutes of the waiting moments are not reviewed. The Android widgets drew themselves on an emulator. The iPhone widget (`ios/SunnahWidget/`, App Group `group.com.ashtoy.sunnah`) was built and placed on an iPhone 17 simulator, small and medium. A real iPhone needs a signing team with that App Group for both `com.ashtoy.sunnah` and `com.ashtoy.sunnah.widget`. It has no Lock Screen size and its stars cannot be tapped.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.
@@ -36,7 +38,7 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 1. Get it running on iPhone and fix what shows up. Walk every screen, day and night. Try You > Reminders > "Send a test" with the app open.
 2. iPhone native work, on the Mac with Xcode:
-   - WidgetKit: small and medium home widgets, Lock Screen widgets. Feed them the JSON from `widgetData()` in `lib/data/widget_repository.dart`, which already holds 24 coming events. It needs an App Group and an iOS handler for the `sunnah/widget` channel (`save`, `taps`). Look at the Kotlin files for the behaviour.
+   - WidgetKit: Lock Screen widgets, and tapping a star (iOS 17 App Intents). The home widgets are built.
    - Live Activity for the fast: suhoor countdown, then iftar.
    - Suhoor alarm through AlarmKit where iOS has it. Today iOS gets a normal notification. It is marked time sensitive, which does nothing until the Time Sensitive Notifications capability is added.
    - The deployment target is 15.0. The plan says 16.1, needed for Live Activities.
@@ -61,7 +63,7 @@ The document came first. These are deliberate:
 
 - Calendar has arrows and a swipe to change month.
 - Settings has no Language or Pro row, because neither exists yet.
-- Sleep adhkar reminds one hour after Isha, not at a chosen bedtime.
+- Sleep dhikr reminds one hour after Isha, not at a chosen bedtime.
 - Far north and south, where the sun may not rise or set, times come from the closest latitude where it does, and the screen says so.
 
 ## 6. How the data was made and checked
@@ -72,7 +74,7 @@ The document came first. These are deliberate:
 | Moon, sun, crescent | `lib/data/moon.dart`, after Meeus and Yallop | Tables made with Astronomy Engine, `test/fixtures/moon.json` |
 | Hijri dates | Umm al-Qura, `hijri` package | Bangladesh starts a day later (`usualHijriShift`). Compared with the announced Rajab 1448 and Dhul Hijjah 1447 only. The user can shift by one day either way from there |
 | Cities | GeoNames, CC BY 4.0, 5000 people or more | Rebuilt with `tool/cities.py` |
-| Adhkar | Arabic from hadith datasets | Compared letter by letter with `test/fixtures/zikr.json` |
+| Dhikr | Arabic from hadith datasets | Compared letter by letter with `test/fixtures/zikr.json` |
 | Amols | 20 in the app, from a list of 102 | Every number looked up in a public hadith text. **No scholar has reviewed any of it** |
 
 The usual test moment is London, 21 January 2027, 15:05 UTC (13 Sha'ban 1448: a Thursday and a White Day), and 20:30 UTC for night.

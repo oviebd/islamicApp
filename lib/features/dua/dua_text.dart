@@ -5,6 +5,7 @@ import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/star.dart';
+import '../../data/arabic_text.dart';
 import '../../data/duas.dart';
 import '../settings/settings_bloc.dart';
 
@@ -45,7 +46,7 @@ class DuaText extends StatelessWidget {
           const SizedBox(height: 6),
         ],
         Text(
-          dua.arabic,
+          bismillahApart(dua.arabic),
           textAlign: hero ? TextAlign.center : null,
           textDirection: TextDirection.rtl,
           locale: const Locale('ar'),

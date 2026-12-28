@@ -11,8 +11,11 @@ import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
 import '../../data/day_view.dart';
+import '../../data/now.dart';
 import '../../data/settings.dart';
+import '../../data/special_days.dart';
 import '../../data/zikr.dart';
+import '../calendar/special_rows.dart';
 import '../clock/day_cubit.dart';
 import '../fasting/fast_times.dart';
 import '../settings/look_button.dart';
@@ -62,6 +65,8 @@ class TodayScreen extends StatelessWidget {
           onTimes: () => context.go('/prayers'),
           onMoon: () => context.push('/moon'),
         ),
+        const SizedBox(height: 12),
+        _Now(view: v, settings: s),
         const SizedBox(height: 12),
         _PrayerArches(view: v),
         // A pause hides fasting, unless it is a Ramadan day still fasted.
@@ -140,6 +145,45 @@ class TodayScreen extends StatelessWidget {
         const _ByItself(),
         const SizedBox(height: 14),
         _Tomorrow(view: v, settings: s),
+        _Ahead(view: v),
+      ],
+    );
+  }
+}
+
+/// What fits this minute: a prayer, a dua when one does, and a dhikr.
+class _Now extends StatelessWidget {
+  const _Now({required this.view, required this.settings});
+
+  final DayView view;
+  final Settings settings;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final done = context.watch<TodayBloc>().state.done;
+    return Group(
+      key: const Key('now-card'),
+      children: [
+        for (final line in nowFor(view, settings, done: done))
+          LinkRow(
+            key: Key('now-${line.kind.name}'),
+            leading: Niche(
+              child: LineIcon(
+                switch (line.kind) {
+                  NowKind.prayer =>
+                    view.wait == null ? LaylIcons.prayer : LaylIcons.hourglass,
+                  NowKind.dua => LaylIcons.book,
+                  NowKind.dhikr => LaylIcons.zikr,
+                },
+                color: c.gold,
+                size: 22,
+              ),
+            ),
+            title: line.title,
+            sub: line.sub,
+            onTap: () => context.push(line.opens),
+          ),
       ],
     );
   }
@@ -311,6 +355,8 @@ class _ByItselfState extends State<_ByItself> {
 /// "Thursday and White Day fast" when two reasons meet on one day.
 String amolTitle(String id, DayView v, Settings s) {
   final a = s.amol(id);
+  // The name in the list stays as the review document has it.
+  if (id == 'duha') return 'Duha (chasht)';
   if (id != 'fasting') return a.name;
   final f = v.facts;
   if (!f.has(id)) return a.name;
@@ -478,6 +524,48 @@ class _AmolRow extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The next three special days, the ones of today apart.
+class _Ahead extends StatelessWidget {
+  const _Ahead({required this.view});
+  final DayView view;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.watch<SettingsBloc>().state;
+    final t = view.today.date;
+    final today = DateTime.utc(t.year, t.month, t.day);
+    final next = DateTime.utc(t.year, t.month, t.day + 1);
+    final list = specialDays(today, today.add(const Duration(days: 120)), s)
+        // Tonight's are already under "Special today".
+        .where(
+          (d) =>
+              d.first.isAfter(today) &&
+              !(d.night && d.first == next) &&
+              !d.onlyNewMoon,
+        )
+        .take(3)
+        .toList();
+    if (list.isEmpty) return const SizedBox();
+    return Column(
+      key: const Key('coming-up'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SectionHead('Coming up'),
+        Group(
+          children: [
+            for (final d in list)
+              SpecialRow(
+                d,
+                today: today,
+                onTap: () => context.push('/day/${dayKeyOf(d.first)}'),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -181,7 +181,7 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
         big: true,
       )
     else
-      DayLine(d.fajr, 'Fajr', 'Morning adhkar after it', amol: 'morning'),
+      DayLine(d.fajr, 'Fajr', 'Morning dhikr after it', amol: 'morning'),
     if (h.isEid)
       DayLine(
         d.sunrise,
@@ -207,11 +207,11 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
     ] else
       DayLine(
         d.sunrise.add(const Duration(hours: 2)),
-        'Duha',
+        'Duha (chasht)',
         'Two rakahs in the forenoon',
         amol: 'duha',
       ),
-    DayLine(d.asr, 'Asr', 'Evening adhkar after it', amol: 'evening'),
+    DayLine(d.asr, 'Asr', 'Evening dhikr after it', amol: 'evening'),
     if (friday)
       DayLine(
         d.maghrib.subtract(const Duration(hours: 1)),

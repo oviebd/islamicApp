@@ -218,13 +218,29 @@ class CentreScreen extends StatelessWidget {
             for (final g in Gathering.values) jamaah(g),
           ],
         ),
-        const SectionHead('Adhkar'),
+        const SectionHead('Dhikr'),
         Group(
           joined: true,
           children: [
             row('morning', 'Morning', 'After Fajr, ${at(d.fajr, 20)}'),
             row('evening', 'Evening', 'After Asr, ${at(d.asr, 20)}'),
             row('sleep', 'Sleep', 'After Isha, ${at(d.isha, 60)}'),
+            _DhikrTimes(
+              chosen: s.dhikrTimes,
+              onChosen: (n) => bloc.add(DhikrTimesChosen(n)),
+            ),
+          ],
+        ),
+        const SectionHead('Duas'),
+        Group(
+          joined: true,
+          children: [
+            row(
+              'dua-now',
+              'Dua of the moment',
+              'At iftar on a fasting day, at the new moon and in the last ten '
+                  'nights',
+            ),
           ],
         ),
         if (own.isNotEmpty) ...[
@@ -242,8 +258,18 @@ class CentreScreen extends StatelessWidget {
           joined: true,
           children: [
             row(
+              'ishraq',
+              'After sunrise (ishraq)',
+              'About ${at(d.sunrise, 20)}',
+            ),
+            row(
+              'rawatib',
+              '12 rakahs of sunnah',
+              'Once a day, just after Fajr begins',
+            ),
+            row(
               'duha',
-              'Duha',
+              'Duha (chasht)',
               'Two hours after sunrise, ${at(d.sunrise, 120)}',
             ),
             row('witr', 'Witr', 'After Isha, ${at(d.isha, 30)}'),
@@ -265,6 +291,42 @@ class CentreScreen extends StatelessWidget {
       ],
     );
   }
+}
+
+/// How many times a day a short dhikr is said to the person.
+class _DhikrTimes extends StatelessWidget {
+  const _DhikrTimes({required this.chosen, required this.onChosen});
+
+  final int chosen;
+  final ValueChanged<int> onChosen;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'A short dhikr, times a day, between Duha and Isha',
+          style: T.body(15, color: Layl.of(context).muted),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (var n = 0; n <= 3; n++)
+              ChoiceChipButton(
+                n == 0 ? 'Off' : '$n',
+                key: Key('dhikr-times-$n'),
+                on: n == chosen,
+                onTap: () => onChosen(n),
+              ),
+          ],
+        ),
+      ],
+    ),
+  );
 }
 
 /// How long before, for a whole group of reminders.

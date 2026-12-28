@@ -68,7 +68,7 @@ void main() {
               await t.pumpAndSettle();
             }
           }
-          expect(find.text(g.fard ? 'Adhkar after it' : 'Done'), findsOne);
+          expect(find.text(g.fard ? 'Dhikr after it' : 'Done'), findsOne);
         });
       }
     }

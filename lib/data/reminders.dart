@@ -1,15 +1,19 @@
 import 'package:equatable/equatable.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import 'amols.dart';
 import 'day_view.dart';
 import 'jamaah.dart';
+import 'now.dart' show shortDhikr;
 import 'own_amol.dart';
 import 'prayer_repository.dart';
 import 'settings.dart';
+import 'waits.dart';
 import 'zikr.dart';
 
-/// [early] comes before a prayer, a sunrise or a congregation.
-enum ReminderKind { prayer, early, quiet, suhoor }
+/// [early] comes before a prayer, a sunrise or a congregation. [dhikr] is a
+/// short one at no set hour, the first to go when the list is full.
+enum ReminderKind { prayer, early, quiet, suhoor, dhikr }
 
 /// The switch of the early reminder before a prayer, or before sunrise.
 String earlyId(Prayer? p) => 'before-${p?.name ?? 'sunrise'}';
@@ -145,6 +149,62 @@ List<Reminder> planReminders(
         '/count/$id',
       );
     }
+    // The dua of the moment, at the moments that come once in a while.
+    if (on('dua-now')) {
+      if (facts.isFastDay) {
+        add(
+          ReminderKind.quiet,
+          d.maghrib.add(const Duration(minutes: 1)),
+          'Dua at iftar',
+          'Open it and read.',
+          '/dua/iftar',
+        );
+      }
+      if (facts.tonight case final n? when n.day == 1) {
+        add(
+          ReminderKind.quiet,
+          d.maghrib.add(const Duration(minutes: 20)),
+          'Dua on seeing the new moon',
+          'For the first evening of ${n.monthName}.',
+          '/dua/crescent',
+        );
+      }
+      if (facts.tonight case final n? when n.isRamadan && n.day > 20) {
+        add(
+          ReminderKind.quiet,
+          d.maghrib.add(const Duration(minutes: 45)),
+          'Dua of Laylat al-Qadr',
+          'One of the last ten nights.',
+          '/dua/qadr',
+        );
+      }
+    }
+    // Between Duha and Isha, evenly apart, and never inside a waiting moment.
+    if (s.dhikrTimes > 0) {
+      final from = d.sunrise.add(afterSunrise);
+      final step = d.isha.difference(from) ~/ (s.dhikrTimes + 1);
+      final number =
+          DateTime.utc(
+            d.date.year,
+            d.date.month,
+            d.date.day,
+          ).millisecondsSinceEpoch ~/
+          Duration.millisecondsPerDay;
+      for (var k = 1; k <= s.dhikrTimes; k++) {
+        var at = from.add(step * k);
+        at = waitAt(d, at)?.to ?? at;
+        final a = amolById(
+          shortDhikr[(number * s.dhikrTimes + k) % shortDhikr.length],
+        );
+        add(
+          ReminderKind.dhikr,
+          at,
+          a.name,
+          'Any time is good.',
+          '/amol/${a.id}',
+        );
+      }
+    }
     if (on('evening-before')) {
       if (eveningBefore(after, next, s) case final e?) {
         add(
@@ -187,11 +247,30 @@ List<Reminder> planReminders(
     }
     if (!facts.resting) {
       final night = next.fajr.difference(d.maghrib);
-      if (on('duha')) {
+      if (on('ishraq')) {
         add(
           ReminderKind.quiet,
-          d.sunrise.add(const Duration(hours: 2)),
-          'Duha',
+          d.sunrise.add(afterSunrise),
+          'Two rakahs after sunrise',
+          'The sun is up.',
+          '/prayer/ishraq',
+        );
+      }
+      if (on('rawatib')) {
+        add(
+          ReminderKind.quiet,
+          d.fajr.add(const Duration(minutes: 5)),
+          '12 rakahs of sunnah',
+          'Around the five prayers, through the day.',
+          '/voluntary?open=rawatib',
+        );
+      }
+      final morning = d.sunrise.add(const Duration(hours: 2));
+      if (on('duha') && waitAt(d, morning) == null) {
+        add(
+          ReminderKind.quiet,
+          morning,
+          'Duha (chasht)',
           'Two rakahs, any time before Dhuhr at ${hm(d.dhuhr)}',
           '/voluntary',
         );
@@ -250,7 +329,7 @@ List<Reminder> planReminders(
   }
   out.sort((a, b) => a.at.compareTo(b.at));
   if (out.length <= limit) return out;
-  final kept = out.take(limit - 1).toList();
+  final kept = _fit(out, limit - 1, now);
   return kept..add(
     Reminder(
       ReminderKind.quiet,
@@ -260,6 +339,36 @@ List<Reminder> planReminders(
       '/today',
     ),
   );
+}
+
+/// The first [room] of [all], which is in order of time. A short dhikr never
+/// pushes a prayer off the list: it takes a free place, or in a full list the
+/// place of a quiet reminder far ahead, and only in the next two days.
+List<Reminder> _fit(List<Reminder> all, int room, DateTime now) {
+  final kept = [
+    for (final r in all)
+      if (r.kind != ReminderKind.dhikr) r,
+  ].take(room).toList();
+  final dhikr = [
+    for (final r in all)
+      if (r.kind == ReminderKind.dhikr) r,
+  ];
+  final soon = now.add(const Duration(days: 2));
+  final added = <Reminder>[];
+  for (final r in dhikr) {
+    if (kept.length + added.length < room) {
+      added.add(r);
+      continue;
+    }
+    if (r.at.isAfter(soon)) break;
+    final far = kept.lastIndexWhere(
+      (k) => k.kind == ReminderKind.quiet && k.at.isAfter(soon),
+    );
+    if (far < 0) break;
+    kept.removeAt(far);
+    added.add(r);
+  }
+  return [...kept, ...added]..sort((a, b) => a.at.compareTo(b.at));
 }
 
 /// What to say the evening before [d], or nothing on an ordinary day.

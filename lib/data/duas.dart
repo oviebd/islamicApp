@@ -30,6 +30,21 @@ class DuaGroup {
   final List<DailyDua> duas;
 }
 
+List<DailyDua> _words(bool Function(String id) pick) => [
+  for (final d in prayerWords)
+    if (pick(d.id)) d,
+];
+
+/// The words of the prayer pages, as groups of the Dua tab.
+final prayerDuaGroups = [
+  DuaGroup('in-the-prayer', 'In the prayer', _words((id) => !_apart(id))),
+  DuaGroup('witr-and-more', 'Witr, janazah and more', _words(_apart)),
+];
+
+bool _apart(String id) => const [
+  'p-qunut', 'p-witr', 'p-janazah', 'p-istikhara', 'p-sajdah', 'p-rain', //
+].any(id.startsWith);
+
 final _byId = {
   for (final g in duaGroups)
     for (final d in g.duas) d.id: d,
@@ -40,7 +55,7 @@ final _byId = {
 DailyDua? findDua(String id) => _byId[id];
 
 DuaGroup? findDuaGroup(String id) =>
-    duaGroups.where((g) => g.id == id).firstOrNull;
+    [...duaGroups, ...prayerDuaGroups].where((g) => g.id == id).firstOrNull;
 
 /// Duas with this text in their name, moment, meaning, source or group.
 List<DailyDua> searchDuas(String text) {
@@ -48,7 +63,7 @@ List<DailyDua> searchDuas(String text) {
     ..removeWhere((w) => w.isEmpty);
   if (words.isEmpty) return const [];
   return [
-    for (final g in duaGroups)
+    for (final g in [...duaGroups, ...prayerDuaGroups])
       for (final d in g.duas)
         if ('${g.name} ${d.name} ${d.when} ${d.meaning} ${d.source}'
                 .toLowerCase()

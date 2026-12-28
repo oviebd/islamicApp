@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import WidgetKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -14,5 +15,23 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+
+    // The home screen widget reads what is kept here. It has no buttons yet, so
+    // there are never taps to hand back.
+    FlutterMethodChannel(
+      name: "sunnah/widget",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    ).setMethodCallHandler { call, result in
+      switch call.method {
+      case "save":
+        UserDefaults(suiteName: "group.com.ashtoy.sunnah")?.set(call.arguments, forKey: "data")
+        WidgetCenter.shared.reloadAllTimelines()
+        result(nil)
+      case "taps":
+        result("[]")
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
   }
 }

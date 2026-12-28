@@ -70,12 +70,9 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
       ),
       (
         id: 'duha',
-        name: 'Duha',
+        name: 'Duha (chasht)',
         when: 'After sunrise, before Dhuhr',
-        now: between(
-          v.today.sunrise.add(const Duration(minutes: 20)),
-          v.today.dhuhr.subtract(const Duration(minutes: 10)),
-        ),
+        now: v.isDuha,
         what: 'Pray at least two rakahs in the forenoon.',
         why: 'It counts as the charity due for every joint of your body.',
         source: 'Muslim 720',

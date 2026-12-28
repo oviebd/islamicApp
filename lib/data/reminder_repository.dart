@@ -157,6 +157,10 @@ class PhoneReminders implements ReminderRepository {
       android: AndroidNotificationDetails('quiet', 'Reminders'),
       iOS: DarwinNotificationDetails(),
     ),
+    ReminderKind.dhikr: const NotificationDetails(
+      android: AndroidNotificationDetails('quiet', 'Reminders'),
+      iOS: DarwinNotificationDetails(),
+    ),
     ReminderKind.suhoor: NotificationDetails(
       android: AndroidNotificationDetails(
         'suhoor-alarm',

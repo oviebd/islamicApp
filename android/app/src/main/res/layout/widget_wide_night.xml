@@ -46,6 +46,16 @@
             android:textSize="13sp"/>
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/now"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="10dp"
+        android:textColor="#FFE9C877"
+        android:textSize="12sp"/>
+
     <LinearLayout
         android:id="@+id/row1"
         android:layout_width="match_parent"

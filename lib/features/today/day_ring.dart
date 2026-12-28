@@ -7,6 +7,7 @@ import '../../core/widgets/arch.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
+import '../../data/waits.dart';
 
 const _ringRadius = 106.0;
 
@@ -360,6 +361,17 @@ class _RingPainter extends CustomPainter {
     arc(rise, set, line(c.blue, 3)..strokeCap = StrokeCap.butt);
     arc(rise, math.min(now, set), line(c.fill, 4));
     arc(set, math.min(now, end), line(c.soft, 4));
+    // Where voluntary prayer waits.
+    // Inside the ring, so that the dots do not hide them.
+    for (final w in waitsOf(v.today)) {
+      canvas.drawArc(
+        Rect.fromCircle(center: _o, radius: _r - 9),
+        _angle(m(w.from)) - math.pi / 2,
+        (m(w.to) - m(w.from)) / 4 * math.pi / 180,
+        false,
+        line(c.off, 5)..strokeCap = StrokeCap.butt,
+      );
+    }
 
     final last = m(v.lastThird);
     final points = [

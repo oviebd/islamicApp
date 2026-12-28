@@ -79,11 +79,16 @@ class AllPrayerRemindersSet extends SettingsEvent {
   final bool on;
 }
 
+class DhikrTimesChosen extends SettingsEvent {
+  const DhikrTimesChosen(this.times);
+  final int times;
+}
+
 class SuhoorAlarmToggled extends SettingsEvent {
   const SuhoorAlarmToggled();
 }
 
-/// Morning and evening adhkar together, as the first open asks it.
+/// Morning and evening dhikr together, as the first open asks it.
 class ZikrRemindersSet extends SettingsEvent {
   const ZikrRemindersSet({required this.on});
   final bool on;
@@ -221,6 +226,9 @@ class SettingsBloc extends Bloc<SettingsEvent, Settings> {
       }
       return _set(emit, state.copyWith(jamaah: all, reminders: reminders));
     });
+    on<DhikrTimesChosen>(
+      (e, emit) => _set(emit, state.copyWith(dhikrTimes: e.times)),
+    );
     on<EarlyLeadChosen>(
       (e, emit) => _set(emit, state.copyWith(earlyLead: e.minutes)),
     );

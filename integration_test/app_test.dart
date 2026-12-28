@@ -94,7 +94,7 @@ void main() {
     await shot('06-reminders');
     await tap(find.text('Allow reminders'));
     await shot('07-today');
-    await tap(find.bySemanticsLabel('Mark Evening adhkar done'));
+    await tap(find.bySemanticsLabel('Mark Evening dhikr done'));
     await tap(find.byKey(const Key('look')));
     await shot('08-today-night');
     await tap(find.byKey(const Key('countdown')));

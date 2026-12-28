@@ -116,6 +116,7 @@ class Settings extends Equatable {
     this.suhoorLead = 45,
     this.earlyLead = 20,
     this.jamaahLead = 20,
+    this.dhikrTimes = 0,
     this.hijriChosen,
     this.arabicSize = 2,
     this.pause,
@@ -160,6 +161,9 @@ class Settings extends Equatable {
 
   /// Minutes before a prayer or sunrise, and before a congregation.
   final int earlyLead, jamaahLead;
+
+  /// How many reminders of a short dhikr a day, from none to three.
+  final int dhikrTimes;
 
   /// The person's own Hijri correction in days, or null to follow the city.
   final int? hijriChosen;
@@ -217,6 +221,7 @@ class Settings extends Equatable {
     bool? suhoorAlarm,
     int? suhoorLead,
     int? earlyLead,
+    int? dhikrTimes,
     int? jamaahLead,
     int? Function()? hijriChosen,
     int? arabicSize,
@@ -242,6 +247,7 @@ class Settings extends Equatable {
     suhoorAlarm: suhoorAlarm ?? this.suhoorAlarm,
     suhoorLead: suhoorLead ?? this.suhoorLead,
     earlyLead: earlyLead ?? this.earlyLead,
+    dhikrTimes: dhikrTimes ?? this.dhikrTimes,
     jamaahLead: jamaahLead ?? this.jamaahLead,
     hijriChosen: hijriChosen == null ? this.hijriChosen : hijriChosen(),
     arabicSize: arabicSize ?? this.arabicSize,
@@ -270,6 +276,7 @@ class Settings extends Equatable {
     'suhoorAlarm': suhoorAlarm,
     'suhoorLead': suhoorLead,
     'earlyLead': earlyLead,
+    'dhikrTimes': dhikrTimes,
     'jamaahLead': jamaahLead,
     'hijriChosen': hijriChosen,
     'arabicSize': arabicSize,
@@ -322,6 +329,10 @@ class Settings extends Equatable {
       suhoorAlarm: j['suhoorAlarm'] as bool? ?? d.suhoorAlarm,
       suhoorLead: j['suhoorLead'] as int? ?? d.suhoorLead,
       earlyLead: lead(j['earlyLead'], d.earlyLead),
+      dhikrTimes: switch (j['dhikrTimes']) {
+        final int n when n >= 0 && n <= 3 => n,
+        _ => d.dhikrTimes,
+      },
       jamaahLead: lead(j['jamaahLead'], d.jamaahLead),
       // Older versions kept 0 also for people who never touched it.
       hijriChosen: switch (j) {
@@ -349,6 +360,7 @@ class Settings extends Equatable {
     suhoorLead,
     earlyLead,
     jamaahLead,
+    dhikrTimes,
     hijriChosen,
     arabicSize,
     pause,

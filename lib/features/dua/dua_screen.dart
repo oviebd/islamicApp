@@ -8,6 +8,7 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
+import '../../data/arabic_text.dart';
 import '../../data/duas.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
@@ -70,6 +71,19 @@ class _DuaScreenState extends State<DuaScreen> {
             const SectionHead('Saved'),
             Group(children: [for (final d in saved) DuaRow(d)]),
           ],
+          const SectionHead('Prayer duas'),
+          Group(
+            children: [
+              for (final g in prayerDuaGroups)
+                LinkRow(
+                  key: Key('group-${g.id}'),
+                  leading: _groupNiche(c, g.id),
+                  title: g.name,
+                  sub: '${g.duas.length} duas',
+                  onTap: () => context.push('/duas/${g.id}'),
+                ),
+            ],
+          ),
           const SectionHead('All duas'),
           _Groups(
             // The Quran group is long to name, and stands by itself below.
@@ -109,6 +123,8 @@ String duaGroupIcon(String id) => switch (id) {
   'worry-and-hardship' => LaylIcons.lantern,
   'weather-and-sky' => LaylIcons.rain,
   'from-the-quran' => LaylIcons.book,
+  'in-the-prayer' => LaylIcons.prayer,
+  'witr-and-more' => LaylIcons.moon,
   _ => LaylIcons.star8,
 };
 
@@ -219,7 +235,7 @@ class _OfDay extends StatelessWidget {
                     style: T.display(20, color: c.ink),
                   ),
                   Text(
-                    dua.arabic,
+                    bismillahApart(dua.arabic),
                     textAlign: TextAlign.center,
                     textDirection: TextDirection.rtl,
                     locale: const Locale('ar'),
@@ -265,7 +281,7 @@ class _Card extends StatelessWidget {
             Text(dua.name, style: T.display(22, color: c.ink)),
             const SizedBox(height: 8),
             Text(
-              dua.arabic,
+              bismillahApart(dua.arabic),
               textDirection: TextDirection.rtl,
               locale: const Locale('ar'),
               maxLines: 2,
@@ -365,7 +381,7 @@ class _DuaCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              dua.arabic,
+              bismillahApart(dua.arabic),
               textDirection: TextDirection.rtl,
               locale: const Locale('ar'),
               maxLines: 1,

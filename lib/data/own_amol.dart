@@ -22,7 +22,7 @@ class OwnAmol extends Equatable {
 
   static const maxName = 60, maxNote = 200;
 
-  /// How long after a prayer its reminder comes, the same as for the adhkar.
+  /// How long after a prayer its reminder comes, the same as for the dhikr.
   static const afterMinutes = 20;
 
   /// For example own-3. Empty until it is saved.

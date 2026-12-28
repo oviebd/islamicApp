@@ -10,6 +10,7 @@ import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/moon_disc.dart';
+import '../../data/arabic_text.dart';
 import '../../data/zikr.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
@@ -261,7 +262,7 @@ class _Words extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                dua.arabic,
+                bismillahApart(dua.arabic),
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
                 locale: const Locale('ar'),

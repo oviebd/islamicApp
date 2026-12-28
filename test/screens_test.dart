@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/location_repository.dart';
 import 'package:sunnah/data/prayers.dart';
+import 'package:sunnah/data/reminders.dart';
 import 'package:sunnah/data/settings.dart';
 
 import 'pages.dart';
@@ -93,7 +94,12 @@ void main() {
 
     String count() => t.widget<Text>(find.byKey(const Key('count'))).data!;
 
-    await tap(find.text('Evening adhkar'));
+    await tap(
+      find.descendant(
+        of: find.byKey(const Key('amol-evening')),
+        matching: find.text('Evening dhikr'),
+      ),
+    );
     expect(find.text('1 of 6'), findsOneWidget);
     await tap(find.byKey(const Key('moon')));
     expect(find.text('Full'), findsOneWidget);
@@ -111,7 +117,12 @@ void main() {
     // Leaving keeps the count.
     await tap(find.bySemanticsLabel('Back'));
     expect(find.text('2 of 6 said, carry on'), findsOneWidget);
-    await tap(find.text('Evening adhkar'));
+    await tap(
+      find.descendant(
+        of: find.byKey(const Key('amol-evening')),
+        matching: find.text('Evening dhikr'),
+      ),
+    );
     expect(count(), '1');
     for (var i = 0; i < 3; i++) {
       await tap(find.text('Next'));
@@ -124,7 +135,7 @@ void main() {
     expect(find.text('58 more'), findsOneWidget);
     await shoot(t, 'day-counter-42');
     await tap(find.text('Finish'));
-    expect(find.text('Evening adhkar completed'), findsOneWidget);
+    expect(find.text('Evening dhikr completed'), findsOneWidget);
     await tap(find.text('Back to Today'));
     expect(find.text('Said for today'), findsOneWidget);
     await tap(find.byKey(const Key('tab-/dua')));
@@ -223,7 +234,9 @@ void main() {
     expect(find.text('Ramadan, day 1'), findsOneWidget);
     await shoot(t, 'day-calendar-ramadan');
     await tap(find.bySemanticsLabel('Next month'));
-    expect(find.text('Eid al-Fitr'), findsOneWidget);
+    // The chosen day, and the list of the month.
+    expect(find.text('Eid al-Fitr'), findsNWidgets(2));
+    expect(find.text('Special in Shawwal'), findsOneWidget);
     await tap(find.text('Open this day'));
     expect(find.text('Iftar'), findsNothing);
     await shoot(t, 'day-day-eid');
@@ -233,8 +246,12 @@ void main() {
     await tap(find.bySemanticsLabel('Back'));
     expect(find.text('Ramadan 1448'), findsOneWidget);
     await tap(find.text('Coming up'));
-    expect(find.text('Thursday and White Day fast'), findsOneWidget);
+    // Only the special days, until the weekly ones are asked for.
+    expect(find.text('Monday fast'), findsNothing);
+    expect(find.textContaining('White Days fast'), findsWidgets);
     await shoot(t, 'day-coming-up');
+    await tap(find.byKey(const Key('weekly-too')));
+    expect(find.text('Monday fast'), findsWidgets);
     expect(t.takeException(), isNull);
   });
 
@@ -742,9 +759,9 @@ void main() {
       [for (final a in data()['amols'] as List) (a as Map)['done']],
       [false, false, true],
     );
-    await t.ensureVisible(find.bySemanticsLabel('Mark Evening adhkar done'));
+    await t.ensureVisible(find.bySemanticsLabel('Mark Evening dhikr done'));
     await t.pumpAndSettle();
-    await t.tap(find.bySemanticsLabel('Mark Evening adhkar done'));
+    await t.tap(find.bySemanticsLabel('Mark Evening dhikr done'));
     await t.pumpAndSettle();
     expect(
       [for (final a in data()['amols'] as List) (a as Map)['done']],
@@ -763,7 +780,7 @@ void main() {
       await t.pumpAndSettle();
     }
 
-    await tap(find.bySemanticsLabel('Mark Evening adhkar done'));
+    await tap(find.bySemanticsLabel('Mark Evening dhikr done'));
     expect(find.text('Said for today'), findsOneWidget);
     await tap(find.byKey(const Key('alarm')));
     expect(find.text('Alarm 5:29\u00A0AM'), findsOneWidget);
@@ -778,7 +795,8 @@ void main() {
     await tap(find.byKey(const Key('fajr-more')));
     expect(find.text('+2 min from 6:15\u00A0AM'), findsOneWidget);
     await tap(find.bySemanticsLabel('Back').last);
-    expect(find.text('6:17\u00A0AM'), findsOneWidget);
+    // In the list, and in the suhoor card above it.
+    expect(find.text('6:17\u00A0AM'), findsNWidgets(2));
     await t.ensureVisible(find.text('Month'));
     await t.pumpAndSettle();
     await tap(find.text('Month'));
@@ -786,6 +804,34 @@ void main() {
     await tap(find.byKey(const Key('tab-/today')));
     // The alarm and tomorrow's suhoor follow the adjusted Fajr.
     expect(find.text('Alarm 5:31\u00A0AM'), findsOneWidget);
+  });
+
+  testWidgets('calendar: Ramadan is named in Sha’ban, not in Rajab', (t) async {
+    await openApp(t, start: '/calendar', now: DateTime.utc(2026, 12, 21, 12));
+    expect(find.text('Rajab 1448'), findsOneWidget);
+    expect(find.textContaining('Ramadan'), findsNothing);
+    expect(find.text('10 December to 8 January'), findsOneWidget);
+  });
+
+  testWidgets('prayer duas are in the Dua tab and its search', (t) async {
+    await openApp(t, start: '/dua');
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap(find.byKey(const Key('group-in-the-prayer')));
+    expect(find.text('18 duas'), findsOneWidget);
+    await tap(find.byKey(const Key('dua-q-fatiha')));
+    expect(find.textContaining('\n'), findsWidgets);
+    await shoot(t, 'day-dua-fatiha');
+    await tap(find.bySemanticsLabel('Back'));
+    await tap(find.bySemanticsLabel('Back'));
+    await t.enterText(find.byKey(const Key('dua-search')), 'tashahhud');
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('dua-p-tashahhud')), findsOneWidget);
   });
 
   testWidgets('dua: search, read, save, share, find it again', (t) async {
@@ -843,7 +889,7 @@ void main() {
     expect(find.text('Your amols for today'), findsOneWidget);
   });
 
-  testWidgets('prayer: from now to the last step and the adhkar', (t) async {
+  testWidgets('prayer: from now to the last step and the dhikr', (t) async {
     await openApp(t, start: '/prayers');
     Future<void> tap(Finder f) async {
       await t.ensureVisible(f);
@@ -865,7 +911,7 @@ void main() {
     await tap(find.text('Previous'));
     expect(find.text('Step 13 of 14'), findsOneWidget);
     await tap(find.text('Next'));
-    await tap(find.text('Adhkar after it'));
+    await tap(find.text('Dhikr after it'));
     expect(find.text('1 of 6'), findsOneWidget);
     await tap(find.bySemanticsLabel('Back'));
     expect(find.text('Show me step by step'), findsOneWidget);
@@ -934,7 +980,7 @@ void main() {
         if (i < steps.length - 1) await tap(find.text('Next'));
       }
       if (id == 'travel') {
-        expect(find.text('Adhkar after it'), findsOneWidget);
+        expect(find.text('Dhikr after it'), findsOneWidget);
       } else {
         await tap(find.text('Done'));
         expect(find.text('Show me step by step'), findsOneWidget);
@@ -946,12 +992,59 @@ void main() {
   testWidgets('prayer: Friday, and the morning between prayers', (t) async {
     String now() => t.widget<Text>(find.byKey(const Key('now'))).data!;
     await openApp(t, start: '/prayers', now: DateTime.utc(2027, 1, 22, 10));
-    expect(now(), 'No prayer time now');
-    expect(find.text('How to pray Jumuah'), findsOneWidget);
+    expect(now(), 'Duha (chasht)');
+    expect(find.text('How to pray Duha'), findsOneWidget);
     expect(find.byKey(const Key('today-jumuah')), findsOneWidget);
     await shoot(t, 'day-prayers-friday');
     await openApp(t, start: '/prayers', now: DateTime.utc(2027, 1, 22, 13));
     expect(now(), 'Jumuah');
+  });
+
+  testWidgets('prayer: waiting moments and the voluntary list', (t) async {
+    // Seven minutes before sunset in London.
+    await openApp(t, start: '/prayers', now: DateTime.utc(2027, 1, 21, 16, 26));
+    expect(find.byKey(const Key('wait')), findsOneWidget);
+    expect(find.text('Sun rising, no voluntary prayer'), findsOneWidget);
+    expect(
+      find.text('Sun at its highest, no voluntary prayer'),
+      findsOneWidget,
+    );
+    expect(find.text('Sun setting, no voluntary prayer'), findsOneWidget);
+    await shoot(t, 'day-prayers-wait');
+    for (final id in ['ishraq', 'duha', 'rawatib', 'witr', 'tahajjud']) {
+      expect(find.byKey(Key('nafl-$id')), findsOneWidget);
+    }
+    await t.ensureVisible(find.byKey(const Key('nafl-bell-ishraq')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('nafl-bell-ishraq')));
+    await t.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel('After sunrise (ishraq) reminder, on'),
+      findsOneWidget,
+    );
+    await shoot(t, 'day-prayers-voluntary');
+  });
+
+  testWidgets('Today: the card of now, and its reminders', (t) async {
+    final phone = FakeReminders(allow: true);
+    await openApp(t, reminders: phone);
+    Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    expect(find.byKey(const Key('now-prayer')), findsOneWidget);
+    expect(find.byKey(const Key('now-dhikr')), findsOneWidget);
+    await shoot(t, 'day-today-now');
+    expect(phone.planned.any((r) => r.kind == ReminderKind.dhikr), isFalse);
+    await openApp(t, reminders: phone, start: '/centre');
+    await tap(find.byKey(const Key('dhikr-times-2')));
+    expect(phone.planned.any((r) => r.kind == ReminderKind.dhikr), isTrue);
+    await tap(find.byKey(const Key('remind-dua-now')));
+    expect(phone.planned.any((r) => r.title == 'Dua at iftar'), isTrue);
+    await shoot(t, 'day-centre-now');
   });
 
   testWidgets('Today names the city when the phone is somewhere else', (

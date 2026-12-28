@@ -7,6 +7,7 @@ import 'hijri_date.dart';
 import 'moon.dart';
 import 'prayer_repository.dart';
 import 'settings.dart';
+import 'waits.dart';
 
 const weekdays = [
   'Monday',
@@ -323,6 +324,22 @@ class DayView extends Equatable {
   Prayer? get current =>
       latest == Prayer.fajr && !now.isBefore(today.sunrise) ? null : latest;
 
+  /// The moment of waiting this minute is in, or null.
+  Wait? get wait => waitAt(today, now);
+
+  /// Duha is open from shortly after sunrise until shortly before noon.
+  bool get isDuha =>
+      !now.isBefore(today.sunrise.add(afterSunrise)) &&
+      now.isBefore(today.dhuhr.subtract(beforeNoon));
+
+  /// What to say while voluntary prayer waits, or null.
+  String? get waitLine => switch (wait) {
+    null => null,
+    final w =>
+      '${w.kind.says}. Voluntary prayer waits until about ${hm(w.to)}.'
+          '${w.kind == WaitKind.setting ? ' If you have not prayed Asr, pray it still (Bukhari 579).' : ''}',
+  };
+
   /// Where the time of [p] ends on this to-do day. The schools differ on the
   /// end of Isha, so it has none here.
   tz.TZDateTime? endOf(Prayer p) => switch (p) {
@@ -337,8 +354,12 @@ class DayView extends Equatable {
   String nameOf(Prayer p) =>
       p == Prayer.dhuhr && facts.isFriday ? 'Jumuah' : p.label;
 
-  /// "Asr until 4:33 PM", "Isha time now" or "No prayer time now".
+  /// "Asr until 4:33 PM", "Isha time now" or, before noon, what Duha and the
+  /// waiting moments leave to say.
   String get currentLine => switch (current) {
+    null when isDuha =>
+      'Duha (chasht) until ${hm(today.dhuhr.subtract(beforeNoon))}',
+    null when wait != null => 'Voluntary prayer waits',
     null => 'No prayer time now',
     final p => switch (endOf(p)) {
       null => '${nameOf(p)} time now',
@@ -347,7 +368,7 @@ class DayView extends Equatable {
   };
 
   /// The prayer whose time began last. It answers Fajr all morning, which is
-  /// right for the adhkar after prayer. For the time of a prayer use [current].
+  /// right for the dhikr after prayer. For the time of a prayer use [current].
   Prayer get latest => Prayer.values.lastWhere(
     (p) => !now.isBefore(today.of(p)),
     orElse: () => Prayer.isha,

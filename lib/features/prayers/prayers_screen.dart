@@ -12,7 +12,9 @@ import '../../data/day_view.dart';
 import '../../data/prayer_repository.dart';
 import '../../data/prayers.dart';
 import '../../data/settings.dart';
+import '../../data/waits.dart';
 import '../clock/day_cubit.dart';
+import '../fasting/fast_times.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 
@@ -53,6 +55,15 @@ class _PrayersScreenState extends State<PrayersScreen> {
         ),
         const SizedBox(height: 18),
         _Now(v),
+        if (v.waitLine case final line?) ...[
+          const SizedBox(height: 10),
+          WaitCard(line),
+        ],
+        // A pause hides fasting, unless it is a Ramadan day still fasted.
+        if (!v.fastFacts.resting || v.fastFacts.isFastDay) ...[
+          const SizedBox(height: 12),
+          FastTimes.now(v, key: const Key('fast-times')),
+        ],
         for (final g in guidesOfToday(v)) ...[
           const SizedBox(height: 8),
           PickTile(
@@ -97,6 +108,8 @@ class _PrayersScreenState extends State<PrayersScreen> {
             ),
           ],
         ),
+        const SectionHead('Voluntary prayers today'),
+        _Voluntary(v),
         const SectionHead('Other prayers'),
         for (final (i, row) in [
           [GuideGroup.night, GuideGroup.friday],
@@ -151,6 +164,160 @@ class _PrayersScreenState extends State<PrayersScreen> {
 
 Widget _icon(Layl c, String icon) =>
     Niche(child: LineIcon(icon, color: c.gold, size: 22));
+
+/// Said while voluntary prayer waits.
+class WaitCard extends StatelessWidget {
+  const WaitCard(this.line, {super.key});
+  final String line;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return LaylCard(
+      key: const Key('wait'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      child: Row(
+        children: [
+          LineIcon(LaylIcons.hourglass, size: 22, color: c.muted),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(line, style: T.body(15, color: c.soft)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A waiting moment, between the prayers of the list.
+class _WaitRow extends StatelessWidget {
+  const _WaitRow(this.wait);
+  final Wait wait;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 40,
+              child: LineIcon(LaylIcons.hourglass, size: 20, color: c.muted),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${wait.kind.label}, no voluntary prayer',
+                    style: T.body(14, color: c.muted),
+                  ),
+                  Text(
+                    'About ${hm(wait.from)} to ${hm(wait.to)}',
+                    style: T.number(14, color: c.muted),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The voluntary prayers of this day, in order of time.
+class _Voluntary extends StatelessWidget {
+  const _Voluntary(this.v);
+  final DayView v;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final s = context.watch<SettingsBloc>().state;
+    final d = v.today, fajr = v.tomorrow.fajr;
+    bool between(DateTime a, DateTime b) =>
+        !v.now.isBefore(a) && v.now.isBefore(b);
+    final rows = [
+      (
+        'ishraq',
+        'After sunrise (ishraq)',
+        'About ${hm(d.sunrise.add(afterSunrise))}',
+        false,
+      ),
+      ('duha', 'Duha (chasht)', guideTime('duha', v)!, v.isDuha),
+      ('rawatib', '12 rakahs of sunnah', 'Around the five prayers', false),
+      ('witr', 'Witr', guideTime('witr', v)!, between(d.isha, fajr)),
+      (
+        'tahajjud',
+        'Tahajjud',
+        guideTime('tahajjud', v)!,
+        between(v.lastThird, fajr),
+      ),
+    ];
+    return Group(
+      children: [
+        for (final (id, name, time, open) in rows)
+          ColoredBox(
+            key: Key('nafl-$id'),
+            color: open ? c.cardOn : c.cardOn.withValues(alpha: 0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: PressRow(
+                    onTap: () => context.push(
+                      id == 'rawatib'
+                          ? '/voluntary?open=rawatib'
+                          : '/prayer/$id',
+                    ),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 66),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 4, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            name,
+                            style: T.body(
+                              17,
+                              color: c.ink,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            open ? 'Open now, $time' : time,
+                            style: T.body(14, color: open ? c.gold : c.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                RoundButton(
+                  key: Key('nafl-bell-$id'),
+                  icon: s.reminders.contains(id)
+                      ? LaylIcons.bell
+                      : LaylIcons.bellOff,
+                  label:
+                      '$name reminder, '
+                      '${s.reminders.contains(id) ? 'on' : 'off'}',
+                  plain: true,
+                  opacity: s.reminders.contains(id) ? 1 : .45,
+                  onTap: () =>
+                      context.read<SettingsBloc>().add(ReminderToggled(id)),
+                ),
+                const SizedBox(width: 6),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
 
 /// The picture of a prayer of the day.
 String prayerIcon(Prayer? p) => switch (p) {
@@ -430,7 +597,11 @@ class _Now extends StatelessWidget {
                       style: T.body(14, color: c.gold, weight: FontWeight.w600),
                     ),
                     Text(
-                      p == null ? 'No prayer time now' : v.nameOf(p),
+                      p != null
+                          ? v.nameOf(p)
+                          : v.isDuha
+                          ? 'Duha (chasht)'
+                          : 'Voluntary prayer waits',
                       key: const Key('now'),
                       textAlign: TextAlign.center,
                       style: T.display(p == null ? 30 : 44, color: c.ink),
@@ -452,9 +623,11 @@ class _Now extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     ChoiceChipButton(
-                      'How to pray ${v.nameOf(to)}',
+                      'How to pray ${p == null && v.isDuha ? 'Duha' : v.nameOf(to)}',
                       on: true,
-                      onTap: () => context.push('/prayer/${guideIdOf(to, v)}'),
+                      onTap: () => context.push(
+                        '/prayer/${p == null && v.isDuha ? 'duha' : guideIdOf(to, v)}',
+                      ),
                     ),
                   ],
                 ),
@@ -499,14 +672,24 @@ class _Day extends StatelessWidget {
             ),
           ),
         Group(
-          footer: TextSpan(
+          footer: const TextSpan(
             text:
-                'No voluntary prayer while the sun rises (${hm(d.sunrise)}), '
-                'at its highest point before Dhuhr, and while it sets, just '
-                'before ${hm(d.maghrib)}. Muslim 831',
+                'The hadith gives no minutes, so these times are about '
+                '(Muslim 831). Voluntary prayer also waits after Fajr until '
+                'sunrise, and after Asr until sunset (Bukhari 581). The '
+                'schools differ on prayers with a cause. Waiting for a scholar '
+                'to review it.',
           ),
           children: [
-            for (final (name, at, p) in rows)
+            for (final (name, at, p) in rows) ...[
+              // Before the prayer whose time it comes before.
+              for (final w in waitsOf(d))
+                if (w.from.isBefore(at) &&
+                    !rows.any(
+                      (r) => r.$2.isBefore(at) && w.from.isBefore(r.$2),
+                    ) &&
+                    (name != 'Sunrise'))
+                  _WaitRow(w),
               _Row(
                 name: p == null ? name : v.nameOf(p),
                 at: at,
@@ -515,6 +698,7 @@ class _Day extends StatelessWidget {
                 current: p != null && p == v.current,
                 settings: s,
               ),
+            ],
           ],
         ),
       ],

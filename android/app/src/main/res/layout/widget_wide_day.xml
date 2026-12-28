@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="#FF7A4F08"
+            android:textColor="#FF24509E"
             android:textSize="13sp"
             android:textStyle="bold"/>
 
@@ -45,6 +45,16 @@
             android:textColor="#FF46527C"
             android:textSize="13sp"/>
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/now"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="10dp"
+        android:textColor="#FF24509E"
+        android:textSize="12sp"/>
 
     <LinearLayout
         android:id="@+id/row1"

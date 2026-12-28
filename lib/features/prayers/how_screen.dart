@@ -58,7 +58,7 @@ class _HowScreenState extends State<HowScreen> {
                 : !g.fard
                 ? GoldButton('Done', onTap: () => context.pop())
                 : GoldButton(
-                    'Adhkar after it',
+                    'Dhikr after it',
                     onTap: () => context.pushReplacement(
                       '/count/'
                       '${context.read<DayCubit>().state.slotOf('after')}',

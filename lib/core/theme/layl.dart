@@ -80,6 +80,9 @@ class Layl extends ThemeExtension<Layl> {
         boxShadow: [shadow],
       );
 
+  /// Friday in the calendar, apart from the colour of a special day.
+  Color get friday => isDay ? const Color(0xFF0E7564) : blue;
+
   /// Text on a gold button, the same in both looks.
   static const onFill = Color(0xFF1A1A2E);
 
@@ -115,10 +118,10 @@ class Layl extends ThemeExtension<Layl> {
     ink: Color(0xFF17204A),
     muted: Color(0xFF46527C),
     soft: Color(0xFF2F3B68),
-    gold: Color(0xFF7A4F08),
+    gold: Color(0xFF24509E),
     fill: Color(0xFFEDBB4C),
     card: Color(0xFFFFFFFF),
-    cardOn: Color(0xFFFFF3D2),
+    cardOn: Color(0xFFE1ECFB),
     line: Color.fromRGBO(23, 32, 74, .15),
     edge: Color.fromRGBO(23, 32, 74, .2),
     sheet: Color(0xFFFFFFFF),
@@ -126,7 +129,7 @@ class Layl extends ThemeExtension<Layl> {
     ring: Color(0xFF94B4DE),
     blue: Color(0xFF2F62B8),
     dark: Color(0xFF33437F),
-    cell: Color(0xFFFFEBB8),
+    cell: Color(0xFFD6E6FA),
     lattice: Color.fromRGBO(47, 98, 184, .17),
     off: Color(0xFF7D8AB0),
     star: Color(0xFF1D3272),

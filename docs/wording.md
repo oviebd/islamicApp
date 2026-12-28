@@ -19,7 +19,7 @@ whose first language is often not English.
 
 | Write | Not |
 |---|---|
-| dhikr, adhkar | zikr |
+| dhikr | zikr, adhkar |
 | Quran | Qur’an |
 | Sha’ban | Shaban (in text the person reads) |
 | prostration | sujood (alone) |
@@ -35,7 +35,6 @@ Keep these, and explain each where it first matters.
 |---|---|
 | amol | A good deed you want to keep up |
 | dhikr | Remembering Allah with words |
-| adhkar | The words of dhikr said at a set time |
 | dua | Asking Allah |
 | rakah | One full round of standing, bowing and prostrating |
 | tahlil | Saying La ilaha illallah |
