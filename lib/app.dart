@@ -16,6 +16,7 @@ import 'data/reminder_repository.dart';
 import 'data/settings.dart';
 import 'data/share_repository.dart';
 import 'data/widget_repository.dart';
+import 'l10n/l10n.dart';
 import 'features/calendar/calendar_cubit.dart';
 import 'features/clock/day_cubit.dart';
 import 'features/reminders/reminder_cubit.dart';
@@ -54,9 +55,7 @@ class SunnahApp extends StatefulWidget {
 class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
   late final PrayerRepository _prayers = PrayerRepository();
   late final CityRepository _cities = widget.cities ?? CityRepository();
-  late final SettingsBloc _settings = SettingsBloc(
-    SettingsRepository(widget.store),
-  );
+  late final SettingsBloc _settings = _openSettings();
   late final DayCubit _day = DayCubit(widget.clock, _prayers, _settings);
   late final TodayBloc _today = TodayBloc(widget.store)
     ..add(DayOpened(_day.state.dayKey));
@@ -70,6 +69,28 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
   );
   late final List<StreamSubscription<Object?>> _subs;
   late final GoRouter _router = buildRouter(_settings, start: widget.start);
+
+  /// The language is set before any other listener hears of a change, so the
+  /// reminders and widgets are written in the new one.
+  SettingsBloc _openSettings() {
+    final bloc = SettingsBloc(SettingsRepository(widget.store));
+    _useLanguage(bloc.state);
+    bloc.stream.listen(_useLanguage);
+    return bloc;
+  }
+
+  Locale _localeOf(Settings s) =>
+      localeFor(s.language, WidgetsBinding.instance.platformDispatcher.locales);
+
+  void _useLanguage(Settings s) => useLocale(_localeOf(s));
+
+  @override
+  void didChangeLocales(List<Locale>? locales) {
+    if (_settings.state.language != AppLanguage.phone) return;
+    setState(() => _useLanguage(_settings.state));
+    _reminders.sync();
+    _syncWidgets();
+  }
 
   @override
   void initState() {
@@ -156,7 +177,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
           _zikr.add(ZikrDayOpened(v.dayKey));
         },
         child: BlocBuilder<SettingsBloc, Settings>(
-          buildWhen: (a, b) => a.look != b.look,
+          buildWhen: (a, b) => a.look != b.look || a.language != b.language,
           builder: (_, s) => BlocSelector<DayCubit, DayView, bool>(
             selector: (v) => switch (s.look) {
               Look.auto => v.isDaylight,
@@ -164,9 +185,15 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
               Look.night => false,
             },
             builder: (_, day) => MaterialApp.router(
-              title: 'Sunnah',
+              title: 'SunnahAmal: Prayer Times',
               debugShowCheckedModeBanner: false,
               routerConfig: _router,
+              locale: _localeOf(s),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
               theme: (day ? Layl.day : Layl.night).theme,
               themeAnimationDuration: const Duration(milliseconds: 700),
             ),

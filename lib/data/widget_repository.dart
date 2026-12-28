@@ -8,6 +8,7 @@ import 'now.dart';
 import 'prayer_repository.dart';
 import 'settings.dart';
 import 'waits.dart';
+import '../l10n/l10n.dart';
 
 /// A star tapped on the home screen while the app was closed.
 typedef WidgetTap = ({String day, String id});
@@ -100,8 +101,10 @@ List<Map<String, Object>> _nowChanges(
     final prayer = lines.first;
     // A waiting moment is told short, to fit a widget.
     final line = switch (view.wait) {
-      final w? when view.current == null =>
-        '${w.kind.label}, wait until ${hm(w.to)}',
+      final w? when view.current == null => tr.widgetWait(
+        w.kind.label,
+        hm(w.to),
+      ),
       _ =>
         '${prayer.title}, ${_lower(view.current == null ? prayer.sub : _until(view))}',
     };
@@ -120,8 +123,8 @@ List<Map<String, Object>> _nowChanges(
 }
 
 String _until(DayView v) => switch (v.endOf(v.current!)) {
-  null => 'time now',
-  final end => 'until ${hm(end)}',
+  null => tr.widgetNow,
+  final end => tr.widgetUntil(hm(end)),
 };
 
 String _lower(String s) => s.startsWith('Voluntary') ? 'v${s.substring(1)}' : s;
@@ -142,12 +145,21 @@ String widgetData(
       'at': n.at.millisecondsSinceEpoch,
       'lead': n.lead,
       'name': '${n.name} ${hm(n.at)}',
-      'hijri': '${at.hijri.day} ${at.hijri.monthName}',
+      'hijri': tr.hijriDay(digits(at.hijri.day), at.hijri.monthName),
       'light': at.isDaylight,
     });
     at = DayView.at(n.at.add(const Duration(seconds: 1)), s, repo);
   }
   return jsonEncode({
+    // The widgets' own words, so that they follow the language of the app.
+    'words': {
+      'open': tr.widgetOpen,
+      'fill': tr.widgetFill,
+      'done': tr.widgetDone,
+      'notDone': tr.widgetNotDone,
+      // The widget puts the title where the %s is.
+      'mark': tr.widgetMark('%s'),
+    },
     'day': v.dayKey,
     'ends': v.tomorrow.fajr.millisecondsSinceEpoch,
     'events': events,

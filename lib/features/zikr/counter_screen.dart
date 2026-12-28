@@ -16,6 +16,8 @@ import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import '../today/today_bloc.dart';
 import 'zikr_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// One dua at a time. The moon fills as the count goes up.
 class CounterScreen extends StatefulWidget {
@@ -115,8 +117,11 @@ class _CounterScreenState extends State<CounterScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PageHeader(
-            title: _set.name,
-            sub: '${i + 1} of ${_set.duas.length}',
+            title: _set.name.tx,
+            sub: context.l10n.saidOfTimes(
+              digits(i + 1),
+              digits(_set.duas.length),
+            ),
             onBack: () => context.pop(),
             action: const LookButton(),
           ),
@@ -174,8 +179,11 @@ class _CounterScreenState extends State<CounterScreen>
                   Center(
                     child: Semantics(
                       button: true,
-                      label: 'Count one',
-                      value: '$said of ${d.times}',
+                      label: context.l10n.countOne,
+                      value: context.l10n.saidOfTimes(
+                        digits(said),
+                        digits(d.times),
+                      ),
                       child: Press(
                         key: const Key('moon'),
                         onTap: _tap,
@@ -197,7 +205,7 @@ class _CounterScreenState extends State<CounterScreen>
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    '$said',
+                    digits(said),
                     key: const Key('count'),
                     textAlign: TextAlign.center,
                     style: T.number(
@@ -210,12 +218,12 @@ class _CounterScreenState extends State<CounterScreen>
                   const SizedBox(height: 4),
                   Text(
                     full
-                        ? 'Full'
+                        ? context.l10n.full
                         : said > 0
-                        ? '${d.times - said} more'
+                        ? context.l10n.moreLeft(digits(d.times - said))
                         : d.times == 1
-                        ? '1 time. Tap when said'
-                        : '${d.times} times',
+                        ? context.l10n.onceTap
+                        : context.l10n.timesN(digits(d.times)),
                     textAlign: TextAlign.center,
                     style: T.body(16, color: c.soft),
                   ),
@@ -226,12 +234,20 @@ class _CounterScreenState extends State<CounterScreen>
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(child: OutlineButton('Undo one', onTap: _undo, pad: 8)),
+              Expanded(
+                child: OutlineButton(
+                  context.l10n.undoOne,
+                  onTap: _undo,
+                  pad: 8,
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 flex: 2,
                 child: GoldButton(
-                  i + 1 < _set.duas.length ? 'Next' : 'Finish',
+                  i + 1 < _set.duas.length
+                      ? context.l10n.next
+                      : context.l10n.finish,
                   onTap: _next,
                 ),
               ),
@@ -270,19 +286,19 @@ class _Words extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                dua.said,
+                dua.said.tx,
                 textAlign: TextAlign.center,
                 style: T.body(16, color: c.ink, weight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
               Text(
-                dua.meaning,
+                dua.meaning.tx,
                 textAlign: TextAlign.center,
                 style: T.body(15, color: c.soft),
               ),
               const SizedBox(height: 4),
               Text(
-                dua.source,
+                dua.source.cite,
                 textAlign: TextAlign.center,
                 style: T.body(14, color: c.muted),
               ),

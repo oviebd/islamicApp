@@ -3,18 +3,20 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'prayer_repository.dart';
 import 'settings.dart';
+import '../l10n/l10n.dart';
 
 /// The congregations of a mosque. Jumuah has a time of its own.
 enum Gathering {
-  fajr('Fajr', Prayer.fajr),
-  dhuhr('Dhuhr', Prayer.dhuhr),
-  jumuah('Jumuah', Prayer.dhuhr),
-  asr('Asr', Prayer.asr),
-  maghrib('Maghrib', Prayer.maghrib),
-  isha('Isha', Prayer.isha);
+  fajr(Prayer.fajr),
+  dhuhr(Prayer.dhuhr),
+  jumuah(Prayer.dhuhr),
+  asr(Prayer.asr),
+  maghrib(Prayer.maghrib),
+  isha(Prayer.isha);
 
-  const Gathering(this.label, this.prayer);
-  final String label;
+  const Gathering(this.prayer);
+
+  String get label => this == jumuah ? tr.jumuah : prayer.label;
 
   /// The prayer in whose time it is held.
   final Prayer prayer;

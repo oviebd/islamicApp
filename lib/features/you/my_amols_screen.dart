@@ -11,19 +11,21 @@ import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
 import '../amol/add_amol.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 class MyAmolsScreen extends StatelessWidget {
   const MyAmolsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final s = context.watch<SettingsBloc>().state;
     final bloc = context.read<SettingsBloc>();
     return ScreenBody(
       header: PageHeader(
-        title: 'My amols',
-        sub: 'Yours to change, any time',
+        title: l.myAmols,
+        sub: l.myAmolsSub,
         onBack: () => context.pop(),
       ),
       children: [
@@ -49,7 +51,7 @@ class MyAmolsScreen extends StatelessWidget {
                             key: Key('up-$id'),
                             icon: LaylIcons.up,
                             inCard: true,
-                            label: 'Move ${s.amol(id).name} up',
+                            label: l.moveUp(s.amol(id).title),
                             onTap: () => bloc.add(AmolMovedUp(id)),
                           ),
                         if (i < s.mine.length - 1) ...[
@@ -58,7 +60,7 @@ class MyAmolsScreen extends StatelessWidget {
                             key: Key('down-$id'),
                             icon: LaylIcons.down,
                             inCard: true,
-                            label: 'Move ${s.amol(id).name} down',
+                            label: l.moveDown(s.amol(id).title),
                             onTap: () => bloc.add(AmolMovedDown(id)),
                           ),
                         ],
@@ -69,23 +71,23 @@ class MyAmolsScreen extends StatelessWidget {
                       child: Wrap(
                         children: [
                           TextLink(
-                            'Open',
+                            l.open,
                             size: 14,
                             onTap: () => context.push('/amol/$id'),
                           ),
                           if (s.amol(id).kind == AmolKind.own)
                             TextLink(
-                              'Edit',
+                              l.edit,
                               size: 14,
                               onTap: () => context.push('/own/$id'),
                             ),
                           TextLink(
-                            'Replace',
+                            l.replace,
                             size: 14,
                             onTap: () => context.push('/all?swap=$id'),
                           ),
                           TextLink(
-                            'Remove',
+                            l.remove,
                             size: 14,
                             color: c.muted,
                             onTap: () => toggleAmol(context, id),
@@ -100,34 +102,31 @@ class MyAmolsScreen extends StatelessWidget {
           ),
         const SizedBox(height: 4),
         OutlineButton(
-          'Add an amol',
+          l.addAmol,
           icon: LaylIcons.plus,
           onTap: () => context.push('/all'),
         ),
         const SizedBox(height: 10),
-        OutlineButton('Write your own', onTap: () => context.push('/own/new')),
+        OutlineButton(l.writeOwn, onTap: () => context.push('/own/new')),
         const SizedBox(height: 18),
-        Text(
-          'Add as many as you like. One is enough.',
-          style: T.body(15, color: c.muted),
-        ),
+        Text(l.asMany, style: T.body(15, color: c.muted)),
         if (s.retired.isNotEmpty) ...[
-          const SectionHead('Removed from your list'),
+          SectionHead(l.removedList),
           Group(
             children: [
               for (final id in s.retired)
                 LinkRow(
                   leading: const Niche(child: StarMark(value: 0, size: 22)),
-                  title: s.amol(id).name,
+                  title: s.amol(id).title,
                   sub: s.amol(id).kind == AmolKind.own
-                      ? 'Yours. ${s.amol(id).when}'
-                      : s.amol(id).when,
+                      ? l.yoursLine(s.amol(id).when)
+                      : s.amol(id).when.tx,
                   onTap: () => context.push('/amol/$id'),
                   trailing: RoundButton(
                     key: Key('back-$id'),
                     icon: LaylIcons.plus,
                     inCard: true,
-                    label: 'Put ${s.amol(id).name} back',
+                    label: l.putBack(s.amol(id).title),
                     onTap: () => toggleAmol(context, id),
                   ),
                 ),
@@ -153,11 +152,11 @@ class _Name extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            a.name,
+            a.title,
             style: T.body(17, color: c.ink, weight: FontWeight.w600),
           ),
           Text(
-            a.kind == AmolKind.own ? 'Yours. ${a.when}' : a.when,
+            a.kind == AmolKind.own ? context.l10n.yoursLine(a.when) : a.when.tx,
             style: T.body(14, color: c.muted),
           ),
         ],

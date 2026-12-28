@@ -3,6 +3,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'reminders.dart';
+import 'settings.dart';
+import '../l10n/l10n.dart';
 
 abstract interface class ReminderRepository {
   /// Prepares the phone. [onOpen] gets the screen of a tapped reminder.
@@ -26,13 +28,16 @@ abstract interface class ReminderRepository {
 @pragma('vm:entry-point')
 Future<void> onReminderAction(NotificationResponse r) async {
   if (r.actionId != 'snooze') return;
+  // This runs with the app closed, where nobody has set the language yet.
+  final settings = SettingsRepository(await PrefsStore.open()).load();
+  useLocale(localeFor(settings.language, PlatformDispatcher.instance.locales));
   final plugin = FlutterLocalNotificationsPlugin();
   await plugin.initialize(settings: PhoneReminders.setup);
   await plugin.zonedSchedule(
     id: 9998,
     scheduledDate: tz.TZDateTime.now(tz.UTC).add(const Duration(minutes: 9)),
-    title: 'Suhoor',
-    body: 'Nine minutes have passed',
+    title: tr.suhoor,
+    body: tr.nineMinutes,
     payload: r.payload,
     notificationDetails: PhoneReminders.details[ReminderKind.suhoor]!,
     androidScheduleMode: AndroidScheduleMode.alarmClock,
@@ -103,8 +108,8 @@ class PhoneReminders implements ReminderRepository {
   @override
   Future<void> test() => _plugin.show(
     id: 9999,
-    title: 'Reminders work',
-    body: 'Reminders from the app will look like this.',
+    title: tr.testTitle,
+    body: tr.testBody,
     notificationDetails: details[ReminderKind.quiet],
     payload: '/today',
   );
@@ -134,37 +139,38 @@ class PhoneReminders implements ReminderRepository {
   Future<int> planned() async =>
       (await _plugin.pendingNotificationRequests()).length;
 
-  static final details = {
-    ReminderKind.prayer: const NotificationDetails(
+  /// A getter, so the names turn with the language.
+  static Map<ReminderKind, NotificationDetails> get details => {
+    ReminderKind.prayer: NotificationDetails(
       android: AndroidNotificationDetails(
         'prayers',
-        'Prayer times',
+        tr.channelPrayers,
         importance: Importance.high,
         priority: Priority.high,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
     ),
-    ReminderKind.early: const NotificationDetails(
+    ReminderKind.early: NotificationDetails(
       android: AndroidNotificationDetails(
         'early',
-        'Before a prayer or jamaah',
+        tr.channelEarly,
         importance: Importance.high,
         priority: Priority.high,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
     ),
-    ReminderKind.quiet: const NotificationDetails(
-      android: AndroidNotificationDetails('quiet', 'Reminders'),
-      iOS: DarwinNotificationDetails(),
+    ReminderKind.quiet: NotificationDetails(
+      android: AndroidNotificationDetails('quiet', tr.reminders),
+      iOS: const DarwinNotificationDetails(),
     ),
-    ReminderKind.dhikr: const NotificationDetails(
-      android: AndroidNotificationDetails('quiet', 'Reminders'),
-      iOS: DarwinNotificationDetails(),
+    ReminderKind.dhikr: NotificationDetails(
+      android: AndroidNotificationDetails('quiet', tr.reminders),
+      iOS: const DarwinNotificationDetails(),
     ),
     ReminderKind.suhoor: NotificationDetails(
       android: AndroidNotificationDetails(
         'suhoor-alarm',
-        'Suhoor alarm',
+        tr.channelAlarm,
         importance: Importance.max,
         priority: Priority.max,
         category: AndroidNotificationCategory.alarm,
@@ -174,9 +180,9 @@ class PhoneReminders implements ReminderRepository {
         ),
         // FLAG_INSISTENT: it rings until the person answers it.
         additionalFlags: Int32List.fromList([4]),
-        actions: const [
-          AndroidNotificationAction('up', 'I am up', showsUserInterface: true),
-          AndroidNotificationAction('snooze', 'Snooze 9 min'),
+        actions: [
+          AndroidNotificationAction('up', tr.iAmUp, showsUserInterface: true),
+          AndroidNotificationAction('snooze', tr.snooze),
         ],
       ),
       iOS: const DarwinNotificationDetails(

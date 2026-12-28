@@ -44,6 +44,11 @@ abstract class SunnahWidget(private val wide: Boolean) : AppWidgetProvider() {
             wakeAtNext(c)
         }
 
+        /** The word in the language of the app, or of the phone before the app has written. */
+        private fun word(c: Context, data: JSONObject?, key: String, fallback: Int): String =
+            data?.optJSONObject("words")?.optString(key)?.takeIf { it.isNotEmpty() }
+                ?: c.getString(fallback)
+
         private fun next(data: JSONObject?): JSONObject? {
             val list = data?.optJSONArray("events") ?: return null
             val now = System.currentTimeMillis()
@@ -101,8 +106,8 @@ abstract class SunnahWidget(private val wide: Boolean) : AppWidgetProvider() {
             val open = c.packageManager.getLaunchIntentForPackage(c.packageName)
             v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 0, open, FLAGS))
             if (event == null) {
-                v.setTextViewText(R.id.lead, "Open the app")
-                v.setTextViewText(R.id.next, "to fill this in")
+                v.setTextViewText(R.id.lead, word(c, data, "open", R.string.widget_open))
+                v.setTextViewText(R.id.next, word(c, data, "fill", R.string.widget_fill))
                 v.setViewVisibility(R.id.left, View.GONE)
             } else {
                 v.setTextViewText(R.id.lead, if (wide) event.getString("hijri") else event.getString("lead"))
@@ -148,7 +153,8 @@ abstract class SunnahWidget(private val wide: Boolean) : AppWidgetProvider() {
                     star,
                     if (done) R.drawable.star_done else if (day) R.drawable.star_day else R.drawable.star_night
                 )
-                v.setContentDescription(star, "Mark ${a.getString("title")} done")
+                val mark = word(c, data, "mark", R.string.widget_mark)
+                v.setContentDescription(star, mark.replace("%s", a.getString("title")))
                 val tap = Intent(c, WideWidget::class.java).setAction(TAP).putExtra("id", a.getString("id"))
                 v.setOnClickPendingIntent(star, PendingIntent.getBroadcast(c, 10 + i, tap, FLAGS))
             }

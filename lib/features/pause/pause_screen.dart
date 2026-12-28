@@ -10,6 +10,7 @@ import '../../core/widgets/screen.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/l10n.dart';
 
 class PauseScreen extends StatefulWidget {
   const PauseScreen({super.key});
@@ -26,7 +27,14 @@ class _PauseScreenState extends State<PauseScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
+    // The stored reason stays in English, whatever the language.
+    final shown = [
+      l.reasonPeriod,
+      l.reasonIllness,
+      l.reasonTravel,
+      l.reasonHard,
+    ];
     final v = context.watch<DayCubit>().state;
     final resting = v.facts.resting;
     final bloc = context.read<SettingsBloc>();
@@ -46,7 +54,7 @@ class _PauseScreenState extends State<PauseScreen> {
     );
     return ScreenBody(
       bottom: GoldButton(
-        resting ? 'End pause' : 'Start pause',
+        resting ? l.endPauseButton : l.startPause,
         onTap: () {
           bloc.add(
             resting
@@ -59,8 +67,8 @@ class _PauseScreenState extends State<PauseScreen> {
         },
       ),
       header: PageHeader(
-        title: 'Pause',
-        sub: resting ? 'Paused now' : 'Set extra good deeds aside for a while',
+        title: l.pause,
+        sub: resting ? l.pausedNow : l.pauseSub,
         onBack: () => context.pop(),
       ),
       children: [
@@ -74,13 +82,12 @@ class _PauseScreenState extends State<PauseScreen> {
               LineIcon(LaylIcons.pause, size: 34, color: c.gold),
               const SizedBox(height: 8),
               Text(
-                'Pause your extra deeds',
+                l.pauseTitle,
                 textAlign: TextAlign.center,
                 style: T.display(22, color: c.ink),
               ),
               Text(
-                'This does not change your obligatory prayers or '
-                'Ramadan fasts.',
+                l.pauseKeeps,
                 textAlign: TextAlign.center,
                 style: T.body(16, color: c.soft),
               ),
@@ -89,7 +96,7 @@ class _PauseScreenState extends State<PauseScreen> {
         ),
         if (!resting) ...[
           const SizedBox(height: 22),
-          Text('Reason, if you like', style: head()),
+          Text(l.reasonHead, style: head()),
           const SizedBox(height: 10),
           IntrinsicHeight(
             child: Row(
@@ -124,7 +131,7 @@ class _PauseScreenState extends State<PauseScreen> {
                                 ),
                                 const SizedBox(height: 7),
                                 Text(
-                                  w,
+                                  shown[i],
                                   textAlign: TextAlign.center,
                                   style: T.body(
                                     14,
@@ -145,16 +152,16 @@ class _PauseScreenState extends State<PauseScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          Text('It stays on this phone.', style: T.body(14, color: c.muted)),
+          Text(l.staysHere, style: T.body(14, color: c.muted)),
           if (Pause.makeUp(_why) case final note?) ...[
             const SizedBox(height: 6),
             Text(note, style: T.body(15, color: c.soft)),
           ],
           const SizedBox(height: 20),
-          Text('How long', style: head()),
+          Text(l.howLong, style: head()),
           const SizedBox(height: 10),
           Segments(
-            labels: const ['Until I end it', '3 days', '7 days'],
+            labels: [l.untilEnd, l.days3, l.days7],
             index: _len,
             onChanged: (i) => setState(() => _len = i),
           ),
@@ -164,13 +171,9 @@ class _PauseScreenState extends State<PauseScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              half(
-                'Paused',
-                'Voluntary fasts\nVoluntary prayers\nYour own amols\n'
-                    'Their alarms',
-              ),
+              half(l.pausedHead, l.pausedList),
               const SizedBox(width: 12),
-              half('Still here', 'Ramadan\nDhikr\nDua\nMoon and dates', c.gold),
+              half(l.stillHead, l.stillList, c.gold),
             ],
           ),
         ),

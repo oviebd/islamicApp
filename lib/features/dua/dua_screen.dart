@@ -13,6 +13,8 @@ import '../../data/duas.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
 import 'dua_header.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// Duas for the day: what fits this hour, what the person saved, and the rest
 /// by moment.
@@ -47,8 +49,8 @@ class _DuaScreenState extends State<DuaScreen> {
         const SizedBox(height: 16),
         LaylField(
           key: const Key('dua-search'),
-          hint: 'Search, for example travel',
-          label: 'Search duas',
+          hint: context.l10n.duaSearchHint,
+          label: context.l10n.searchDuasLabel,
           icon: LaylIcons.search,
           controller: _search,
           onChanged: (_) => setState(() {}),
@@ -57,35 +59,35 @@ class _DuaScreenState extends State<DuaScreen> {
           const SizedBox(height: 14),
           if (found.isEmpty)
             Text(
-              'Nothing found. Try one English word.',
+              context.l10n.nothingFoundWord,
               style: T.body(16, color: c.soft),
             ),
           Group(children: [for (final d in found) DuaRow(d)]),
         ] else ...[
           const SizedBox(height: 16),
           for (final d in duasNow(v)) ...[
-            _Card(dua: d, tag: 'For this hour'),
+            _Card(dua: d, tag: context.l10n.forThisHour),
             const SizedBox(height: 10),
           ],
           _OfDay(dua: duaOfDay(v)),
           if (saved.isNotEmpty) ...[
-            const SectionHead('Saved'),
+            SectionHead(context.l10n.savedHead),
             Group(children: [for (final d in saved) DuaRow(d)]),
           ],
-          const SectionHead('Prayer duas'),
+          SectionHead(context.l10n.prayerDuas),
           Group(
             children: [
               for (final g in prayerDuaGroups)
                 LinkRow(
                   key: Key('group-${g.id}'),
                   leading: _groupNiche(c, g.id),
-                  title: g.name,
-                  sub: '${g.duas.length} duas',
+                  title: g.name.tx,
+                  sub: context.l10n.duaCount(digits(g.duas.length)),
                   onTap: () => context.push('/duas/${g.id}'),
                 ),
             ],
           ),
-          const SectionHead('All duas'),
+          SectionHead(context.l10n.allDuas),
           _Groups(
             // The Quran group is long to name, and stands by itself below.
             duaGroups.where((g) => g.id != 'from-the-quran').toList(),
@@ -98,8 +100,8 @@ class _DuaScreenState extends State<DuaScreen> {
                   LinkRow(
                     key: Key('group-${g.id}'),
                     leading: _groupNiche(c, g.id),
-                    title: g.name,
-                    sub: '${g.duas.length} duas',
+                    title: g.name.tx,
+                    sub: context.l10n.duaCount(digits(g.duas.length)),
                     onTap: () => context.push('/duas/${g.id}'),
                   ),
                 ],
@@ -181,7 +183,7 @@ class _Groups extends StatelessWidget {
               LineIcon(duaGroupIcon(g.id), size: 28, color: c.gold),
               const SizedBox(height: 7),
               Text(
-                g.name,
+                g.name.tx,
                 textAlign: TextAlign.center,
                 style: T.body(
                   14,
@@ -191,7 +193,10 @@ class _Groups extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              Text('${g.duas.length} duas', style: T.body(12, color: c.muted)),
+              Text(
+                context.l10n.duaCount(digits(g.duas.length)),
+                style: T.body(12, color: c.muted),
+              ),
             ],
           ),
         ),
@@ -225,13 +230,13 @@ class _OfDay extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Dua of the day',
+                    context.l10n.duaOfDay,
                     textAlign: TextAlign.center,
                     style: T.body(13, color: c.gold, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    dua.name,
+                    dua.name.tx,
                     textAlign: TextAlign.center,
                     style: T.display(20, color: c.ink),
                   ),
@@ -245,7 +250,7 @@ class _OfDay extends StatelessWidget {
                     style: T.arabic(23, color: c.ink),
                   ),
                   Text(
-                    dua.meaning,
+                    dua.meaning.tx,
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -279,7 +284,7 @@ class _Card extends StatelessWidget {
           children: [
             Align(alignment: Alignment.centerLeft, child: Tag(tag)),
             const SizedBox(height: 10),
-            Text(dua.name, style: T.display(22, color: c.ink)),
+            Text(dua.name.tx, style: T.display(22, color: c.ink)),
             const SizedBox(height: 8),
             Text(
               bismillahApart(dua.arabic),
@@ -291,7 +296,7 @@ class _Card extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              dua.meaning,
+              dua.meaning.tx,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: T.body(15, color: c.soft),
@@ -310,8 +315,8 @@ class DuaRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LinkRow(
     leading: const Niche(child: StarMark(value: 0, size: 22)),
-    title: dua.name,
-    sub: dua.when.isEmpty ? null : dua.when,
+    title: dua.name.tx,
+    sub: dua.when.isEmpty ? null : dua.when.tx,
     onTap: () => context.push('/dua/${dua.id}'),
   );
 }
@@ -326,8 +331,8 @@ class DuaGroupScreen extends StatelessWidget {
     final g = findDuaGroup(id) ?? duaGroups.first;
     return ScreenBody(
       header: PageHeader(
-        title: g.name,
-        sub: '${g.duas.length} duas',
+        title: g.name.tx,
+        sub: context.l10n.duaCount(digits(g.duas.length)),
         onBack: () => context.pop(),
       ),
       children: [
@@ -366,7 +371,7 @@ class _DuaCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        dua.name,
+                        dua.name.tx,
                         style: T.body(
                           17,
                           color: c.ink,
@@ -374,7 +379,7 @@ class _DuaCard extends StatelessWidget {
                         ),
                       ),
                       if (dua.when.isNotEmpty)
-                        Text(dua.when, style: T.body(14, color: c.muted)),
+                        Text(dua.when.tx, style: T.body(14, color: c.muted)),
                     ],
                   ),
                 ),
@@ -391,7 +396,7 @@ class _DuaCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              dua.source,
+              dua.source.cite,
               style: T.body(13, color: c.gold, weight: FontWeight.w600),
             ),
           ],

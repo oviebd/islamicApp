@@ -14,6 +14,8 @@ import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
 import '../you/past_days.dart';
 import 'add_amol.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// One deed, fully explained and fully sourced.
 class AmolScreen extends StatelessWidget {
@@ -22,42 +24,47 @@ class AmolScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final s = context.watch<SettingsBloc>().state;
     final a = s.amol(id), own = a.kind == AmolKind.own;
     final mine = s.mine.contains(id);
     void toggle() => toggleAmol(context, id);
     final season = switch (a) {
-      _ when own => 'Yours',
-      Amol(kind: AmolKind.note) => 'Good to know',
-      Amol(season: Season.occasion) => 'On occasion',
-      _ => a.season.name[0].toUpperCase() + a.season.name.substring(1),
+      _ when own => l.yours,
+      Amol(kind: AmolKind.note) => l.goodToKnow,
+      _ => switch (a.season) {
+        Season.daily => l.daily,
+        Season.weekly => l.weekly,
+        Season.monthly => l.monthly,
+        Season.yearly => l.yearly,
+        Season.occasion => l.onOccasion,
+      },
     };
     return ScreenBody(
       bottom: !a.canPick
           ? null
           : mine
-          ? OutlineButton('On your list. Remove', onTap: toggle)
-          : GoldButton('Add to my amols', onTap: toggle),
+          ? OutlineButton(l.onListRemove, onTap: toggle)
+          : GoldButton(l.addToMine, onTap: toggle),
       header: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           RoundButton(
             icon: LaylIcons.back,
             iconSize: 22,
-            label: 'Back',
+            label: l.back,
             onTap: () => context.pop(),
           ),
           if (own)
             ChoiceChipButton(
-              'Edit',
+              l.edit,
               on: false,
               onTap: () => context.push('/own/$id'),
             )
           else
             RoundButton(
               icon: LaylIcons.share,
-              label: 'Share',
+              label: l.share,
               onTap: () => context.push('/share/$id'),
             ),
         ],
@@ -73,13 +80,13 @@ class AmolScreen extends StatelessWidget {
               Tag(season),
               const SizedBox(height: 10),
               Text(
-                a.name,
+                a.title,
                 textAlign: TextAlign.center,
                 style: T.display(28, color: c.ink, height: 1.18),
               ),
               const SizedBox(height: 6),
               Text(
-                a.when,
+                a.when.tx,
                 textAlign: TextAlign.center,
                 style: T.body(16, color: c.soft),
               ),
@@ -93,10 +100,10 @@ class AmolScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (a.what.isNotEmpty)
-                  Text(a.what, style: T.body(17, color: c.ink, height: 1.5)),
+                  Text(a.what.tx, style: T.body(17, color: c.ink, height: 1.5)),
                 if (a.why.isNotEmpty) ...[
                   if (a.what.isNotEmpty) const SizedBox(height: 8),
-                  Text(a.why, style: T.body(17, color: c.soft, height: 1.5)),
+                  Text(a.why.tx, style: T.body(17, color: c.soft, height: 1.5)),
                 ],
               ],
             ),
@@ -107,7 +114,7 @@ class AmolScreen extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: ChoiceChipButton(
-              'Open the counter',
+              l.openCounter,
               on: false,
               onTap: () => context.push(
                 '/count/${context.read<DayCubit>().state.slotOf(id)}',
@@ -125,13 +132,17 @@ class AmolScreen extends StatelessWidget {
             if (a.remind.isNotEmpty)
               LinkRow(
                 leading: const IconNiche(LaylIcons.bell),
-                title: 'Remind me',
-                sub: own && !mine ? 'Rests until it is on your list' : a.remind,
+                title: l.remindMe,
+                sub: own && !mine
+                    ? l.restsUntil
+                    : own
+                    ? a.remind
+                    : a.remind.tx,
                 trailing: a.reminds && (mine || !own)
                     ? LaylSwitch(
                         key: const Key('remind'),
                         on: s.reminders.contains(id),
-                        label: 'Remind me of ${a.name}',
+                        label: l.remindMeOf(a.title),
                         onTap: () => context.read<SettingsBloc>().add(
                           ReminderToggled(id),
                         ),
@@ -141,7 +152,7 @@ class AmolScreen extends StatelessWidget {
             if (!own)
               LinkRow(
                 leading: const IconNiche(LaylIcons.flag),
-                title: 'Report an error',
+                title: l.reportError,
                 onTap: () => context.push('/report?amol=$id'),
               ),
           ],
@@ -152,10 +163,10 @@ class AmolScreen extends StatelessWidget {
 
   /// Where it is written, and what the schools say. Own amols have neither.
   List<Widget> _proof(BuildContext context, Amol a, Settings s) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     return [
       Text(
-        'Sources',
+        l.sourcesHead,
         style: T.body(16, color: c.ink, weight: FontWeight.w600),
       ),
       const SizedBox(height: 10),
@@ -176,7 +187,7 @@ class AmolScreen extends StatelessWidget {
                 widthFactor: 1,
                 heightFactor: 1,
                 child: Text(
-                  r,
+                  r.cite,
                   style: T.body(15, color: c.ink, weight: FontWeight.w500),
                 ),
               ),
@@ -194,22 +205,19 @@ class AmolScreen extends StatelessWidget {
         if (g.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text(g, style: T.body(14, color: c.muted)),
+            child: Text(g.cite, style: T.body(14, color: c.muted)),
           ),
       const SizedBox(height: 6),
-      Text(
-        'Waiting for a scholar to review it.',
-        style: T.body(14, color: c.muted),
-      ),
+      Text(l.waitingScholar, style: T.body(14, color: c.muted)),
       const SizedBox(height: 16),
       Group(
         children: [
           LinkRow(
             leading: const IconNiche(LaylIcons.scale),
-            title: 'Your school',
+            title: l.yourSchool,
             sub: s.school == School.notSure
-                ? 'All four. Waiting for reviewers'
-                : '${s.school.label}. Waiting for a reviewer',
+                ? l.allFour
+                : l.oneReviewer(s.school.label),
             onTap: () => context.push('/schools?amol=$id'),
           ),
         ],
@@ -238,11 +246,11 @@ class _OnItsDays extends StatelessWidget {
         LinkRow(
           key: const Key('its-day'),
           leading: const IconNiche(LaylIcons.calendar),
-          title: 'Shows by itself on its days',
+          title: context.l10n.showsItself,
           sub: d == null
-              ? 'You do not need to add it'
-              : '${today ? 'Today' : 'Next on ${longDate(d)}'}'
-                    '${amol.night ? ', after Maghrib' : ''}',
+              ? context.l10n.noNeedAdd
+              : '${today ? context.l10n.today : context.l10n.nextOn(longDate(d))}'
+                    '${amol.night ? context.l10n.afterMaghribSuffix : ''}',
           onTap: page == null
               ? null
               : () => context.push('/day/${dayKeyOf(page)}'),

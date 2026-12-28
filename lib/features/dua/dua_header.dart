@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
 import '../settings/look_button.dart';
+import '../../l10n/l10n.dart';
 
 /// The top of the Dua tab. Duas are read and zikr is counted, side by side.
 class DuaHeader extends StatelessWidget {
@@ -19,14 +20,17 @@ class DuaHeader extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text('Dua and dhikr', style: T.display(32, color: c.ink)),
+              child: Text(
+                context.l10n.duaAndDhikr,
+                style: T.display(32, color: c.ink),
+              ),
             ),
             const LookButton(),
           ],
         ),
         const SizedBox(height: 14),
         Segments(
-          labels: const ['Duas', 'Dhikr'],
+          labels: [context.l10n.duas, context.l10n.dhikr],
           index: zikr ? 1 : 0,
           onChanged: (i) => context.go(i == 0 ? '/dua' : '/zikr'),
         ),

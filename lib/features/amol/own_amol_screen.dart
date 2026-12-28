@@ -11,6 +11,7 @@ import '../../data/own_amol.dart';
 import '../../data/settings.dart';
 import '../reminders/reminder_cubit.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/l10n.dart';
 
 /// Writes a new amol of the person's own, or changes the one with [id].
 class OwnAmolScreen extends StatefulWidget {
@@ -82,7 +83,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
         out: widget.swap,
       ),
     );
-    say(context, _fresh ? 'Added to your amols' : 'Saved');
+    say(context, _fresh ? context.l10n.addedToMine : context.l10n.saved);
     // A swap began on the list of all amols, which has done its work.
     context.pop();
     if (widget.swap != null && context.canPop()) context.pop();
@@ -90,6 +91,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
 
   Future<void> _delete() async {
     final c = Layl.of(context), bloc = context.read<SettingsBloc>();
+    final l = context.l10n;
     final yes = await showModalBottomSheet<bool>(
       context: context,
       useRootNavigator: true,
@@ -106,17 +108,13 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Delete this amol?', style: T.display(24, color: c.ink)),
+              Text(l.deleteAsk, style: T.display(24, color: c.ink)),
               const SizedBox(height: 6),
-              Text(
-                'It leaves your lists and its reminder stops. This cannot be '
-                'undone. To stop it for a while, remove it from your list instead.',
-                style: T.body(16, color: c.soft),
-              ),
+              Text(l.deleteWarn, style: T.body(16, color: c.soft)),
               const SizedBox(height: 18),
-              GoldButton('Keep it', onTap: () => Navigator.of(x).pop(false)),
+              GoldButton(l.keepIt, onTap: () => Navigator.of(x).pop(false)),
               const SizedBox(height: 10),
-              OutlineButton('Delete', onTap: () => Navigator.of(x).pop(true)),
+              OutlineButton(l.delete, onTap: () => Navigator.of(x).pop(true)),
             ],
           ),
         ),
@@ -124,7 +122,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
     );
     if (yes != true || !mounted) return;
     bloc.add(OwnAmolDeleted(_a.id));
-    say(context, 'Deleted');
+    say(context, l.deleted);
     // Its own page may be underneath, and has nothing left to show.
     context.go('/today');
     context.push('/my-amols');
@@ -132,7 +130,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final refused = context.watch<ReminderCubit>().state == false;
     Widget head(String text) => Padding(
       padding: const EdgeInsets.only(top: 22, bottom: 10),
@@ -149,7 +147,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
         RoundButton(
           key: Key('$key-less'),
           icon: LaylIcons.minus,
-          label: '$label, less',
+          label: l.less(label),
           onTap: () => _clock(-by),
         ),
         SizedBox(
@@ -163,7 +161,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
         RoundButton(
           key: Key('$key-more'),
           icon: LaylIcons.plus,
-          label: '$label, more',
+          label: l.more(label),
           onTap: () => _clock(by),
         ),
       ],
@@ -171,31 +169,31 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
 
     return ScreenBody(
       bottom: GoldButton(
-        _fresh ? 'Add to my amols' : 'Save',
+        _fresh ? l.addToMine : l.save,
         onTap: _name.text.trim().isEmpty ? null : _save,
       ),
       header: PageHeader(
-        title: _fresh ? 'Write your own' : 'Edit your amol',
-        sub: 'Kept on this phone',
+        title: _fresh ? l.writeOwn : l.editOwn,
+        sub: l.settingsSub,
         onBack: () => context.pop(),
       ),
       children: [
-        head('What do you want to do?'),
+        head(l.whatDo),
         LaylField(
           key: const Key('own-name'),
-          hint: 'A few words',
-          label: 'Name of your amol',
+          hint: l.fewWords,
+          label: l.amolName,
           controller: _name,
           max: OwnAmol.maxName,
           onChanged: (_) => setState(() {}),
         ),
-        head('On which days?'),
+        head(l.whichDays),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
             ChoiceChipButton(
-              'Every day',
+              l.everyDay,
               on: _a.isDaily,
               onTap: () => setState(() => _a = _a.copyWith(days: everyDay)),
             ),
@@ -208,11 +206,11 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
               ),
           ],
         ),
-        head('A note to yourself, if you like'),
+        head(l.noteHead),
         LaylField(
           key: const Key('own-note'),
           hint: '',
-          label: 'A note to yourself',
+          label: l.noteLabel,
           lines: 3,
           controller: _note,
           max: OwnAmol.maxNote,
@@ -222,12 +220,12 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
         Group(
           children: [
             LinkRow(
-              title: 'Remind me',
-              sub: _remind ? _a.remindLine : 'Off',
+              title: l.remindMe,
+              sub: _remind ? _a.remindLine : l.off,
               trailing: LaylSwitch(
                 key: const Key('own-remind'),
                 on: _remind,
-                label: 'Remind me',
+                label: l.remindMe,
                 onTap: _toggleRemind,
               ),
             ),
@@ -237,14 +235,13 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
           if (refused && !_asking) ...[
             const SizedBox(height: 10),
             Text(
-              'Your phone does not allow reminders yet, so this one will not '
-              'come. Turn on notifications for Sunnah in the phone settings.',
+              l.ownRefused,
               style: T.body(15, color: c.gold, weight: FontWeight.w600),
             ),
           ],
           const SizedBox(height: 14),
           Segments(
-            labels: const ['After a prayer', 'At a time'],
+            labels: [l.afterPrayerTab, l.atTimeTab],
             index: _a.after == null ? 1 : 0,
             onChanged: (i) => setState(
               () => _a = _a.copyWith(after: () => i == 0 ? Prayer.isha : null),
@@ -268,25 +265,22 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
             )
           else ...[
             step(
-              'Hour',
-              _a.clock.replaceFirst(RegExp(r':\d+'), ''),
+              l.hour,
+              _a.clock.replaceFirst(RegExp(r':[0-9০-৯]+'), ''),
               60,
               'hour',
             ),
             const SizedBox(height: 10),
             step(
-              'Minutes',
-              (_a.at % 60).toString().padLeft(2, '0'),
+              l.minutesWord,
+              digits((_a.at % 60).toString().padLeft(2, '0')),
               5,
               'minute',
             ),
           ],
         ],
         const SizedBox(height: 20),
-        Text(
-          'This is yours. The app gives it no source and no reward.',
-          style: T.body(14, color: c.muted),
-        ),
+        Text(l.ownNoReward, style: T.body(14, color: c.muted)),
         if (!_fresh) ...[
           const SizedBox(height: 6),
           Align(
@@ -294,7 +288,7 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
             child: Transform.translate(
               offset: const Offset(-12, 0),
               child: TextLink(
-                'Delete this amol',
+                l.deleteThis,
                 size: 14,
                 color: c.muted,
                 onTap: _delete,

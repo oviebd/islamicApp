@@ -2,4 +2,9 @@
 <resources>
     <string name="widget_small">Time left until the next prayer</string>
     <string name="widget_wide">The next prayer and your amols for today</string>
+    <string name="widget_small_name">Next prayer</string>
+    <string name="widget_wide_name">Next prayer and your amols</string>
+    <string name="widget_open">Open the app</string>
+    <string name="widget_fill">to fill this in</string>
+    <string name="widget_mark" formatted="false">Mark %s done</string>
 </resources>

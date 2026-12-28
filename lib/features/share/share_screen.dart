@@ -14,6 +14,8 @@ import '../../core/widgets/screen.dart';
 import '../../data/amols.dart';
 import '../../data/share_repository.dart';
 import '../clock/day_cubit.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 class _Look {
   const _Look(
@@ -28,6 +30,13 @@ class _Look {
   final String name;
   final Color top, foot, ink, line, dark, glow;
 }
+
+/// The stored [name] of a look, in the language of the app.
+String lookName(String name) => switch (name) {
+  'Night' => tr.lookNight,
+  'Day' => tr.lookDay,
+  _ => tr.lookDawn,
+};
 
 const _looks = [
   _Look(
@@ -85,7 +94,7 @@ class _ShareScreenState extends State<ShareScreen> {
       await share.picture(
         data!.buffer.asUint8List(),
         name: 'sunnah-${a.id}.png',
-        text: '${a.name}. ${a.sources.first}',
+        text: '${a.title}. ${a.sources.first.cite}',
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -108,7 +117,7 @@ class _ShareScreenState extends State<ShareScreen> {
                   child: Press(
                     key: Key('look-${l.name}'),
                     onTap: () => setState(() => _look = i),
-                    label: l.name,
+                    label: lookName(l.name),
                     selected: i == _look,
                     excludeChild: true,
                     child: AnimatedContainer(
@@ -133,12 +142,12 @@ class _ShareScreenState extends State<ShareScreen> {
             ],
           ),
           const SizedBox(height: 18),
-          GoldButton('Share', onTap: _busy ? null : () => _share(a)),
+          GoldButton(context.l10n.share, onTap: _busy ? null : () => _share(a)),
         ],
       ),
       header: PageHeader(
-        title: 'Share',
-        sub: 'A card for family and friends',
+        title: context.l10n.share,
+        sub: context.l10n.shareCard,
         onBack: () => context.pop(),
       ),
       children: [
@@ -224,25 +233,25 @@ class ShareCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    amol.name,
+                    amol.title,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: T.display(
-                      amol.name.length > 30 ? 22 : 29,
+                      amol.title.length > 30 ? 22 : 29,
                       color: l.ink,
                       height: 1.12,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    amol.what,
+                    amol.what.tx,
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                     style: T.body(15, color: l.ink),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    amol.sources.first,
+                    amol.sources.first.cite,
                     style: T.body(12, color: l.ink.withValues(alpha: .85)),
                   ),
                 ],

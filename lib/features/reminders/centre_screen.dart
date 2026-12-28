@@ -15,6 +15,7 @@ import '../clock/day_cubit.dart';
 import '../prayers/adjust_screen.dart' show nextJamaah;
 import '../settings/settings_bloc.dart';
 import 'reminder_cubit.dart';
+import '../../l10n/l10n.dart';
 
 /// Every reminder in one list. Nothing hidden.
 class CentreScreen extends StatelessWidget {
@@ -23,6 +24,7 @@ class CentreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
+    final l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
     final allowed = context.watch<ReminderCubit>().state;
@@ -57,7 +59,7 @@ class CentreScreen extends StatelessWidget {
     Widget early(Prayer? p, String title, DateTime at) => row(
       earlyId(p),
       title,
-      '${hm(at.subtract(Duration(minutes: s.earlyLead)))}, before ${hm(at)}',
+      l.beforeTime(hm(at.subtract(Duration(minutes: s.earlyLead))), hm(at)),
     );
     Widget jamaah(Gathering g) {
       final time = s.jamaah[g];
@@ -66,7 +68,7 @@ class CentreScreen extends StatelessWidget {
         return LinkRow(
           key: Key('set-${g.reminder}'),
           title: g.label,
-          sub: 'Set a time first',
+          sub: l.setTimeFirst,
           onTap: open,
         );
       }
@@ -75,17 +77,18 @@ class CentreScreen extends StatelessWidget {
         g.reminder,
         g.label,
         start == null
-            ? 'The fixed time is outside the time of ${g.prayer.label} now, so '
-                  'no reminder comes'
-            : '${hm(start.subtract(Duration(minutes: s.jamaahLead)))}, '
-                  'before ${hm(start)}',
+            ? l.outsideTime(g.prayer.label)
+            : l.beforeTime(
+                hm(start.subtract(Duration(minutes: s.jamaahLead))),
+                hm(start),
+              ),
       );
     }
 
     return ScreenBody(
       header: PageHeader(
-        title: 'Reminders',
-        sub: 'Everything the app may say to you',
+        title: l.reminders,
+        sub: l.centreSub,
         onBack: () => context.pop(),
       ),
       children: [
@@ -97,18 +100,14 @@ class CentreScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Your phone does not allow reminders yet',
+                  l.notAllowed,
                   style: T.body(17, color: c.ink, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  'Allow them here. If nothing happens, open the phone settings, '
-                  'find the Sunnah app, and turn on notifications.',
-                  style: T.body(15, color: c.soft),
-                ),
+                Text(l.notAllowedHelp, style: T.body(15, color: c.soft)),
                 const SizedBox(height: 10),
                 ChoiceChipButton(
-                  'Allow reminders',
+                  l.allowReminders,
                   on: true,
                   onTap: () => context.read<ReminderCubit>().ask(),
                 ),
@@ -124,15 +123,15 @@ class CentreScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Next', style: T.body(14, color: c.muted)),
+                      Text(l.nextLabel, style: T.body(14, color: c.muted)),
                       Text(
                         next == null
-                            ? 'Nothing is planned'
+                            ? l.nothingPlanned
                             : next.kind == ReminderKind.prayer
                             ? next.title
                             : next.kind == ReminderKind.early
-                            ? 'At ${hm(next.at)}: ${next.title}'
-                            : '${next.title}, ${hm(next.at)}',
+                            ? l.atColon(hm(next.at), next.title)
+                            : l.commaJoin(next.title, hm(next.at)),
                         key: const Key('next-reminder'),
                         style: T.body(
                           17,
@@ -145,51 +144,47 @@ class CentreScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 ChoiceChipButton(
-                  'Send a test',
+                  l.sendTest,
                   on: false,
                   onTap: () {
                     context.read<ReminderCubit>().test();
-                    say(context, 'It should arrive now');
+                    say(context, l.shouldArrive);
                   },
                 ),
               ],
             ),
           ),
-        const SectionHead('Special days'),
+        SectionHead(l.specialDays),
         Group(
           joined: true,
           children: [
             row(
               'evening-before',
-              'The evening before',
-              'Half an hour after Maghrib, ${at(d.maghrib, 30)}',
+              l.eveningBefore,
+              l.halfHourAfter(at(d.maghrib, 30)),
             ),
             LinkRow(
-              title: 'Suhoor alarm',
-              sub: '${s.suhoorLead} minutes before Fajr, on days you fast',
+              title: l.suhoorAlarm,
+              sub: l.suhoorAlarmSub(digits(s.suhoorLead)),
               trailing: LaylSwitch(
                 on: s.suhoorAlarm,
-                label: 'Suhoor alarm',
+                label: l.suhoorAlarm,
                 onTap: () => bloc.add(const SuhoorAlarmToggled()),
               ),
             ),
-            row(
-              'friday',
-              'Friday ghusl (full bath)',
-              'Two hours before Dhuhr on Friday',
-            ),
-            row('hour', 'Friday, the hour of dua', 'One hour before Maghrib'),
-            row('salawat', 'More salawat on Friday', 'Friday morning'),
+            row('friday', l.fridayGhusl, l.twoHoursBefore),
+            row('hour', l.fridayHour, l.hourBefore),
+            row('salawat', l.salawatFriday, l.fridayMorning),
           ],
         ),
-        const SectionHead('Prayers'),
+        SectionHead(l.prayersHead),
         Group(
           joined: true,
           children: [
             for (final p in Prayer.values) row(p.name, p.label, hm(d.of(p))),
           ],
         ),
-        const SectionHead('Before a prayer'),
+        SectionHead(l.beforePrayer),
         Group(
           joined: true,
           children: [
@@ -198,15 +193,15 @@ class CentreScreen extends StatelessWidget {
               chosen: s.earlyLead,
               onChosen: (n) => bloc.add(EarlyLeadChosen(n)),
             ),
-            early(Prayer.fajr, 'Fajr', d.fajr),
-            early(null, 'Sunrise', d.sunrise),
-            early(Prayer.dhuhr, 'Dhuhr', d.dhuhr),
-            early(Prayer.asr, 'Asr', d.asr),
-            early(Prayer.maghrib, 'Maghrib (sunset)', d.maghrib),
-            early(Prayer.isha, 'Isha', d.isha),
+            early(Prayer.fajr, l.fajr, d.fajr),
+            early(null, l.sunrise, d.sunrise),
+            early(Prayer.dhuhr, l.dhuhr, d.dhuhr),
+            early(Prayer.asr, l.asr, d.asr),
+            early(Prayer.maghrib, l.maghribSunset, d.maghrib),
+            early(Prayer.isha, l.isha, d.isha),
           ],
         ),
-        const SectionHead('Before the jamaah'),
+        SectionHead(l.beforeJamaah),
         Group(
           joined: true,
           children: [
@@ -218,33 +213,26 @@ class CentreScreen extends StatelessWidget {
             for (final g in Gathering.values) jamaah(g),
           ],
         ),
-        const SectionHead('Dhikr'),
+        SectionHead(l.dhikr),
         Group(
           joined: true,
           children: [
-            row('morning', 'Morning', 'After Fajr, ${at(d.fajr, 20)}'),
-            row('evening', 'Evening', 'After Asr, ${at(d.asr, 20)}'),
-            row('sleep', 'Sleep', 'After Isha, ${at(d.isha, 60)}'),
+            row('morning', l.morning, l.afterAt(l.fajr, at(d.fajr, 20))),
+            row('evening', l.evening, l.afterAt(l.asr, at(d.asr, 20))),
+            row('sleep', l.sleep, l.afterAt(l.isha, at(d.isha, 60))),
             _DhikrTimes(
               chosen: s.dhikrTimes,
               onChosen: (n) => bloc.add(DhikrTimesChosen(n)),
             ),
           ],
         ),
-        const SectionHead('Duas'),
+        SectionHead(l.duas),
         Group(
           joined: true,
-          children: [
-            row(
-              'dua-now',
-              'Dua of the moment',
-              'At iftar on a fasting day, at the new moon and in the last ten '
-                  'nights',
-            ),
-          ],
+          children: [row('dua-now', l.duaMoment, l.duaMomentSub)],
         ),
         if (own.isNotEmpty) ...[
-          const SectionHead('Yours'),
+          SectionHead(l.yours),
           Group(
             joined: true,
             children: [
@@ -253,39 +241,25 @@ class CentreScreen extends StatelessWidget {
             ],
           ),
         ],
-        const SectionHead('Voluntary prayers'),
+        SectionHead(l.voluntaryPrayers),
         Group(
           joined: true,
           children: [
-            row(
-              'ishraq',
-              'After sunrise (ishraq)',
-              'About ${at(d.sunrise, 20)}',
-            ),
-            row(
-              'rawatib',
-              '12 rakahs of sunnah',
-              'Once a day, just after Fajr begins',
-            ),
-            row(
-              'duha',
-              'Duha (chasht)',
-              'Two hours after sunrise, ${at(d.sunrise, 120)}',
-            ),
-            row('witr', 'Witr', 'After Isha, ${at(d.isha, 30)}'),
-            row(
-              'tahajjud',
-              'Tahajjud',
-              'The last third of the night, ${hm(v.lastThird)}',
-            ),
+            row('ishraq', l.ishraqRow, l.about(at(d.sunrise, 20))),
+            row('rawatib', l.rawatibTitle, l.onceFajr),
+            row('duha', l.duhaName, l.twoHoursSunrise(at(d.sunrise, 120))),
+            row('witr', l.witr, l.afterAt(l.isha, at(d.isha, 30))),
+            row('tahajjud', l.tahajjud, l.lastThirdAt(hm(v.lastThird))),
           ],
         ),
         const SizedBox(height: 16),
         Text(
-          'Your phone keeps the next $limit reminders of the app. The more you '
-          'turn on, the sooner they run out. '
-          '${plan.length < limit || allowed != true ? '' : 'Yours are set until ${longDate(plan.last.at)}. '}'
-          'Open the app to set the next ones.',
+          [
+            l.keepsNext(digits(limit)),
+            if (plan.length >= limit && allowed == true)
+              l.setUntil(longDate(plan.last.at)),
+            l.openToSet,
+          ].join(' '),
           style: T.body(14, color: c.muted),
         ),
       ],
@@ -307,7 +281,7 @@ class _DhikrTimes extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'A short dhikr, times a day, between Duha and Isha',
+          context.l10n.dhikrTimesHint,
           style: T.body(15, color: Layl.of(context).muted),
         ),
         const SizedBox(height: 10),
@@ -317,7 +291,7 @@ class _DhikrTimes extends StatelessWidget {
           children: [
             for (var n = 0; n <= 3; n++)
               ChoiceChipButton(
-                n == 0 ? 'Off' : '$n',
+                n == 0 ? context.l10n.off : digits(n),
                 key: Key('dhikr-times-$n'),
                 on: n == chosen,
                 onTap: () => onChosen(n),
@@ -348,7 +322,7 @@ class _Leads extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Minutes before',
+          context.l10n.minutesBefore,
           style: T.body(15, color: Layl.of(context).muted),
         ),
         const SizedBox(height: 10),
@@ -358,7 +332,7 @@ class _Leads extends StatelessWidget {
           children: [
             for (final n in Settings.leads)
               ChoiceChipButton(
-                '$n',
+                digits(n),
                 key: Key('$name-lead-$n'),
                 on: n == chosen,
                 onTap: () => onChosen(n),

@@ -4,6 +4,7 @@ import 'amols.dart';
 import 'day_view.dart';
 import 'hijri_date.dart';
 import 'prayer_repository.dart';
+import '../l10n/l10n.dart';
 
 enum DayMark { none, fast, friday, great }
 
@@ -22,101 +23,88 @@ class DayPlan extends Equatable {
     final week = weekday == 1 || weekday == 4, friday = weekday == 5;
     if (h.isEid) {
       return DayPlan(
-        h.month == 10 ? 'Eid al-Fitr' : 'Eid al-Adha',
-        'The Eid prayer, takbir and good food. There is no fasting today.',
+        h.month == 10 ? tr.planEidFitr : tr.planEidAdha,
+        tr.planEidSub,
         DayMark.great,
         source: 'Bukhari 1990',
       );
     }
     if (h.noFasting) {
-      return const DayPlan(
-        'Days of Tashriq',
-        'Days of eating, drinking and remembering Allah. There is no fasting.',
+      return DayPlan(
+        tr.planTashriq,
+        tr.planTashriqSub,
         DayMark.great,
         source: 'Muslim 1141',
       );
     }
     if (h.isRamadan) {
       return DayPlan(
-        'Ramadan, day ${h.day}',
-        h.day < 20
-            ? 'Fast from Fajr to Maghrib.'
-            : 'The last ten nights. Look for Laylat al-Qadr in the odd nights.',
+        tr.ramadanDay(digits(h.day)),
+        h.day < 20 ? tr.planFastHours : tr.planLastTen,
         DayMark.fast,
         source: h.day < 20 ? null : 'Bukhari 2017',
       );
     }
     if (h.isArafah) {
-      return const DayPlan(
-        'The Day of Arafah',
-        'Fast, if you are not on Hajj. It expiates the sins of the year '
-            'before and the year after.',
+      return DayPlan(
+        tr.planArafah,
+        tr.planArafahSub,
         DayMark.great,
         source: 'Muslim 1162',
       );
     }
     if (h.month == 12 && h.day < 9) {
       return DayPlan(
-        'Dhul Hijjah, day ${h.day}',
-        'Good deeds in these ten days are better than in any others.',
+        tr.planDhulDay(digits(h.day)),
+        tr.planDhulSub,
         week ? DayMark.fast : DayMark.great,
         source: 'Bukhari 969',
       );
     }
     if (h.isAshura) {
       return DayPlan(
-        h.day == 10 ? 'Ashura' : 'The 9th of Muharram',
-        'Fast the 9th and the 10th together.',
+        h.day == 10 ? tr.ashura : tr.planNinth,
+        tr.planAshuraSub,
         DayMark.great,
         source: 'Muslim 1134',
       );
     }
     if (h.isWhiteDay && week) {
       return DayPlan(
-        '$day and White Day fast',
-        'One fast covers both. Just plan your suhoor.',
+        tr.weekdayWhiteFast(day),
+        tr.planBothSub,
         DayMark.fast,
         source: 'Tirmidhi 761',
       );
     }
     if (h.isWhiteDay) {
       return DayPlan(
-        friday ? 'White Day fast and Friday' : 'White Day fast',
-        friday
-            ? 'Fast, take ghusl, go early and send more salawat.'
-            : 'The 13th, 14th and 15th of each lunar month.',
+        friday ? tr.planWhiteFri : tr.planWhite,
+        friday ? tr.planWhiteFriSub : tr.planWhiteSub,
         DayMark.fast,
         source: 'Tirmidhi 761',
       );
     }
     if (week) {
       return DayPlan(
-        '$day fast',
-        'Deeds are presented to Allah on Mondays and Thursdays.',
+        tr.weekdayFast(day),
+        tr.planWeekSub,
         DayMark.fast,
         source: 'Tirmidhi 747',
       );
     }
     if (friday) {
-      return const DayPlan(
-        'Sunnahs of Friday',
-        'Take ghusl, go early, and make dua before Maghrib.',
+      return DayPlan(
+        tr.planFriday,
+        tr.planFridaySub,
         DayMark.friday,
         source: 'Bukhari 883',
       );
     }
     if (amolsOn(h).isNotEmpty) {
-      return const DayPlan(
-        'Small and regular',
-        'Your own amols, and what belongs to this day.',
-        DayMark.none,
-      );
+      return DayPlan(tr.planRegular, tr.planRegularSub, DayMark.none);
     }
-    return const DayPlan(
-      'Your amols, nothing extra',
-      'An ordinary day. Small deeds done regularly are loved most.',
-      DayMark.none,
-    );
+    return DayPlan(tr.planNothing, tr.planNothingSub, DayMark.none);
   }
 
   @override
@@ -156,74 +144,60 @@ List<DayLine> timeline(HijriDate h, PrayerDay before, PrayerDay d) {
     if (h.isRamadan && h.day > 20)
       DayLine(
         before.maghrib,
-        'The night of the ${h.day}',
-        h.day.isOdd
-            ? 'An odd night. Pray, and ask to be forgiven'
-            : 'Pray more, and wake the family',
+        tr.nightOfThe(digits(h.day)),
+        h.day.isOdd ? tr.oddNight : tr.prayWake,
         amol: 'ten',
         big: h.day.isOdd,
       )
     else if (fast)
-      DayLine(
-        before.maghrib,
-        'The evening before',
-        'Make the intention and set the alarm',
-        amol: amol,
-      ),
+      DayLine(before.maghrib, tr.eveningBeforeLine, tr.intendAlarm, amol: amol),
     if (fast)
       DayLine(
         d.fajr,
-        'Suhoor ends',
-        h.isWhiteDay && week && !h.isRamadan
-            ? 'One fast for two reasons'
-            : plan.title,
+        tr.suhoorEnds,
+        h.isWhiteDay && week && !h.isRamadan ? tr.oneFastTwo : plan.title,
         amol: amol,
         big: true,
       )
     else
-      DayLine(d.fajr, 'Fajr', 'Morning dhikr after it', amol: 'morning'),
+      DayLine(d.fajr, tr.fajr, tr.morningAfter, amol: 'morning'),
     if (h.isEid)
-      DayLine(
-        d.sunrise,
-        'Sunrise',
-        'The Eid prayer follows. Your mosque sets the time',
-        big: true,
-      )
+      DayLine(d.sunrise, tr.sunrise, tr.eidFollows, big: true)
     else if (friday) ...[
       DayLine(
         d.dhuhr.subtract(const Duration(hours: 1)),
-        'Take ghusl and go early',
-        'Wear perfume, and listen to the khutbah quietly',
+        tr.ghuslEarly,
+        tr.perfumeListen,
         amol: 'friday',
         big: true,
       ),
       DayLine(
         d.dhuhr,
-        'Jumuah',
-        'More salawat through the day',
+        tr.jumuah,
+        tr.salawatThrough,
         amol: 'salawat',
         big: true,
       ),
     ] else
       DayLine(
         d.sunrise.add(const Duration(hours: 2)),
-        'Duha (chasht)',
-        'Two rakahs in the forenoon',
+        tr.duhaName,
+        tr.duhaLine,
         amol: 'duha',
       ),
-    DayLine(d.asr, 'Asr', 'Evening dhikr after it', amol: 'evening'),
+    DayLine(d.asr, tr.asr, tr.eveningAfter, amol: 'evening'),
     if (friday)
       DayLine(
         d.maghrib.subtract(const Duration(hours: 1)),
-        'The hour of dua',
-        'Ask for what you need',
+        tr.hourOfDua,
+        tr.askNeed,
         amol: 'hour',
         big: true,
       ),
     DayLine(
       d.maghrib,
-      fast ? 'Iftar' : 'Maghrib',
-      fast ? 'Break your fast' : 'The next Hijri day begins',
+      fast ? tr.iftar : tr.maghrib,
+      fast ? tr.breakFastLine : tr.nextHijriDay,
       big: fast,
     ),
   ];

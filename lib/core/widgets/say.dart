@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/layl.dart';
 import 'controls.dart';
+import '../../l10n/l10n.dart';
 
 /// A short word at the foot of the screen, gone by itself. With [undo] it can
 /// be taken back while it is there.
@@ -43,7 +44,7 @@ void say(BuildContext context, String text, {VoidCallback? undo}) {
                   Semantics(
                     container: true,
                     child: TextLink(
-                      'Undo',
+                      context.l10n.undo,
                       size: 14,
                       color: c.bg,
                       onTap: () {

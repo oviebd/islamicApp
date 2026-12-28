@@ -20,6 +20,13 @@ struct Saved: Decodable {
     let title: String
     let done: Bool
   }
+  /// The widget's own words, in the language of the app.
+  struct Words: Decodable {
+    let done: String
+    let notDone: String
+  }
+
+  let words: Words?
 
   let ends: Double
   let events: [Event]
@@ -33,6 +40,12 @@ struct Saved: Decodable {
   }
 }
 
+/// For what is shown before the app has written, or in the list of widgets:
+/// these follow the language of the phone.
+private func said(_ english: String, _ bangla: String) -> String {
+  Locale.preferredLanguages.first?.hasPrefix("bn") == true ? bangla : english
+}
+
 private func moment(_ milliseconds: Double) -> Date {
   Date(timeIntervalSince1970: milliseconds / 1000)
 }
@@ -41,6 +54,7 @@ struct Entry: TimelineEntry {
   let date: Date
   var event: Saved.Event?
   var now: Saved.Now?
+  var words: Saved.Words?
   var amols: [Saved.Amol] = []
   /// After Fajr the stars belong to a day that is over.
   var over = false
@@ -53,6 +67,7 @@ struct Entry: TimelineEntry {
       date: time,
       event: saved.events.first { moment($0.at) > time },
       now: saved.now.last { moment($0.from) <= time },
+      words: saved.words,
       amols: saved.amols,
       over: time >= moment(saved.ends))
   }
@@ -101,7 +116,7 @@ struct WidgetView: View {
       if let event = entry.event {
         if family == .systemSmall { small(event) } else { medium(event) }
       } else {
-        Text("Open the app to fill this in")
+        Text(said("Open the app to fill this in", "তথ্য আনতে অ্যাপটি খুলুন"))
           .font(.footnote)
           .foregroundColor(colors.ink)
       }
@@ -161,7 +176,10 @@ struct WidgetView: View {
         }
         .frame(maxHeight: .infinity)
         .accessibilityElement(children: .combine)
-        .accessibilityValue(done ? "Done" : "Not done")
+        .accessibilityValue(
+          done
+            ? entry.words?.done ?? said("Done", "হয়েছে")
+            : entry.words?.notDone ?? said("Not done", "বাকি"))
       }
       Spacer(minLength: 0)
     }
@@ -187,8 +205,11 @@ struct SunnahWidget: Widget {
     StaticConfiguration(kind: "SunnahWidget", provider: Provider()) { entry in
       WidgetView(entry: entry)
     }
-    .configurationDisplayName("Now and next prayer")
-    .description("What fits this moment, the next prayer and your amols.")
+    .configurationDisplayName(said("Now and next prayer", "এখন ও পরের নামাজ"))
+    .description(
+      said(
+        "What fits this moment, the next prayer and your amols.",
+        "এই মুহূর্তের করণীয়, পরের নামাজ ও আপনার আমল।"))
     .supportedFamilies([.systemSmall, .systemMedium])
   }
 }

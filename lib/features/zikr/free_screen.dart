@@ -12,6 +12,8 @@ import '../../core/widgets/screen.dart';
 import '../../data/zikr.dart';
 import '../settings/settings_bloc.dart';
 import 'zikr_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// A string of 33 beads for any phrase.
 class FreeScreen extends StatelessWidget {
@@ -27,31 +29,33 @@ class FreeScreen extends StatelessWidget {
     final still = MediaQuery.disableAnimationsOf(context);
     final total = z.totals[z.phrase] ?? 0;
     final of = z.target == 0
-        ? 'Open count'
+        ? context.l10n.openCount
         : z.freeFull
-        ? 'Complete'
-        : 'of ${z.target}';
+        ? context.l10n.complete
+        : context.l10n.ofTarget(digits(z.target));
     return ScreenBody(
       bottom: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Segments(
-            labels: const ['33', '100', 'Open'],
+            labels: [digits(33), digits(100), context.l10n.openTarget],
             index: math.max(0, _targets.indexOf(z.target)),
             onChanged: (i) => bloc.add(TargetChosen(_targets[i])),
           ),
           const SizedBox(height: 10),
           Center(
             child: TextLink(
-              'Start again',
+              context.l10n.startAgain,
               onTap: () => bloc.add(const FreeReset()),
             ),
           ),
         ],
       ),
       header: PageHeader(
-        title: 'Free counter',
-        sub: total == 0 ? 'Any phrase, any number' : '$total today',
+        title: context.l10n.freeCounter,
+        sub: total == 0
+            ? context.l10n.anyPhrase
+            : context.l10n.totalToday(digits(total)),
         onBack: () => context.pop(),
       ),
       children: [
@@ -66,7 +70,7 @@ class FreeScreen extends StatelessWidget {
               itemCount: freePhrases.length,
               separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (_, i) => ChoiceChipButton(
-                freePhrases[i].$1,
+                freePhrases[i].$1.tx,
                 on: i == z.phrase,
                 onTap: () => bloc.add(PhraseChosen(i)),
               ),
@@ -104,8 +108,8 @@ class FreeScreen extends StatelessWidget {
                   aspectRatio: 1,
                   child: Semantics(
                     button: true,
-                    label: 'Count one',
-                    value: '${z.free} $of',
+                    label: context.l10n.countOne,
+                    value: '${digits(z.free)} $of',
                     child: Press(
                       key: const Key('beads'),
                       onTap: () {
@@ -129,7 +133,7 @@ class FreeScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              '${z.free}',
+                              digits(z.free),
                               key: const Key('free-count'),
                               style: T.number(
                                 76,

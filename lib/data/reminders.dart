@@ -10,6 +10,8 @@ import 'prayer_repository.dart';
 import 'settings.dart';
 import 'waits.dart';
 import 'zikr.dart';
+import '../l10n/l10n.dart';
+import '../l10n/content.dart';
 
 /// [early] comes before a prayer, a sunrise or a congregation. [dhikr] is a
 /// short one at no set hour, the first to go when the list is full.
@@ -65,8 +67,8 @@ List<Reminder> planReminders(
       add(
         ReminderKind.early,
         d.sunrise.subtract(early),
-        'Sunrise in ${s.earlyLead} min',
-        'Fajr time ends at ${hm(d.sunrise)}',
+        tr.earlyTitle(tr.sunrise, digits(s.earlyLead)),
+        tr.fajrEndsAt(hm(d.sunrise)),
         '/today',
       );
     }
@@ -77,7 +79,7 @@ List<Reminder> planReminders(
       );
       final start = on(g.reminder) ? s.jamaah[g]?.on(d, p, next.fajr) : null;
       final call = start?.subtract(Duration(minutes: s.jamaahLead));
-      final jamaah = g == Gathering.jumuah ? 'Jumuah' : 'jamaah';
+      final jamaah = g == Gathering.jumuah ? tr.jumuah : tr.gatheringJamaah;
       // Two reminders for one prayer within ten minutes are said as one.
       final joined =
           on(earlyId(p)) &&
@@ -95,15 +97,16 @@ List<Reminder> planReminders(
           ReminderKind.early,
           when,
           joined
-              ? '${p.label} at ${hm(at)}, $jamaah at ${hm(start!)}'
-              : '${p.label} in ${s.earlyLead} min',
+              ? tr.prayerAtJamaah(p.label, hm(at), jamaah, hm(start!))
+              : tr.earlyTitle(p.label, digits(s.earlyLead)),
           joined
-              ? '${p.label} starts in ${at.difference(when).inMinutes} min'
+              ? tr.startsInMin(p.label, digits(at.difference(when).inMinutes))
               : switch (p) {
-                  Prayer.fajr when facts.isFastDay =>
-                    'Suhoor ends at ${hm(at)}',
-                  Prayer.maghrib when facts.isFastDay => 'Iftar at ${hm(at)}',
-                  _ => 'Starts at ${hm(at)}',
+                  Prayer.fajr when facts.isFastDay => tr.suhoorEndsAtTime(
+                    hm(at),
+                  ),
+                  Prayer.maghrib when facts.isFastDay => tr.iftarAt(hm(at)),
+                  _ => tr.startsAt(hm(at)),
                 },
           '/today',
         );
@@ -112,23 +115,27 @@ List<Reminder> planReminders(
         add(
           ReminderKind.early,
           call,
-          '${g == Gathering.jumuah ? 'Jumuah' : '${p.label} jamaah'}'
-              ' in ${s.jamaahLead} min',
-          'Starts at ${hm(start!)}',
+          g == Gathering.jumuah
+              ? tr.earlyTitle(tr.jumuah, digits(s.jamaahLead))
+              : tr.jamaahIn(p.label, digits(s.jamaahLead)),
+          tr.startsAt(hm(start!)),
           '/today',
         );
       }
       if (on(p.name)) {
         final body = p == Prayer.maghrib && facts.isFastDay
-            ? 'Time to break your fast'
-            : 'Prayer time in ${s.city.name}';
+            ? tr.breakFast
+            : tr.prayerTimeIn(s.city.name.tx);
         add(
           ReminderKind.prayer,
           at,
-          '${p.label}, ${hm(at)}',
+          tr.prayerTitle(p.label, hm(at)),
           withPrayer
-              ? '$body. ${g == Gathering.jumuah ? 'Jumuah' : 'Jamaah'}'
-                    ' at ${hm(start!)}'
+              ? tr.withJamaah(
+                  body,
+                  g == Gathering.jumuah ? tr.jumuah : tr.jamaahWord,
+                  hm(start!),
+                )
               : body,
           '/today',
         );
@@ -144,8 +151,8 @@ List<Reminder> planReminders(
       add(
         ReminderKind.quiet,
         at,
-        set.name,
-        '${set.duas.length} short duas',
+        tr.localeName == 'bn' ? amolById(id).title : set.name,
+        tr.shortDuas(digits(set.duas.length)),
         '/count/$id',
       );
     }
@@ -155,8 +162,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.maghrib.add(const Duration(minutes: 1)),
-          'Dua at iftar',
-          'Open it and read.',
+          tr.duaAtIftar,
+          tr.openRead,
           '/dua/iftar',
         );
       }
@@ -164,8 +171,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.maghrib.add(const Duration(minutes: 20)),
-          'Dua on seeing the new moon',
-          'For the first evening of ${n.monthName}.',
+          tr.duaNewMoon,
+          tr.forFirstEvening(n.monthName),
           '/dua/crescent',
         );
       }
@@ -173,8 +180,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.maghrib.add(const Duration(minutes: 45)),
-          'Dua of Laylat al-Qadr',
-          'One of the last ten nights.',
+          tr.duaQadr,
+          tr.lastTenNight,
           '/dua/qadr',
         );
       }
@@ -196,13 +203,7 @@ List<Reminder> planReminders(
         final a = amolById(
           shortDhikr[(number * s.dhikrTimes + k) % shortDhikr.length],
         );
-        add(
-          ReminderKind.dhikr,
-          at,
-          a.name,
-          'Any time is good.',
-          '/amol/${a.id}',
-        );
+        add(ReminderKind.dhikr, at, a.title, tr.anyTimeGood, '/amol/${a.id}');
       }
     }
     if (on('evening-before')) {
@@ -221,8 +222,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.dhuhr.subtract(const Duration(hours: 2)),
-          'Friday ghusl (full bath)',
-          'Take a full bath (ghusl), wear perfume and go early. Dhuhr is at ${hm(d.dhuhr)}.',
+          tr.fridayGhusl,
+          tr.fridayGhuslBody(hm(d.dhuhr)),
           '/amol/friday',
         );
       }
@@ -230,8 +231,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.sunrise.add(const Duration(minutes: 40)),
-          'It is Friday',
-          'Send more salawat today.',
+          tr.itIsFriday,
+          tr.moreSalawat,
           '/free',
         );
       }
@@ -239,8 +240,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.maghrib.subtract(const Duration(hours: 1)),
-          'The hour of accepted dua',
-          'Until Maghrib at ${hm(d.maghrib)}. Ask for what you need.',
+          tr.acceptedHour,
+          tr.askForNeed(hm(d.maghrib)),
           '/amol/hour',
         );
       }
@@ -251,8 +252,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.sunrise.add(afterSunrise),
-          'Two rakahs after sunrise',
-          'The sun is up.',
+          tr.ishraqTitle,
+          tr.sunIsUp,
           '/prayer/ishraq',
         );
       }
@@ -260,8 +261,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.fajr.add(const Duration(minutes: 5)),
-          '12 rakahs of sunnah',
-          'Around the five prayers, through the day.',
+          tr.rawatibTitle,
+          tr.rawatibBody,
           '/voluntary?open=rawatib',
         );
       }
@@ -270,8 +271,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           morning,
-          'Duha (chasht)',
-          'Two rakahs, any time before Dhuhr at ${hm(d.dhuhr)}',
+          tr.duhaName,
+          tr.duhaBody(hm(d.dhuhr)),
           '/voluntary',
         );
       }
@@ -279,8 +280,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.isha.add(const Duration(minutes: 30)),
-          'Witr',
-          'Before you sleep, or before Fajr at ${hm(next.fajr)}',
+          tr.witr,
+          tr.witrBody(hm(next.fajr)),
           '/voluntary',
         );
       }
@@ -288,8 +289,8 @@ List<Reminder> planReminders(
         add(
           ReminderKind.quiet,
           d.maghrib.add(night * (2 / 3)),
-          'The last third of the night',
-          'Until Fajr at ${hm(next.fajr)}',
+          tr.lastThirdNight,
+          tr.untilFajr(hm(next.fajr)),
           '/voluntary',
         );
       }
@@ -312,7 +313,7 @@ List<Reminder> planReminders(
                 )
               : d.of(p).add(const Duration(minutes: OwnAmol.afterMinutes)),
           o.name,
-          'One of your own amols',
+          tr.ownReminder,
           '/today',
         );
       }
@@ -321,8 +322,8 @@ List<Reminder> planReminders(
       add(
         ReminderKind.suhoor,
         next.fajr.subtract(Duration(minutes: s.suhoorLead)),
-        'Suhoor',
-        'Fajr is at ${hm(next.fajr)}',
+        tr.suhoor,
+        tr.fajrIsAt(hm(next.fajr)),
         '/fasting',
       );
     }
@@ -334,8 +335,8 @@ List<Reminder> planReminders(
     Reminder(
       ReminderKind.quiet,
       kept.last.at.add(const Duration(minutes: 1)),
-      'Open the app to keep your reminders coming',
-      'The phone has reached the end of the ones it could hold.',
+      tr.keepComing,
+      tr.endOfList,
       '/today',
     ),
   );
@@ -381,84 +382,71 @@ List<Reminder> _fit(List<Reminder> all, int room, DateTime now) {
   if (asked == false) return null;
   bool on(String id) => s.reminders.contains(id);
   final h = d.hijri;
-  final suhoor = d.isFastDay ? 'Suhoor ends at ${hm(p.fajr)}.' : null;
+  final suhoor = d.isFastDay ? '${tr.suhoorEndsAtTime(hm(p.fajr))}.' : null;
   final opens = d.isFastDay ? '/fasting' : '/today';
-  const sighting = 'By the calendar. Follow the sighting where you live.';
 
   if (h.isEid) {
-    return (title: 'Tomorrow is Eid', body: sighting, opens: '/today');
+    return (title: tr.tomorrowEid, body: tr.sighting, opens: '/today');
   }
   if (h.isRamadan && h.day == 1) {
-    return (
-      title: 'Ramadan starts tomorrow',
-      body: sighting,
-      opens: '/fasting',
-    );
+    return (title: tr.ramadanTomorrow, body: tr.sighting, opens: '/fasting');
   }
   if (h.isRamadan) {
     if (h.day < 21 || h.day.isEven || !on('ten')) return null;
+    final n = digits(h.day);
     return (
-      title:
-          'Tonight is the night of the ${h.day}${h.day == 21
-              ? 'st'
-              : h.day == 23
-              ? 'rd'
-              : 'th'}',
-      body: 'An odd night of the last ten. Pray, and ask Allah to forgive you.',
+      title: tr.nightOf(
+        h.day == 21
+            ? tr.ordSt(n)
+            : h.day == 23
+            ? tr.ordRd(n)
+            : tr.ordTh(n),
+      ),
+      body: tr.oddNightBody,
       opens: '/amol/ten',
     );
   }
   if (h.month == 12 && on('arafah')) {
     if (h.day == 8) {
       return (
-        title: 'The Day of Arafah is in two days',
-        body: 'Fast it, if you are not on Hajj.',
+        title: tr.arafahTwoDays,
+        body: tr.fastIfNotHajj,
         opens: '/amol/arafah',
       );
     }
     if (h.isArafah) {
       return (
-        title: 'Tomorrow is the Day of Arafah',
-        body: suhoor ?? 'Fast it, if you are not on Hajj.',
+        title: tr.arafahTomorrow,
+        body: suhoor ?? tr.fastIfNotHajj,
         opens: '/amol/arafah',
       );
     }
   }
   if (h.month == 12 && h.day == 1 && on('dhul')) {
-    return (
-      title: 'The first ten days of Dhul Hijjah start tomorrow',
-      body: 'Good deeds on these days are better than on any others.',
-      opens: '/amol/dhul',
-    );
+    return (title: tr.dhulStarts, body: tr.dhulBody, opens: '/amol/dhul');
   }
   if (h.isAshura && on('ashura')) {
     return (
-      title: h.day == 10
-          ? 'Tomorrow is Ashura'
-          : 'Tomorrow is the day before Ashura',
-      body: suhoor ?? 'Fast both days, the 9th and the 10th.',
+      title: h.day == 10 ? tr.tomorrowAshura : tr.tomorrowBeforeAshura,
+      body: suhoor ?? tr.fastBoth,
       opens: '/amol/ashura',
     );
   }
   if (h.month == 8 && h.day == 1 && on('shaban')) {
-    return (
-      title: 'Sha’ban starts tomorrow',
-      body: 'Fast often in the month before Ramadan.',
-      opens: '/amol/shaban',
-    );
+    return (title: tr.shabanStarts, body: tr.shabanBody, opens: '/amol/shaban');
   }
   if (h.month == 10 && h.day == 2 && on('shawwal')) {
     return (
-      title: 'Six fasts of Shawwal',
-      body: 'From tomorrow, any six days of the month.',
+      title: tr.shawwalTitle,
+      body: tr.shawwalBody,
       opens: '/amol/shawwal',
     );
   }
   if (d.isFastDay && d.fastReasons.any(on)) {
     return (
       title: h.day == 13 && d.isWhiteDay
-          ? 'White Days start tomorrow'
-          : 'Tomorrow: ${d.fastName} fast',
+          ? tr.whiteStart
+          : tr.tomorrowFast(d.fastName!),
       body: suhoor!,
       opens: opens,
     );
@@ -466,24 +454,22 @@ List<Reminder> _fit(List<Reminder> all, int room, DateTime now) {
   // Nobody picks the White Days, so everyone hears of them, once.
   if (h.day == 13 && d.isWhiteDay && !d.resting && on('white-days')) {
     return (
-      title: 'White Days start tomorrow',
-      body: 'The 13th, 14th and 15th of ${h.monthName}.',
+      title: tr.whiteStart,
+      body: tr.whiteStartBody(h.monthName),
       opens: '/amol/white-days',
     );
   }
   if (d.isFriday && (on('friday') || asked == true)) {
     return (
-      title: 'Tomorrow is Friday',
-      body: 'Take ghusl, go early and send more salawat.',
+      title: tr.tomorrowFriday,
+      body: tr.tomorrowFridayBody,
       opens: opens,
     );
   }
   if (asked == true) {
     return (
-      title: 'Tomorrow is ${longDate(p.date)}',
-      body:
-          suhoor ??
-          'You asked to hear about this day. ${h.day} ${h.monthName}.',
+      title: tr.tomorrowDate(longDate(p.date)),
+      body: suhoor ?? tr.askedDay(tr.hijriDay(digits(h.day), h.monthName)),
       opens: '/day/${dayKeyOf(p.date)}',
     );
   }

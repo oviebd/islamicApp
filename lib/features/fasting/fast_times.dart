@@ -7,6 +7,7 @@ import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
 import '../../data/hijri_date.dart';
 import '../../data/prayer_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// When suhoor ends and when iftar is, on any day. On the days without fasting
 /// it says so instead.
@@ -16,7 +17,7 @@ class FastTimes extends StatelessWidget {
     required this.day,
     required this.hijri,
     this.head,
-    this.none = 'No fasting on this day',
+    this.none,
   });
 
   /// Today until Maghrib, then the day after it.
@@ -28,15 +29,15 @@ class FastTimes extends StatelessWidget {
       key: key,
       day: v.fastDay,
       hijri: v.fastFacts.hijri,
-      head: tomorrow ? 'Tomorrow' : null,
-      none: 'No fasting ${tomorrow ? 'tomorrow' : 'today'}',
+      head: tomorrow ? tr.tomorrow : null,
+      none: tomorrow ? tr.noFastingTomorrow : tr.noFastingToday,
     );
   }
 
   final PrayerDay day;
   final HijriDate hijri;
   final String? head;
-  final String none;
+  final String? none;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +46,7 @@ class FastTimes extends StatelessWidget {
       return LaylCard(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Text(
-          none,
+          none ?? context.l10n.noFastingOnDay,
           style: T.body(16, color: c.ink, weight: FontWeight.w600),
         ),
       );
@@ -87,9 +88,9 @@ class FastTimes extends StatelessWidget {
           ],
           Row(
             children: [
-              cell(LaylIcons.today, 'Suhoor ends', day.fajr),
+              cell(LaylIcons.today, context.l10n.suhoorEnds, day.fajr),
               const SizedBox(width: 12),
-              cell(LaylIcons.sundown, 'Iftar', day.maghrib),
+              cell(LaylIcons.sundown, context.l10n.iftar, day.maghrib),
             ],
           ),
         ],

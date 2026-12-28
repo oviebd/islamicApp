@@ -8,6 +8,7 @@ import '../../data/day_view.dart';
 import '../../data/prayer_repository.dart';
 import '../../data/settings.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/content.dart';
 
 /// Rebuilds the [DayView] every minute, and at once when a setting changes.
 class DayCubit extends Cubit<DayView> {
@@ -30,7 +31,7 @@ class DayCubit extends Cubit<DayView> {
     final phone = _clock.phoneOffset;
     return phone == null || phone == state.now.timeZoneOffset
         ? null
-        : _settings.state.city.name;
+        : _settings.state.city.name.tx;
   }
 
   PrayerDay dayOf(DateTime d) =>

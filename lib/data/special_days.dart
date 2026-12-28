@@ -5,6 +5,7 @@ import 'day_plan.dart';
 import 'day_view.dart';
 import 'hijri_date.dart';
 import 'settings.dart';
+import '../l10n/l10n.dart';
 
 /// Dated amols that begin and end on the same days, told as one line.
 class SpecialDay extends Equatable {
@@ -40,21 +41,21 @@ class SpecialDay extends Equatable {
       amols.where((a) => a.kind == AmolKind.fast).firstOrNull ?? amols.first;
 
   String get title {
-    if (wholeMonth && hijri.isRamadan) return 'Ramadan';
+    if (wholeMonth && hijri.isRamadan) return tr.ramadan;
     final plan = DayPlan.of(hijri, first.weekday);
     if (length == 1 && plan.mark == DayMark.great) return plan.title;
-    return main.name;
+    return main.title;
   }
 
   /// The others of the line, the first two by name, or nothing.
   String get others {
     final rest = [
       for (final a in amols)
-        if (a.name != title) a.name,
+        if (a.title != title) a.title,
     ];
     return rest.length <= 2
         ? rest.join(', ')
-        : '${rest.take(2).join(', ')} and ${rest.length - 2} more';
+        : tr.andMore(rest.take(2).join(', '), digits(rest.length - 2));
   }
 
   /// The dua of the new moon alone. It returns every month, so the lists of

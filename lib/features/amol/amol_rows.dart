@@ -5,6 +5,8 @@ import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// Amols of one day with their references. A tap opens each.
 class AmolRows extends StatelessWidget {
@@ -20,10 +22,10 @@ class AmolRows extends StatelessWidget {
         LinkRow(
           key: Key('of-day-${a.id}'),
           leading: const Niche(child: StarMark(value: 0, size: 22)),
-          title: a.name,
+          title: a.title,
           sub:
-              '${a.night ? 'From Maghrib the evening before. ' : ''}'
-              '${a.sources.join(', ')}',
+              '${a.night ? context.l10n.fromEvening : ''}'
+              '${a.sources.join(', ').cite}',
           onTap: () => context.push('/amol/${a.id}'),
         ),
     ],

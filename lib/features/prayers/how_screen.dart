@@ -13,6 +13,8 @@ import '../dua/dua_text.dart';
 import '../settings/settings_bloc.dart';
 import 'pose_view.dart';
 import 'prayer_page.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// A walk through one prayer, one step on each page. For learning, not for use
 /// while praying.
@@ -29,7 +31,7 @@ class _HowScreenState extends State<HowScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final g = findGuide(widget.id) ?? prayerGuides.first;
     final form = g.form ?? PrayerForm.two, steps = form.steps;
     final s = steps[_at], last = _at == steps.length - 1;
@@ -46,7 +48,7 @@ class _HowScreenState extends State<HowScreen> {
           if (_at > 0) ...[
             Expanded(
               child: OutlineButton(
-                'Previous',
+                l.previous,
                 onTap: () => setState(() => _at--),
               ),
             ),
@@ -54,11 +56,11 @@ class _HowScreenState extends State<HowScreen> {
           ],
           Expanded(
             child: !last
-                ? GoldButton('Next', onTap: () => setState(() => _at++))
+                ? GoldButton(l.next, onTap: () => setState(() => _at++))
                 : !g.fard
-                ? GoldButton('Done', onTap: () => context.pop())
+                ? GoldButton(l.done, onTap: () => context.pop())
                 : GoldButton(
-                    'Dhikr after it',
+                    l.dhikrAfterIt,
                     onTap: () => context.pushReplacement(
                       '/count/'
                       '${context.read<DayCubit>().state.slotOf('after')}',
@@ -71,8 +73,8 @@ class _HowScreenState extends State<HowScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PageHeader(
-            title: g.name,
-            sub: 'Step ${_at + 1} of ${steps.length}',
+            title: g.name.tx,
+            sub: l.stepOfAll(digits(_at + 1), digits(steps.length)),
             onBack: () => context.pop(),
           ),
           const SizedBox(height: 16),
@@ -101,10 +103,7 @@ class _HowScreenState extends State<HowScreen> {
         const SizedBox(height: 22),
         if (_at == 0) ...[const LearnFromTeacher(), const SizedBox(height: 18)],
         if (s.only) ...[
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: Tag('Only in this prayer'),
-          ),
+          Align(alignment: Alignment.centerLeft, child: Tag(l.onlyThis)),
           const SizedBox(height: 8),
         ],
         // "Second rakah" already says it.
@@ -114,16 +113,16 @@ class _HowScreenState extends State<HowScreen> {
           spacing: 10,
           runSpacing: 6,
           children: [
-            Text(s.name, style: T.display(28, color: c.ink)),
+            Text(s.name.tx, style: T.display(28, color: c.ink)),
             if (rakah != null && form.count > 1 && !s.name.endsWith('rakah'))
-              Tag('Rakah $rakah of ${form.count}'),
+              Tag(l.rakahOf(digits(rakah), digits(form.count))),
           ],
         ),
         if (poses != null) ...[const SizedBox(height: 10), PoseCard(poses)],
         const SizedBox(height: 8),
-        Text(s.act, style: T.body(17, color: c.ink, height: 1.5)),
+        Text(s.act.tx, style: T.body(17, color: c.ink, height: 1.5)),
         const SizedBox(height: 4),
-        Text(s.source, style: T.body(14, color: c.muted)),
+        Text(s.source.cite, style: T.body(14, color: c.muted)),
         for (final w in s.words) ...[
           const SizedBox(height: 12),
           DuaText(findDua(w)!, named: true),
@@ -135,7 +134,7 @@ class _HowScreenState extends State<HowScreen> {
         const SizedBox(height: 14),
         if (_at > 0)
           Text(
-            'Learn it from a teacher. This is only a first idea.',
+            l.firstIdea,
             style: T.body(15, color: c.gold, weight: FontWeight.w600),
           ),
         const SizedBox(height: 4),

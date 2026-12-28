@@ -8,28 +8,34 @@ import '../../data/moon.dart';
 import '../../data/special_days.dart';
 import '../clock/day_cubit.dart';
 import 'calendar_screen.dart' show DayMoon;
+import '../../l10n/l10n.dart';
 
-String _short(DateTime d) => '${d.day} ${monthNames[d.month - 1]}';
+String _short(DateTime d) =>
+    tr.shortDate(digits(d.day), monthNames[d.month - 1]);
 
 /// "Today", "Tomorrow" or "In 12 days".
 String daysLeft(SpecialDay d, DateTime today) {
   final n = d.starts.difference(today).inDays;
-  if (n < 0) return 'Now';
-  if (n == 0) return d.night ? 'Tonight' : 'Today';
-  return n == 1 ? 'Tomorrow' : 'In $n days';
+  if (n < 0) return tr.now;
+  if (n == 0) return d.night ? tr.tonight : tr.today;
+  return n == 1 ? tr.tomorrow : tr.inDays(digits(n));
 }
 
 /// When it is, in both calendars.
 String whenOf(SpecialDay d) {
   if (d.wholeMonth) {
-    return 'All of ${d.hijri.monthName}, ${_short(d.first)} to ${_short(d.last)}';
+    return tr.allOfMonth(d.hijri.monthName, _short(d.first), _short(d.last));
   }
   final hijri = d.length == 1
-      ? '${d.hijri.day} ${d.hijri.monthName}'
-      : '${d.hijri.day} to ${d.hijri.day + d.length - 1} ${d.hijri.monthName}';
+      ? tr.hijriDay(digits(d.hijri.day), d.hijri.monthName)
+      : tr.hijriRange(
+          digits(d.hijri.day),
+          digits(d.hijri.day + d.length - 1),
+          d.hijri.monthName,
+        );
   final civil = d.length == 1
       ? longDate(d.first)
-      : '${_short(d.first)} to ${_short(d.last)}';
+      : tr.fromTo(_short(d.first), _short(d.last));
   return '$hijri, $civil';
 }
 
@@ -47,9 +53,12 @@ class SpecialRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final times = context.read<DayCubit>();
     final time = day.night
-        ? 'From Maghrib ${hm(times.dayOf(day.starts).maghrib)}, ${_short(day.starts)}'
+        ? tr.fromMaghrib(
+            hm(times.dayOf(day.starts).maghrib),
+            _short(day.starts),
+          )
         : day.fast
-        ? 'Suhoor ends ${hm(times.dayOf(day.first).fajr)}'
+        ? tr.suhoorEndsAt(hm(times.dayOf(day.first).fajr))
         : null;
     return LinkRow(
       leading: Niche(
@@ -66,7 +75,7 @@ class SpecialRow extends StatelessWidget {
         if (today case final t?) daysLeft(day, t),
         whenOf(day),
         ?time,
-        if (day.others.isNotEmpty) 'Also: ${day.others}',
+        if (day.others.isNotEmpty) tr.alsoLine(day.others),
       ].join('\n'),
       onTap: onTap,
     );

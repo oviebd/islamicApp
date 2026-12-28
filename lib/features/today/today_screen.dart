@@ -23,6 +23,8 @@ import '../settings/settings_bloc.dart';
 import '../zikr/zikr_bloc.dart';
 import 'day_ring.dart';
 import 'today_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 class TodayScreen extends StatelessWidget {
   const TodayScreen({super.key});
@@ -52,7 +54,7 @@ class TodayScreen extends StatelessWidget {
           const SizedBox(width: 8),
           RoundButton(
             icon: LaylIcons.bell,
-            label: 'Reminders',
+            label: context.l10n.reminders,
             onTap: () => context.push('/centre'),
           ),
         ],
@@ -88,7 +90,7 @@ class TodayScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Paused',
+                        context.l10n.paused,
                         style: T.body(
                           17,
                           color: c.ink,
@@ -96,7 +98,7 @@ class TodayScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        v.facts.makeUp ?? 'Dhikr and dua are still here.',
+                        v.facts.makeUp ?? context.l10n.pausedSub,
                         style: T.body(14, color: c.muted),
                       ),
                     ],
@@ -104,7 +106,7 @@ class TodayScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 ChoiceChipButton(
-                  'End pause',
+                  context.l10n.endPause,
                   on: true,
                   onTap: () =>
                       context.read<SettingsBloc>().add(const PauseEnded()),
@@ -119,14 +121,14 @@ class TodayScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Your amols for today',
+                  context.l10n.amolsToday,
                   style: T.display(20, color: c.ink, height: 1.2),
                 ),
               ),
               RoundButton(
                 key: const Key('add-amol'),
                 icon: LaylIcons.plus,
-                label: 'Add an amol',
+                label: context.l10n.addAmol,
                 onTap: () => context.push('/all'),
               ),
             ],
@@ -138,7 +140,7 @@ class TodayScreen extends StatelessWidget {
         ),
         if (s.mine.isEmpty)
           OutlineButton(
-            'Add an amol',
+            context.l10n.addAmol,
             icon: LaylIcons.plus,
             onTap: () => context.push('/all'),
           ),
@@ -322,7 +324,7 @@ class _ByItselfState extends State<_ByItself> {
         Padding(
           padding: const EdgeInsets.only(top: 18, bottom: 10),
           child: Text(
-            'Special today',
+            context.l10n.specialToday,
             style: T.display(20, color: c.ink, height: 1.2),
           ),
         ),
@@ -341,7 +343,9 @@ class _ByItselfState extends State<_ByItself> {
             child: Transform.translate(
               offset: const Offset(-12, 0),
               child: TextLink(
-                _all ? 'Show fewer' : 'Show all ${list.length}',
+                _all
+                    ? context.l10n.showFewer
+                    : context.l10n.showAll(digits(list.length)),
                 size: 14,
                 onTap: () => setState(() => _all = !_all),
               ),
@@ -356,12 +360,12 @@ class _ByItselfState extends State<_ByItself> {
 String amolTitle(String id, DayView v, Settings s) {
   final a = s.amol(id);
   // The name in the list stays as the review document has it.
-  if (id == 'duha') return 'Duha (chasht)';
-  if (id != 'fasting') return a.name;
+  if (id == 'duha') return tr.duhaName;
+  if (id != 'fasting') return a.title;
   final f = v.facts;
-  if (!f.has(id)) return a.name;
+  if (!f.has(id)) return a.title;
   final day = weekdays[f.weekday - 1];
-  return f.isWhiteDay ? '$day and White Day fast' : '$day fast';
+  return f.isWhiteDay ? tr.weekdayWhiteFast(day) : tr.weekdayFast(day);
 }
 
 String amolLine(
@@ -376,79 +380,78 @@ String amolLine(
   bool before(DateTime t) => v.now.isBefore(t);
   switch (id) {
     case 'fasting':
-      if (f.hijri.noFasting) return 'No fasting today';
-      if (f.hijri.isRamadan) return 'After Ramadan. The fast now is Ramadan';
+      if (f.hijri.noFasting) return tr.noFastingToday;
+      if (f.hijri.isRamadan) return tr.afterRamadanFast;
       if (!f.isMondayOrThursday) {
-        return 'Next on ${f.weekday < 4 ? 'Thursday' : 'Monday'}';
+        return tr.nextOn(f.weekday < 4 ? tr.thursday : tr.monday);
       }
       final two = f.isWhiteDay;
-      if (done) {
-        return two ? 'Kept today, both days counted' : 'Kept today';
-      }
-      return two
-          ? 'One fast, both days counted'
-          : 'Iftar at ${hm(v.today.maghrib)}';
+      if (done) return two ? tr.keptTodayBoth : tr.keptToday;
+      return two ? tr.oneFastBoth : tr.iftarAt(hm(v.today.maghrib));
     case 'white-days':
       if (f.isWhiteDay) {
-        return done ? 'Kept today' : '${f.whiteDayName} White Day';
+        return done ? tr.keptToday : tr.whiteDayLine(f.whiteDayName);
       }
-      return '13, 14 and 15 of each lunar month';
+      return tr.whiteDaysRule;
     case 'evening' || 'morning' || 'sleep' || 'after':
       if (done) {
-        return id == 'after'
-            ? 'Said after ${v.latest.label}'
-            : 'Said for today';
+        return id == 'after' ? tr.saidAfter(v.latest.label) : tr.saidToday;
       }
       final all = zikrSet(id).duas.length;
       if (id == 'after' && said == 0) {
-        return 'After ${v.latest.label}, $all steps';
+        return tr.afterSteps(v.latest.label, digits(all));
       }
       final opens = switch (id) {
         'evening' => v.today.asr,
         'sleep' => v.today.isha,
         _ => v.today.fajr,
       };
-      if (said > 0 && said < all) return '$said of $all said, carry on';
+      if (said > 0 && said < all) return tr.saidSome(digits(said), digits(all));
       final since = switch (id) {
-        'evening' => 'Asr',
-        'sleep' => 'Isha',
-        _ => 'Fajr',
+        'evening' => tr.asr,
+        'sleep' => tr.isha,
+        _ => tr.fajr,
       };
       return before(opens)
-          ? 'Opens at ${hm(opens)}'
-          : '$all short duas, open since $since';
+          ? tr.opensAt(hm(opens))
+          : tr.shortDuasSince(digits(all), since);
     case 'witr':
-      if (done) return 'Witr prayed';
+      if (done) return tr.witrPrayed;
       return before(v.today.isha)
-          ? 'After Isha at ${hm(v.today.isha)}, before you sleep'
-          : 'Any time now, before you sleep';
+          ? tr.witrAfterIsha(hm(v.today.isha))
+          : tr.witrNow;
     case 'duha':
-      if (done) return 'Prayed';
-      return 'After ${hm(v.today.sunrise)}, before ${hm(v.today.dhuhr)}';
+      if (done) return tr.prayed;
+      return tr.duhaWindow(hm(v.today.sunrise), hm(v.today.dhuhr));
     case 'tahajjud':
-      if (done) return 'Prayed';
-      return 'Last third from ${hm(v.lastThird)}';
+      if (done) return tr.prayed;
+      return tr.lastThirdFrom(hm(v.lastThird));
   }
   if (s.amol(id).kind == AmolKind.own) {
     final line = done
-        ? 'Done today'
+        ? tr.doneToday
         : f.has(id) || next == null
-        ? s.amol(id).when
-        : 'Next on ${longDate(next)}';
-    return 'Yours. $line';
+        ? (s.amol(id).kind == AmolKind.own
+              ? s.amol(id).when
+              : s.amol(id).when.tx)
+        : tr.nextOn(longDate(next));
+    return tr.yoursLine(line);
   }
   if (done) {
-    return s.amol(id).kind == AmolKind.fast ? 'Kept today' : 'Done today';
+    return s.amol(id).kind == AmolKind.fast ? tr.keptToday : tr.doneToday;
   }
-  if (s.amol(id).night) return 'Tonight, after Maghrib';
+  if (s.amol(id).night) return tr.tonightAfterMaghrib;
   if (!f.has(id)) {
-    return next == null ? s.amol(id).when : 'Next on ${longDate(next)}';
+    return next == null ? s.amol(id).when.tx : tr.nextOn(longDate(next));
   }
-  if (id == 'friday') return 'Before Jumuah, Dhuhr is at ${hm(v.today.dhuhr)}';
+  if (id == 'friday') return tr.fridayLine(hm(v.today.dhuhr));
   if (id == 'hour') {
-    return '${hm(v.today.maghrib.subtract(const Duration(hours: 1)))} to ${hm(v.today.maghrib)}';
+    return tr.fromTo(
+      hm(v.today.maghrib.subtract(const Duration(hours: 1))),
+      hm(v.today.maghrib),
+    );
   }
-  return s.amol(id).when;
+  return s.amol(id).when.tx;
 }
 
 class _AmolRow extends StatelessWidget {
@@ -488,7 +491,7 @@ class _AmolRow extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 6),
                   child: StarButton(
                     done: done,
-                    label: 'Mark $title done',
+                    label: context.l10n.markDone(title),
                     onTap: resting ? null : onTick,
                   ),
                 ),
@@ -513,7 +516,7 @@ class _AmolRow extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        resting ? 'Paused for now' : sub,
+                        resting ? context.l10n.pausedForNow : sub,
                         style: T.body(14, color: c.muted),
                       ),
                     ],
@@ -554,7 +557,7 @@ class _Ahead extends StatelessWidget {
       key: const Key('coming-up'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHead('Coming up'),
+        SectionHead(context.l10n.comingUp),
         Group(
           children: [
             for (final d in list)
@@ -581,20 +584,24 @@ class _Tomorrow extends StatelessWidget {
     final c = Layl.of(context), f = view.tomorrowFacts;
     final fajr = view.tomorrow.fajr;
     final on = settings.suhoorAlarm;
+    final l = context.l10n;
     final title = f.isFriday
-        ? 'Tomorrow is Friday'
+        ? l.tomorrowFriday
         : f.isWhiteDay
-        ? 'Tomorrow is a White Day'
-        : 'Tomorrow is ${weekdays[f.weekday - 1]}';
+        ? l.tomorrowWhite
+        : l.tomorrowIs(weekdays[f.weekday - 1]);
     final line = f.isFastDay
-        ? '${f.isWhiteDay
-              ? '${f.whiteDayName} White Day. '
-              : f.hijri.isRamadan
-              ? 'Ramadan. '
-              : ''}Suhoor ends ${hm(fajr)}.'
+        ? l.suhoorEndsLine(
+            f.isWhiteDay
+                ? l.whiteDayPrefix(f.whiteDayName)
+                : f.hijri.isRamadan
+                ? l.ramadanPrefix
+                : '',
+            hm(fajr),
+          )
         : f.isFriday
-        ? 'Take ghusl, go early and send more salawat.'
-        : 'Fajr at ${hm(fajr)}.';
+        ? l.fridayTip
+        : l.fajrAt(hm(fajr));
     return LaylCard(
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
       child: Row(
@@ -632,8 +639,14 @@ class _Tomorrow extends StatelessWidget {
                   widthFactor: 1,
                   child: Text(
                     on
-                        ? 'Alarm ${hm(fajr.subtract(Duration(minutes: settings.suhoorLead)))}'
-                        : 'Set alarm',
+                        ? l.alarmAt(
+                            hm(
+                              fajr.subtract(
+                                Duration(minutes: settings.suhoorLead),
+                              ),
+                            ),
+                          )
+                        : l.setAlarm,
                     style: T.body(
                       15,
                       color: on ? c.gold : Layl.onFill,

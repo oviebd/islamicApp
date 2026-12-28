@@ -9,39 +9,56 @@ import 'hijri_date.dart';
 import 'jamaah.dart';
 import 'own_amol.dart';
 import 'prayer_way.dart';
+import '../l10n/l10n.dart';
 
 enum Prayer {
-  fajr('Fajr'),
-  dhuhr('Dhuhr'),
-  asr('Asr'),
-  maghrib('Maghrib'),
-  isha('Isha');
+  fajr,
+  dhuhr,
+  asr,
+  maghrib,
+  isha;
 
-  const Prayer(this.label);
-  final String label;
+  String get label => switch (this) {
+    fajr => tr.fajr,
+    dhuhr => tr.dhuhr,
+    asr => tr.asr,
+    maghrib => tr.maghrib,
+    isha => tr.isha,
+  };
 }
 
 enum Method {
-  moonsighting('Moonsighting'),
-  worldLeague('Muslim World League'),
-  northAmerica('North America'),
-  egypt('Egypt'),
-  karachi('Karachi'),
-  ummAlQura('Umm al-Qura');
+  moonsighting,
+  worldLeague,
+  northAmerica,
+  egypt,
+  karachi,
+  ummAlQura;
 
-  const Method(this.label);
-  final String label;
+  String get label => switch (this) {
+    moonsighting => tr.methodMoonsighting,
+    worldLeague => tr.methodWorldLeague,
+    northAmerica => tr.methodNorthAmerica,
+    egypt => tr.methodEgypt,
+    karachi => tr.methodKarachi,
+    ummAlQura => tr.methodUmmAlQura,
+  };
 }
 
 enum School {
-  hanafi('Hanafi'),
-  maliki('Maliki'),
-  shafii('Shafi’i'),
-  hanbali('Hanbali'),
-  notSure('Not sure');
+  hanafi,
+  maliki,
+  shafii,
+  hanbali,
+  notSure;
 
-  const School(this.label);
-  final String label;
+  String get label => switch (this) {
+    hanafi => tr.hanafi,
+    maliki => tr.maliki,
+    shafii => tr.shafii,
+    hanbali => tr.hanbali,
+    notSure => tr.notSure,
+  };
 }
 
 enum Look { auto, day, night }
@@ -53,10 +70,8 @@ class Pause extends Equatable {
   /// What to know about Ramadan fasts missed for [why], or null. Muslim 335
   /// for a period, Quran 2:185 for illness and travel.
   static String? makeUp(String why) => switch (why) {
-    'Period' => 'Missed Ramadan fasts are made up later. Muslim 335',
-    'Illness' || 'Travel' =>
-      'If you do not fast because of illness or travel, make up those days '
-          'later. Quran 2:185',
+    'Period' => tr.makeUpPeriod,
+    'Illness' || 'Travel' => tr.makeUpIllness,
     _ => null,
   };
 
@@ -93,6 +108,16 @@ class Pause extends Equatable {
   List<Object?> get props => [from, days, why];
 }
 
+/// The language of the app. [phone] follows the phone.
+enum AppLanguage {
+  phone(null),
+  english('en'),
+  bangla('bn');
+
+  const AppLanguage(this.code);
+  final String? code;
+}
+
 /// Everything the person has chosen. Kept on the phone only.
 class Settings extends Equatable {
   const Settings({
@@ -125,6 +150,7 @@ class Settings extends Equatable {
     this.savedDuas = const [],
     this.way = const PrayerWay(),
     this.poses = true,
+    this.language = AppLanguage.phone,
   });
 
   /// How many minutes ahead an early reminder can come.
@@ -137,6 +163,7 @@ class Settings extends Equatable {
 
   /// Whether the steps of a prayer have a moving figure.
   final bool poses;
+  final AppLanguage language;
   final City city;
   final Method method;
   final School school;
@@ -195,7 +222,7 @@ class Settings extends Equatable {
       findAmol(id) ??
       Amol(
         id,
-        'An amol',
+        tr.anAmol,
         '',
         AmolKind.own,
         Season.daily,
@@ -231,6 +258,7 @@ class Settings extends Equatable {
     List<String>? savedDuas,
     PrayerWay? way,
     bool? poses,
+    AppLanguage? language,
   }) => Settings(
     onboarded: onboarded ?? this.onboarded,
     city: city ?? this.city,
@@ -257,6 +285,7 @@ class Settings extends Equatable {
     savedDuas: savedDuas ?? this.savedDuas,
     way: way ?? this.way,
     poses: poses ?? this.poses,
+    language: language ?? this.language,
   );
 
   Map<String, dynamic> toJson() => {
@@ -286,6 +315,7 @@ class Settings extends Equatable {
     'savedDuas': savedDuas,
     'way': way.toJson(),
     'poses': poses,
+    'language': language.name,
   };
 
   factory Settings.fromJson(Map<String, dynamic> j) {
@@ -347,6 +377,7 @@ class Settings extends Equatable {
       savedDuas: [...?(j['savedDuas'] as List?)?.whereType<String>()],
       way: PrayerWay.fromJson(j['way']),
       poses: j['poses'] as bool? ?? d.poses,
+      language: pick(AppLanguage.values, j['language'], d.language),
     );
   }
 
@@ -369,6 +400,7 @@ class Settings extends Equatable {
     savedDuas,
     way,
     poses,
+    language,
   ];
 }
 

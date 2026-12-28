@@ -2,15 +2,25 @@ import 'package:equatable/equatable.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'prayer_repository.dart';
+import '../l10n/l10n.dart';
 
 /// The three moments of a day when voluntary prayer is not prayed (Muslim 831).
 enum WaitKind {
-  rising('Sun rising', 'The sun is rising'),
-  highest('Sun at its highest', 'The sun is at its highest'),
-  setting('Sun setting', 'The sun is setting');
+  rising,
+  highest,
+  setting;
 
-  const WaitKind(this.label, this.says);
-  final String label, says;
+  String get label => switch (this) {
+    rising => tr.waitRising,
+    highest => tr.waitHighest,
+    setting => tr.waitSetting,
+  };
+
+  String get says => switch (this) {
+    rising => tr.waitRisingSays,
+    highest => tr.waitHighestSays,
+    setting => tr.waitSettingSays,
+  };
 }
 
 class Wait extends Equatable {

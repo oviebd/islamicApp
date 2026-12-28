@@ -10,6 +10,7 @@ import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
 import '../today/today_bloc.dart';
 import 'week_cubit.dart';
+import '../../l10n/l10n.dart';
 
 /// Gives what is under it the last four weeks.
 class PastDays extends StatelessWidget {
@@ -109,9 +110,9 @@ class DayStar extends StatelessWidget {
 
 /// How often it was done, said without a zero, a streak or a missed day.
 String keptLine(int days) => switch (days) {
-  0 => 'Nothing marked yet. One small start is enough.',
-  1 => 'Done on 1 day in these four weeks.',
-  _ => 'Done on $days days in these four weeks.',
+  0 => tr.keptNone,
+  1 => tr.keptOne,
+  _ => tr.keptMany(digits(days)),
 };
 
 /// The last four weeks of one amol, a star for each day. An amol that is not
@@ -157,7 +158,7 @@ class _Grid extends StatelessWidget {
               for (final d in weekdays)
                 Expanded(
                   child: Text(
-                    d[0],
+                    d.characters.first,
                     textAlign: TextAlign.center,
                     style: T.body(12, color: c.muted),
                   ),
@@ -182,7 +183,7 @@ class _Grid extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(6, 2, 6, 8),
             child: Text(
-              'Tap a star to correct a past day.',
+              context.l10n.tapStar,
               style: T.body(14, color: c.muted),
             ),
           ),

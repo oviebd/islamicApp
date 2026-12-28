@@ -15,6 +15,7 @@ import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
 import '../today/today_bloc.dart';
+import '../../l10n/l10n.dart';
 
 /// What a kept fast of this day counts for.
 Set<String> fastIds(DayFacts f) {
@@ -43,13 +44,9 @@ String? fridayNote(DateTime d, Settings s) {
   if (!f.isFriday || f.fastReasons.isEmpty) return null;
   // Ramadan, Ashura and Arafah are fasted for themselves, on whatever day.
   if (!f.fastReasons.contains('white-days')) return null;
-  if (at(-1).isFastDay) {
-    return 'You fast on Thursday too, so Friday is not fasted alone. Bukhari 1985';
-  }
-  if (at(1).isFastDay) {
-    return 'You fast on Saturday too, so Friday is not fasted alone. Bukhari 1985';
-  }
-  return 'Do not fast Friday alone. Add Thursday or Saturday. Bukhari 1985';
+  if (at(-1).isFastDay) return tr.thuSatToo(tr.thursday);
+  if (at(1).isFastDay) return tr.thuSatToo(tr.saturday);
+  return tr.fridayAlone;
 }
 
 class FastingScreen extends StatelessWidget {
@@ -62,6 +59,7 @@ class FastingScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final done = context.watch<TodayBloc>().state.done;
     final bloc = context.read<SettingsBloc>();
+    final l = context.l10n;
     final still = MediaQuery.disableAnimationsOf(context);
 
     // Until Maghrib this is about today, after it about tomorrow.
@@ -73,37 +71,37 @@ class FastingScreen extends StatelessWidget {
         : 0.0;
     final target = by ? v.today.maghrib : v.tomorrow.fajr;
     final what = f.isFastDay
-        ? (by ? 'Iftar in' : 'Suhoor ends in')
-        : (by ? 'Maghrib in' : 'Fajr in');
-    final name = f.fastName, word = by ? 'today' : 'tomorrow';
+        ? (by ? l.iftarIn : l.suhoorEndsIn)
+        : (by ? l.maghribIn : l.fajrIn);
+    final name = f.fastName, word = by ? l.todayLower : l.tomorrowLower;
     final title = name == null
-        ? (f.hijri.noFasting ? 'No fasting $word' : 'No fast planned $word')
+        ? (f.hijri.noFasting ? l.noFasting(word) : l.noFast(word))
         : by
         ? name
-        : 'Tomorrow, $name';
+        : l.tomorrowName(name);
     final why = f.makeUp != null
         ? f.makeUp!
         : f.resting && !f.hijri.isRamadan
-        ? 'Voluntary fasts are paused.'
+        ? l.voluntaryPaused
         : f.hijri.isEid
-        ? 'Eid Mubarak. There is no fasting today.'
+        ? l.eidMubarak
         : f.hijri.noFasting
-        ? 'These are days of eating and drinking. Muslim 1141'
+        ? l.daysOfEating
         : name == null
-        ? 'The next ones are below.'
+        ? l.nextBelow
         : !by
-        ? 'Make the intention tonight and set your alarm.'
+        ? l.intendTonight
         : f.isWhiteDay && f.isMondayOrThursday
-        ? 'One fast, two reasons. Both are counted.'
-        : 'May Allah accept it.';
+        ? l.twoReasons
+        : l.accept;
 
     final ids = fastIds(v.facts);
     final canKeep =
         ids.isNotEmpty && v.facts.isFastDay && !v.now.isBefore(v.today.asr);
     final kept = ids.isNotEmpty && done.containsAll(ids);
     final keepLine = by
-        ? 'I fasted today'
-        : 'I fasted on ${weekdays[v.facts.weekday - 1]}';
+        ? l.fastedToday
+        : l.fastedOn(weekdays[v.facts.weekday - 1]);
     final list = nextFasts(day.date, s);
     final note = [
       day.date,
@@ -118,7 +116,7 @@ class FastingScreen extends StatelessWidget {
 
     return ScreenBody(
       header: PageHeader(
-        title: 'Fasting day',
+        title: l.fastingDay,
         sub: '${v.hijri}',
         onBack: () => context.pop(),
       ),
@@ -167,12 +165,16 @@ class FastingScreen extends StatelessWidget {
             ),
           ),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 12,
           children: [
-            Text('Fajr ${hm(day.fajr)}', style: T.body(14, color: c.muted)),
             Text(
-              'Maghrib ${hm(day.maghrib)}',
+              l.prayerName(l.fajr, hm(day.fajr)),
+              style: T.body(14, color: c.muted),
+            ),
+            Text(
+              l.prayerName(l.maghrib, hm(day.maghrib)),
               style: T.body(14, color: c.muted),
             ),
           ],
@@ -230,7 +232,13 @@ class FastingScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Suhoor alarm ${hm(alarmDay.fajr.subtract(Duration(minutes: s.suhoorLead)))}',
+                        l.alarmTime(
+                          hm(
+                            alarmDay.fajr.subtract(
+                              Duration(minutes: s.suhoorLead),
+                            ),
+                          ),
+                        ),
                         style: T.body(
                           16,
                           color: c.ink,
@@ -241,7 +249,7 @@ class FastingScreen extends StatelessWidget {
                     LaylSwitch(
                       key: const Key('suhoor'),
                       on: s.suhoorAlarm,
-                      label: 'Suhoor alarm',
+                      label: l.suhoorAlarm,
                       onTap: () => bloc.add(const SuhoorAlarmToggled()),
                     ),
                   ],
@@ -252,7 +260,7 @@ class FastingScreen extends StatelessWidget {
                       if (i > 0) const SizedBox(width: 8),
                       Expanded(
                         child: ChoiceChipButton(
-                          '$n',
+                          digits(n),
                           on: s.suhoorLead == n,
                           onTap: () => bloc.add(SuhoorLeadChosen(n)),
                         ),
@@ -261,15 +269,12 @@ class FastingScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  'Minutes before Fajr, on every day you fast',
-                  style: T.body(14, color: c.muted),
-                ),
+                Text(l.minutesBeforeFajr, style: T.body(14, color: c.muted)),
               ],
             ),
           ),
         ],
-        const SectionHead('Next fasts'),
+        SectionHead(l.nextFasts),
         Group(
           children: [
             for (final (d, x) in list)
@@ -281,7 +286,8 @@ class FastingScreen extends StatelessWidget {
                   ),
                 ),
                 title: x.fastName!,
-                sub: '${longDate(d)}, ${x.hijri.day} ${x.hijri.monthName}',
+                sub:
+                    '${longDate(d)}, ${l.hijriDay(digits(x.hijri.day), x.hijri.monthName)}',
                 onTap: () => context.push('/day/${dayKeyOf(d)}'),
               ),
           ],

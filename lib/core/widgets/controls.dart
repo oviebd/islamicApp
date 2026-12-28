@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/layl.dart';
 import 'line_icon.dart';
+import '../../l10n/l10n.dart';
 
 /// Shrinks a little while pressed, as in the design.
 class Press extends StatefulWidget {
@@ -855,7 +856,7 @@ class PageHeader extends StatelessWidget {
         RoundButton(
           icon: LaylIcons.back,
           iconSize: 22,
-          label: 'Back',
+          label: context.l10n.back,
           onTap: onBack,
         ),
         const SizedBox(width: 12),

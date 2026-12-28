@@ -8,6 +8,8 @@ import '../../core/widgets/star.dart';
 import '../../data/arabic_text.dart';
 import '../../data/duas.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// The words of a dua: Arabic in the size the person chose, the meaning, and
 /// where it is written.
@@ -37,7 +39,7 @@ class DuaText extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  dua.name,
+                  dua.name.tx,
                   style: T.body(15, color: c.gold, weight: FontWeight.w600),
                 ),
               ),
@@ -58,21 +60,21 @@ class DuaText extends StatelessWidget {
           const SizedBox(height: 12),
         ],
         Text(
-          dua.meaning,
+          dua.meaning.tx,
           textAlign: align,
           style: T.body(17, color: c.ink, height: 1.5),
         ),
         if (dua.note.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(
-            dua.note,
+            dua.note.tx,
             textAlign: align,
             style: T.body(15, color: c.soft),
           ),
         ],
         const SizedBox(height: 10),
         Text(
-          dua.source,
+          dua.source.cite,
           textAlign: align,
           style: T.body(
             15,
@@ -83,7 +85,7 @@ class DuaText extends StatelessWidget {
         for (final g in dua.grades.split('; '))
           if (g.isNotEmpty)
             Text(
-              g,
+              g.cite,
               textAlign: align,
               style: T.body(14, color: c.muted),
             ),
@@ -115,8 +117,7 @@ class NotReviewed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    'Waiting for a scholar to review it. Quran meanings are from the '
-    'Rowwad Translation Center; the other English is our own.',
+    context.l10n.notReviewedDua,
     style: T.body(14, color: Layl.of(context).muted),
   );
 }

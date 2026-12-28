@@ -14,13 +14,14 @@ import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import 'past_days.dart';
 import 'week_cubit.dart';
+import '../../l10n/l10n.dart';
 
 /// One kind sentence about the week. It never speaks of a broken streak, and
 /// days before an amol was first done are not held against anyone.
 String weekLine(WeekState w, Settings s, DateTime today) {
   final from = w.thisWeek, now = from + today.weekday - 1;
   if (DayFacts.of(w.day(now), s).resting) {
-    return 'Paused. These days are left blank.';
+    return tr.weekPaused;
   }
   (String, int, int)? best;
   for (final id in s.mine) {
@@ -44,10 +45,14 @@ String weekLine(WeekState w, Settings s, DateTime today) {
     }
   }
   if (best == null || best.$2 == 0) {
-    return 'A new week. One small thing is enough.';
+    return tr.weekNew;
   }
-  return '${s.amol(best.$1).short}, ${best.$2} of ${best.$3} '
-      '${best.$3 == 1 ? 'day' : 'days'} so far. Small and regular.';
+  final amol = s.amol(best.$1);
+  return (best.$3 == 1 ? tr.weekBestOne : tr.weekBest)(
+    tr.localeName == 'bn' ? amol.title : amol.short,
+    digits(best.$2),
+    digits(best.$3),
+  );
 }
 
 class YouScreen extends StatelessWidget {
@@ -62,7 +67,7 @@ class _You extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
     final w = PastDays.of(context), from = w.thisWeek;
@@ -70,8 +75,11 @@ class _You extends StatelessWidget {
     final a = w.day(from), b = w.day(from + 6);
     String month(DateTime d) => monthNames[d.month - 1];
     final range = a.month == b.month
-        ? '${a.day} to ${b.day} ${month(b)}'
-        : '${a.day} ${month(a)} to ${b.day} ${month(b)}';
+        ? l.fromTo(digits(a.day), '${digits(b.day)} ${month(b)}')
+        : l.fromTo(
+            '${digits(a.day)} ${month(a)}',
+            '${digits(b.day)} ${month(b)}',
+          );
     return ScreenBody(
       tab: true,
       header: Row(
@@ -81,7 +89,7 @@ class _You extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('This week', style: T.display(32, color: c.ink)),
+                Text(l.thisWeek, style: T.display(32, color: c.ink)),
                 const SizedBox(height: 4),
                 Text(range, style: T.body(15, color: c.muted)),
               ],
@@ -127,7 +135,7 @@ class _You extends StatelessWidget {
                       for (var i = 0; i < 7; i++)
                         Expanded(
                           child: Text(
-                            weekdays[i][0],
+                            weekdays[i].characters.first,
                             textAlign: TextAlign.center,
                             style: T.body(
                               12,
@@ -146,7 +154,9 @@ class _You extends StatelessWidget {
                         SizedBox(
                           width: 96,
                           child: Text(
-                            s.amol(id).short,
+                            l.localeName == 'bn'
+                                ? s.amol(id).title
+                                : s.amol(id).short,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: T.body(
@@ -164,7 +174,7 @@ class _You extends StatelessWidget {
                               week: w,
                               id: id,
                               day: from + i,
-                              label: '${s.amol(id).name}, ${weekdays[i]}',
+                              label: '${s.amol(id).title}, ${weekdays[i]}',
                             ),
                           ),
                       ],
@@ -173,7 +183,7 @@ class _You extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        'Choose one small deed to begin.',
+                        l.chooseSmall,
                         style: T.body(16, color: c.soft),
                       ),
                     ),
@@ -193,37 +203,20 @@ class _You extends StatelessWidget {
           children: [
             for (final (title, sub, path, icon) in [
               (
-                'My amols',
-                '${s.mine.length} chosen',
+                l.myAmols,
+                l.chosenCount(digits(s.mine.length)),
                 '/my-amols',
                 LaylIcons.star8,
               ),
+              (l.reminders, l.everyReminder, '/centre', LaylIcons.bell),
               (
-                'Reminders',
-                'Every reminder in one list',
-                '/centre',
-                LaylIcons.bell,
-              ),
-              (
-                'Pause',
-                v.facts.resting
-                    ? 'Paused now'
-                    : 'Period, illness, travel, or a hard week',
+                l.pause,
+                v.facts.resting ? l.pausedNow : l.pauseRowSub,
                 '/pause',
                 LaylIcons.pause,
               ),
-              (
-                'Settings',
-                'Look, city, method, Arabic size',
-                '/settings',
-                LaylIcons.tune,
-              ),
-              (
-                'Sources and reviewers',
-                'Who checked what',
-                '/sources',
-                LaylIcons.book,
-              ),
+              (l.settingsTitle, l.settingsRowSub, '/settings', LaylIcons.tune),
+              (l.sourcesReviewers, l.whoChecked, '/sources', LaylIcons.book),
             ])
               LinkRow(
                 leading: IconNiche(icon),

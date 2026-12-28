@@ -16,15 +16,15 @@ import '../../data/stars.dart';
 import '../clock/day_cubit.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
-const _winds = [
-  'north', 'north-northeast', 'northeast', 'east-northeast', 'east', //
-  'east-southeast', 'southeast', 'south-southeast', 'south',
-  'south-southwest', 'southwest', 'west-southwest', 'west',
-  'west-northwest', 'northwest', 'north-northwest',
-];
-
-String wind(double azimuth) => _winds[(azimuth / 22.5).round() % 16];
+String wind(double azimuth) => [
+  tr.dirN, tr.dirNNE, tr.dirNE, tr.dirENE, tr.dirE, //
+  tr.dirESE, tr.dirSE, tr.dirSSE, tr.dirS,
+  tr.dirSSW, tr.dirSW, tr.dirWSW, tr.dirW,
+  tr.dirWNW, tr.dirNW, tr.dirNNW,
+][(azimuth / 22.5).round() % 16];
 
 /// The real sky of the chosen city, through the coming night.
 class MoonScreen extends StatefulWidget {
@@ -90,7 +90,7 @@ class _MoonScreenState extends State<MoonScreen>
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
     final days = context.read<DayCubit>();
@@ -124,7 +124,7 @@ class _MoonScreenState extends State<MoonScreen>
                       children: [
                         Positioned.fill(
                           child: Semantics(
-                            label: 'Sky over ${s.city.name} at ${time(t)}',
+                            label: l.skyOver(s.city.name.tx, time(t)),
                             child: _SkyView(
                               at: t,
                               night: n,
@@ -138,12 +138,12 @@ class _MoonScreenState extends State<MoonScreen>
                           right: 24,
                           top: screenTop(context),
                           child: PageHeader(
-                            title: 'Moon tonight',
+                            title: l.moonTonight,
                             sub:
                                 // The night belongs to the next Hijri day.
                                 '${v.tomorrowFacts.hijri}, '
                                 '${fullDate(v.today.date)}, '
-                                '${s.city.name}',
+                                '${s.city.name.tx}',
                             onBack: () => context.pop(),
                             action: const LookButton(),
                           ),
@@ -176,8 +176,11 @@ class _MoonScreenState extends State<MoonScreen>
                               Expanded(
                                 child: Text(
                                   m.altitude < 0
-                                      ? 'Below the horizon'
-                                      : '${m.altitude.round()}° up in the ${wind(m.azimuth)}',
+                                      ? l.belowHorizon
+                                      : l.upIn(
+                                          digits(m.altitude.round()),
+                                          wind(m.azimuth),
+                                        ),
                                   textAlign: TextAlign.right,
                                   style: T.body(15, color: c.soft),
                                 ),
@@ -190,9 +193,7 @@ class _MoonScreenState extends State<MoonScreen>
                               Press(
                                 key: const Key('play'),
                                 onTap: _play,
-                                label: _at.isAnimating
-                                    ? 'Pause'
-                                    : 'Play the night',
+                                label: _at.isAnimating ? l.pause : l.playNight,
                                 excludeChild: true,
                                 child: Container(
                                   width: 44,
@@ -214,7 +215,7 @@ class _MoonScreenState extends State<MoonScreen>
                                 child: LaylSlider(
                                   value: _at.value,
                                   max: 1,
-                                  label: 'Time of night, ${time(t)}',
+                                  label: l.timeOfNight(time(t)),
                                   onChanged: (x) {
                                     _at.stop();
                                     _at.value = x;
@@ -232,9 +233,9 @@ class _MoonScreenState extends State<MoonScreen>
                             child: Row(
                               children: [
                                 for (final (name, x) in [
-                                  ('Rises', n.rise),
-                                  ('Highest', n.highest),
-                                  ('Sets', n.set),
+                                  (l.rises, n.rise),
+                                  (l.highest, n.highest),
+                                  (l.sets, n.set),
                                 ])
                                   Expanded(
                                     child: Column(
@@ -340,18 +341,23 @@ class _CrescentCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${month.monthName} crescent',
+                  context.l10n.crescentOf(month.monthName),
                   style: T.display(18, color: c.ink, height: 1.2),
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  '${longDate(from)}, ${hm(from)} to ${hm(to)}. Look low in the '
-                  '${wind(x.azimuth)}. ${x.ease}',
+                  context.l10n.crescentLine(
+                    longDate(from),
+                    hm(from),
+                    hm(to),
+                    wind(x.azimuth),
+                    x.ease,
+                  ),
                   style: T.body(15, color: c.soft),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Your mosque announces the month.',
+                  context.l10n.mosqueAnnounces,
                   style: T.body(14, color: c.muted),
                 ),
               ],
@@ -623,9 +629,9 @@ class _GroundPainter extends CustomPainter {
           ..close(),
         Paint()..color = c.sheet,
       );
-    const names = [
-      'North', 'North-east', 'East', 'South-east', 'South', 'South-west', //
-      'West', 'North-west',
+    final names = [
+      tr.compassN, tr.compassNE, tr.compassE, tr.compassSE, //
+      tr.compassS, tr.compassSW, tr.compassW, tr.compassNW,
     ];
     for (final (i, n) in names.indexed) {
       final p = view.at(0, i * 45);

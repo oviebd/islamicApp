@@ -8,6 +8,7 @@ import '../../core/widgets/moon_disc.dart';
 import '../../core/widgets/time_text.dart';
 import '../../data/day_view.dart';
 import '../../data/waits.dart';
+import '../../l10n/l10n.dart';
 
 const _ringRadius = 106.0;
 
@@ -103,10 +104,13 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
                   width: 190,
                   child: Semantics(
                     button: true,
-                    label:
-                        '${hm(v.now)}${city == null ? '' : ' in $city'}. '
-                        '${v.currentLine}. ${v.next.lead} '
-                        '${countdown(v.left)}. Open prayer times',
+                    label: context.l10n.ringLabel(
+                      hm(v.now),
+                      city == null ? '' : context.l10n.ringCity(city),
+                      v.currentLine,
+                      v.next.lead,
+                      countdown(v.left),
+                    ),
                     excludeSemantics: true,
                     child: GestureDetector(
                       key: const Key('countdown'),
@@ -131,7 +135,7 @@ class _DayRingState extends State<DayRing> with SingleTickerProviderStateMixin {
                               ),
                               if (city != null)
                                 Text(
-                                  'in $city',
+                                  context.l10n.inCity(city),
                                   style: T.body(12, color: c.muted),
                                 ),
                               const SizedBox(height: 2),
@@ -295,7 +299,7 @@ class _MoonPill extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                '${(view.moonLit * 100).round()}% lit',
+                context.l10n.moonLit(digits((view.moonLit * 100).round())),
                 textScaler: TextScaler.noScaling,
                 style: T.body(14, color: c.muted),
               ),
@@ -376,16 +380,16 @@ class _RingPainter extends CustomPainter {
     final last = m(v.lastThird);
     final points = [
       (
-        'Fajr',
+        tr.fajr,
         m(v.today.fajr),
         now >= m(v.today.fajr) && now < m(v.today.isha),
         EventKind.fajr,
       ),
-      ('Dhuhr', m(v.today.dhuhr), null, EventKind.dhuhr),
-      ('Asr', m(v.today.asr), null, EventKind.asr),
-      ('Maghrib', set, null, EventKind.maghrib),
-      ('Isha', m(v.today.isha), null, EventKind.isha),
-      ('Last third', last, null, null),
+      (tr.dhuhr, m(v.today.dhuhr), null, EventKind.dhuhr),
+      (tr.asr, m(v.today.asr), null, EventKind.asr),
+      (tr.maghrib, set, null, EventKind.maghrib),
+      (tr.isha, m(v.today.isha), null, EventKind.isha),
+      (tr.lastThird, last, null, null),
     ];
     for (final (name, at, force, kind) in points) {
       final isNext = kind != null && kind == v.next.kind;
@@ -416,7 +420,7 @@ class _RingPainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      final l = _at(at, _r + (name == 'Last third' ? 15 : 18));
+      final l = _at(at, _r + (kind == null ? 15 : 18));
       final dx = l.dx > _o.dx + 17
           ? 0.0
           : l.dx < _o.dx - 17

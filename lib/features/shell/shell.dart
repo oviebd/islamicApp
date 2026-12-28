@@ -9,6 +9,7 @@ import '../../core/widgets/arch.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/sky.dart';
 import '../onboarding/onboarding.dart';
+import '../../l10n/l10n.dart';
 
 /// Screens with nothing but the sky and one thing to do.
 const _deep = ['/welcome', '/count', '/said', '/free'];
@@ -101,11 +102,11 @@ class _TabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Layl.of(context);
     final tabs = [
-      ('Today', LaylIcons.today),
-      ('Prayer', LaylIcons.prayer),
-      ('Dua', LaylIcons.zikr),
-      ('Calendar', LaylIcons.calendar),
-      ('You', LaylIcons.you),
+      (context.l10n.tabToday, LaylIcons.today),
+      (context.l10n.tabPrayer, LaylIcons.prayer),
+      (context.l10n.tabDua, LaylIcons.zikr),
+      (context.l10n.tabCalendar, LaylIcons.calendar),
+      (context.l10n.tabYou, LaylIcons.you),
     ];
     return Container(
       padding: EdgeInsets.fromLTRB(

@@ -13,13 +13,15 @@ import '../clock/day_cubit.dart';
 import '../dua/dua_header.dart';
 import '../today/today_bloc.dart';
 import 'zikr_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 class SetsScreen extends StatelessWidget {
   const SetsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final z = context.watch<ZikrBloc>().state;
     final done = context.watch<TodayBloc>().state.done;
@@ -30,17 +32,15 @@ class SetsScreen extends StatelessWidget {
       return (
         phase: said ? 180 : z.part(slot) * 180,
         line: said
-            ? (s.id == 'after'
-                  ? 'Said after ${v.latest.label}'
-                  : 'Said for today')
+            ? (s.id == 'after' ? l.saidAfter(v.latest.label) : l.saidToday)
             : n.dua > 0
-            ? '${n.dua} of $all said'
-            : '$all steps. ${s.when}',
+            ? l.saidOf(digits(n.dua), digits(all))
+            : l.stepsWhen(digits(all), s.when.tx),
         go: said
-            ? 'Say it again'
+            ? l.sayAgain
             : n.dua > 0 || n.said > 0
-            ? 'Carry on'
-            : 'Begin',
+            ? l.carryOn
+            : l.begin,
         done: said,
       );
     }
@@ -74,11 +74,11 @@ class SetsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      top.done ? 'Done' : 'For this hour',
+                      top.done ? l.doneTag : l.forThisHour,
                       style: T.body(14, color: c.gold, weight: FontWeight.w600),
                     ),
                     Text(
-                      now.name,
+                      now.name.tx,
                       textAlign: TextAlign.center,
                       style: T.display(26, color: c.ink),
                     ),
@@ -114,7 +114,7 @@ class SetsScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SectionHead('All sets'),
+        SectionHead(l.allSets),
         Rise(
           order: 0,
           child: Group(
@@ -128,15 +128,15 @@ class SetsScreen extends StatelessWidget {
                     'evening' => LaylIcons.sundown,
                     _ => LaylIcons.bed,
                   }),
-                  title: s.name,
+                  title: s.name.tx,
                   sub: at(s).line,
                   onTap: () => context.push('/count/${v.slotOf(s.id)}'),
                 ),
               LinkRow(
                 key: const Key('free'),
                 leading: _niche(c, LaylIcons.ring),
-                title: 'Free counter',
-                sub: 'Any phrase, any number',
+                title: l.freeCounter,
+                sub: l.anyPhrase,
                 onTap: () => context.push('/free'),
               ),
             ],

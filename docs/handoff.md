@@ -116,7 +116,7 @@ Everything is in `docs/design/`; its `README.md` explains the parts. For what is
 ## 11. Open decisions, for the owner
 
 - Which two schools launch first (Hanafi and Shafi'i were suggested), and who reviews them.
-- The final app name. "Sunnah" and `com.ashtoy.sunnah` are working names, fixed at the first store upload.
+- The app name is **SunnahAmal: Prayer Times** (28 December 2026). `com.ashtoy.sunnah` is still a working id, fixed at the first store upload.
 - The address for error reports.
 - Pro price, reciter audio and translation licences.
 - The morning wording of the opening dua (Muslim 2723) needs a reviewer.

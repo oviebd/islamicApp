@@ -25,6 +25,8 @@ import '../reminders/reminder_cubit.dart';
 import '../settings/hijri_card.dart';
 import '../settings/settings_bloc.dart';
 import 'place_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// The six steps, in order.
 const onboardingPaths = [
@@ -58,13 +60,13 @@ class OnboardingHeader extends StatelessWidget {
           RoundButton(
             icon: LaylIcons.back,
             iconSize: 22,
-            label: 'Back',
+            label: context.l10n.back,
             onTap: () => context.pop(),
           ),
           if (arc) ...[
             Expanded(
               child: Semantics(
-                label: 'Step $step of 5',
+                label: context.l10n.stepOf(digits(step)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -188,7 +190,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Rise(
             order: 0,
             child: Text(
-              'The Sunnah,\non time',
+              context.l10n.welcomeTitle,
               textAlign: TextAlign.center,
               style: T.display(38, color: c.ink, height: 1.12),
             ),
@@ -197,8 +199,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Rise(
             order: 1,
             child: Text(
-              'Prayer times, small amols, and a gentle reminder the evening '
-              'before a special day.',
+              context.l10n.welcomeSub,
               textAlign: TextAlign.center,
               style: T.body(17, color: c.soft, height: 1.45),
             ),
@@ -207,7 +208,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Rise(
             order: 2,
             child: GoldButton(
-              'Begin',
+              context.l10n.begin,
               onTap: () => _next(context, '/location'),
             ),
           ),
@@ -215,7 +216,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Rise(
             order: 3,
             child: Text(
-              'No account. What you do stays on your phone.',
+              context.l10n.noAccount,
               textAlign: TextAlign.center,
               style: T.body(14, color: c.soft),
             ),
@@ -275,7 +276,7 @@ class _LocationState extends State<_Location> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final repo = context.read<PrayerRepository>();
     final s = context.watch<SettingsBloc>().state;
     final now = context.watch<DayCubit>().state.now;
@@ -287,33 +288,29 @@ class _LocationState extends State<_Location> {
       ...p.found,
     ];
     final help = switch (p.finding) {
-      Finding.refused => 'No problem. Pick your city below.',
-      Finding.refusedForGood => 'Location is off for this app. Pick your city below, or allow it in the phone settings.',
-      Finding.failed =>
-        'Your phone could not find itself. Pick your city below.',
+      Finding.refused => l.locationRefused,
+      Finding.refusedForGood => l.locationRefusedForGood,
+      Finding.failed => l.locationFailed,
       _ => null,
     };
     return ScreenBody(
       bottom: GoldButton(
-        'Continue',
+        l.continueButton,
         onTap: () => _next(context, '/times-check'),
       ),
       header: _headerSpace,
       children: [
         const SizedBox(height: 16),
-        Text('Where do you pray?', style: T.display(26, color: c.ink)),
+        Text(l.whereYouPray, style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
-        Text(
-          'Prayer times and the moon depend on it.',
-          style: T.body(16, color: c.soft),
-        ),
+        Text(l.placeMatters, style: T.body(16, color: c.soft)),
         const SizedBox(height: 16),
         OutlineButton(
           key: const Key('locate'),
           switch (p.finding) {
-            Finding.looking => 'Finding you',
-            Finding.found => 'You are near ${p.here!.name}',
-            _ => 'Use my location',
+            Finding.looking => l.findingYou,
+            Finding.found => l.youAreNear(p.here!.name.tx),
+            _ => l.useLocation,
           },
           icon: LaylIcons.pin,
           onTap: () => context.read<PlaceBloc>().add(const LocationAsked()),
@@ -323,7 +320,7 @@ class _LocationState extends State<_Location> {
           Text(help, style: T.body(15, color: c.soft)),
         ],
         const SizedBox(height: 12),
-        Text('Or find a city', style: T.body(14, color: c.soft)),
+        Text(l.orFindCity, style: T.body(14, color: c.soft)),
         const SizedBox(height: 6),
         Container(
           height: 48,
@@ -343,7 +340,7 @@ class _LocationState extends State<_Location> {
             style: T.body(17, color: c.ink),
             cursorColor: c.gold,
             decoration: InputDecoration.collapsed(
-              hintText: 'City',
+              hintText: l.city,
               hintStyle: T.body(17, color: c.muted),
             ),
           ),
@@ -359,8 +356,8 @@ class _LocationState extends State<_Location> {
                 key: Key('city-${x.id}'),
                 minHeight: 54,
                 leading: _pickNiche(s.city.id == x.id),
-                title: x.name,
-                sub: x.country,
+                title: x.name.tx,
+                sub: x.country.tx,
                 on: s.city.id == x.id,
                 onTap: () {
                   FocusManager.instance.primaryFocus?.unfocus();
@@ -370,7 +367,7 @@ class _LocationState extends State<_Location> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('Now', style: T.body(12, color: c.muted)),
+                    Text(l.nowWord, style: T.body(12, color: c.muted)),
                     Text(
                       hm(repo.inCity(s.copyWith(city: x), now)),
                       style: T.display(18, color: c.ink, height: 1.2),
@@ -383,10 +380,7 @@ class _LocationState extends State<_Location> {
         if (list.isEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Text(
-              'No place by that name. Try the nearest larger town.',
-              style: T.body(16, color: c.muted),
-            ),
+            child: Text(l.noCity, style: T.body(16, color: c.muted)),
           ),
       ],
     );
@@ -413,13 +407,16 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GoldButton('They match', onTap: () => _next(context, '/school')),
+          GoldButton(
+            context.l10n.theyMatch,
+            onTap: () => _next(context, '/school'),
+          ),
           if (!_open) ...[
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               child: OutlineButton(
-                'Not quite',
+                context.l10n.notQuite,
                 onTap: () => setState(() => _open = true),
               ),
             ),
@@ -429,10 +426,10 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
       header: _headerSpace,
       children: [
         const SizedBox(height: 16),
-        Text('Do these match your mosque?', style: T.display(26, color: c.ink)),
+        Text(context.l10n.matchMosque, style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
         Text(
-          '${s.city.name}, today, $hijri',
+          context.l10n.cityToday(s.city.name.tx, '$hijri'),
           key: const Key('check-day'),
           style: T.body(16, color: c.soft),
         ),
@@ -479,15 +476,14 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
               children: [
                 const SizedBox(height: 18),
                 Text(
-                  'Try another method',
+                  context.l10n.tryMethod,
                   style: T.body(15, color: c.ink, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 10),
                 MethodChips(selected: s.method),
                 const SizedBox(height: 12),
                 Text(
-                  'A minute or two apart is normal. You can fix each prayer '
-                  'later.',
+                  context.l10n.minuteApart,
                   style: T.body(14, color: c.soft),
                 ),
               ],
@@ -509,16 +505,16 @@ class SchoolScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final d = context.watch<DayCubit>().state.today;
     return ScreenBody(
-      bottom: GoldButton('Continue', onTap: () => _next(context, '/pick')),
+      bottom: GoldButton(
+        context.l10n.continueButton,
+        onTap: () => _next(context, '/pick'),
+      ),
       header: _headerSpace,
       children: [
         const SizedBox(height: 16),
-        Text('Which school do you follow?', style: T.display(26, color: c.ink)),
+        Text(context.l10n.whichSchool, style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
-        Text(
-          'It sets your Asr time, and which view you see first.',
-          style: T.body(16, color: c.soft),
-        ),
+        Text(context.l10n.schoolMeans, style: T.body(16, color: c.soft)),
         const SizedBox(height: 20),
         for (final (i, x) in School.values.indexed)
           Padding(
@@ -531,9 +527,9 @@ class SchoolScreen extends StatelessWidget {
                 titleSize: 16,
                 leading: _pickNiche(s.school == x),
                 sub: switch (x) {
-                  School.hanafi => 'Later Asr',
-                  School.notSure => 'We show all four views equally',
-                  _ => 'Earlier Asr',
+                  School.hanafi => context.l10n.laterAsr,
+                  School.notSure => context.l10n.allViews,
+                  _ => context.l10n.earlierAsr,
                 },
                 on: s.school == x,
                 onTap: () => context.read<SettingsBloc>().add(SchoolChosen(x)),
@@ -547,7 +543,7 @@ class SchoolScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 40, 20, 16),
           child: Column(
             children: [
-              Text('Asr today', style: T.body(14, color: c.ink)),
+              Text(context.l10n.asrToday, style: T.body(14, color: c.ink)),
               Text(
                 hm(d.asr),
                 key: const Key('asr-today'),
@@ -571,22 +567,20 @@ class PickScreen extends StatelessWidget {
     final n = s.mine.length;
     return ScreenBody(
       bottom: GoldButton(
-        n == 0 ? 'Skip for now' : 'Continue',
+        n == 0 ? context.l10n.skipForNow : context.l10n.continueButton,
         onTap: () => _next(context, '/reminders'),
       ),
       header: _headerSpace,
       children: [
         const SizedBox(height: 16),
-        Text('Pick your amols', style: T.display(26, color: c.ink)),
+        Text(context.l10n.pickAmols, style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
         Text.rich(
           TextSpan(
-            text:
-                'An amol is a good deed you keep up. One is enough. Allah loves '
-                'regular deeds most, even if small. ',
+            text: context.l10n.amolMeans,
             children: [
               TextSpan(
-                text: 'Bukhari 6464',
+                text: 'Bukhari 6464'.cite,
                 style: TextStyle(color: c.muted),
               ),
             ],
@@ -604,8 +598,9 @@ class PickScreen extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                '${n == 0 ? 'None' : n} chosen. Change them any time, '
-                'or add your own.',
+                n == 0
+                    ? context.l10n.noneChosen
+                    : context.l10n.nChosen(digits(n)),
                 style: T.body(15, color: c.soft),
               ),
             ),
@@ -625,8 +620,8 @@ class PickScreen extends StatelessWidget {
                 trailing: s.mine.contains(a.id)
                     ? LineIcon(LaylIcons.check, size: 22, color: c.gold)
                     : null,
-                title: a.name,
-                sub: a.when,
+                title: a.title,
+                sub: a.when.tx,
                 on: s.mine.contains(a.id),
                 onTap: () =>
                     context.read<SettingsBloc>().add(AmolToggled(a.id)),
@@ -660,28 +655,22 @@ class RemindersScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           GoldButton(
-            'Allow reminders',
+            context.l10n.allowReminders,
             onTap: () async {
               await context.read<ReminderCubit>().ask();
               if (context.mounted) finish();
             },
           ),
           const SizedBox(height: 10),
-          TextLink('Not now', onTap: finish),
+          TextLink(context.l10n.notNow, onTap: finish),
         ],
       ),
       header: _headerSpace,
       children: [
         const SizedBox(height: 16),
-        Text(
-          'A gentle reminder the evening before',
-          style: T.display(26, color: c.ink),
-        ),
+        Text(context.l10n.gentleTitle, style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
-        Text(
-          'So a special day never passes by unnoticed.',
-          style: T.body(16, color: c.soft),
-        ),
+        Text(context.l10n.gentleSub, style: T.body(16, color: c.soft)),
         const SizedBox(height: 22),
         HeroArch(
           shoulder: 76,
@@ -692,12 +681,12 @@ class RemindersScreen extends StatelessWidget {
               const MoonDisc(size: 34),
               const SizedBox(height: 8),
               Text(
-                'White Days start tomorrow',
+                context.l10n.whiteStart,
                 textAlign: TextAlign.center,
                 style: T.body(18, color: c.ink, weight: FontWeight.w600),
               ),
               Text(
-                'Suhoor ends at ${hm(v.today.fajr)}. Would you like an alarm?',
+                context.l10n.suhoorAsk(hm(v.today.fajr)),
                 textAlign: TextAlign.center,
                 style: T.body(15, color: c.ink),
               ),
@@ -712,22 +701,22 @@ class RemindersScreen extends StatelessWidget {
         const SizedBox(height: 22),
         _Switch(
           icon: LaylIcons.moon,
-          title: 'The evening before',
-          sub: 'Fasts, White Days, Friday, special nights',
+          title: context.l10n.eveningBefore,
+          sub: context.l10n.eveningBeforeSub,
           on: s.reminders.contains('evening-before'),
           onTap: () => bloc.add(const ReminderToggled('evening-before')),
         ),
         _Switch(
           icon: LaylIcons.prayer,
-          title: 'Prayer times',
-          sub: 'At each prayer',
+          title: context.l10n.prayerTimes,
+          sub: context.l10n.atEachPrayer,
           on: prayers,
           onTap: () => bloc.add(AllPrayerRemindersSet(on: !prayers)),
         ),
         _Switch(
           icon: LaylIcons.zikr,
-          title: 'Morning and evening zikr',
-          sub: 'After Fajr and after Asr',
+          title: context.l10n.zikrBoth,
+          sub: context.l10n.zikrBothSub,
           on: zikr,
           onTap: () => bloc.add(ZikrRemindersSet(on: !zikr)),
         ),

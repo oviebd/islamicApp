@@ -1,5 +1,6 @@
 import 'day_view.dart';
 import 'dua_list.dart';
+import '../l10n/content.dart';
 
 export 'dua_list.dart';
 
@@ -20,7 +21,8 @@ class DailyDua {
   final String id, name, when, arabic, meaning, source, grades, note;
 
   /// What goes to a friend.
-  String get asText => '$name\n\n$arabic\n\n$meaning\n\n$source';
+  String get asText =>
+      '${name.tx}\n\n$arabic\n\n${meaning.tx}\n\n${source.cite}';
 }
 
 class DuaGroup {
@@ -65,7 +67,9 @@ List<DailyDua> searchDuas(String text) {
   return [
     for (final g in [...duaGroups, ...prayerDuaGroups])
       for (final d in g.duas)
-        if ('${g.name} ${d.name} ${d.when} ${d.meaning} ${d.source}'
+        if ('${g.name} ${d.name} ${d.when} ${d.meaning} ${d.source} '
+                    '${g.name.tx} ${d.name.tx} ${d.when.tx} ${d.meaning.tx} '
+                    '${d.source.cite}'
                 .toLowerCase()
             case final all when words.every(all.contains))
           d,

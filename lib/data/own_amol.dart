@@ -3,8 +3,17 @@ import 'package:equatable/equatable.dart';
 import 'amols.dart';
 import 'clock_text.dart';
 import 'settings.dart';
+import '../l10n/l10n.dart';
 
-const shortDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+List<String> get shortDays => [
+  tr.shortMon,
+  tr.shortTue,
+  tr.shortWed,
+  tr.shortThu,
+  tr.shortFri,
+  tr.shortSat,
+  tr.shortSun,
+];
 const everyDay = {1, 2, 3, 4, 5, 6, 7};
 
 /// An amol the person wrote. The app gives it no source and no reward, and it
@@ -43,7 +52,7 @@ class OwnAmol extends Equatable {
   bool get isDaily => days.length == 7;
 
   String get when => isDaily
-      ? 'Every day'
+      ? tr.everyDay
       : [
           for (var d = 1; d <= 7; d++)
             if (days.contains(d)) shortDays[d - 1],
@@ -52,8 +61,8 @@ class OwnAmol extends Equatable {
   String get clock => clock12(at ~/ 60, at % 60);
 
   String get remindLine => switch (after) {
-    final p? => '$afterMinutes minutes after ${p.label}',
-    null => 'At $clock',
+    final p? => tr.minutesAfter(digits(afterMinutes), p.label),
+    null => tr.atClock(clock),
   };
 
   Amol get asAmol => Amol(

@@ -1,4 +1,6 @@
 import 'prayer_way.dart';
+import '../l10n/l10n.dart';
+import '../l10n/content.dart';
 
 /// A posture of the whole body, seen from the side.
 enum Pose {
@@ -64,7 +66,8 @@ class BodyPicture extends Picture {
   final List<Pose> poses;
 
   @override
-  String get says => 'A figure ${stills.map((p) => p.says).join(', then ')}';
+  String get says =>
+      tr.figureSays(stills.map((p) => p.says.tx).reduce(tr.thenJoin));
 
   /// Each posture once, without the times it waits in one.
   List<Pose> get stills => [
@@ -79,11 +82,13 @@ class FeetPicture extends Picture {
   final bool hip;
 
   @override
-  String get says => hip
-      ? 'The feet from behind. The left foot comes out to the right, the '
-            'right foot stands upright, and the person sits on the ground'
-      : 'The feet from behind. The left foot lies flat with the person sitting '
-            'on it, and the right foot stands upright';
+  String get says =>
+      (hip
+              ? 'The feet from behind. The left foot comes out to the right, the '
+                    'right foot stands upright, and the person sits on the ground'
+              : 'The feet from behind. The left foot lies flat with the person sitting '
+                    'on it, and the right foot stands upright')
+          .tx;
 }
 
 /// The right hand on the thigh during the tashahhud.
@@ -92,7 +97,7 @@ class HandPicture extends Picture {
   final Finger finger;
 
   @override
-  String get says => 'The right hand. The first finger: ${finger.title}';
+  String get says => tr.rightHand(finger.title.tx);
 }
 
 /// The head from above, turning to the right and then to the left.
@@ -100,7 +105,7 @@ class HeadPicture extends Picture {
   const HeadPicture();
 
   @override
-  String get says => 'The head from above, turning right, then left';
+  String get says => 'The head from above, turning right, then left'.tx;
 }
 
 /// A picture with what stands under it.
@@ -306,12 +311,12 @@ PoseSet? posesFor(Play play, PrayerWay way, {required bool? twoSittings}) {
       '': [
         _body([Pose.bow, stand]),
       ],
-    }, note: [_ask, if (oneOfFour.isNotEmpty) oneOfFour].join(' ')),
+    }, note: [_ask.tx, if (oneOfFour.isNotEmpty) oneOfFour.tx].join(' ')),
     Play.bowAgain => PoseSet({
       '': [
         _body([stand, Pose.bow]),
       ],
-    }, note: [_ask, if (oneOfFour.isNotEmpty) oneOfFour].join(' ')),
+    }, note: [_ask.tx, if (oneOfFour.isNotEmpty) oneOfFour.tx].join(' ')),
     Play.rakahOfTwoBowings => PoseSet({
       '': [
         _body([
@@ -319,7 +324,7 @@ PoseSet? posesFor(Play play, PrayerWay way, {required bool? twoSittings}) {
           Pose.sujud, Pose.foot, Pose.sujud,
         ]),
       ],
-    }, note: [_ask, if (oneOfFour.isNotEmpty) oneOfFour].join(' ')),
+    }, note: [_ask.tx, if (oneOfFour.isNotEmpty) oneOfFour.tx].join(' ')),
     Play.prostrateOnce => PoseSet({
       '': [
         _body([Pose.sujud]),

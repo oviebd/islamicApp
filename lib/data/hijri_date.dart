@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:hijri/hijri_calendar.dart';
 
+import '../l10n/l10n.dart';
+
 /// A day in the Umm al-Qura calendar.
 class HijriDate extends Equatable {
   const HijriDate(this.year, this.month, this.day);
@@ -15,10 +17,19 @@ class HijriDate extends Equatable {
 
   final int year, month, day;
 
-  static const months = [
-    'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', //
-    'Jumada al-Akhirah', 'Rajab', 'Sha’ban', 'Ramadan', 'Shawwal',
-    'Dhul Qa’dah', 'Dhul Hijjah',
+  static List<String> get months => [
+    tr.muharram,
+    tr.safar,
+    tr.rabiAwwal,
+    tr.rabiThani,
+    tr.jumadaUla,
+    tr.jumadaAkhirah,
+    tr.rajab,
+    tr.shaban,
+    tr.ramadan,
+    tr.shawwal,
+    tr.dhulQadah,
+    tr.dhulHijjah,
   ];
 
   String get monthName => months[month - 1];
@@ -39,7 +50,7 @@ class HijriDate extends Equatable {
   @override
   List<Object?> get props => [year, month, day];
   @override
-  String toString() => '$day $monthName $year';
+  String toString() => '${digits(day)} $monthName ${digits(year)}';
 }
 
 /// Days between the Umm al-Qura date and the usual local one. Bangladesh goes by

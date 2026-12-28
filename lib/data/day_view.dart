@@ -8,19 +8,30 @@ import 'moon.dart';
 import 'prayer_repository.dart';
 import 'settings.dart';
 import 'waits.dart';
+import '../l10n/l10n.dart';
 
-const weekdays = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday', //
+List<String> get weekdays => [
+  tr.monday,
+  tr.tuesday,
+  tr.wednesday,
+  tr.thursday,
+  tr.friday,
+  tr.saturday,
+  tr.sunday,
 ];
-const monthNames = [
-  'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', //
-  'September', 'October', 'November', 'December',
+List<String> get monthNames => [
+  tr.january,
+  tr.february,
+  tr.march,
+  tr.april,
+  tr.may,
+  tr.june,
+  tr.july,
+  tr.august,
+  tr.september,
+  tr.october,
+  tr.november,
+  tr.december,
 ];
 
 /// "4:33 PM". Every time the app writes goes through here.
@@ -29,8 +40,11 @@ String hm(DateTime t) => clock12(t.hour, t.minute);
 /// "1h 28m" or "43 min". A started minute counts as a whole one.
 String countdown(Duration d) {
   final m = d.isNegative ? 0 : (d.inSeconds / 60).ceil();
-  if (m < 60) return '$m min';
-  return '${m ~/ 60}h ${(m % 60).toString().padLeft(2, '0')}m';
+  if (m < 60) return tr.minutes(digits(m));
+  return tr.hoursMinutes(
+    digits(m ~/ 60),
+    digits((m % 60).toString().padLeft(2, '0')),
+  );
 }
 
 String dayKeyOf(DateTime d) => d.toIso8601String().substring(0, 10);
@@ -124,22 +138,22 @@ class DayFacts extends Equatable {
     final why = fastReasons;
     if (why.isEmpty) return null;
     if (why.length == 1 && why.first == 'white-days') {
-      return '$whiteDayName White Day';
+      return '$whiteDayName ${tr.whiteDay}';
     }
     return [
       for (final id in why)
         switch (id) {
-          'ramadan' => 'Ramadan, day ${hijri.day}',
+          'ramadan' => tr.ramadanDay(digits(hijri.day)),
           'fasting' => weekdays[weekday - 1],
-          'white-days' => 'White Day',
-          'ashura' => hijri.day == 10 ? 'Ashura' : 'the 9th of Muharram',
-          _ => 'the Day of Arafah',
+          'white-days' => tr.whiteDay,
+          'ashura' => hijri.day == 10 ? tr.ashura : tr.ninthMuharram,
+          _ => tr.dayOfArafahLower,
         },
-    ].join(' and ');
+    ].reduce(tr.andJoin);
   }
 
   String get whiteDayName =>
-      const {13: 'First', 14: 'Second', 15: 'Third'}[hijri.day] ?? '';
+      {13: tr.first, 14: tr.second, 15: tr.third}[hijri.day] ?? '';
 
   /// Whether an amol belongs to this day.
   bool has(String id) {
@@ -205,11 +219,14 @@ DateTime? nextDayOf(String id, DateTime from, Settings s) =>
     );
 
 /// "Thursday 21 January".
-String longDate(DateTime d) =>
-    '${weekdays[d.weekday - 1]} ${d.day} ${monthNames[d.month - 1]}';
+String longDate(DateTime d) => tr.longDate(
+  weekdays[d.weekday - 1],
+  digits(d.day),
+  monthNames[d.month - 1],
+);
 
 /// "Thursday 21 January 2027", where a date stands alone.
-String fullDate(DateTime d) => '${longDate(d)} ${d.year}';
+String fullDate(DateTime d) => tr.fullDate(longDate(d), digits(d.year));
 
 enum EventKind { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
@@ -222,7 +239,14 @@ class NextEvent extends Equatable {
   /// "Iftar in", "Suhoor ends in" or "Asr in".
   final String lead;
 
-  String get name => kind.name[0].toUpperCase() + kind.name.substring(1);
+  String get name => switch (kind) {
+    EventKind.fajr => tr.fajr,
+    EventKind.sunrise => tr.sunrise,
+    EventKind.dhuhr => tr.dhuhr,
+    EventKind.asr => tr.asr,
+    EventKind.maghrib => tr.maghrib,
+    EventKind.isha => tr.isha,
+  };
 
   @override
   List<Object?> get props => [kind, at, lead];
@@ -267,19 +291,19 @@ class DayView extends Equatable {
 
     NextEvent event() {
       final e = [
-        (EventKind.sunrise, today.sunrise, 'Sunrise in'),
-        (EventKind.dhuhr, today.dhuhr, 'Dhuhr in'),
-        (EventKind.asr, today.asr, 'Asr in'),
+        (EventKind.sunrise, today.sunrise, tr.sunriseIn),
+        (EventKind.dhuhr, today.dhuhr, tr.dhuhrIn),
+        (EventKind.asr, today.asr, tr.asrIn),
         (
           EventKind.maghrib,
           today.maghrib,
-          facts.isFastDay ? 'Iftar in' : 'Maghrib in',
+          facts.isFastDay ? tr.iftarIn : tr.maghribIn,
         ),
-        (EventKind.isha, today.isha, 'Isha in'),
+        (EventKind.isha, today.isha, tr.ishaIn),
         (
           EventKind.fajr,
           tomorrow.fajr,
-          next.isFastDay ? 'Suhoor ends in' : 'Fajr in',
+          next.isFastDay ? tr.suhoorEndsIn : tr.fajrIn,
         ),
       ].firstWhere((e) => now.isBefore(e.$2));
       return NextEvent(e.$1, e.$2, e.$3);
@@ -336,8 +360,8 @@ class DayView extends Equatable {
   String? get waitLine => switch (wait) {
     null => null,
     final w =>
-      '${w.kind.says}. Voluntary prayer waits until about ${hm(w.to)}.'
-          '${w.kind == WaitKind.setting ? ' If you have not prayed Asr, pray it still (Bukhari 579).' : ''}',
+      tr.waitLine(w.kind.says, hm(w.to)) +
+          (w.kind == WaitKind.setting ? ' ${tr.waitLineAsr}' : ''),
   };
 
   /// Where the time of [p] ends on this to-do day. The schools differ on the
@@ -352,18 +376,17 @@ class DayView extends Equatable {
 
   /// On Friday, Jumuah is prayed in the time of Dhuhr.
   String nameOf(Prayer p) =>
-      p == Prayer.dhuhr && facts.isFriday ? 'Jumuah' : p.label;
+      p == Prayer.dhuhr && facts.isFriday ? tr.jumuah : p.label;
 
   /// "Asr until 4:33 PM", "Isha time now" or, before noon, what Duha and the
   /// waiting moments leave to say.
   String get currentLine => switch (current) {
-    null when isDuha =>
-      'Duha (chasht) until ${hm(today.dhuhr.subtract(beforeNoon))}',
-    null when wait != null => 'Voluntary prayer waits',
-    null => 'No prayer time now',
+    null when isDuha => tr.duhaUntil(hm(today.dhuhr.subtract(beforeNoon))),
+    null when wait != null => tr.voluntaryWaits,
+    null => tr.noPrayerNow,
     final p => switch (endOf(p)) {
-      null => '${nameOf(p)} time now',
-      final end => '${nameOf(p)} until ${hm(end)}',
+      null => tr.prayerTimeNow(nameOf(p)),
+      final end => tr.prayerUntil(nameOf(p), hm(end)),
     },
   };
 
@@ -396,19 +419,27 @@ class DayView extends Equatable {
   String get dayKey => dayKeyOf(today.date);
 
   String get dateLine {
-    String d(tz.TZDateTime t, [String night = '']) =>
-        '${weekdays[t.weekday - 1]}$night ${t.day} ${monthNames[t.month - 1]} ${t.year}';
+    String d(tz.TZDateTime t, [bool night = false]) {
+      final day = weekdays[t.weekday - 1];
+      return tr.dateLine(
+        night ? tr.dayNight(day) : day,
+        digits(t.day),
+        monthNames[t.month - 1],
+        digits(t.year),
+      );
+    }
+
     if (now.isBefore(today.maghrib)) return d(today.date);
-    if (now.day == today.date.day) return d(today.date, ' night,');
-    return 'Before Fajr, ${d(tomorrow.date)}';
+    if (now.day == today.date.day) return d(today.date, true);
+    return tr.beforeFajr(d(tomorrow.date));
   }
 
   String get moonLine {
-    if (moonAltitude > .5) return 'Moon ${moonAltitude.round()}° up';
+    if (moonAltitude > .5) return tr.moonUp(digits(moonAltitude.round()));
     final r = moonrise;
-    if (r != null && now.isBefore(r)) return 'Moonrise ${hm(r)}';
-    if (r != null && now.difference(r).inMinutes < 30) return 'Moon rising';
-    return 'Moon has set';
+    if (r != null && now.isBefore(r)) return tr.moonrise(hm(r));
+    if (r != null && now.difference(r).inMinutes < 30) return tr.moonRising;
+    return tr.moonSet;
   }
 
   @override

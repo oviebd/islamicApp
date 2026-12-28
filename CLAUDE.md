@@ -33,6 +33,7 @@ Needs Flutter 3.50.4 / Dart 3.14.4 or newer.
 
 ## Rules for the code
 
+- No words in widgets. The app's own words are in `lib/l10n/app_en.arb` and `app_bn.arb` (`context.l10n`, or `tr` where there is no context). Religious texts stay in English in `lib/data/`, with their Bangla in `lib/l10n/content_bn.dart`; show them with `.tx`, and references with `.cite`. `test/words_test.dart` sees that nothing is missing.
 - Use bloc. Screens read blocs or cubits; phone plugins are only reached through the repositories in `lib/data/`.
 - Import `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`.
 - Never call `DateTime.now()` in features or rules. Use `AppClock` or the `now` you are given.

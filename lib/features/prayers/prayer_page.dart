@@ -14,6 +14,8 @@ import '../../data/zikr.dart';
 import '../clock/day_cubit.dart';
 import '../dua/dua_text.dart';
 import 'pose_view.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// One kind of prayer: its time, its rakahs, what to know and what to say.
 class PrayerPage extends StatelessWidget {
@@ -22,25 +24,22 @@ class PrayerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final g = findGuide(id) ?? prayerGuides.first;
     final time = guideTime(g.id, v);
     return ScreenBody(
       bottom: g.form == null
           ? null
-          : GoldButton(
-              'Show me step by step',
-              onTap: () => context.push('/how/${g.id}'),
-            ),
+          : GoldButton(l.stepByStep, onTap: () => context.push('/how/${g.id}')),
       header: PageHeader(
-        title: g.name,
+        title: g.name.tx,
         sub: g.group.label,
         onBack: () => context.pop(),
       ),
       children: [
         const SizedBox(height: 18),
-        Text(g.about, style: T.body(17, color: c.ink, height: 1.5)),
+        Text(g.about.tx, style: T.body(17, color: c.ink, height: 1.5)),
         const SizedBox(height: 14),
         Stack(
           alignment: Alignment.topCenter,
@@ -86,11 +85,11 @@ class PrayerPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'What is different',
+                  l.whatDifferent,
                   style: T.body(15, color: c.gold, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
-                Text(g.unlike, style: T.body(16, color: c.ink)),
+                Text(g.unlike.tx, style: T.body(16, color: c.ink)),
               ],
             ),
           ),
@@ -98,14 +97,14 @@ class PrayerPage extends StatelessWidget {
         ],
         if (g.rakahs.isNotEmpty) ...[
           SectionHead(switch (g.id) {
-            'janazah' || 'absent' => 'Takbirs',
-            'sajdah' || 'forgetting' => 'How many',
-            _ => 'Rakahs',
+            'janazah' || 'absent' => l.takbirs,
+            'sajdah' || 'forgetting' => l.howMany,
+            _ => l.rakahs,
           }),
           _RakahRow(g.rakahs),
         ],
         if (g.lines.isNotEmpty) ...[
-          const SectionHead('What to know'),
+          SectionHead(l.whatToKnow),
           Group(
             children: [
               for (final l in g.lines)
@@ -123,7 +122,7 @@ class PrayerPage extends StatelessWidget {
           ),
         ],
         if (g.words.isNotEmpty) ...[
-          const SectionHead('What to say'),
+          SectionHead(l.whatToSay),
           for (final (i, w) in g.words.indexed) ...[
             if (i > 0) const SizedBox(height: 10),
             DuaText(findDua(w)!, named: true),
@@ -141,27 +140,27 @@ class PrayerPage extends StatelessWidget {
             if (g.group == GuideGroup.five)
               LinkRow(
                 leading: _niche(c, LaylIcons.zikr),
-                title: 'Dhikr after prayer',
-                sub: '${zikrSet('after').duas.length} steps, with a counter',
+                title: l.dhikrAfterPrayer,
+                sub: l.stepsCounter(digits(zikrSet('after').duas.length)),
                 onTap: () => context.push('/count/${v.slotOf('after')}'),
               ),
             if (g.form case final f? when f.count > 0)
               LinkRow(
                 leading: _niche(c, LaylIcons.book),
-                title: 'Words of the prayer',
-                sub: 'All of them on one page, to learn',
+                title: l.wordsOfPrayer,
+                sub: l.allOnOneLearn,
                 onTap: () => context.push('/words'),
               ),
             if (g.form != null)
               LinkRow(
                 leading: _niche(c, LaylIcons.figure),
-                title: 'Your way of praying',
-                sub: 'Hands, sitting and finger in the pictures',
+                title: l.wayOfPraying,
+                sub: l.wayOfPrayingSub,
                 onTap: () => context.push('/way'),
               ),
             LinkRow(
               leading: _niche(c, LaylIcons.flag),
-              title: 'Report an error',
+              title: l.reportError,
               onTap: () => context.push('/report?prayer=${g.id}'),
             ),
           ],
@@ -194,12 +193,12 @@ class SchoolsDiffer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'The schools differ here',
+                  context.l10n.schoolsDiffer,
                   style: T.body(16, color: c.gold, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'On $on. Waiting for a reviewer.',
+                  context.l10n.onWaiting(on.tx),
                   style: T.body(15, color: c.ink),
                 ),
               ],
@@ -226,12 +225,12 @@ class _Sourced extends StatelessWidget {
           : CrossAxisAlignment.start,
       children: [
         Text(
-          line.text,
+          line.text.tx,
           textAlign: align,
           style: T.body(16, color: centred ? c.soft : c.ink),
         ),
         Text(
-          line.source,
+          line.source.cite,
           textAlign: align,
           style: T.body(14, color: c.muted),
         ),
@@ -269,13 +268,13 @@ class _RakahRow extends StatelessWidget {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            r.count,
+                            r.count.tx,
                             style: T.display(26, color: c.ink),
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          r.name,
+                          r.name.tx,
                           textAlign: TextAlign.center,
                           style: T.body(
                             14,
@@ -305,8 +304,8 @@ class WordsScreen extends StatelessWidget {
     final ids = {for (final s in PrayerForm.four.steps) ...s.words};
     return ScreenBody(
       header: PageHeader(
-        title: 'Words of the prayer',
-        sub: 'In the order they are said',
+        title: context.l10n.wordsOfPrayer,
+        sub: context.l10n.inOrder,
         onBack: () => context.pop(),
       ),
       children: [

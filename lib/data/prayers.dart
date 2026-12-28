@@ -3,6 +3,8 @@ import 'duas.dart';
 import 'prayer_forms.dart';
 import 'settings.dart';
 import 'waits.dart';
+import '../l10n/l10n.dart';
+import '../l10n/content.dart';
 
 export 'prayer_forms.dart';
 
@@ -23,8 +25,9 @@ enum GuideGroup {
   occasion('On occasion'),
   learn('Learn');
 
-  const GuideGroup(this.label);
-  final String label;
+  const GuideGroup(this._label);
+  final String _label;
+  String get label => _label.tx;
 }
 
 /// Rakahs that belong together, in the order they are prayed.
@@ -89,12 +92,14 @@ List<PrayerGuide> searchGuides(String text) {
   bool has(String all) => words.every(all.toLowerCase().contains);
   final named = [
     for (final g in prayerGuides)
-      if (has('${g.name} ${g.also}')) g,
+      if (has('${g.name} ${g.name.tx} ${g.also}')) g,
   ];
   return [
     ...named,
     for (final g in prayerGuides)
-      if (!named.contains(g) && has('${g.name} ${g.also} ${g.about}')) g,
+      if (!named.contains(g) &&
+          has('${g.name} ${g.name.tx} ${g.also} ${g.about} ${g.about.tx}'))
+        g,
   ];
 }
 
@@ -700,17 +705,17 @@ String? guideTime(String id, DayView v) {
   final high = d.sunrise.add(afterSunrise);
   final before = d.dhuhr.subtract(beforeNoon);
   return switch (id) {
-    'isha' => 'From ${hm(d.isha)}',
-    'fajr' || 'dhuhr' || 'asr' || 'maghrib' =>
-      '${hm(d.of(Prayer.values.byName(id)))} to '
-          '${hm(v.endOf(Prayer.values.byName(id))!)}',
-    'witr' => '${hm(d.isha)} to ${hm(fajr)}',
-    'tahajjud' => 'Best from ${hm(v.lastThird)} to ${hm(fajr)}',
-    'tarawih' when v.hijri.isRamadan => 'Tonight from ${hm(d.isha)}',
-    'duha' => '${hm(high)} to ${hm(before)}',
-    'ishraq' => 'About ${hm(high)}',
-    'jumuah' when v.facts.isFriday =>
-      'Dhuhr is at ${hm(d.dhuhr)}. Your mosque sets its own time',
+    'isha' => tr.fromTime(hm(d.isha)),
+    'fajr' || 'dhuhr' || 'asr' || 'maghrib' => tr.fromTo(
+      hm(d.of(Prayer.values.byName(id))),
+      hm(v.endOf(Prayer.values.byName(id))!),
+    ),
+    'witr' => tr.fromTo(hm(d.isha), hm(fajr)),
+    'tahajjud' => tr.bestFromTo(hm(v.lastThird), hm(fajr)),
+    'tarawih' when v.hijri.isRamadan => tr.tonightFrom(hm(d.isha)),
+    'duha' => tr.fromTo(hm(high), hm(before)),
+    'ishraq' => tr.about(hm(high)),
+    'jumuah' when v.facts.isFriday => tr.mosqueOwn(hm(d.dhuhr)),
     _ => null,
   };
 }

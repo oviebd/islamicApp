@@ -6,6 +6,7 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../clock/day_cubit.dart';
 import 'settings_bloc.dart';
+import '../../l10n/l10n.dart';
 
 /// Today's Hijri date, with a day earlier and a day later beside it.
 class HijriCard extends StatelessWidget {
@@ -36,13 +37,18 @@ class HijriCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Hijri date today',
+            context.l10n.hijriToday,
             style: T.body(16, color: c.ink, weight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
           Row(
             children: [
-              button('hijri-less', LaylIcons.minus, 'One day earlier', -1),
+              button(
+                'hijri-less',
+                LaylIcons.minus,
+                context.l10n.dayEarlier,
+                -1,
+              ),
               Expanded(
                 child: Semantics(
                   liveRegion: true,
@@ -54,14 +60,12 @@ class HijriCard extends StatelessWidget {
                   ),
                 ),
               ),
-              button('hijri-more', LaylIcons.plus, 'One day later', 1),
+              button('hijri-more', LaylIcons.plus, context.l10n.dayLater, 1),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-            'Each Hijri month begins with the new moon, so the date can differ '
-            'by a day from place to place. Now and then, check it with your '
-            'local mosque, and tap − or + to match.',
+            context.l10n.hijriNote,
             style: T.body(14, color: c.soft, height: 1.4),
           ),
         ],

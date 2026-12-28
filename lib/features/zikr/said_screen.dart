@@ -12,6 +12,8 @@ import '../../core/widgets/screen.dart';
 import '../../data/day_view.dart';
 import '../clock/day_cubit.dart';
 import 'zikr_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// A quiet finish: a full moon, a line, and what opens next.
 class SaidScreen extends StatefulWidget {
@@ -48,10 +50,10 @@ class _SaidScreenState extends State<SaidScreen>
     final v = context.watch<DayCubit>().state;
     final set = ZikrState.setOf(widget.slot);
     final next = switch (set.id) {
-      'morning' => 'The evening set opens at Asr, ${hm(v.today.asr)}.',
-      'evening' => 'The sleep set opens after Isha, ${hm(v.today.isha)}.',
-      'sleep' => 'Morning dhikr opens at Fajr, ${hm(v.tomorrow.fajr)}.',
-      _ => 'It waits for you after the next prayer.',
+      'morning' => context.l10n.nextEvening(hm(v.today.asr)),
+      'evening' => context.l10n.nextSleep(hm(v.today.isha)),
+      'sleep' => context.l10n.nextMorning(hm(v.tomorrow.fajr)),
+      _ => context.l10n.nextPrayer,
     };
     final grow = CurvedAnimation(
       parent: _a,
@@ -61,9 +63,12 @@ class _SaidScreenState extends State<SaidScreen>
     return ScreenBody(
       bottom: Column(
         children: [
-          GoldButton('Back to Today', onTap: () => context.go('/today')),
+          GoldButton(
+            context.l10n.backToToday,
+            onTap: () => context.go('/today'),
+          ),
           const SizedBox(height: 8),
-          TextLink('Other sets', onTap: () => context.go('/zikr')),
+          TextLink(context.l10n.otherSets, onTap: () => context.go('/zikr')),
         ],
       ),
       children: [
@@ -113,7 +118,7 @@ class _SaidScreenState extends State<SaidScreen>
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  '${set.name} completed',
+                  context.l10n.completedSet(set.name.tx),
                   textAlign: TextAlign.center,
                   style: T.display(32, color: c.ink),
                 ),

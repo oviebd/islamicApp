@@ -55,3 +55,25 @@ shown. A dua that is part of a verse shows that part only.
 
 Arabic, hadith numbers, the grades, the lines that say a scholar has not
 reviewed the content, and anything about which school holds which view.
+
+## Bangla (বাংলা)
+
+The words live in `lib/l10n/app_bn.arb`. Say the meaning, not the English
+sentence word for word, in everyday চলতি Bangla, and call the reader আপনি.
+A verse, a hadith or a dua loses nothing and gains nothing. The "Never touch"
+list above holds here too.
+
+| Write | For |
+|---|---|
+| নামাজ, ওয়াক্ত | prayer, its time |
+| রোজা, সেহরি, ইফতার | fast, suhoor, iftar |
+| দোয়া | dua |
+| যিকির | dhikr |
+| আমল | amol, deed |
+| সুন্নাত, নফল | sunnah, voluntary |
+| রাকাত | rakah |
+| মাযহাব | school |
+| আইয়ামে বীজ | White Days |
+| যোহর, জুমা, রমজান | Dhuhr, Jumuah, Ramadan |
+
+Numbers are written in Bangla digits. AM and PM stay.

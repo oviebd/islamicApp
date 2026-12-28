@@ -23,6 +23,8 @@ import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import 'calendar_cubit.dart';
 import 'special_rows.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// Whether the evening before [d] is announced.
 bool dayReminds(DateTime d, DayPlan plan, Settings s) =>
@@ -66,7 +68,7 @@ class CalendarScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
     final state = context.watch<CalendarCubit>().state;
@@ -98,17 +100,20 @@ class CalendarScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${month.name} ${month.year}',
+                    '${month.name} ${digits(month.year)}',
                     style: T.display(32, color: c.ink),
                   ),
                   const SizedBox(height: 4),
                   Text(switch (month.month) {
-                    9 => '${_civil(month.first)} is the first fast',
+                    9 => l.firstFastOn(_civil(month.first)),
                     // Ramadan is told of in the month before it, and no sooner.
-                    8 =>
-                      'Ramadan from ${_civil(month.next(shift: s.hijriShift).first)}',
-                    _ =>
-                      '${_civil(month.first)} to ${_civil(month.date(month.length))}',
+                    8 => l.ramadanFrom(
+                      _civil(month.next(shift: s.hijriShift).first),
+                    ),
+                    _ => l.fromTo(
+                      _civil(month.first),
+                      _civil(month.date(month.length)),
+                    ),
                   }, style: T.body(15, color: c.muted)),
                 ],
               ),
@@ -117,7 +122,7 @@ class CalendarScreen extends StatelessWidget {
             RoundButton(
               key: const Key('all-amols'),
               icon: LaylIcons.search,
-              label: 'Search all amols',
+              label: l.searchAllAmols,
               onTap: () => context.push('/all'),
             ),
             const SizedBox(width: 8),
@@ -128,19 +133,19 @@ class CalendarScreen extends StatelessWidget {
         Row(
           children: [
             if (!state.list) ...[
-              arrow(LaylIcons.back, 'Previous month', before),
+              arrow(LaylIcons.back, l.previousMonth, before),
               const SizedBox(width: 8),
             ],
             Expanded(
               child: Segments(
-                labels: const ['Month', 'Coming up'],
+                labels: [l.monthTab, l.comingUp],
                 index: state.list ? 1 : 0,
                 onChanged: (i) => cubit.show(list: i == 1),
               ),
             ),
             if (!state.list) ...[
               const SizedBox(width: 8),
-              arrow(LaylIcons.next, 'Next month', next),
+              arrow(LaylIcons.next, l.nextMonth, next),
             ],
           ],
         ),
@@ -156,11 +161,11 @@ class CalendarScreen extends StatelessWidget {
           Group(
             children: [
               LinkRow(
-                title: 'Weekly fasts and Fridays',
+                title: l.weeklyAndFridays,
                 trailing: LaylSwitch(
                   key: const Key('weekly-too'),
                   on: state.weekly,
-                  label: 'Show weekly fasts and Fridays',
+                  label: l.showWeekly,
                   onTap: () => cubit.showWeekly(!state.weekly),
                 ),
               ),
@@ -202,7 +207,7 @@ class CalendarScreen extends StatelessWidget {
 }
 
 /// "8 February".
-String _civil(DateTime d) => '${d.day} ${monthNames[d.month - 1]}';
+String _civil(DateTime d) => '${digits(d.day)} ${monthNames[d.month - 1]}';
 
 /// About six in the evening at the city.
 DateTime _evening(DateTime d, double lon) =>
@@ -291,7 +296,7 @@ class MoonWheel extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        '${h.day} ${h.monthName}',
+                        tr.hijriDay(digits(h.day), h.monthName),
                         textScaler: TextScaler.noScaling,
                         style: T.body(
                           20,
@@ -309,8 +314,8 @@ class MoonWheel extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${lit < 1 ? 'New moon' : '$lit%'}'
-                        '${rise == null ? '' : ', rises ${hm(context.read<DayCubit>().inCity(rise))}'}',
+                        '${lit < 1 ? tr.newMoon : '${digits(lit)}%'}'
+                        '${rise == null ? '' : tr.risesAt(hm(context.read<DayCubit>().inCity(rise)))}',
                         textScaler: TextScaler.noScaling,
                         style: T.body(13, color: c.muted),
                       ),
@@ -372,7 +377,7 @@ class MoonWheel extends StatelessWidget {
             onTap: () => onChoose(d),
             child: Center(
               child: Text(
-                '$n',
+                digits(n),
                 textScaler: TextScaler.noScaling,
                 style: T.body(
                   12,
@@ -446,11 +451,11 @@ class _Legend extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          item('Fast or special', c.gold),
+          item(tr.legendFast, c.gold),
           const SizedBox(width: 16),
-          item('Friday', c.friday),
+          item(tr.legendFriday, c.friday),
           const SizedBox(width: 16),
-          item('White Day', c.fill, ring: true),
+          item(tr.legendWhite, c.fill, ring: true),
         ],
       ),
     );
@@ -503,7 +508,7 @@ class _Week extends StatelessWidget {
     final ink = on ? Layl.onFill : c.ink;
     return Press(
       onTap: () => onChoose(d),
-      label: '${h.day} ${h.monthName}, week',
+      label: tr.weekOf(tr.hijriDay(digits(h.day), h.monthName)),
       selected: on,
       excludeChild: true,
       child: AspectRatio(
@@ -524,7 +529,7 @@ class _Week extends StatelessWidget {
                     style: T.body(12, color: on ? ink : c.muted),
                   ),
                   Text(
-                    '${h.day}',
+                    digits(h.day),
                     style: T.number(
                       17,
                       color: d == today && !on ? c.gold : ink,
@@ -584,7 +589,7 @@ class _DayPanel extends StatelessWidget {
                   children: [
                     if (plan.source != null)
                       TextSpan(
-                        text: ' ${plan.source}',
+                        text: ' ${plan.source!.cite}',
                         style: TextStyle(color: c.muted),
                       ),
                   ],
@@ -604,7 +609,7 @@ class _DayPanel extends StatelessWidget {
             child: Transform.translate(
               offset: const Offset(-12, 0),
               child: TextLink(
-                'All ${list.length} of this day',
+                context.l10n.allOfDay(digits(list.length)),
                 size: 14,
                 onTap: () => context.push('/day/${dayKeyOf(day)}'),
               ),
@@ -615,11 +620,11 @@ class _DayPanel extends StatelessWidget {
           children: [
             LinkRow(
               leading: Niche(child: LineIcon(LaylIcons.bell, color: c.gold)),
-              title: 'Remind me the evening before',
+              title: context.l10n.remindEvening,
               trailing: LaylSwitch(
                 key: const Key('day-remind'),
                 on: reminds,
-                label: 'Remind me the evening before',
+                label: context.l10n.remindEvening,
                 onTap: () => context.read<SettingsBloc>().add(
                   DayReminderSet(dayKeyOf(day), on: !reminds),
                 ),
@@ -629,7 +634,7 @@ class _DayPanel extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         GoldButton(
-          'Open this day',
+          context.l10n.openDay,
           onTap: () => context.push('/day/${dayKeyOf(day)}'),
         ),
       ],
@@ -660,13 +665,12 @@ class _OfMonth extends StatelessWidget {
       key: const Key('of-month'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHead('Special in ${month.name}'),
+        SectionHead(context.l10n.specialIn(month.name)),
         if (list.every((d) => d.everyMonth))
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
             child: Text(
-              '${month.name} has no amol of its own in this app. The White Days '
-              'and the new moon dua come every month.',
+              context.l10n.noAmolMonth(month.name),
               style: T.body(15, color: c.soft),
             ),
           ),
@@ -745,7 +749,7 @@ class _ComingUp extends StatelessWidget {
         ),
       ),
       title: plan.title,
-      sub: '${h.day} ${h.monthName}, ${longDate(d)}',
+      sub: '${tr.hijriDay(digits(h.day), h.monthName)}, ${longDate(d)}',
       onTap: () => context.push('/day/${dayKeyOf(d)}'),
     );
     final months = <int>{for (final (d, _, _) in list) d.month};

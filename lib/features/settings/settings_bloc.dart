@@ -69,6 +69,11 @@ class LookChosen extends SettingsEvent {
   final Look look;
 }
 
+class LanguageChosen extends SettingsEvent {
+  const LanguageChosen(this.language);
+  final AppLanguage language;
+}
+
 class ReminderToggled extends SettingsEvent {
   const ReminderToggled(this.id);
   final String id;
@@ -199,6 +204,9 @@ class OnboardingFinished extends SettingsEvent {
 
 class SettingsBloc extends Bloc<SettingsEvent, Settings> {
   SettingsBloc(this._repo) : super(_repo.load()) {
+    on<LanguageChosen>(
+      (e, emit) => _set(emit, state.copyWith(language: e.language)),
+    );
     on<CityChosen>((e, emit) => _set(emit, state.copyWith(city: e.city)));
     on<MethodChosen>((e, emit) => _set(emit, state.copyWith(method: e.method)));
     on<SchoolChosen>(

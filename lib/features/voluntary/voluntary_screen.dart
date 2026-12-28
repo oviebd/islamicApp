@@ -10,6 +10,8 @@ import '../../core/widgets/screen.dart';
 import '../../data/day_view.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 typedef _Prayer = ({
   String id,
@@ -38,6 +40,7 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
     final c = Layl.of(context);
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
+    final l = context.l10n;
     final isha = v.today.isha, fajr = v.tomorrow.fajr, last = v.lastThird;
     bool between(DateTime a, DateTime b) =>
         !v.now.isBefore(a) && v.now.isBefore(b);
@@ -47,50 +50,45 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
     final list = <_Prayer>[
       (
         id: 'tahajjud',
-        name: 'Tahajjud',
-        when: '${hm(last)} to ${hm(fajr)} is best',
+        name: l.tahajjud,
+        when: l.bestTime(hm(last), hm(fajr)),
         now: between(last, fajr),
-        what:
-            'Sleep, then get up and pray two rakahs at a time, then make dua.',
-        why:
-            'The best prayer after the obligatory ones. Dua is answered in the '
-            'last third of the night.',
-        source: 'Muslim 1163',
+        what: l.tahajjudWhat,
+        why: l.tahajjudWhy,
+        source: 'Muslim 1163'.cite,
       ),
       (
         id: 'witr',
-        name: 'Witr',
-        when: '${hm(isha)} to ${hm(fajr)}',
+        name: l.witr,
+        when: l.fromTo(hm(isha), hm(fajr)),
         now: between(isha, fajr),
-        what:
-            'Make witr (an odd number of rakahs) your last prayer. Pray it '
-            'before you sleep if you may not wake up.',
-        why: 'It is the last prayer of the night.',
-        source: 'Bukhari 998',
+        what: l.witrWhat,
+        why: l.witrWhy,
+        source: 'Bukhari 998'.cite,
       ),
       (
         id: 'duha',
-        name: 'Duha (chasht)',
-        when: 'After sunrise, before Dhuhr',
+        name: l.duhaName,
+        when: l.duhaWhen,
         now: v.isDuha,
-        what: 'Pray at least two rakahs in the forenoon.',
-        why: 'It counts as the charity due for every joint of your body.',
-        source: 'Muslim 720',
+        what: l.duhaWhat,
+        why: l.duhaWhy,
+        source: 'Muslim 720'.cite,
       ),
       (
         id: 'rawatib',
-        name: '12 rakahs of sunnah',
-        when: 'Around the five prayers',
+        name: l.rawatibTitle,
+        when: l.aroundFive,
         now: false,
-        what: 'Pray 12 voluntary rakahs over the day and night.',
-        why: 'Allah builds a house in Paradise for whoever prays them.',
-        source: 'Muslim 728',
+        what: l.rawatibWhat,
+        why: l.rawatibWhy,
+        source: 'Muslim 728'.cite,
       ),
     ];
     return ScreenBody(
       header: PageHeader(
-        title: 'Voluntary prayers',
-        sub: 'Tonight in ${s.city.name}',
+        title: l.voluntaryPrayers,
+        sub: l.tonightIn(s.city.name.tx),
         onBack: () => context.pop(),
       ),
       children: [
@@ -125,7 +123,7 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
                           LineIcon(LaylIcons.moon, size: 26, color: c.gold),
                           const SizedBox(height: 6),
                           Text(
-                            'Last third from',
+                            l.lastThirdHead,
                             style: T.body(15, color: c.soft),
                           ),
                           Text(
@@ -137,7 +135,7 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
                             ),
                           ),
                           Text(
-                            'The best part of the night for prayer and dua.',
+                            l.bestPart,
                             textAlign: TextAlign.center,
                             style: T.body(14, color: c.soft),
                           ),
@@ -153,8 +151,14 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Isha ${hm(isha)}', style: T.body(14, color: c.muted)),
-            Text('Fajr ${hm(fajr)}', style: T.body(14, color: c.muted)),
+            Text(
+              l.prayerName(l.isha, hm(isha)),
+              style: T.body(14, color: c.muted),
+            ),
+            Text(
+              l.prayerName(l.fajr, hm(fajr)),
+              style: T.body(14, color: c.muted),
+            ),
           ],
         ),
         const SizedBox(height: 14),
@@ -269,7 +273,7 @@ class _PrayerCard extends StatelessWidget {
                       ),
                     ),
                     if (p.now) ...[
-                      const Tag('Open now'),
+                      Tag(context.l10n.openNowTag),
                       const SizedBox(width: 12),
                     ],
                     AnimatedRotation(
@@ -316,20 +320,23 @@ class _PrayerCard extends StatelessWidget {
                             Transform.translate(
                               offset: const Offset(-12, 0),
                               child: TextLink(
-                                'Full detail',
+                                context.l10n.fullDetail,
                                 onTap: () => context.push('/amol/${p.id}'),
                               ),
                             ),
-                            const Spacer(),
+                            if (reminds == null) const Spacer(),
                             if (reminds case final on?) ...[
-                              Text(
-                                'Remind me',
-                                style: T.body(15, color: c.ink),
+                              Expanded(
+                                child: Text(
+                                  context.l10n.remindMe,
+                                  textAlign: TextAlign.end,
+                                  style: T.body(15, color: c.ink),
+                                ),
                               ),
                               const SizedBox(width: 8),
                               LaylSwitch(
                                 on: on,
-                                label: 'Remind me of ${p.name}',
+                                label: context.l10n.remindMeOf(p.name),
                                 onTap: onRemind,
                               ),
                             ],

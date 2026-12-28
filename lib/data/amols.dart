@@ -1,5 +1,6 @@
 import 'amol_list.dart';
 import 'hijri_date.dart';
+import '../l10n/l10n.dart';
 
 /// What kind of deed it is. A fast changes the day, a zikr opens the counter,
 /// [words] are remembrance and dua without a counter, a [note] is only read,
@@ -10,13 +11,17 @@ enum Season { daily, weekly, monthly, yearly, occasion }
 
 /// Goes by the strongest source, as in the review document.
 enum Grade {
-  agreed('Found in Bukhari or Muslim'),
-  sound('Authentic. Hadith scholars agree'),
-  differ('Hadith scholars grade it differently'),
-  scholars('Scholars differ');
+  agreed,
+  sound,
+  differ,
+  scholars;
 
-  const Grade(this.line);
-  final String line;
+  String get line => switch (this) {
+    agreed => tr.gradeAgreed,
+    sound => tr.gradeSound,
+    differ => tr.gradeDiffer,
+    scholars => tr.gradeScholars,
+  };
 }
 
 /// Days of a Hijri month, with both ends. Month 0 is every month.
@@ -59,6 +64,10 @@ class Amol {
 
   /// What each grader said of each source, one source to a line.
   final String grades;
+
+  /// The name in the language of the app.
+  String get title =>
+      tr.localeName == 'bn' && bangla.isNotEmpty ? bangla : name;
 
   /// The Hijri days it belongs to. Such an amol shows by itself.
   final List<On> dates;
@@ -103,6 +112,7 @@ const zikrAmols = [
     AmolKind.zikr,
     Season.daily,
     group: 'Dhikr sets, with a counter',
+    bangla: 'সকালের যিকির',
     what: 'Five short duas said in the morning.',
     why: 'The day begins with remembrance.',
     sources: ['Muslim 2723', 'Bukhari 6306'],
@@ -115,6 +125,7 @@ const zikrAmols = [
     AmolKind.zikr,
     Season.daily,
     group: 'Dhikr sets, with a counter',
+    bangla: 'সন্ধ্যার যিকির',
     what: 'Six short duas said in the evening.',
     why: 'Protection for the night, and words the Prophet ﷺ said each evening.',
     sources: ['Muslim 2723', 'Muslim 2692'],
@@ -127,6 +138,7 @@ const zikrAmols = [
     AmolKind.zikr,
     Season.daily,
     group: 'Dhikr sets, with a counter',
+    bangla: 'নামাজের পরের যিকির',
     what: 'Ask forgiveness three times, say a short dua, then say SubhanAllah, Alhamdulillah and Allahu akbar 33 times each.',
     why: 'Your sins are forgiven, even if they are as many as the foam of the sea.',
     sources: ['Muslim 591', 'Muslim 597'],
@@ -140,6 +152,7 @@ const zikrAmols = [
     AmolKind.zikr,
     Season.daily,
     group: 'Dhikr sets, with a counter',
+    bangla: 'ঘুমানোর আগের যিকির',
     what: 'Ayat al-Kursi, the last verses of al-Baqarah, three surahs and tasbih.',
     why: 'Allah protects you until morning.',
     sources: ['Bukhari 2311', 'Bukhari 5009'],

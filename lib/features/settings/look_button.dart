@@ -6,6 +6,7 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../data/settings.dart';
 import 'settings_bloc.dart';
+import '../../l10n/l10n.dart';
 
 /// Changes between the day and the night look.
 class LookButton extends StatelessWidget {
@@ -17,7 +18,7 @@ class LookButton extends StatelessWidget {
     return RoundButton(
       icon: day ? LaylIcons.moon : LaylIcons.sun,
       iconSize: 21,
-      label: day ? 'Switch to the night look' : 'Switch to the day look',
+      label: day ? context.l10n.nightLook : context.l10n.dayLook,
       onTap: () => context.read<SettingsBloc>().add(
         LookChosen(day ? Look.night : Look.day),
       ),

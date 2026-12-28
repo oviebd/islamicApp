@@ -10,6 +10,8 @@ import '../../core/widgets/pose.dart';
 import '../../data/duas.dart';
 import '../../data/prayer_poses.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// Stands on every prayer and cannot be switched off.
 class LearnFromTeacher extends StatelessWidget {
@@ -31,13 +33,12 @@ class LearnFromTeacher extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Learn to pray from a scholar or a teacher.',
+                  context.l10n.learnFromTeacher,
                   style: T.body(17, color: c.ink, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'This app only gives you a first idea. If your teacher '
-                  'shows you something else, follow your teacher.',
+                  context.l10n.onlyFirstIdea,
                   style: T.body(15, color: c.ink),
                 ),
               ],
@@ -67,8 +68,8 @@ class _PoseCardState extends State<PoseCard> {
     final set = widget.set, names = set.views.keys.toList();
     final shown = set.views[names[_view]]!;
     final note = [
-      if (set.note.isNotEmpty) set.note,
-      if (set.women) 'Some scholars describe it differently for women.',
+      if (set.note.isNotEmpty) set.note.tx,
+      if (set.women) context.l10n.womenDiffer,
     ].join(' ');
     return LaylCard(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
@@ -77,7 +78,7 @@ class _PoseCardState extends State<PoseCard> {
         children: [
           if (names.length > 1) ...[
             Segments(
-              labels: names,
+              labels: [for (final n in names) n.tx],
               index: _view,
               onChanged: (i) => setState(() => _view = i),
             ),
@@ -92,10 +93,7 @@ class _PoseCardState extends State<PoseCard> {
             ),
           ],
           if (set.choice)
-            _Link(
-              'Choose your way of praying',
-              onTap: () => context.push('/way'),
-            ),
+            _Link(context.l10n.chooseWay, onTap: () => context.push('/way')),
         ],
       ),
     );
@@ -206,7 +204,10 @@ class _PoseGridState extends State<PoseGrid>
             ),
         ],
         if (!_still && _length > 0)
-          _Link(_started ? 'Play again' : 'Play', onTap: () => setState(_play)),
+          _Link(
+            _started ? context.l10n.playAgain : context.l10n.play,
+            onTap: () => setState(_play),
+          ),
       ],
     );
   }
@@ -265,14 +266,14 @@ class _PoseGridState extends State<PoseGrid>
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
             child: Text(
-              s.title,
+              s.title.tx,
               style: T.body(15, color: c.ink, weight: FontWeight.w600),
             ),
           ),
         if (s.source.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
-            child: Text(s.source, style: T.body(14, color: c.muted)),
+            child: Text(s.source.tx.cite, style: T.body(14, color: c.muted)),
           ),
       ],
     );

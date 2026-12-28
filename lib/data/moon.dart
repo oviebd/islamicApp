@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import '../l10n/l10n.dart';
+
 const _rad = math.pi / 180;
 
 class MoonPosition {
@@ -272,10 +274,10 @@ class Crescent {
   static const _unseen = -.293;
 
   String get ease => q > .216
-      ? 'Easy to see if the sky is clear.'
+      ? tr.easeSeen
       : q > -.014
-      ? 'You need a very clear sky.'
-      : 'Hard to see without binoculars.';
+      ? tr.easeClear
+      : tr.easeHard;
 
   static Crescent? next(DateTime after, double lat, double lon) {
     // Start two days back, so a crescent that is due tonight is not missed.

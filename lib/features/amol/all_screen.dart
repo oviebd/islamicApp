@@ -12,6 +12,8 @@ import '../../core/widgets/star.dart';
 import '../../data/amols.dart';
 import '../settings/settings_bloc.dart';
 import 'add_amol.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 class AllScreen extends StatefulWidget {
   const AllScreen({super.key, this.swap});
@@ -35,7 +37,7 @@ class _AllScreenState extends State<AllScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final s = context.watch<SettingsBloc>().state;
     final swap = widget.swap;
     final q = _text.text.trim().toLowerCase();
@@ -47,7 +49,8 @@ class _AllScreenState extends State<AllScreen> {
       ])
         if ((swap == null || a.canPick && !s.mine.contains(a.id)) &&
             (_season == null || a.season == _season) &&
-            '${a.name} ${a.bangla} ${a.when} ${a.what} ${a.group} '
+            '${a.name} ${a.bangla} ${a.when} ${a.when.tx} ${a.what} '
+                    '${a.what.tx} ${a.group} ${a.group.tx} '
                     '${a.sources.join(' ')}'
                 .toLowerCase()
                 .contains(q))
@@ -56,31 +59,31 @@ class _AllScreenState extends State<AllScreen> {
     void pick(String id) {
       if (swap == null) return toggleAmol(context, id);
       context.read<SettingsBloc>().add(AmolSwapped(out: swap, add: id));
-      say(context, 'Replaced');
+      say(context, l.replaced);
       context.pop();
     }
 
     final groups = <(String, List<Amol>)>[];
     for (final a in list) {
-      final name = a.kind == AmolKind.own ? 'Yours' : a.group;
+      final name = a.kind == AmolKind.own ? l.yours : a.group.tx;
       groups.lastOrNull?.$1 == name
           ? groups.last.$2.add(a)
           : groups.add((name, [a]));
     }
     return ScreenBody(
       header: PageHeader(
-        title: swap == null ? 'All amols' : 'Replace',
+        title: swap == null ? l.allAmols : l.replace,
         sub: swap == null
-            ? '${amols.length} with references, and your own'
-            : 'Choose what replaces ${s.amol(swap).name}',
+            ? l.withRefs(digits(amols.length))
+            : l.chooseReplace(s.amol(swap).title),
         onBack: () => context.pop(),
       ),
       children: [
         const SizedBox(height: 18),
         LaylField(
           key: const Key('amol-search'),
-          hint: 'Search',
-          label: 'Search amols',
+          hint: l.search,
+          label: l.searchAmols,
           icon: LaylIcons.search,
           controller: _text,
           onChanged: (_) => setState(() {}),
@@ -95,12 +98,12 @@ class _AllScreenState extends State<AllScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               children: [
                 for (final (name, v) in [
-                  ('All', null),
-                  ('Daily', Season.daily),
-                  ('Weekly', Season.weekly),
-                  ('Monthly', Season.monthly),
-                  ('Yearly', Season.yearly),
-                  ('On occasion', Season.occasion),
+                  (l.all, null),
+                  (l.daily, Season.daily),
+                  (l.weekly, Season.weekly),
+                  (l.monthly, Season.monthly),
+                  (l.yearly, Season.yearly),
+                  (l.onOccasion, Season.occasion),
                 ])
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
@@ -116,7 +119,7 @@ class _AllScreenState extends State<AllScreen> {
         ),
         const SizedBox(height: 14),
         OutlineButton(
-          'Write your own',
+          l.writeOwn,
           icon: LaylIcons.plus,
           onTap: () =>
               context.push(swap == null ? '/own/new' : '/own/new?swap=$swap'),
@@ -130,19 +133,19 @@ class _AllScreenState extends State<AllScreen> {
                 LinkRow(
                   key: Key('open-${a.id}'),
                   leading: const Niche(child: StarMark(value: 0, size: 22)),
-                  title: a.name,
+                  title: a.title,
                   sub: a.byItself
-                      ? 'Shows by itself. ${a.when}'
+                      ? l.showsByItself(a.when.tx)
                       : a.kind == AmolKind.own
-                      ? 'Yours. ${a.when}'
-                      : a.when,
+                      ? l.yoursLine(a.when)
+                      : a.when.tx,
                   onTap: () =>
                       swap == null ? context.push('/amol/${a.id}') : pick(a.id),
                   trailing: a.canPick
                       ? _AddButton(
                           key: Key('add-${a.id}'),
                           on: s.mine.contains(a.id),
-                          name: a.name,
+                          name: a.title,
                           onTap: () => pick(a.id),
                         )
                       : null,
@@ -153,13 +156,13 @@ class _AllScreenState extends State<AllScreen> {
         if (list.isEmpty) ...[
           const SizedBox(height: 50),
           Text(
-            'Nothing matches that.',
+            l.nothingMatches,
             textAlign: TextAlign.center,
             style: T.body(16, color: c.soft),
           ),
           Center(
             child: TextLink(
-              'Clear the search',
+              l.clearSearch,
               onTap: () => setState(() {
                 _text.clear();
                 _season = null;
@@ -189,7 +192,7 @@ class _AddButton extends StatelessWidget {
     final c = Layl.of(context);
     return Press(
       onTap: onTap,
-      label: on ? 'Remove $name' : 'Add $name',
+      label: on ? context.l10n.removeName(name) : context.l10n.addName(name),
       selected: on,
       excludeChild: true,
       child: AnimatedContainer(

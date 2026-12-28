@@ -7,6 +7,8 @@ import 'prayers.dart';
 import 'settings.dart';
 import 'waits.dart';
 import 'zikr.dart';
+import '../l10n/l10n.dart';
+import '../l10n/content.dart';
 
 enum NowKind { prayer, dua, dhikr }
 
@@ -36,21 +38,21 @@ List<NowLine> nowFor(DayView v, Settings s, {Set<String> done = const {}}) {
     prayer = NowLine(
       NowKind.prayer,
       v.nameOf(p),
-      v.waitLine ?? (end == null ? 'Time now' : 'Until ${hm(end)}'),
+      v.waitLine ?? (end == null ? tr.timeNow : tr.until(hm(end))),
       '/prayer/${guideIdOf(p, v)}',
     );
   } else if (v.isDuha) {
     prayer = NowLine(
       NowKind.prayer,
-      'Duha (chasht)',
-      'Voluntary, until ${hm(d.dhuhr.subtract(beforeNoon))}',
+      tr.duhaName,
+      tr.voluntaryUntil(hm(d.dhuhr.subtract(beforeNoon))),
       '/prayer/duha',
     );
   } else {
     prayer = NowLine(
       NowKind.prayer,
-      wait?.kind.label ?? 'Between prayers',
-      v.waitLine ?? '${v.nameOf(Prayer.dhuhr)} at ${hm(d.dhuhr)}',
+      wait?.kind.label ?? tr.betweenPrayers,
+      v.waitLine ?? tr.prayerAt(v.nameOf(Prayer.dhuhr), hm(d.dhuhr)),
       '/prayer/waits',
     );
   }
@@ -64,26 +66,21 @@ NowLine? _dua(DayView v) {
   bool between(DateTime a, DateTime b) =>
       !v.now.isBefore(a) && v.now.isBefore(b);
   if (v.facts.hijri.isArafah && between(d.dhuhr, d.maghrib)) {
-    return const NowLine(
-      NowKind.dua,
-      'Dua on the Day of Arafah',
-      'Today',
-      '/amol/a081',
-    );
+    return NowLine(NowKind.dua, tr.arafahDua, tr.today, '/amol/a081');
   }
   if (v.facts.isFriday &&
       between(d.maghrib.subtract(const Duration(hours: 1)), d.maghrib)) {
     return NowLine(
       NowKind.dua,
-      'The hour of accepted dua',
-      'Until Maghrib at ${hm(d.maghrib)}',
+      tr.acceptedHour,
+      tr.untilMaghrib(hm(d.maghrib)),
       '/amol/hour',
     );
   }
   final dua = duasNow(v).firstOrNull;
   return dua == null
       ? null
-      : NowLine(NowKind.dua, dua.name, dua.when, '/dua/${dua.id}');
+      : NowLine(NowKind.dua, dua.name.tx, dua.when.tx, '/dua/${dua.id}');
 }
 
 /// The set of this hour while it is not said, or one short dhikr.
@@ -99,11 +96,11 @@ NowLine _dhikr(DayView v, Set<String> done) {
     final set = zikrSet(id);
     return NowLine(
       NowKind.dhikr,
-      set.name,
-      '${set.duas.length} short duas',
+      tr.localeName == 'bn' ? amolById(id).title : set.name,
+      tr.shortDuas(digits(set.duas.length)),
       '/count/$id',
     );
   }
   final a = amolById(shortDhikr[v.now.hour % shortDhikr.length]);
-  return NowLine(NowKind.dhikr, a.name, 'A short dhikr', '/amol/${a.id}');
+  return NowLine(NowKind.dhikr, a.title, tr.aShortDhikr, '/amol/${a.id}');
 }

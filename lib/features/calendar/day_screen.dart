@@ -21,6 +21,8 @@ import '../fasting/fast_times.dart';
 import '../settings/settings_bloc.dart';
 import 'calendar_cubit.dart';
 import 'calendar_screen.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/content.dart';
 
 /// One plan for one day, in order of time.
 class DayScreen extends StatefulWidget {
@@ -66,16 +68,14 @@ class _DayScreenState extends State<DayScreen> {
       );
       say(
         context,
-        reminds
-            ? 'No reminder for this day'
-            : 'You will be reminded the evening before',
+        reminds ? context.l10n.noReminderDay : context.l10n.willRemind,
       );
     }
 
     return ScreenBody(
       bottom: reminds
-          ? OutlineButton('Reminder is set. Turn off', onTap: remind)
-          : GoldButton('Remind me of this day', onTap: remind),
+          ? OutlineButton(context.l10n.reminderSetOff, onTap: remind)
+          : GoldButton(context.l10n.remindDay, onTap: remind),
       header: PageHeader(
         title: '$h',
         titleSize: 19,
@@ -87,14 +87,14 @@ class _DayScreenState extends State<DayScreen> {
             RoundButton(
               icon: LaylIcons.back,
               iconSize: 18,
-              label: 'Previous day',
+              label: context.l10n.previousDay,
               onTap: () => _move(-1),
             ),
             const SizedBox(width: 8),
             RoundButton(
               icon: LaylIcons.next,
               iconSize: 18,
-              label: 'Next day',
+              label: context.l10n.nextDay,
               onTap: () => _move(1),
             ),
           ],
@@ -128,7 +128,7 @@ class _DayScreenState extends State<DayScreen> {
                 style: T.body(15, color: c.soft),
               ),
               if (plan.source != null)
-                Text(plan.source!, style: T.body(14, color: c.muted)),
+                Text(plan.source!.cite, style: T.body(14, color: c.muted)),
             ],
           ),
         ),
@@ -149,7 +149,7 @@ class _DayScreenState extends State<DayScreen> {
           ),
         ),
         if (amolsOn(h) case final list when list.isNotEmpty) ...[
-          const SectionHead('Amols of this day'),
+          SectionHead(context.l10n.amolsOfDay),
           AmolRows(list),
         ],
       ],

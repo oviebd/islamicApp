@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small">পরের নামাজের আর কত সময় বাকি</string>
+    <string name="widget_wide">পরের নামাজ আর আজকের আমল</string>
+    <string name="widget_small_name">পরের নামাজ</string>
+    <string name="widget_wide_name">পরের নামাজ ও আপনার আমল</string>
+    <string name="widget_open">অ্যাপটি খুলুন</string>
+    <string name="widget_fill">তথ্য আনতে</string>
+    <string name="widget_mark" formatted="false">%s হয়েছে বলে টিক দিন</string>
+</resources>

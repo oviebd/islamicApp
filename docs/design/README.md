@@ -9,6 +9,7 @@ Theme "Layl": a real night sky, and a light day look. Calm, soft, slow motion.
 | `overview-day.webp`, `overview-night.webp` | All 40 screens on one picture, in each look |
 | `pictures/` | Screens and states at 390 x 844, from the running prototype. Names starting with `todo-` are not built in Flutter yet |
 | `canvas/` | The design files from Claude Design, as saved there |
+| `icon/` | The app icon, "Five arches", one for each daily prayer. `icon.svg` is the full square for iPhone and stores; `icon-android.svg` is the smaller art without a background, for Android's adaptive icon |
 | `prototype/` | The readable source that the canvas files were made from. **Start here for exact sizes, colours and texts** |
 
 ## canvas/

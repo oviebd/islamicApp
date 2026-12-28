@@ -15,6 +15,7 @@ import '../clock/day_cubit.dart';
 import '../reminders/reminder_cubit.dart';
 import '../settings/settings_bloc.dart';
 import 'prayers_screen.dart' show prayerIcon;
+import '../../l10n/l10n.dart';
 
 class AdjustScreen extends StatefulWidget {
   const AdjustScreen({super.key, this.jamaah = false});
@@ -31,7 +32,7 @@ class _AdjustScreenState extends State<AdjustScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final bloc = context.read<SettingsBloc>();
     final s = context.watch<SettingsBloc>().state;
     final d = context.watch<DayCubit>().state.today;
@@ -48,21 +49,19 @@ class _AdjustScreenState extends State<AdjustScreen> {
           : SizedBox(
               width: double.infinity,
               child: OutlineButton(
-                'Back to calculated times',
+                l.backToCalculated,
                 onTap: () => bloc.add(const TimesReset()),
               ),
             ),
       header: PageHeader(
-        title: 'Adjust times',
-        sub: _jamaah
-            ? 'When your mosque starts'
-            : 'Moves the time everywhere in the app',
+        title: l.adjustTimes,
+        sub: _jamaah ? l.mosqueStarts : l.movesEverywhere,
         onBack: () => context.pop(),
       ),
       children: [
         const SizedBox(height: 18),
         Segments(
-          labels: const ['Adhan', 'Jamaah'],
+          labels: [l.adhan, l.jamaahWord],
           index: _jamaah ? 1 : 0,
           onChanged: (i) => setState(() => _jamaah = i == 1),
         ),
@@ -79,9 +78,12 @@ class _AdjustScreenState extends State<AdjustScreen> {
                     prayer: p,
                     time: d.of(p),
                     note: s.adjustOf(p) == 0
-                        ? 'As calculated'
-                        : '${s.adjustOf(p) > 0 ? '+' : '−'}${s.adjustOf(p).abs()}'
-                              ' min from ${hm(raw.of(p))}',
+                        ? l.asCalculated
+                        : l.movedBy(
+                            '${s.adjustOf(p) > 0 ? '+' : '−'}'
+                            '${digits(s.adjustOf(p).abs())}',
+                            hm(raw.of(p)),
+                          ),
                     onStep: (n) => bloc.add(PrayerAdjusted(p, n)),
                   ),
               ],
@@ -89,19 +91,19 @@ class _AdjustScreenState extends State<AdjustScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            'Method',
+            l.method,
             style: T.body(16, color: c.ink, weight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
           MethodChips(selected: s.method, scroll: true),
           const SizedBox(height: 20),
           Text(
-            'Asr',
+            l.asr,
             style: T.body(16, color: c.ink, weight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
           Segments(
-            labels: const ['Earlier', 'Later, Hanafi'],
+            labels: [l.earlier, l.laterHanafi],
             index: s.laterAsr ? 1 : 0,
             onChanged: (i) => bloc.add(AsrChosen(later: i == 1)),
           ),
@@ -148,16 +150,14 @@ class _Mosque extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           refused
-              ? 'Your phone does not allow reminders yet. Allow them under '
-                    'Reminders.'
-              : 'Set a time, and the app reminds you ${s.jamaahLead} minutes '
-                    'before it.',
+              ? context.l10n.mosqueRefused
+              : context.l10n.setTimeRemind(digits(s.jamaahLead)),
           style: T.body(15, color: refused ? c.gold : c.muted),
         ),
         Transform.translate(
           offset: const Offset(-12, 0),
           child: TextLink(
-            'Open Reminders',
+            context.l10n.openReminders,
             onTap: () => context.push('/centre'),
           ),
         ),
@@ -172,7 +172,7 @@ class _JamaahCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final bloc = context.read<SettingsBloc>();
     final time = context.watch<SettingsBloc>().state.jamaah[g];
     final days = context.read<DayCubit>();
@@ -182,10 +182,10 @@ class _JamaahCard extends StatelessWidget {
     Jamaah suggest({required bool fixed}) =>
         Jamaah.suggest(g, day.of(g.prayer), fixed: fixed);
     final note = time == null
-        ? 'Not set'
+        ? l.notSet
         : time.fixed
-        ? 'Every ${g == Gathering.jumuah ? 'Friday' : 'day'}'
-        : '${time.minutes} min after adhan';
+        ? (g == Gathering.jumuah ? l.everyFriday : l.everyDay)
+        : l.minAfterAdhan(digits(time.minutes));
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 14),
       child: Column(
@@ -218,7 +218,7 @@ class _JamaahCard extends StatelessWidget {
                   key: Key('jamaah-${g.name}-less'),
                   inCard: true,
                   icon: LaylIcons.minus,
-                  label: '${g.label} jamaah earlier',
+                  label: l.jamaahEarlier(g.label),
                   onTap: () => set(time.moved(-Jamaah.step)),
                 ),
                 const SizedBox(width: 8),
@@ -226,7 +226,7 @@ class _JamaahCard extends StatelessWidget {
                   key: Key('jamaah-${g.name}-more'),
                   inCard: true,
                   icon: LaylIcons.plus,
-                  label: '${g.label} jamaah later',
+                  label: l.jamaahLater(g.label),
                   onTap: () => set(time.moved(Jamaah.step)),
                 ),
               ],
@@ -235,8 +235,7 @@ class _JamaahCard extends StatelessWidget {
           if (time != null && start == null) ...[
             const SizedBox(height: 8),
             Text(
-              'Outside the time of ${g.prayer.label}, which starts at '
-              '${hm(day.of(g.prayer))}. No reminder comes while it is.',
+              l.outsideStarts(g.prayer.label, hm(day.of(g.prayer))),
               style: T.body(14, color: c.gold),
             ),
           ],
@@ -246,13 +245,13 @@ class _JamaahCard extends StatelessWidget {
             runSpacing: 8,
             children: [
               ChoiceChipButton(
-                'Not set',
+                l.notSet,
                 key: Key('jamaah-${g.name}-none'),
                 on: time == null,
                 onTap: () => set(null),
               ),
               ChoiceChipButton(
-                'After adhan',
+                l.afterAdhan,
                 key: Key('jamaah-${g.name}-after'),
                 on: time != null && !time.fixed,
                 onTap: () {
@@ -260,7 +259,7 @@ class _JamaahCard extends StatelessWidget {
                 },
               ),
               ChoiceChipButton(
-                'Fixed time',
+                l.fixedTime,
                 key: Key('jamaah-${g.name}-fixed'),
                 on: time != null && time.fixed,
                 onTap: () {
@@ -316,7 +315,7 @@ class _Stepper extends StatelessWidget {
             key: Key('${prayer.name}-less'),
             inCard: true,
             icon: LaylIcons.minus,
-            label: '${prayer.label} earlier',
+            label: context.l10n.timeEarlier(prayer.label),
             onTap: () => onStep(-1),
           ),
           const SizedBox(width: 8),
@@ -324,7 +323,7 @@ class _Stepper extends StatelessWidget {
             key: Key('${prayer.name}-more'),
             inCard: true,
             icon: LaylIcons.plus,
-            label: '${prayer.label} later',
+            label: context.l10n.timeLater(prayer.label),
             onTap: () => onStep(1),
           ),
         ],

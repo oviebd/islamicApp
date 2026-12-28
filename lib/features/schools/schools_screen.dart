@@ -15,6 +15,8 @@ import '../../data/prayer_repository.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../settings/settings_bloc.dart';
+import '../../l10n/content.dart';
+import '../../l10n/l10n.dart';
 
 /// Honest differences side by side, without picking a winner.
 class SchoolsScreen extends StatefulWidget {
@@ -31,7 +33,7 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
+    final c = Layl.of(context), l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
     final repo = context.read<PrayerRepository>();
@@ -67,26 +69,23 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
       for (final x in School.values)
         if (x != s.school && x != School.notSure) x,
     ];
-    final long1 = '${long.toStringAsFixed(1)} times the stick';
+    final long1 = l.timesStick(digits(long.toStringAsFixed(1)));
     return ScreenBody(
       header: PageHeader(
-        title: 'Four schools',
-        sub: asr ? '${s.city.name}, ${longDate(d)}' : amol.name,
+        title: l.fourSchools,
+        sub: asr ? '${s.city.name.tx}, ${longDate(d)}' : amol.title,
         onBack: () => context.pop(),
       ),
       children: [
         const SizedBox(height: 18),
         Segments(
-          labels: ['Asr time', amol.short],
+          labels: [l.asrTime, tr.localeName == 'bn' ? amol.title : amol.short],
           index: _topic,
           onChanged: (i) => setState(() => _topic = i),
         ),
         const SizedBox(height: 14),
         if (asr) ...[
-          Text(
-            'Same prayer, two starting points. It depends on how long a shadow has grown.',
-            style: T.body(16, color: c.soft),
-          ),
+          Text(l.samePrayer, style: T.body(16, color: c.soft)),
           const SizedBox(height: 12),
           LaylCard(
             padding: EdgeInsets.zero,
@@ -97,7 +96,7 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
                     top: Radius.circular(19),
                   ),
                   child: Semantics(
-                    label: 'The shadow at ${hm(at)} is $long1.',
+                    label: l.shadowAt(hm(at), long1),
                     child: AspectRatio(
                       aspectRatio: 2,
                       child: CustomPaint(
@@ -143,26 +142,21 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
             yours: x == s.school,
             time: !asr ? null : hm(x == School.hanafi ? late.asr : early.asr),
             line: !asr
-                ? 'Waiting for a reviewer. No ruling shown yet'
+                ? l.noRuling
                 : x == School.hanafi
-                ? 'Noon shadow plus twice the object'
-                : 'Noon shadow plus once the object',
+                ? l.shadowTwice
+                : l.shadowOnce,
             on: asr && !at.isBefore(x == School.hanafi ? late.asr : early.asr),
           ),
         ],
         const SizedBox(height: 12),
         Text(
-          asr
-              ? 'Calculated times. The wording still needs a reviewer’s signature.'
-              : 'We would rather show nothing than guess.',
+          asr ? l.needsSignature : l.ratherNothing,
           style: T.body(14, color: c.muted),
         ),
         const SizedBox(height: 8),
         Center(
-          child: TextLink(
-            'Who reviews this?',
-            onTap: () => context.push('/sources'),
-          ),
+          child: TextLink(l.whoReviews, onTap: () => context.push('/sources')),
         ),
       ],
     );
@@ -206,7 +200,7 @@ class _SchoolCard extends StatelessWidget {
                     children: [
                       if (yours)
                         TextSpan(
-                          text: '  Yours',
+                          text: context.l10n.yoursTag,
                           style: T.body(
                             12,
                             color: c.gold,
