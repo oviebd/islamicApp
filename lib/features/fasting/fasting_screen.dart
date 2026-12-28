@@ -117,12 +117,12 @@ class FastingScreen extends StatelessWidget {
         : context.read<DayCubit>().dayOf(list.first.$1);
 
     return ScreenBody(
+      header: PageHeader(
+        title: 'Fasting day',
+        sub: '${v.hijri}',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Fasting day',
-          sub: '${v.hijri}',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 10),
         Center(
           child: FittedBox(

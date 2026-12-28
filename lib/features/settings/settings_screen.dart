@@ -21,12 +21,12 @@ class SettingsScreen extends StatelessWidget {
     final bloc = context.read<SettingsBloc>();
     TextStyle head() => T.body(16, color: c.ink, weight: FontWeight.w600);
     return ScreenBody(
+      header: PageHeader(
+        title: 'Settings',
+        sub: 'Kept on this phone',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Settings',
-          sub: 'Kept on this phone',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 20),
         Text('Look', style: head()),
         const SizedBox(height: 8),

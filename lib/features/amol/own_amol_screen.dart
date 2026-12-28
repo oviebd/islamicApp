@@ -174,12 +174,12 @@ class _OwnAmolScreenState extends State<OwnAmolScreen> {
         _fresh ? 'Add to my amols' : 'Save',
         onTap: _name.text.trim().isEmpty ? null : _save,
       ),
+      header: PageHeader(
+        title: _fresh ? 'Write your own' : 'Edit your amol',
+        sub: 'Kept on this phone',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: _fresh ? 'Write your own' : 'Edit your amol',
-          sub: 'Kept on this phone',
-          onBack: () => context.pop(),
-        ),
         head('What do you want to do?'),
         LaylField(
           key: const Key('own-name'),

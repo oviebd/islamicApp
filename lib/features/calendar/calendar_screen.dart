@@ -87,67 +87,71 @@ class CalendarScreen extends StatelessWidget {
     HijriMonth next() => month.next(shift: s.hijriShift);
     HijriMonth before() => month.before(shift: s.hijriShift);
 
-    final head = [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${month.name} ${month.year}',
-                  style: T.display(32, color: c.ink),
-                ),
-                const SizedBox(height: 4),
-                Text(switch (month.month) {
-                  9 => '${_civil(month.first)} is the first fast',
-                  // Ramadan is told of in the month before it, and no sooner.
-                  8 =>
-                    'Ramadan from ${_civil(month.next(shift: s.hijriShift).first)}',
-                  _ =>
-                    '${_civil(month.first)} to ${_civil(month.date(month.length))}',
-                }, style: T.body(15, color: c.muted)),
-              ],
+    final head = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${month.name} ${month.year}',
+                    style: T.display(32, color: c.ink),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(switch (month.month) {
+                    9 => '${_civil(month.first)} is the first fast',
+                    // Ramadan is told of in the month before it, and no sooner.
+                    8 =>
+                      'Ramadan from ${_civil(month.next(shift: s.hijriShift).first)}',
+                    _ =>
+                      '${_civil(month.first)} to ${_civil(month.date(month.length))}',
+                  }, style: T.body(15, color: c.muted)),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          RoundButton(
-            key: const Key('all-amols'),
-            icon: LaylIcons.search,
-            label: 'Search all amols',
-            onTap: () => context.push('/all'),
-          ),
-          const SizedBox(width: 8),
-          const LookButton(),
-        ],
-      ),
-      const SizedBox(height: 14),
-      Row(
-        children: [
-          if (!state.list) ...[
-            arrow(LaylIcons.back, 'Previous month', before),
             const SizedBox(width: 8),
-          ],
-          Expanded(
-            child: Segments(
-              labels: const ['Month', 'Coming up'],
-              index: state.list ? 1 : 0,
-              onChanged: (i) => cubit.show(list: i == 1),
+            RoundButton(
+              key: const Key('all-amols'),
+              icon: LaylIcons.search,
+              label: 'Search all amols',
+              onTap: () => context.push('/all'),
             ),
-          ),
-          if (!state.list) ...[
             const SizedBox(width: 8),
-            arrow(LaylIcons.next, 'Next month', next),
+            const LookButton(),
           ],
-        ],
-      ),
-    ];
+        ),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            if (!state.list) ...[
+              arrow(LaylIcons.back, 'Previous month', before),
+              const SizedBox(width: 8),
+            ],
+            Expanded(
+              child: Segments(
+                labels: const ['Month', 'Coming up'],
+                index: state.list ? 1 : 0,
+                onChanged: (i) => cubit.show(list: i == 1),
+              ),
+            ),
+            if (!state.list) ...[
+              const SizedBox(width: 8),
+              arrow(LaylIcons.next, 'Next month', next),
+            ],
+          ],
+        ),
+      ],
+    );
     if (state.list) {
       return ScreenBody(
         tab: true,
+        scrollKey: const ValueKey('list'),
+        header: head,
         children: [
-          ...head,
           const SizedBox(height: 14),
           Group(
             children: [
@@ -171,8 +175,9 @@ class CalendarScreen extends StatelessWidget {
     }
     return ScreenBody(
       tab: true,
+      scrollKey: const ValueKey('month'),
+      header: head,
       children: [
-        ...head,
         const SizedBox(height: 12),
         GestureDetector(
           onHorizontalDragEnd: (e) {

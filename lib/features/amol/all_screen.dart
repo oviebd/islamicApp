@@ -68,14 +68,14 @@ class _AllScreenState extends State<AllScreen> {
           : groups.add((name, [a]));
     }
     return ScreenBody(
+      header: PageHeader(
+        title: swap == null ? 'All amols' : 'Replace',
+        sub: swap == null
+            ? '${amols.length} with references, and your own'
+            : 'Choose what replaces ${s.amol(swap).name}',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: swap == null ? 'All amols' : 'Replace',
-          sub: swap == null
-              ? '${amols.length} with references, and your own'
-              : 'Choose what replaces ${s.amol(swap).name}',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         LaylField(
           key: const Key('amol-search'),

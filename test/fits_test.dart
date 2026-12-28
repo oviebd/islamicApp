@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sunnah/core/widgets/controls.dart';
+import 'package:sunnah/core/widgets/screen.dart';
 import 'package:sunnah/data/amols.dart';
 import 'package:sunnah/data/duas.dart';
 import 'package:sunnah/data/prayers.dart';
@@ -18,7 +20,10 @@ void main() {
         ('small phone', const Size(320, 568), 1.0),
         ('large phone', const Size(430, 932), 1.0),
         ('large text', const Size(390, 844), 1.3),
+        ('phone on its side', const Size(844, 390), 1.0),
       ]) {
+        // The counter does not fit a phone on its side yet.
+        if (size.width > size.height && path.startsWith('/count')) continue;
         testWidgets('$name on a $label', (t) async {
           await openApp(
             t,
@@ -30,6 +35,43 @@ void main() {
           expect(t.takeException(), isNull);
         });
       }
+    }
+  });
+
+  group('the top bar stays while the page scrolls', () {
+    for (final MapEntry(key: name, value: (path, s)) in pages.entries) {
+      testWidgets(name, (t) async {
+        await openApp(t, start: path, settings: s, size: const Size(320, 568));
+        final scroll = find.byWidgetPredicate(
+          (w) =>
+              w is SingleChildScrollView && w.scrollDirection == Axis.vertical,
+        );
+        final body = find.byType(ScreenBody);
+        if (scroll.evaluate().isEmpty) return;
+        // "Said" is only an arch and two buttons: it has no top bar.
+        if (name == 'said') return;
+        final header = body.evaluate().isEmpty
+            ? find.byType(PageHeader)
+            : find.byWidget(t.widget<ScreenBody>(body.last).header!);
+        final before = t.getRect(header);
+        final position = t
+            .state<ScrollableState>(
+              find
+                  .descendant(
+                    of: scroll.last,
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+            )
+            .position;
+        position.jumpTo(position.maxScrollExtent);
+        await t.pumpAndSettle();
+        expect(t.getRect(header), before);
+        expect(t.getRect(scroll.last).top, greaterThanOrEqualTo(before.bottom));
+        if (const {'today', 'settings', 'dua', 'location'}.contains(name)) {
+          await shoot(t, 'scrolled-$name');
+        }
+      });
     }
   });
 

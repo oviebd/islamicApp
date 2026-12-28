@@ -39,30 +39,30 @@ class AmolScreen extends StatelessWidget {
           : mine
           ? OutlineButton('On your list. Remove', onTap: toggle)
           : GoldButton('Add to my amols', onTap: toggle),
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+      header: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          RoundButton(
+            icon: LaylIcons.back,
+            iconSize: 22,
+            label: 'Back',
+            onTap: () => context.pop(),
+          ),
+          if (own)
+            ChoiceChipButton(
+              'Edit',
+              on: false,
+              onTap: () => context.push('/own/$id'),
+            )
+          else
             RoundButton(
-              icon: LaylIcons.back,
-              iconSize: 22,
-              label: 'Back',
-              onTap: () => context.pop(),
+              icon: LaylIcons.share,
+              label: 'Share',
+              onTap: () => context.push('/share/$id'),
             ),
-            if (own)
-              ChoiceChipButton(
-                'Edit',
-                on: false,
-                onTap: () => context.push('/own/$id'),
-              )
-            else
-              RoundButton(
-                icon: LaylIcons.share,
-                label: 'Share',
-                onTap: () => context.push('/share/$id'),
-              ),
-          ],
-        ),
+        ],
+      ),
+      children: [
         const SizedBox(height: 14),
         HeroArch(
           shoulder: 96,

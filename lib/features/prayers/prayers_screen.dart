@@ -35,24 +35,24 @@ class _PrayersScreenState extends State<PrayersScreen> {
     final v = context.watch<DayCubit>().state;
     return ScreenBody(
       tab: true,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Prayer', style: T.display(32, color: c.ink)),
-                  const SizedBox(height: 4),
-                  Text(v.dateLine, style: T.body(15, color: c.muted)),
-                  Text('${v.hijri}', style: T.body(15, color: c.muted)),
-                ],
-              ),
+      header: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Prayer', style: T.display(32, color: c.ink)),
+                const SizedBox(height: 4),
+                Text(v.dateLine, style: T.body(15, color: c.muted)),
+                Text('${v.hijri}', style: T.body(15, color: c.muted)),
+              ],
             ),
-            const LookButton(),
-          ],
-        ),
+          ),
+          const LookButton(),
+        ],
+      ),
+      children: [
         const SizedBox(height: 18),
         _Now(v),
         if (v.waitLine case final line?) ...[
@@ -455,12 +455,12 @@ class _AllGuidesScreenState extends State<AllGuidesScreen> {
     final asked = _search.text.trim().isNotEmpty;
     final found = searchGuides(_search.text);
     return ScreenBody(
+      header: PageHeader(
+        title: 'All prayers',
+        sub: 'When, and how to pray them',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'All prayers',
-          sub: 'When, and how to pray them',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         LaylField(
           key: const Key('prayer-search'),
@@ -550,12 +550,12 @@ class GuidesScreen extends StatelessWidget {
     final v = context.watch<DayCubit>().state;
     final g = GuideGroup.values.asNameMap()[group] ?? GuideGroup.night;
     return ScreenBody(
+      header: PageHeader(
+        title: g.label,
+        sub: 'When, and how to pray them',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: g.label,
-          sub: 'When, and how to pray them',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 20),
         Group(children: [for (final x in _of(g)) _GuideRow(x, v)]),
       ],

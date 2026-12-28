@@ -48,8 +48,9 @@ class SetsScreen extends StatelessWidget {
     final top = at(now);
     return ScreenBody(
       tab: true,
+      header: const DuaHeader(zikr: true),
       children: [
-        const DuaHeader(zikr: true),
+        const SizedBox(height: 16),
         Press(
           key: Key('set-${now.id}'),
           onTap: () => context.push('/count/${v.slotOf(now.id)}'),

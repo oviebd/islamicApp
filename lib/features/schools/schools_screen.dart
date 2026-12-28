@@ -69,12 +69,12 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
     ];
     final long1 = '${long.toStringAsFixed(1)} times the stick';
     return ScreenBody(
+      header: PageHeader(
+        title: 'Four schools',
+        sub: asr ? '${s.city.name}, ${longDate(d)}' : amol.name,
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Four schools',
-          sub: asr ? '${s.city.name}, ${longDate(d)}' : amol.name,
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         Segments(
           labels: ['Asr time', amol.short],

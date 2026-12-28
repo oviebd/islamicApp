@@ -23,12 +23,12 @@ class WayScreen extends StatelessWidget {
     final way = context.select<SettingsBloc, PrayerWay>((b) => b.state.way);
     final bloc = context.read<SettingsBloc>();
     return ScreenBody(
+      header: PageHeader(
+        title: 'Your way of praying',
+        sub: 'Changes only the pictures',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Your way of praying',
-          sub: 'Changes only the pictures',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         const LearnFromTeacher(),
         const SizedBox(height: 14),

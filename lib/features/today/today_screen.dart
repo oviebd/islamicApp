@@ -34,30 +34,30 @@ class TodayScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     return ScreenBody(
       tab: true,
+      header: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${v.hijri}', style: T.display(26, color: c.ink)),
+                const SizedBox(height: 4),
+                Text(v.dateLine, style: T.body(15, color: c.muted)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          const LookButton(),
+          const SizedBox(width: 8),
+          RoundButton(
+            icon: LaylIcons.bell,
+            label: 'Reminders',
+            onTap: () => context.push('/centre'),
+          ),
+        ],
+      ),
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${v.hijri}', style: T.display(26, color: c.ink)),
-                  const SizedBox(height: 4),
-                  Text(v.dateLine, style: T.body(15, color: c.muted)),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            const LookButton(),
-            const SizedBox(width: 8),
-            RoundButton(
-              icon: LaylIcons.bell,
-              label: 'Reminders',
-              onTap: () => context.push('/centre'),
-            ),
-          ],
-        ),
         const SizedBox(height: 12),
         DayRing(
           view: v,

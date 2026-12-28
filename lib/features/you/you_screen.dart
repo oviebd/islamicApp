@@ -74,23 +74,23 @@ class _You extends StatelessWidget {
         : '${a.day} ${month(a)} to ${b.day} ${month(b)}';
     return ScreenBody(
       tab: true,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('This week', style: T.display(32, color: c.ink)),
-                  const SizedBox(height: 4),
-                  Text(range, style: T.body(15, color: c.muted)),
-                ],
-              ),
+      header: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('This week', style: T.display(32, color: c.ink)),
+                const SizedBox(height: 4),
+                Text(range, style: T.body(15, color: c.muted)),
+              ],
             ),
-            const LookButton(),
-          ],
-        ),
+          ),
+          const LookButton(),
+        ],
+      ),
+      children: [
         const SizedBox(height: 18),
         LaylCard(
           padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),

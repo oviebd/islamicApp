@@ -88,12 +88,12 @@ class _VoluntaryScreenState extends State<VoluntaryScreen> {
       ),
     ];
     return ScreenBody(
+      header: PageHeader(
+        title: 'Voluntary prayers',
+        sub: 'Tonight in ${s.city.name}',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Voluntary prayers',
-          sub: 'Tonight in ${s.city.name}',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 20),
         FittedBox(
           fit: BoxFit.scaleDown,

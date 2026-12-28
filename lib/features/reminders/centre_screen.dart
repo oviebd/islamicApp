@@ -83,12 +83,12 @@ class CentreScreen extends StatelessWidget {
     }
 
     return ScreenBody(
+      header: PageHeader(
+        title: 'Reminders',
+        sub: 'Everything the app may say to you',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Reminders',
-          sub: 'Everything the app may say to you',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 20),
         if (allowed == false)
           LaylCard(

@@ -58,14 +58,12 @@ class _PauseScreenState extends State<PauseScreen> {
           context.go('/today');
         },
       ),
+      header: PageHeader(
+        title: 'Pause',
+        sub: resting ? 'Paused now' : 'Set extra good deeds aside for a while',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Pause',
-          sub: resting
-              ? 'Paused now'
-              : 'Set extra good deeds aside for a while',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 20),
         HeroArch(
           shoulder: 80,

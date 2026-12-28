@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
 import '../../core/widgets/controls.dart';
+import '../../core/widgets/screen.dart';
 import '../../core/widgets/moon_disc.dart';
 import '../../data/cities.dart';
 import '../../data/day_view.dart';
@@ -101,170 +102,167 @@ class _MoonScreenState extends State<MoonScreen>
     return LayoutBuilder(
       builder: (_, box) {
         // The sky takes what the panel leaves, up to its height in the design.
-        final sky = math.max(300.0, math.min(470.0, box.maxHeight * .557));
-        return SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: box.maxHeight),
-            child: ColoredBox(
-              color: c.sheet,
-              child: AnimatedBuilder(
-                animation: _at,
-                builder: (_, _) {
-                  final t = n.start.add(span * _at.value);
-                  final m = Moon.position(t, s.city.lat, s.city.lon);
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        height: sky,
-                        child: Stack(
-                          clipBehavior: Clip.hardEdge,
-                          children: [
-                            Positioned.fill(
-                              child: Semantics(
-                                label: 'Sky over ${s.city.name} at ${time(t)}',
-                                child: _SkyView(
-                                  at: t,
-                                  night: n,
-                                  moon: m,
-                                  city: s.city,
-                                ),
-                              ),
+        // It stays, with its header, and only the panel scrolls.
+        final sky = math.min(
+          math.max(300.0, math.min(470.0, box.maxHeight * .557)),
+          box.maxHeight * .6,
+        );
+        return ColoredBox(
+          color: c.sheet,
+          child: AnimatedBuilder(
+            animation: _at,
+            builder: (_, _) {
+              final t = n.start.add(span * _at.value);
+              final m = Moon.position(t, s.city.lat, s.city.lon);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    height: sky,
+                    child: Stack(
+                      clipBehavior: Clip.hardEdge,
+                      children: [
+                        Positioned.fill(
+                          child: Semantics(
+                            label: 'Sky over ${s.city.name} at ${time(t)}',
+                            child: _SkyView(
+                              at: t,
+                              night: n,
+                              moon: m,
+                              city: s.city,
                             ),
-                            Positioned(
-                              left: 24,
-                              right: 24,
-                              top: math.max(54, safe.top + 8),
-                              child: PageHeader(
-                                title: 'Moon tonight',
-                                sub:
-                                    // The night belongs to the next Hijri day.
-                                    '${v.tomorrowFacts.hijri}, '
-                                    '${fullDate(v.today.date)}, '
-                                    '${s.city.name}',
-                                onBack: () => context.pop(),
-                                action: const LookButton(),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
+                        Positioned(
+                          left: 24,
+                          right: 24,
+                          top: screenTop(context),
+                          child: PageHeader(
+                            title: 'Moon tonight',
+                            sub:
+                                // The night belongs to the next Hijri day.
+                                '${v.tomorrowFacts.hijri}, '
+                                '${fullDate(v.today.date)}, '
+                                '${s.city.name}',
+                            onBack: () => context.pop(),
+                            action: const LookButton(),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const ClampingScrollPhysics(),
+                      padding: EdgeInsets.fromLTRB(
+                        24,
+                        0,
+                        24,
+                        math.max(24, safe.bottom + 12),
                       ),
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          24,
-                          0,
-                          24,
-                          math.max(24, safe.bottom + 12),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.baseline,
-                              textBaseline: TextBaseline.alphabetic,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Text(
+                                time(t),
+                                key: const Key('moon-clock'),
+                                style: T.display(34, color: c.ink, height: 1.1),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  m.altitude < 0
+                                      ? 'Below the horizon'
+                                      : '${m.altitude.round()}° up in the ${wind(m.azimuth)}',
+                                  textAlign: TextAlign.right,
+                                  style: T.body(15, color: c.soft),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              Press(
+                                key: const Key('play'),
+                                onTap: _play,
+                                label: _at.isAnimating
+                                    ? 'Pause'
+                                    : 'Play the night',
+                                excludeChild: true,
+                                child: Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: c.card,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(color: c.edge),
+                                  ),
+                                  child: CustomPaint(
+                                    painter: _PlayPainter(
+                                      _at.isAnimating,
+                                      c.ink,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: LaylSlider(
+                                  value: _at.value,
+                                  max: 1,
+                                  label: 'Time of night, ${time(t)}',
+                                  onChanged: (x) {
+                                    _at.stop();
+                                    _at.value = x;
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              border: Border(top: BorderSide(color: c.line)),
+                            ),
+                            child: Row(
                               children: [
-                                Text(
-                                  time(t),
-                                  key: const Key('moon-clock'),
-                                  style: T.display(
-                                    34,
-                                    color: c.ink,
-                                    height: 1.1,
+                                for (final (name, x) in [
+                                  ('Rises', n.rise),
+                                  ('Highest', n.highest),
+                                  ('Sets', n.set),
+                                ])
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          name,
+                                          style: T.body(14, color: c.muted),
+                                        ),
+                                        Text(
+                                          time(x),
+                                          style: T.display(22, color: c.ink),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Text(
-                                    m.altitude < 0
-                                        ? 'Below the horizon'
-                                        : '${m.altitude.round()}° up in the ${wind(m.azimuth)}',
-                                    textAlign: TextAlign.right,
-                                    style: T.body(15, color: c.soft),
-                                  ),
-                                ),
                               ],
                             ),
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                Press(
-                                  key: const Key('play'),
-                                  onTap: _play,
-                                  label: _at.isAnimating
-                                      ? 'Pause'
-                                      : 'Play the night',
-                                  excludeChild: true,
-                                  child: Container(
-                                    width: 44,
-                                    height: 44,
-                                    decoration: BoxDecoration(
-                                      color: c.card,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: c.edge),
-                                    ),
-                                    child: CustomPaint(
-                                      painter: _PlayPainter(
-                                        _at.isAnimating,
-                                        c.ink,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: LaylSlider(
-                                    value: _at.value,
-                                    max: 1,
-                                    label: 'Time of night, ${time(t)}',
-                                    onChanged: (x) {
-                                      _at.stop();
-                                      _at.value = x;
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              decoration: BoxDecoration(
-                                border: Border(top: BorderSide(color: c.line)),
-                              ),
-                              child: Row(
-                                children: [
-                                  for (final (name, x) in [
-                                    ('Rises', n.rise),
-                                    ('Highest', n.highest),
-                                    ('Sets', n.set),
-                                  ])
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            name,
-                                            style: T.body(14, color: c.muted),
-                                          ),
-                                          Text(
-                                            time(x),
-                                            style: T.display(22, color: c.ink),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            if (_crescent != null) _CrescentCard(_crescent!),
-                          ],
-                        ),
+                          ),
+                          if (_crescent != null) _CrescentCard(_crescent!),
+                        ],
                       ),
-                    ],
-                  );
-                },
-              ),
-            ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         );
       },

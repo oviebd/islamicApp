@@ -76,31 +76,31 @@ class _DayScreenState extends State<DayScreen> {
       bottom: reminds
           ? OutlineButton('Reminder is set. Turn off', onTap: remind)
           : GoldButton('Remind me of this day', onTap: remind),
-      children: [
-        PageHeader(
-          title: '$h',
-          titleSize: 19,
-          sub: fullDate(_day),
-          onBack: () => context.pop(),
-          action: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RoundButton(
-                icon: LaylIcons.back,
-                iconSize: 18,
-                label: 'Previous day',
-                onTap: () => _move(-1),
-              ),
-              const SizedBox(width: 8),
-              RoundButton(
-                icon: LaylIcons.next,
-                iconSize: 18,
-                label: 'Next day',
-                onTap: () => _move(1),
-              ),
-            ],
-          ),
+      header: PageHeader(
+        title: '$h',
+        titleSize: 19,
+        sub: fullDate(_day),
+        onBack: () => context.pop(),
+        action: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RoundButton(
+              icon: LaylIcons.back,
+              iconSize: 18,
+              label: 'Previous day',
+              onTap: () => _move(-1),
+            ),
+            const SizedBox(width: 8),
+            RoundButton(
+              icon: LaylIcons.next,
+              iconSize: 18,
+              label: 'Next day',
+              onTap: () => _move(1),
+            ),
+          ],
         ),
+      ),
+      children: [
         const SizedBox(height: 22),
         HeroArch(
           shoulder: 110,

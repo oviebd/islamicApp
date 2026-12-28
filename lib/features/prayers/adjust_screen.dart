@@ -52,14 +52,14 @@ class _AdjustScreenState extends State<AdjustScreen> {
                 onTap: () => bloc.add(const TimesReset()),
               ),
             ),
+      header: PageHeader(
+        title: 'Adjust times',
+        sub: _jamaah
+            ? 'When your mosque starts'
+            : 'Moves the time everywhere in the app',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Adjust times',
-          sub: _jamaah
-              ? 'When your mosque starts'
-              : 'Moves the time everywhere in the app',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         Segments(
           labels: const ['Adhan', 'Jamaah'],

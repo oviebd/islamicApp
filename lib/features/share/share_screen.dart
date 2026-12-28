@@ -136,12 +136,12 @@ class _ShareScreenState extends State<ShareScreen> {
           GoldButton('Share', onTap: _busy ? null : () => _share(a)),
         ],
       ),
+      header: PageHeader(
+        title: 'Share',
+        sub: 'A card for family and friends',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Share',
-          sub: 'A card for family and friends',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 28),
         Center(
           child: RepaintBoundary(

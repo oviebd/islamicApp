@@ -52,12 +52,12 @@ class SourcesScreen extends StatelessWidget {
     );
     const four = [School.hanafi, School.maliki, School.shafii, School.hanbali];
     return ScreenBody(
+      header: PageHeader(
+        title: 'Sources and reviewers',
+        sub: 'Check our work',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Sources and reviewers',
-          sub: 'Check our work',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         Text(
           'Nothing about a school is shown until a named scholar signs it.',

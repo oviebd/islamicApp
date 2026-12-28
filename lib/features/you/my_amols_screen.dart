@@ -21,12 +21,12 @@ class MyAmolsScreen extends StatelessWidget {
     final s = context.watch<SettingsBloc>().state;
     final bloc = context.read<SettingsBloc>();
     return ScreenBody(
+      header: PageHeader(
+        title: 'My amols',
+        sub: 'Yours to change, any time',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'My amols',
-          sub: 'Yours to change, any time',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 22),
         for (final (i, id) in s.mine.indexed)
           Padding(

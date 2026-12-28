@@ -73,8 +73,8 @@ class _ReportScreenState extends State<ReportScreen> {
     if (_sent) {
       return ScreenBody(
         bottom: OutlineButton('Back', onTap: () => context.pop()),
+        header: header,
         children: [
-          header,
           const SizedBox(height: 110),
           const Center(child: StarMark(value: 1, size: 96)),
           const SizedBox(height: 20),
@@ -98,8 +98,8 @@ class _ReportScreenState extends State<ReportScreen> {
         opacity: _kind.isEmpty ? .45 : 1,
         child: GoldButton('Send', onTap: _kind.isEmpty ? null : _send),
       ),
+      header: header,
       children: [
-        header,
         const SizedBox(height: 20),
         LaylCard(
           child: Column(

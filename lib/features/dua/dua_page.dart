@@ -27,18 +27,18 @@ class DuaPage extends StatelessWidget {
       bottom: saved
           ? OutlineButton('Saved. Remove', onTap: save)
           : GoldButton('Save', onTap: save),
-      children: [
-        PageHeader(
-          title: d.name,
-          sub: d.when,
-          onBack: () => context.pop(),
-          action: RoundButton(
-            icon: LaylIcons.share,
-            label: 'Share',
-            onTap: () =>
-                context.read<ShareRepository>().text(d.asText, subject: d.name),
-          ),
+      header: PageHeader(
+        title: d.name,
+        sub: d.when,
+        onBack: () => context.pop(),
+        action: RoundButton(
+          icon: LaylIcons.share,
+          label: 'Share',
+          onTap: () =>
+              context.read<ShareRepository>().text(d.asText, subject: d.name),
         ),
+      ),
+      children: [
         const SizedBox(height: 18),
         DuaText(d, hero: true),
         const SizedBox(height: 14),

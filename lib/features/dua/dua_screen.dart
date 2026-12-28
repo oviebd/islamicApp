@@ -42,8 +42,9 @@ class _DuaScreenState extends State<DuaScreen> {
     final found = searchDuas(_search.text);
     return ScreenBody(
       tab: true,
+      header: const DuaHeader(zikr: false),
       children: [
-        const DuaHeader(zikr: false),
+        const SizedBox(height: 16),
         LaylField(
           key: const Key('dua-search'),
           hint: 'Search, for example travel',
@@ -324,12 +325,12 @@ class DuaGroupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final g = findDuaGroup(id) ?? duaGroups.first;
     return ScreenBody(
+      header: PageHeader(
+        title: g.name,
+        sub: '${g.duas.length} duas',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: g.name,
-          sub: '${g.duas.length} duas',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 14),
         for (final (i, d) in g.duas.indexed) ...[
           if (i > 0) const SizedBox(height: 12),

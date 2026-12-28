@@ -52,12 +52,7 @@ class OnboardingHeader extends StatelessWidget {
     final still = MediaQuery.disableAnimationsOf(context);
     final c = Layl.of(context);
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        math.max(54, MediaQuery.paddingOf(context).top + 8),
-        20,
-        0,
-      ),
+      padding: EdgeInsets.fromLTRB(20, screenTop(context), 20, 0),
       child: Row(
         children: [
           RoundButton(
@@ -104,7 +99,8 @@ class OnboardingHeader extends StatelessWidget {
   }
 }
 
-const _headerSpace = SizedBox(height: 66);
+/// The room [OnboardingHeader] takes, so that the page scrolls below it.
+const _headerSpace = SizedBox(height: 50);
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -302,8 +298,9 @@ class _LocationState extends State<_Location> {
         'Continue',
         onTap: () => _next(context, '/times-check'),
       ),
+      header: _headerSpace,
       children: [
-        _headerSpace,
+        const SizedBox(height: 16),
         Text('Where do you pray?', style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
         Text(
@@ -429,8 +426,9 @@ class _TimesCheckScreenState extends State<TimesCheckScreen> {
           ],
         ],
       ),
+      header: _headerSpace,
       children: [
-        _headerSpace,
+        const SizedBox(height: 16),
         Text('Do these match your mosque?', style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
         Text(
@@ -512,8 +510,9 @@ class SchoolScreen extends StatelessWidget {
     final d = context.watch<DayCubit>().state.today;
     return ScreenBody(
       bottom: GoldButton('Continue', onTap: () => _next(context, '/pick')),
+      header: _headerSpace,
       children: [
-        _headerSpace,
+        const SizedBox(height: 16),
         Text('Which school do you follow?', style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
         Text(
@@ -575,8 +574,9 @@ class PickScreen extends StatelessWidget {
         n == 0 ? 'Skip for now' : 'Continue',
         onTap: () => _next(context, '/reminders'),
       ),
+      header: _headerSpace,
       children: [
-        _headerSpace,
+        const SizedBox(height: 16),
         Text('Pick your amols', style: T.display(26, color: c.ink)),
         const SizedBox(height: 8),
         Text.rich(
@@ -670,8 +670,9 @@ class RemindersScreen extends StatelessWidget {
           TextLink('Not now', onTap: finish),
         ],
       ),
+      header: _headerSpace,
       children: [
-        _headerSpace,
+        const SizedBox(height: 16),
         Text(
           'A gentle reminder the evening before',
           style: T.display(26, color: c.ink),

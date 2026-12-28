@@ -67,30 +67,37 @@ class _HowScreenState extends State<HowScreen> {
           ),
         ],
       ),
-      children: [
-        PageHeader(
-          title: g.name,
-          sub: 'Step ${_at + 1} of ${steps.length}',
-          onBack: () => context.pop(),
-        ),
-        const SizedBox(height: 16),
-        ExcludeSemantics(
-          child: Row(
-            children: [
-              for (var i = 0; i < steps.length; i++)
-                Expanded(
-                  child: Container(
-                    height: 4,
-                    margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                    decoration: BoxDecoration(
-                      color: i <= _at ? c.fill : c.ring.withValues(alpha: .45),
-                      borderRadius: BorderRadius.circular(2),
+      header: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PageHeader(
+            title: g.name,
+            sub: 'Step ${_at + 1} of ${steps.length}',
+            onBack: () => context.pop(),
+          ),
+          const SizedBox(height: 16),
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                for (var i = 0; i < steps.length; i++)
+                  Expanded(
+                    child: Container(
+                      height: 4,
+                      margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                      decoration: BoxDecoration(
+                        color: i <= _at
+                            ? c.fill
+                            : c.ring.withValues(alpha: .45),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
+      ),
+      children: [
         const SizedBox(height: 22),
         if (_at == 0) ...[const LearnFromTeacher(), const SizedBox(height: 18)],
         if (s.only) ...[

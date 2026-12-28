@@ -30,7 +30,6 @@ class DuaHeader extends StatelessWidget {
           index: zikr ? 1 : 0,
           onChanged: (i) => context.go(i == 0 ? '/dua' : '/zikr'),
         ),
-        const SizedBox(height: 16),
       ],
     );
   }

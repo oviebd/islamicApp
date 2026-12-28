@@ -33,12 +33,12 @@ class PrayerPage extends StatelessWidget {
               'Show me step by step',
               onTap: () => context.push('/how/${g.id}'),
             ),
+      header: PageHeader(
+        title: g.name,
+        sub: g.group.label,
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: g.name,
-          sub: g.group.label,
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         Text(g.about, style: T.body(17, color: c.ink, height: 1.5)),
         const SizedBox(height: 14),
@@ -304,12 +304,12 @@ class WordsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final ids = {for (final s in PrayerForm.four.steps) ...s.words};
     return ScreenBody(
+      header: PageHeader(
+        title: 'Words of the prayer',
+        sub: 'In the order they are said',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Words of the prayer',
-          sub: 'In the order they are said',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         for (final id in ids) ...[
           DuaText(findDua(id)!, named: true),

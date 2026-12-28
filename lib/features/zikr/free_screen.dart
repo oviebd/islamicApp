@@ -49,12 +49,12 @@ class FreeScreen extends StatelessWidget {
           ),
         ],
       ),
+      header: PageHeader(
+        title: 'Free counter',
+        sub: total == 0 ? 'Any phrase, any number' : '$total today',
+        onBack: () => context.pop(),
+      ),
       children: [
-        PageHeader(
-          title: 'Free counter',
-          sub: total == 0 ? 'Any phrase, any number' : '$total today',
-          onBack: () => context.pop(),
-        ),
         const SizedBox(height: 18),
         SizedBox(
           height: 44,
