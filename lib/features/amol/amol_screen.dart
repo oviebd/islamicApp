@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
-import '../../core/widgets/ask_alem.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
@@ -225,8 +224,6 @@ class AmolScreen extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4),
             child: Text(g.cite, style: T.body(14, color: c.muted)),
           ),
-      const SizedBox(height: 6),
-      const AskAlem(),
       const SizedBox(height: 16),
       Group(
         children: [

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
-import '../../core/widgets/ask_alem.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/star.dart';
@@ -120,15 +119,8 @@ class ContentNote extends StatelessWidget {
   const ContentNote({super.key});
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      const AskAlem(),
-      const SizedBox(height: 6),
-      Text(
-        context.l10n.translationFrom,
-        style: T.body(14, color: Layl.of(context).muted),
-      ),
-    ],
+  Widget build(BuildContext context) => Text(
+    context.l10n.translationFrom,
+    style: T.body(14, color: Layl.of(context).muted),
   );
 }

@@ -892,7 +892,7 @@ void main() {
     await shoot(t, 'day-dua-search');
     await tap(find.byKey(const Key('dua-rain')));
     expect(find.text('Bukhari 1032'), findsOneWidget);
-    expect(find.textContaining('ask an alem'), findsOneWidget);
+    expect(find.textContaining('ask an alem'), findsNothing);
     await tap(find.text('Save'));
     expect(find.text('Saved. Remove'), findsOneWidget);
     expect(SettingsRepository(store).load().savedDuas, ['rain']);
