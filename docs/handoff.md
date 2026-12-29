@@ -36,6 +36,8 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Release build decision, 28 December 2026.** The owner asked to treat all content as passed by an alem. The "waiting for review" notes are gone and `AskAlem` warns on the first screen and under religious content. No scholar has signed anything: the app claims no review, names no school's way, and `signedBy` is empty. This replaces the "do not release before a signature" line above. The review documents were not changed.
 
+**Ratings, 29 December 2026.** A "Rate the app" row under You and the phone's own rating box, both through `in_app_review` (`lib/data/review_repository.dart`, `lib/features/review/`). Put the Apple ID in `PhoneReview.appStoreId` once App Store Connect gives it. Tests and both debug builds pass; the box and the store page were never seen on a phone. On Android the box only works for a build installed through Google Play. The Android build warns that `in_app_review` 2.0.12 still applies the Kotlin Gradle plugin, which a later Flutter will refuse: update the package before moving Flutter up.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.

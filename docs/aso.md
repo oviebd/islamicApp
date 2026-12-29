@@ -605,10 +605,10 @@ Badge: Special Event.
 
 ## 12. Ratings
 
-Ratings help ranking at Apple. The app has no way to rate it now.
+Ratings help ranking at Apple.
 
-- Add a quiet row "Rate the app" under You.
-- If the phone's own rating box is used: once, after about ten days of use, on opening You. Never after a prayer step, dhikr or a finished amol, and never in a pause.
+- A quiet row "Rate the app" under You opens the store. Built. On iPhone it stays hidden until the Apple ID of the app is in `PhoneReview.appStoreId` (`lib/data/review_repository.dart`).
+- The phone's own rating box: once, after ten days of use, on opening You. Never after a prayer step, dhikr or a finished amol, and never in a pause. Built.
 - Never offer anything for a rating, never ask only happy people.
 - Answer every report about a time or a source first, within two days.
 

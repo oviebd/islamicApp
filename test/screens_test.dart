@@ -1119,4 +1119,45 @@ void main() {
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });
+
+  testWidgets('you: the rating row opens the store', (t) async {
+    final review = FakeReview();
+    await openApp(t, start: '/you', review: review);
+    await t.ensureVisible(find.text('Rate the app'));
+    await t.pumpAndSettle();
+    await shoot(t, 'day-you-rate');
+    await t.tap(find.text('Rate the app'));
+    await t.pumpAndSettle();
+    expect(review.opened, 1);
+    expect(review.asked, 0);
+  });
+
+  testWidgets('you: no rating row without a store page', (t) async {
+    await openApp(t, start: '/you', review: FakeReview(canOpenStore: false));
+    expect(find.text('Rate the app'), findsNothing);
+  });
+
+  testWidgets('you: the rating box comes on the tenth day of use', (t) async {
+    final store = MemoryStore(), review = FakeReview();
+    for (var i = 0; i < 9; i++) {
+      await openApp(
+        t,
+        store: store,
+        review: review,
+        now: afternoon.add(Duration(days: i)),
+      );
+    }
+    expect(review.asked, 0);
+    await openApp(
+      t,
+      store: store,
+      review: review,
+      now: afternoon.add(const Duration(days: 9)),
+    );
+    // Not on Today, only when You is opened.
+    expect(review.asked, 0);
+    await t.tap(find.text('You'));
+    await t.pumpAndSettle();
+    expect(review.asked, 1);
+  });
 }

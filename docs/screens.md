@@ -697,9 +697,11 @@ Show what stayed regular. Never a broken streak.
 
 - Tap a star: correct a past day
 - My amols, Reminders, Pause, Settings, Sources
+- Rate the app: opens the store. Hidden while there is no store page
 
 **Rules and states**
 
+- The phone's rating box is asked for once, on opening You, after the app was used on 10 different days. Never in a pause, never anywhere else
 - A quiet week shows no red and no zero
 - Paused days are left blank, not missed
 - The sentence counts from the first day an amol was marked

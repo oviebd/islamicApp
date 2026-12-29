@@ -10,6 +10,7 @@ import '../../core/widgets/screen.dart';
 import '../../data/day_view.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
+import '../review/review_cubit.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import 'past_days.dart';
@@ -62,14 +63,32 @@ class YouScreen extends StatelessWidget {
   Widget build(BuildContext context) => const PastDays(child: _You());
 }
 
-class _You extends StatelessWidget {
+class _You extends StatefulWidget {
   const _You();
+
+  @override
+  State<_You> createState() => _YouState();
+}
+
+class _YouState extends State<_You> {
+  /// Opening You is a quiet moment, so the rating box may come up here.
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<ReviewCubit>().offer(
+        resting: context.read<DayCubit>().state.facts.resting,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context), l = context.l10n;
     final v = context.watch<DayCubit>().state;
     final s = context.watch<SettingsBloc>().state;
+    final review = context.read<ReviewCubit>();
     final w = PastDays.of(context), from = w.thisWeek;
     final now = v.today.date.weekday - 1;
     final a = w.day(from), b = w.day(from + 6);
@@ -223,6 +242,13 @@ class _You extends StatelessWidget {
                 title: title,
                 sub: sub,
                 onTap: () => context.push(path),
+              ),
+            if (review.canOpenStore)
+              LinkRow(
+                leading: const IconNiche(LaylIcons.heart),
+                title: l.rateApp,
+                sub: l.rateAppSub,
+                onTap: review.openStore,
               ),
           ],
         ),

@@ -1088,6 +1088,8 @@
   "settingsRowSub": "Language, look, city, method, Arabic size",
   "sourcesReviewers": "Sources",
   "whoChecked": "Where things come from",
+  "rateApp": "Rate the app",
+  "rateAppSub": "Write a review in the store",
   "keptNone": "Nothing marked yet. One small start is enough.",
   "keptOne": "Done on 1 day in these four weeks.",
   "keptMany": "Done on {days} days in these four weeks.",

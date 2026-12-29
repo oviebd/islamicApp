@@ -13,6 +13,7 @@ import 'data/day_view.dart';
 import 'data/location_repository.dart';
 import 'data/prayer_repository.dart';
 import 'data/reminder_repository.dart';
+import 'data/review_repository.dart';
 import 'data/settings.dart';
 import 'data/share_repository.dart';
 import 'data/widget_repository.dart';
@@ -20,6 +21,7 @@ import 'l10n/l10n.dart';
 import 'features/calendar/calendar_cubit.dart';
 import 'features/clock/day_cubit.dart';
 import 'features/reminders/reminder_cubit.dart';
+import 'features/review/review_cubit.dart';
 import 'features/settings/settings_bloc.dart';
 import 'features/today/today_bloc.dart';
 import 'features/zikr/zikr_bloc.dart';
@@ -35,6 +37,7 @@ class SunnahApp extends StatefulWidget {
     this.reminders,
     this.share = const PhoneShare(),
     this.widgets = const PhoneWidgets(),
+    this.review = const PhoneReview(),
   });
 
   final Store store;
@@ -44,6 +47,7 @@ class SunnahApp extends StatefulWidget {
   final ReminderRepository? reminders;
   final ShareRepository share;
   final WidgetRepository widgets;
+  final ReviewRepository review;
 
   /// Opens a given screen first. For tests and screenshots.
   final String? start;
@@ -67,6 +71,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     _settings,
     widget.clock,
   );
+  late final ReviewCubit _review = ReviewCubit(widget.store, widget.review);
   late final List<StreamSubscription<Object?>> _subs;
   late final GoRouter _router = buildRouter(_settings, start: widget.start);
 
@@ -97,6 +102,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _syncWidgets();
+    _countDay();
     _subs = [
       _settings.stream.listen((_) => _syncWidgets()),
       _today.stream.listen((_) => _syncWidgets()),
@@ -105,6 +111,11 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
       if (_settings.state.onboarded) _router.go('/today');
       if (_settings.state.onboarded && path != '/today') _router.push(path);
     });
+  }
+
+  /// A day of use counts once the first open is done with.
+  void _countDay() {
+    if (_settings.state.onboarded) _review.used(_day.state.dayKey);
   }
 
   /// Stars tapped on the home screen first, then what the widgets show next.
@@ -133,6 +144,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
       _day.refresh();
       _reminders.sync();
       _syncWidgets();
+      _countDay();
     }
   }
 
@@ -146,6 +158,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
     _today.close();
     _zikr.close();
     _reminders.close();
+    _review.close();
     _day.close();
     _settings.close();
     super.dispose();
@@ -168,6 +181,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
         BlocProvider.value(value: _today),
         BlocProvider.value(value: _zikr),
         BlocProvider.value(value: _reminders),
+        BlocProvider.value(value: _review),
         BlocProvider(create: (_) => CalendarCubit()),
       ],
       child: BlocListener<DayCubit, DayView>(

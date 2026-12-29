@@ -13,6 +13,7 @@ import 'package:sunnah/data/city_repository.dart';
 import 'package:sunnah/data/location_repository.dart';
 import 'package:sunnah/data/reminder_repository.dart';
 import 'package:sunnah/data/reminders.dart';
+import 'package:sunnah/data/review_repository.dart';
 import 'package:sunnah/data/settings.dart';
 import 'package:sunnah/data/share_repository.dart';
 import 'package:sunnah/data/widget_repository.dart';
@@ -92,6 +93,26 @@ class FakeWidgets implements WidgetRepository {
   }
 }
 
+class FakeReview implements ReviewRepository {
+  FakeReview({this.canOpenStore = true, this.can = true});
+
+  @override
+  final bool canOpenStore;
+
+  /// Whether the phone has a rating box.
+  final bool can;
+  int asked = 0, opened = 0;
+
+  @override
+  Future<bool> ask() async {
+    if (can) asked++;
+    return can;
+  }
+
+  @override
+  Future<void> openStore() async => opened++;
+}
+
 class FakeLocation implements LocationRepository {
   const FakeLocation(this.place);
   final Place place;
@@ -137,6 +158,7 @@ Future<void> openApp(
   FakeReminders? reminders,
   FakeShare? share,
   FakeWidgets? widgets,
+  FakeReview? review,
   Place place = const PlaceFound(23.7461, 90.3742),
 }) async {
   t.view.devicePixelRatio = 2;
@@ -164,6 +186,7 @@ Future<void> openApp(
         reminders: reminders ?? FakeReminders(allow: true),
         share: share ?? FakeShare(),
         widgets: widgets ?? FakeWidgets(),
+        review: review ?? FakeReview(),
       ),
     ),
   );
