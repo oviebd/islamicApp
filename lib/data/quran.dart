@@ -74,6 +74,20 @@ const endOfBaqarah = [
 
 /// The duas that are words of the Quran, by their id.
 const duaAyat = {
+  'kursi': kursi,
+  'baqarah-end': endOfBaqarah,
+  'kafirun': [
+    Sura(1, [3, 4, 5, 5, 5, 4], bismillah: Bismillah.above),
+  ],
+  'ikhlas': [
+    Sura(1, [4, 2, 4, 5], bismillah: Bismillah.above),
+  ],
+  'falaq': [
+    Sura(1, [4, 4, 5, 5, 5], bismillah: Bismillah.above),
+  ],
+  'nas': [
+    Sura(1, [4, 2, 2, 4, 5, 3], bismillah: Bismillah.above),
+  ],
   'q-fatiha': [
     Sura(1, [4, 4, 2, 3, 4, 3, 9], bismillah: Bismillah.first),
   ],

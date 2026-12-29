@@ -70,6 +70,16 @@ sheet('Amols',
         *a['why'], a['source'], en[GRADES[a['grade']]], a['grades'], shown(a)]
        for a in d['amols']])
 
+sheet('Amol words',
+      ['ID', 'Amol ID', 'Amol', 'Amol (Bangla)', 'Dua shown (ID in Duas)',
+       'Dua', 'Dua (Bangla)', 'Times', 'Source', 'Shown as'],
+      [7, 12, 30, 28, 20, 30, 28, 8, 22, 40],
+      [[f'A{i:03}', w['amol'], *w['name'], w['dua'], *w['duaName'],
+        w['times'], w['source'],
+        'Suggestion: the hadith names no fixed words' if w['suggested']
+        else 'Words of this amol']
+       for i, w in enumerate(d['amolWords'], 1)])
+
 rows = []
 for g in d['guides']:
     name = g['name'][0]
@@ -140,6 +150,9 @@ BEHAVIOUR = [
     ('Prayer pages', '"Learn to pray from a scholar or a teacher" is on every prayer page and first step and cannot be switched off.'),
     ('Prayer pages', 'No school is named beside a way of praying until a scholar of that school has signed it.'),
     ('Prayer pages', 'The figures that show the positions were drawn by us; see docs/content/prayer-review.pdf.'),
+    ('Amol words', 'An amol page shows at most four texts to say. Long surahs (al-Mulk, al-Kahf, as-Sajdah, al-Insan) are only named.'),
+    ('Amol words', 'The dua for entering home (Abu Dawud 5096) is left out because its graders call it weak; the page shows Bismillah.'),
+    ('Amol words', 'The Eid and Tashriq takbir is the words of Ibn Masud (Ibn Abi Shaybah 5769). Its vowel marks were put together from other hadith texts, and the grade was taken from a search result, not the book itself.'),
     ('Amols', 'An amol the person writes themselves gets no source, reward or ruling, and is marked "Yours".'),
 ]
 
@@ -158,6 +171,9 @@ BEHAVIOUR_BN = [
     '"আলেম বা শিক্ষকের কাছ থেকে নামাজ শিখুন" লেখাটি প্রতিটি নামাজের পাতায় ও প্রথম ধাপে থাকে, বন্ধ করা যায় না।',
     'কোনো মাযহাবের একজন আলেম স্বাক্ষর না করা পর্যন্ত নামাজের কোনো ধরনের পাশে সেই মাযহাবের নাম দেখানো হয় না।',
     'ভঙ্গি বোঝানোর ছবিগুলো আমাদের আঁকা; docs/content/prayer-review.pdf দেখুন।',
+    'আমলের পাতায় পড়ার জন্য সর্বোচ্চ চারটি লেখা দেখানো হয়। বড় সূরাগুলোর (মুলক, কাহফ, সাজদাহ, ইনসান) শুধু নাম থাকে।',
+    'ঘরে ঢোকার দোয়া (আবু দাউদ ৫০৯৬) বাদ দেওয়া হয়েছে, কারণ মূল্যায়নকারীরা একে দুর্বল বলেছেন; পাতায় বিসমিল্লাহ দেখানো হয়।',
+    'ঈদ ও তাশরিকের তাকবিরটি ইবনে মাসউদ (রা.)-এর কথা (ইবনে আবি শাইবা ৫৭৬৯)। এর হরকত অন্য হাদিসের লেখা থেকে জোড়া দেওয়া, আর মান নেওয়া হয়েছে সার্চের ফলাফল থেকে, মূল বই থেকে নয়।',
     'ব্যবহারকারীর নিজের লেখা আমলে কোনো উৎস, সওয়াব বা হুকুম দেওয়া হয় না; তাতে "আপনার" লেখা থাকে।',
 ]
 assert len(BEHAVIOUR_BN) == len(BEHAVIOUR)

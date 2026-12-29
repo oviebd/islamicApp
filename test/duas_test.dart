@@ -2,11 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunnah/data/amol_duas.dart';
+import 'package:sunnah/data/amols.dart';
 import 'package:sunnah/data/day_view.dart';
 import 'package:sunnah/data/duas.dart';
 import 'package:sunnah/data/prayer_repository.dart';
 import 'package:sunnah/data/prayers.dart';
 import 'package:sunnah/data/settings.dart';
+import 'package:sunnah/data/zikr.dart';
 
 void main() {
   final repo = PrayerRepository();
@@ -54,6 +57,38 @@ void main() {
     expect(ids.toSet().length, ids.length);
     final guides = prayerGuides.map((g) => g.id);
     expect(guides.toSet().length, guides.length);
+  });
+
+  test('every amol of words shows its words, four at most', () {
+    for (final a in amols) {
+      if (a.kind == AmolKind.words) {
+        expect(amolDuas, contains(a.id), reason: a.name);
+      }
+    }
+    for (final MapEntry(key: id, value: duas) in amolDuas.entries) {
+      expect(findAmol(id), isNotNull, reason: id);
+      expect(duas.length, inInclusiveRange(1, 4), reason: id);
+      for (final d in duas) {
+        expect(findDua(d.id), isNotNull, reason: '$id: ${d.id}');
+        expect(d.times, greaterThan(0));
+      }
+    }
+    expect(amolDuas.keys, containsAll(noFixedWords));
+  });
+
+  test('words that are also in the counter have the same letters', () {
+    // Each surah of the three stands alone here.
+    final counted = {
+      for (final s in zikrSets)
+        for (final d in s.duas) ...d.arabic.split('\n'),
+    };
+    for (final id in [
+      'sayyid', 'evening-open', 'morning-open', 'la-yadurru', 'kalimat', //
+      'astaghfir', 'antas-salam', 'sleep', 'subhan', 'hamd', 'akbar', //
+      'tahlil', 'bihamdihi', 'kursi', 'baqarah-end', 'ikhlas', 'falaq', 'nas',
+    ]) {
+      expect(counted, contains(findDua(id)!.arabic), reason: id);
+    }
   });
 
   test('search finds by moment, meaning and source', () {

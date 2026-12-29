@@ -13,7 +13,13 @@ import '../../l10n/content.dart';
 /// The words of a dua: Arabic in the size the person chose, the meaning, and
 /// where it is written.
 class DuaText extends StatelessWidget {
-  const DuaText(this.dua, {super.key, this.named = false, this.hero = false});
+  const DuaText(
+    this.dua, {
+    super.key,
+    this.named = false,
+    this.hero = false,
+    this.times = 1,
+  });
 
   final DailyDua dua;
 
@@ -22,6 +28,9 @@ class DuaText extends StatelessWidget {
 
   /// Alone on its page, under a large arch.
   final bool hero;
+
+  /// How often to say it, shown beside the name when it is more than once.
+  final int times;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +47,9 @@ class DuaText extends StatelessWidget {
               const SizedBox(width: 10),
               Flexible(
                 child: Text(
-                  dua.name.tx,
+                  times > 1
+                      ? '${dua.name.tx} · ${context.l10n.timesN(digits(times))}'
+                      : dua.name.tx,
                   style: T.body(15, color: c.gold, weight: FontWeight.w600),
                 ),
               ),

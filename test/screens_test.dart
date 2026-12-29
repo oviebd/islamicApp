@@ -837,6 +837,22 @@ void main() {
     expect(find.textContaining('Tomorrow'), findsWidgets);
   });
 
+  testWidgets('an amol shows the words to say, and how often', (t) async {
+    await openApp(t, start: '/amol/a041');
+    expect(find.text('What to say'), findsOneWidget);
+    expect(find.text('Subhan Allah · 33 times'), findsOneWidget);
+    expect(find.text('Allahu akbar · 34 times'), findsOneWidget);
+    expect(find.textContaining('no fixed words'), findsNothing);
+
+    await openApp(t, start: '/amol/hour');
+    expect(find.textContaining('no fixed words'), findsOneWidget);
+    expect(find.text('Good in both worlds'), findsOneWidget);
+
+    // Nothing to say belongs to this one.
+    await openApp(t, start: '/amol/a017');
+    expect(find.text('What to say'), findsNothing);
+  });
+
   testWidgets('prayer duas are in the Dua tab and its search', (t) async {
     await openApp(t, start: '/dua');
     Future<void> tap(Finder f) async {

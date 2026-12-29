@@ -487,6 +487,7 @@ One deed, fully explained and fully sourced.
 **Shows**
 
 - What to do, when, and why
+- What to say: the words that belong to it, at most four, with how often, meaning, source and grades (`lib/data/amol_duas.dart`). When the hadith names no fixed words, the page says so. The counted sets show theirs in the counter
 - Each reference with its strength
 - What each grader said, and the warning to ask an alem
 - The view of your school, or its review status
@@ -573,7 +574,7 @@ The right dua for this moment, and all others by group.
 - Words of the Quran show the number after each ayah. The three Quls show each surah's name and a small Bismillah; al-Fatiha's Bismillah is its first ayah
 - Lists show the first two lines of Arabic, at 70% of the chosen size
 - For this hour, only when something fits: waking, iftar on a fasting day, the crescent, the last ten nights, waking at night
-- Dua of the day, saved duas, and 13 groups. Search in English
+- Dua of the day, saved duas, and 19 groups. Search in English
 - One dua: the Arabic, meaning, when, source and grades
 
 **Actions**

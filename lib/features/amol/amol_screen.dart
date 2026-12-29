@@ -8,10 +8,12 @@ import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
+import '../../data/amol_duas.dart';
 import '../../data/amols.dart';
 import '../../data/day_view.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
+import '../dua/dua_text.dart';
 import '../settings/settings_bloc.dart';
 import '../you/past_days.dart';
 import 'add_amol.dart';
@@ -122,6 +124,21 @@ class AmolScreen extends StatelessWidget {
               ),
             ),
           ),
+        ],
+        if (amolDuas[id] case final duas?) ...[
+          SectionHead(l.whatToSay),
+          if (noFixedWords.contains(id)) ...[
+            Text(l.noFixedWords, style: T.body(16, color: c.soft)),
+            const SizedBox(height: 10),
+          ],
+          for (final (i, d) in duas.indexed) ...[
+            if (i > 0) const SizedBox(height: 10),
+            DuaText(d.dua, named: true, times: d.times),
+          ],
+          if (duas.any((d) => d.dua.ayat.isNotEmpty)) ...[
+            const SizedBox(height: 10),
+            Text(l.translationFrom, style: T.body(14, color: c.muted)),
+          ],
         ],
         if (a.byItself) ...[const SizedBox(height: 14), _OnItsDays(a)],
         const SizedBox(height: 22),

@@ -85,7 +85,8 @@ void main() {
           size: const Size(320, 568),
           textScale: 1.3,
         );
-        expect(find.text(a.sources.first), findsOneWidget);
+        // Also under a dua, when the amol shows its words.
+        expect(find.text(a.sources.first), findsWidgets);
         expect(t.takeException(), isNull);
       });
     }

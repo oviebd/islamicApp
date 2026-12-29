@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunnah/data/amol_duas.dart';
 import 'package:sunnah/data/amols.dart';
 import 'package:sunnah/data/duas.dart';
 import 'package:sunnah/data/prayer_way.dart';
@@ -62,6 +63,19 @@ void main() {
             'days': a.days.toList(),
             'night': a.night,
           },
+      ],
+      'amolWords': [
+        for (final e in amolDuas.entries)
+          for (final d in e.value)
+            {
+              'amol': e.key,
+              'name': [amolById(e.key).name, amolById(e.key).bangla],
+              'dua': d.id,
+              'duaName': two(d.dua.name),
+              'times': d.times,
+              'source': d.dua.source,
+              'suggested': noFixedWords.contains(e.key),
+            },
       ],
       'guides': [
         for (final g in prayerGuides)

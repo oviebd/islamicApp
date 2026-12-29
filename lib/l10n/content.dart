@@ -45,6 +45,7 @@ const _cited = [
   (', from Abu Said al-Khudri', ', আবু সাঈদ খুদরি (রা.) থেকে'),
   ('Isnaad', 'সনদ'),
   ('Shakir', 'শাকির'),
+  ('Ibn Abi Shaybah', 'ইবনে আবি শাইবা'),
   ('Ibn Majah', 'ইবনে মাজাহ'),
   ('Ibn Hibban', 'ইবনে হিব্বান'),
   ('Abu Dawud', 'আবু দাউদ'),

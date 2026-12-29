@@ -32,6 +32,8 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Arabic text, 29 December 2026.** One widget, `ArabicWords` (`lib/features/dua/arabic_words.dart`), draws it everywhere. `lib/data/quran.dart` says where each ayah ends as word counts, so no Arabic letter was changed; the counts were compared with the Uthmani text of api.alquran.cloud. A new Quran text needs its counts there, and a test checks them. Seen in test pictures and on an iPhone 17 simulator; never on a real phone or Android.
 
+**Words on the amol pages, 29 December 2026.** An amol that names a dua or a dhikr now shows it under "What to say" (`lib/data/amol_duas.dart`, at most four). 46 texts were added to `content/duas.json`, so the Dua tab has 108 duas in 19 groups. The Arabic was cut by a script from the hadith data with sunnah.com numbers, and the Quran from QuranEnc.com. sunnah.com itself was not opened. The dua for entering home (Abu Dawud 5096) was left out, because its graders call it weak. The Eid takbir is the words of Ibn Mas'ud, Ibn Abi Shaybah 5769; its vowel marks were put together from other hadith texts. Al-Mulk, al-Kahf, as-Sajdah and al-Insan are only named, because they are whole long surahs. Not reviewed by a scholar.
+
 **Release build decision, 28 December 2026.** The owner asked to treat all content as passed by an alem. The "waiting for review" notes are gone and `AskAlem` warns on the first screen and under religious content. No scholar has signed anything: the app claims no review, names no school's way, and `signedBy` is empty. This replaces the "do not release before a signature" line above. The review documents were not changed.
 
 ## 2. Never tested
