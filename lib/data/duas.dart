@@ -1,5 +1,6 @@
 import 'day_view.dart';
 import 'dua_list.dart';
+import 'quran.dart';
 import '../l10n/content.dart';
 
 export 'dua_list.dart';
@@ -20,9 +21,13 @@ class DailyDua {
 
   final String id, name, when, arabic, meaning, source, grades, note;
 
+  /// Where the ayat end, for words of the Quran.
+  List<Sura> get ayat => duaAyat[id] ?? const [];
+
   /// What goes to a friend.
   String get asText =>
-      '${name.tx}\n\n$arabic\n\n${meaning.tx}\n\n${source.cite}';
+      '${name.tx}\n\n${markedArabic(arabic, ayat)}\n\n'
+      '${meaning.tx}\n\n${source.cite}';
 }
 
 class DuaGroup {

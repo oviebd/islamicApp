@@ -12,6 +12,7 @@ import '../../core/widgets/room.dart';
 import '../../core/widgets/screen.dart';
 import '../../data/zikr.dart';
 import '../settings/settings_bloc.dart';
+import '../dua/arabic_words.dart';
 import 'zikr_bloc.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/content.dart';
@@ -74,18 +75,7 @@ class FreeScreen extends StatelessWidget {
         const SizedBox(height: 16),
         LaylCard(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-          child: SizedBox(
-            height: 58,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                freePhrases[z.phrase].$2,
-                textDirection: TextDirection.rtl,
-                locale: const Locale('ar'),
-                style: T.arabic(36, color: c.ink, height: 1.6),
-              ),
-            ),
-          ),
+          child: ArabicWords(freePhrases[z.phrase].$2),
         ),
         const SizedBox(height: 14),
         ArchBox(

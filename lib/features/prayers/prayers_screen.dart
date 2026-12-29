@@ -736,7 +736,9 @@ class _Day extends StatelessWidget {
             ),
           ),
         Group(
-          footer: TextSpan(text: context.l10n.waitFooter),
+          footer: TextSpan(
+            text: '${context.l10n.waitFooter} ${context.l10n.mayBeWrong}',
+          ),
           children: [
             for (final (name, at, p) in rows) ...[
               // Before the prayer whose time it comes before.

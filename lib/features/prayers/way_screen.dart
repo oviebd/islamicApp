@@ -37,7 +37,7 @@ class WayScreen extends StatelessWidget {
         Text(l.wayIntro, style: T.body(17, color: c.ink, height: 1.5)),
         if (signed.isEmpty) ...[
           const SizedBox(height: 8),
-          Text(l.waySchoolWait, style: T.body(15, color: c.muted)),
+          Text(l.waySchoolAsk, style: T.body(15, color: c.muted)),
         ] else ...[
           SectionHead(l.bySchool),
           for (final MapEntry(key: school, value: by) in signed.entries) ...[

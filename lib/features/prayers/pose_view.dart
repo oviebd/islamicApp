@@ -9,6 +9,7 @@ import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/pose.dart';
 import '../../data/duas.dart';
 import '../../data/prayer_poses.dart';
+import '../dua/arabic_words.dart';
 import '../settings/settings_bloc.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/content.dart';
@@ -336,27 +337,32 @@ class _Tashahhud extends StatelessWidget {
           final row = still
               ? 3
               : _ends.indexWhere((e) => at < e).clamp(0, _ends.length - 1);
-          return FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  for (
-                    var i = row == 0 ? 0 : _ends[row - 1];
-                    i < _ends[row];
-                    i++
-                  )
-                    TextSpan(
-                      text: '${words[i]} ',
-                      style: TextStyle(color: i == at ? c.gold : c.ink),
-                    ),
-                ],
-              ),
-              textDirection: TextDirection.rtl,
-              locale: const Locale('ar'),
-              maxLines: 1,
-              style: T.arabic(25.0 + (size - 2) * 3, color: c.ink, height: 1.9),
-            ),
+          // Every part takes the room of the longest, so nothing jumps.
+          return IndexedStack(
+            index: row,
+            alignment: Alignment.center,
+            children: [
+              for (var r = 0; r < _ends.length; r++)
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      for (var i = r == 0 ? 0 : _ends[r - 1]; i < _ends[r]; i++)
+                        TextSpan(
+                          text: '${words[i]} ',
+                          style: TextStyle(color: i == at ? c.gold : c.ink),
+                        ),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.rtl,
+                  locale: const Locale('ar'),
+                  style: T.arabic(
+                    arabicPoints(size),
+                    color: c.ink,
+                    height: 1.9,
+                  ),
+                ),
+            ],
           );
         },
       ),

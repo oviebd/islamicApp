@@ -305,7 +305,7 @@ void main() {
         expect(find.text(h.title), findsOneWidget);
       }
       await tap(find.text('Choose your way of praying'));
-      expect(find.textContaining('waits for a scholar'), findsOneWidget);
+      expect(find.textContaining('which way to follow'), findsOneWidget);
       expect(find.textContaining(_school), findsNothing);
       await tap(find.text(Hands.onChest.title));
       await tap(find.text(Sitting.hipAtEnd.title));

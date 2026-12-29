@@ -8,9 +8,9 @@ import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/screen.dart';
 import '../../core/widgets/star.dart';
-import '../../data/arabic_text.dart';
 import '../../data/duas.dart';
 import '../clock/day_cubit.dart';
+import 'arabic_words.dart';
 import '../settings/settings_bloc.dart';
 import 'dua_header.dart';
 import '../../l10n/l10n.dart';
@@ -240,15 +240,7 @@ class _OfDay extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: T.display(20, color: c.ink),
                   ),
-                  Text(
-                    bismillahApart(dua.arabic),
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
-                    locale: const Locale('ar'),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: T.arabic(23, color: c.ink),
-                  ),
+                  ArabicPreview(dua.arabic),
                   Text(
                     dua.meaning.tx,
                     textAlign: TextAlign.center,
@@ -286,14 +278,7 @@ class _Card extends StatelessWidget {
             const SizedBox(height: 10),
             Text(dua.name.tx, style: T.display(22, color: c.ink)),
             const SizedBox(height: 8),
-            Text(
-              bismillahApart(dua.arabic),
-              textDirection: TextDirection.rtl,
-              locale: const Locale('ar'),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: T.arabic(24, color: c.ink),
-            ),
+            ArabicPreview(dua.arabic),
             const SizedBox(height: 6),
             Text(
               dua.meaning.tx,
@@ -346,7 +331,7 @@ class DuaGroupScreen extends StatelessWidget {
   }
 }
 
-/// One dua of a moment, with its first line of Arabic.
+/// One dua of a moment, with its first lines of Arabic.
 class _DuaCard extends StatelessWidget {
   _DuaCard(this.dua, {required this.icon}) : super(key: Key('dua-${dua.id}'));
   final DailyDua dua;
@@ -386,14 +371,7 @@ class _DuaCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            Text(
-              bismillahApart(dua.arabic),
-              textDirection: TextDirection.rtl,
-              locale: const Locale('ar'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: T.arabic(21, color: c.ink),
-            ),
+            ArabicPreview(dua.arabic),
             const SizedBox(height: 4),
             Text(
               dua.source.cite,

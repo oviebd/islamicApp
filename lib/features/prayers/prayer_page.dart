@@ -133,7 +133,7 @@ class PrayerPage extends StatelessWidget {
           SchoolsDiffer(g.differ),
         ],
         const SizedBox(height: 14),
-        const NotReviewed(),
+        const ContentNote(),
         const SizedBox(height: 20),
         Group(
           children: [
@@ -198,7 +198,7 @@ class SchoolsDiffer extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  context.l10n.onWaiting(on.tx),
+                  context.l10n.onDiffer(on.tx),
                   style: T.body(15, color: c.ink),
                 ),
               ],
@@ -315,7 +315,7 @@ class WordsScreen extends StatelessWidget {
           const SizedBox(height: 10),
         ],
         const SizedBox(height: 4),
-        const NotReviewed(),
+        const ContentNote(),
       ],
     );
   }

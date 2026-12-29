@@ -30,6 +30,10 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Tablet layout, first part, on 28 December 2026.** `lib/core/widgets/room.dart` decides by the window; the rules are in `screens.md` under Tablets. Built: the side rail, Today and Prayer. Every other screen is one column of 640 beside the rail; Welcome, Counter and Moon still stretch over the whole window. Still to build: the two-column layouts of the other screens, and a word for "phone" that suits a tablet. With it, the calendar now moves to the next Hijri day at Maghrib, as Today did.
 
+**Arabic text, 29 December 2026.** One widget, `ArabicWords` (`lib/features/dua/arabic_words.dart`), draws it everywhere. `lib/data/quran.dart` says where each ayah ends as word counts, so no Arabic letter was changed; the counts were compared with the Uthmani text of api.alquran.cloud. A new Quran text needs its counts there, and a test checks them. Seen in test pictures and on an iPhone 17 simulator; never on a real phone or Android.
+
+**Release build decision, 28 December 2026.** The owner asked to treat all content as passed by an alem. The "waiting for review" notes are gone and `AskAlem` warns on the first screen and under religious content. No scholar has signed anything: the app claims no review, names no school's way, and `signedBy` is empty. This replaces the "do not release before a signature" line above. The review documents were not changed.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.

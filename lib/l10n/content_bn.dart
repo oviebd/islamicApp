@@ -1482,4 +1482,7 @@ const contentBn = <String, String>{
       'বসার একটি ধরন। আপনি যেভাবে পারেন বসুন।',
   'How to lie is left open. Ask your teacher.':
       'কীভাবে শোবেন তা খোলা রাখা হলো। আপনার শিক্ষককে জিজ্ঞেস করুন।',
+  'Al-Ikhlas': 'আল-ইখলাস',
+  'Al-Falaq': 'আল-ফালাক',
+  'An-Nas': 'আন-নাস',
 };

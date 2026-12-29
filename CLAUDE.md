@@ -52,14 +52,14 @@ Needs Flutter 3.50.4 / Dart 3.14.4 or newer.
 - Auto look: day from sunrise to Maghrib, night otherwise.
 - No limit on amols, and the list can be changed any time. The app says one is enough and never pushes for more. No streaks, no red, no points, no guilt.
 - An amol with Hijri dates (`Amol.dates`) shows by itself in the calendar and on Today, and is never picked. `amolsOn(hijri)` lists a day.
-- The amols are in `lib/data/amol_list.dart`, word for word from the review document, and must equal `test/fixtures/amols.json`; a test checks it. None is reviewed yet, and each page says so. The document asks not to release a row before a scholar approves it. The questions about the schools in it are unverified and stay out of the app.
+- The amols are in `lib/data/amol_list.dart`, word for word from the review document, and must equal `test/fixtures/amols.json`; a test checks it. On 28 December 2026 the owner decided to treat the content as passed by an alem, for the release build. No scholar has signed it, so the app never says it was reviewed; `AskAlem` (`core/widgets/ask_alem.dart`) warns that the app can be wrong, on the first screen and under religious content. A new page of such content gets it too. The questions about the schools are unverified and stay out of the app.
 - Own amols carry no source, reward or school ruling, and are always marked "Yours". Look up any id with `Settings.amol(id)`; `amolById` knows only the app's own list.
 - "Learn to pray from a scholar or a teacher" stays on every prayer page and first step, and cannot be switched off. A school is named beside a way of praying only through `signedBy` in `lib/data/prayer_way.dart`.
 - One fast with several reasons is shown once.
 - No fasting on either Eid or on 11 to 13 Dhul Hijjah. Ramadan is a fast for everyone.
-- **Never invent or guess religious content.** Every amol needs a numbered source. Nothing about a school's ruling is shown until a named scholar has signed it; until then the app says it is waiting for a reviewer.
+- **Never invent or guess religious content.** Every amol needs a numbered source. Nothing about a school's ruling is shown until a named scholar has signed it; until then the app says to ask an alem.
 - **Never retype or "fix" Arabic.** `lib/data/zikr.dart` must equal `test/fixtures/zikr.json` letter by letter; a test checks it.
-- Duas and prayer words come from `docs/content/duas.json` through `tool/duas.py`; never edit `lib/data/dua_list.dart`. The moves of a prayer are written once in `lib/data/prayer_forms.dart`, and a `PrayerForm` puts them in order; the pages are in `lib/data/prayers.dart`. Both may only cite numbers that are in `docs/content/prayers.md`, and never name a school. All of it is unreviewed, and each page says so.
+- Duas and prayer words come from `docs/content/duas.json` through `tool/duas.py`; never edit `lib/data/dua_list.dart`. The moves of a prayer are written once in `lib/data/prayer_forms.dart`, and a `PrayerForm` puts them in order; the pages are in `lib/data/prayers.dart`. Both may only cite numbers that are in `docs/content/prayers.md`, and never name a school. No scholar has signed it.
 - Worship features stay free.
 
 ## Working with the owner (Habibur)

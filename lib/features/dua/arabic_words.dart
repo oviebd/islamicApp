@@ -1,0 +1,105 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/layl.dart';
+import '../../data/quran.dart';
+import '../../l10n/content.dart';
+import '../../l10n/l10n.dart';
+import '../settings/settings_bloc.dart';
+
+/// The size of the Arabic for the step chosen in Settings.
+double arabicPoints(int step) => 34.0 + (step - 2) * 4;
+
+double _chosen(BuildContext context) =>
+    arabicPoints(context.select<SettingsBloc, int>((b) => b.state.arabicSize));
+
+/// Arabic to read: centred, in the chosen size, never made smaller to fit. The
+/// Quran has its ayah numbers and, before a sura, the Bismillah.
+class ArabicWords extends StatelessWidget {
+  const ArabicWords(this.arabic, {super.key, this.ayat = const []});
+
+  final String arabic;
+  final List<Sura> ayat;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final size = _chosen(context);
+
+    TextStyle style(double s, Color color) =>
+        T.arabic(s, color: color, height: 2).copyWith(wordSpacing: s * .14);
+
+    // The number stays on the line of the last word of its ayah.
+    List<InlineSpan> spans((String, int?) a, double s) => [
+      TextSpan(text: a.$1),
+      if (a.$2 case final n?) ...[
+        const TextSpan(text: '\u00a0'),
+        TextSpan(
+          text: ayahMark(n),
+          style: TextStyle(fontSize: s * .72, color: c.gold, wordSpacing: 0),
+        ),
+      ],
+    ];
+
+    Widget line(List<InlineSpan> children, TextStyle s) => Text.rich(
+      TextSpan(children: children),
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.rtl,
+      locale: const Locale('ar'),
+      style: s,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, p) in passages(arabic, ayat).indexed) ...[
+          if (i > 0)
+            Center(
+              child: Container(
+                width: 60,
+                height: 1,
+                margin: const EdgeInsets.symmetric(vertical: 18),
+                color: c.goldline,
+              ),
+            ),
+          if (p.sura case final s? when s.name.isNotEmpty)
+            Text(
+              '${s.name.tx} · ${digits(s.number)}',
+              textAlign: TextAlign.center,
+              style: T.body(15, color: c.gold, weight: FontWeight.w600),
+            ),
+          if (p.opening case final o?)
+            line(spans(o, size), style(size * .66, c.soft)),
+          line([
+            for (final (j, a) in p.ayat.indexed) ...[
+              if (j > 0) const TextSpan(text: ' '),
+              ...spans(a, size),
+            ],
+          ], style(size, c.ink)),
+        ],
+      ],
+    );
+  }
+}
+
+/// The first lines of a text in a list, a little smaller than to read.
+class ArabicPreview extends StatelessWidget {
+  const ArabicPreview(this.arabic, {super.key});
+
+  final String arabic;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    arabic,
+    textAlign: TextAlign.center,
+    textDirection: TextDirection.rtl,
+    locale: const Locale('ar'),
+    maxLines: 2,
+    overflow: TextOverflow.ellipsis,
+    style: T.arabic(
+      _chosen(context) * .7,
+      color: Layl.of(context).ink,
+      height: 1.9,
+    ),
+  );
+}

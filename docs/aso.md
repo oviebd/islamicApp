@@ -159,7 +159,7 @@ MADE WITH CARE
 • Arabic text in five sizes
 
 ABOUT THE CONTENT
-The religious content has not been signed by a scholar yet, and its pages say so. If something looks wrong, you can report it from the page itself. Prayer times are calculated, so please compare them with your mosque. Your mosque announces the month.
+This app may get some things wrong. If something does not match, ask a scholar and follow their guidance. You can report a mistake from the page itself. Prayer times are calculated, so please compare them with your mosque. Your mosque announces the month.
 
 PRIVACY
 No account, no ads and no tracking. We do not receive your location, your deeds or anything you write.
@@ -282,7 +282,7 @@ A CALM LOOK
 Light by day, a night sky after Maghrib. English and Bangla.
 
 ABOUT THE CONTENT
-The religious content has not been signed by a scholar yet, and its pages say so. You can report a mistake from the page itself. Prayer times are calculated, so please compare them with your mosque. Follow the moon sighting where you live.
+This app may get some things wrong. If something does not match, ask a scholar and follow their guidance. You can report a mistake from the page itself. Prayer times are calculated, so please compare them with your mosque. Follow the moon sighting where you live.
 
 PRIVACY
 No account, no ads and no tracking. Your location, your deeds and your notes are not sent to us.
@@ -473,6 +473,8 @@ Fill in the brackets. This is a draft, not legal advice.
 > **Something is wrong in a text or source.** Open its page and choose "Report an error", or write to [email address].
 
 ## 10. Pictures
+
+**Made on 28 December 2026 for iPhone and iPad, in English:** see `store/README.md`. There the daily amols and the reminders of special days come first, and the iPad pictures are on their side. That list replaces the table below for the App Store. The Bangla and Google Play pictures are still to be made.
 
 The first three do most of the work: on the App Store they appear in search results. Use the same order in both stores.
 

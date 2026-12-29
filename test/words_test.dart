@@ -7,6 +7,7 @@ import 'package:sunnah/data/duas.dart';
 import 'package:sunnah/data/prayer_poses.dart';
 import 'package:sunnah/data/prayer_way.dart';
 import 'package:sunnah/data/prayers.dart';
+import 'package:sunnah/data/quran.dart';
 import 'package:sunnah/data/zikr.dart';
 import 'package:sunnah/l10n/content_bn.dart';
 
@@ -57,6 +58,7 @@ void main() {
         for (final c in p.choices) ...[c.title, c.source],
       ],
       for (final p in Pose.values) p.says,
+      for (final s in quls) s.name,
     ];
     expect({
       for (final s in all)

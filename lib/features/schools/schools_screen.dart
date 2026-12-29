@@ -151,12 +151,12 @@ class _SchoolsScreenState extends State<SchoolsScreen> {
         ],
         const SizedBox(height: 12),
         Text(
-          asr ? l.needsSignature : l.ratherNothing,
+          asr ? l.calculatedAsk : l.ratherNothing,
           style: T.body(14, color: c.muted),
         ),
         const SizedBox(height: 8),
         Center(
-          child: TextLink(l.whoReviews, onTap: () => context.push('/sources')),
+          child: TextLink(l.whereFrom, onTap: () => context.push('/sources')),
         ),
       ],
     );

@@ -53,7 +53,7 @@ Rest         You > Pause > Today (paused)
 | Own amols | Always marked "Yours". They carry no source, no reward and no school ruling |
 | No streaks | No broken chains, no red, no points |
 | Sources always visible | Every amol shows its references and their strength |
-| No unreviewed rulings | Until a scholar signs off, the school card says it is waiting |
+| No unsigned rulings | Until a named scholar signs, the school card shows no ruling and says to ask an alem |
 | Worship is free | Pro covers hifz plans, backup and family only |
 
 ### Reminders
@@ -299,7 +299,7 @@ When it is prayed, how many rakahs, how, and what is said.
 - The last button is "Dhikr after it" for the obligatory prayers, and "Done" for the rest
 - Each line has a numbered source that is in `content/prayers.md`; a test checks it
 - Where the schools differ, the page says on what, and never which school holds which view
-- Every page says it waits for a scholar
+- Every page warns that the app can be wrong and to ask an alem
 - "Learn to pray from a scholar or a teacher" stands on every prayer and on the first step, and a short line on every other step. It cannot be switched off
 - A step has a plain moving figure without a face. It plays once and stops; "Play again" repeats it. With Reduce Motion the postures stand beside each other
 - Sitting has three pictures: Body, Feet, Right hand. The words of the tashahhud follow the finger
@@ -488,7 +488,7 @@ One deed, fully explained and fully sourced.
 
 - What to do, when, and why
 - Each reference with its strength
-- What each grader said, and that a scholar has not reviewed it yet
+- What each grader said, and the warning to ask an alem
 - The view of your school, or its review status
 - A dated amol: when it comes next. No button to add it
 - The last four weeks as stars, with one kind line. An amol that is not on the list shows them only when something was marked
@@ -527,7 +527,7 @@ Show honest differences side by side, without picking a winner.
 
 **Rules and states**
 
-- Not reviewed yet: the card says so and shows no ruling
+- Not signed: the card shows no ruling and says to ask an alem
 
 **Data:** Reviewed rulings only  
 **Leads to:** Sources and reviewers
@@ -569,10 +569,12 @@ The right dua for this moment, and all others by group.
 **Shows**
 
 - Prayer duas: the words of the prayer pages, in two groups, also found by the search
-- A text that opens with the whole Bismillah ar-Rahman ar-Rahim shows it on its own line
+- Arabic to read is centred, in the size chosen in Settings (26, 30, 34, 38, 42), and never made smaller to fit
+- Words of the Quran show the number after each ayah. The three Quls show each surah's name and a small Bismillah; al-Fatiha's Bismillah is its first ayah
+- Lists show the first two lines of Arabic, at 70% of the chosen size
 - For this hour, only when something fits: waking, iftar on a fasting day, the crescent, the last ten nights, waking at night
 - Dua of the day, saved duas, and 13 groups. Search in English
-- One dua: Arabic in the chosen size, meaning, when, source and grades
+- One dua: the Arabic, meaning, when, source and grades
 
 **Actions**
 
@@ -617,6 +619,7 @@ One dua at a time. The moon fills as you count.
 
 - Arabic, transliteration, meaning, source
 - The count and what is left
+- Long words get most of the screen and scroll; the moon is then small, between Undo and Next, with "1 of 3" under it. Short dhikr keeps the large moon
 
 **Actions**
 
@@ -808,7 +811,7 @@ Let anyone check the work.
 
 **Shows**
 
-- Four reviewer places, one for each school
+- The warning that the app can be wrong, and to ask an alem
 - How an amol is approved
 - Data and licences
 
@@ -818,7 +821,7 @@ Let anyone check the work.
 
 **Rules and states**
 
-- Empty reviewer places are shown as empty
+- No reviewer is named or implied
 
 **Data:** Review log  
 **Leads to:** Report an error

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/ask_alem.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
@@ -208,7 +209,7 @@ class AmolScreen extends StatelessWidget {
             child: Text(g.cite, style: T.body(14, color: c.muted)),
           ),
       const SizedBox(height: 6),
-      Text(l.waitingScholar, style: T.body(14, color: c.muted)),
+      const AskAlem(),
       const SizedBox(height: 16),
       Group(
         children: [
@@ -217,7 +218,7 @@ class AmolScreen extends StatelessWidget {
             title: l.yourSchool,
             sub: s.school == School.notSure
                 ? l.allFour
-                : l.oneReviewer(s.school.label),
+                : l.oneSchool(s.school.label),
             onTap: () => context.push('/schools?amol=$id'),
           ),
         ],

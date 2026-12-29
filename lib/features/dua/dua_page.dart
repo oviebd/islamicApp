@@ -46,7 +46,7 @@ class DuaPage extends StatelessWidget {
         const SizedBox(height: 18),
         DuaText(d, hero: true),
         const SizedBox(height: 14),
-        const NotReviewed(),
+        const ContentNote(),
         const SizedBox(height: 8),
         Group(
           children: [

@@ -1,13 +1,12 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../core/widgets/ask_alem.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/star.dart';
-import '../../data/arabic_text.dart';
 import '../../data/duas.dart';
-import '../settings/settings_bloc.dart';
+import 'arabic_words.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/content.dart';
 
@@ -27,17 +26,17 @@ class DuaText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
-    final step = context.select<SettingsBloc, int>((b) => b.state.arabicSize);
-    final align = hero ? TextAlign.center : TextAlign.start;
+    const align = TextAlign.center;
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (named) ...[
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const StarMark(value: 1, size: 18, tick: false),
               const SizedBox(width: 10),
-              Expanded(
+              Flexible(
                 child: Text(
                   dua.name.tx,
                   style: T.body(15, color: c.gold, weight: FontWeight.w600),
@@ -47,13 +46,7 @@ class DuaText extends StatelessWidget {
           ),
           const SizedBox(height: 6),
         ],
-        Text(
-          bismillahApart(dua.arabic),
-          textAlign: hero ? TextAlign.center : null,
-          textDirection: TextDirection.rtl,
-          locale: const Locale('ar'),
-          style: T.arabic(27.0 + (step - 2) * 4, color: c.ink, height: 1.9),
-        ),
+        ArabicWords(dua.arabic, ayat: dua.ayat),
         const SizedBox(height: 10),
         if (hero) ...[
           Center(child: Container(width: 60, height: 1, color: c.goldline)),
@@ -111,13 +104,20 @@ class DuaText extends StatelessWidget {
   }
 }
 
-/// Stands on every page of duas and prayers until a scholar has signed it.
-class NotReviewed extends StatelessWidget {
-  const NotReviewed({super.key});
+/// Stands under every page of duas and prayers.
+class ContentNote extends StatelessWidget {
+  const ContentNote({super.key});
 
   @override
-  Widget build(BuildContext context) => Text(
-    context.l10n.notReviewedDua,
-    style: T.body(14, color: Layl.of(context).muted),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const AskAlem(),
+      const SizedBox(height: 6),
+      Text(
+        context.l10n.translationFrom,
+        style: T.body(14, color: Layl.of(context).muted),
+      ),
+    ],
   );
 }

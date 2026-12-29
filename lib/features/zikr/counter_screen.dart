@@ -10,8 +10,8 @@ import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/moon_disc.dart';
-import '../../data/arabic_text.dart';
 import '../../data/zikr.dart';
+import '../dua/arabic_words.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import '../today/today_bloc.dart';
@@ -92,20 +92,58 @@ class _CounterScreenState extends State<CounterScreen>
     // After the last dua the full moon stays while the screen leaves.
     final said = n.dua > i ? d.times : n.said;
     final full = said >= d.times, part = said / d.times;
-    final step = context.select<SettingsBloc, int>((b) => b.state.arabicSize);
-    final len = d.arabic.length;
-    final size =
-        (len < 60
-            ? 40.0
-            : len < 130
-            ? 31.0
-            : len < 330
-            ? 25.0
-            : 21.0) +
-        (step - 2) * 3;
     final safe = MediaQuery.paddingOf(context);
     final high = MediaQuery.sizeOf(context).height;
-    final moon = math.min(d.times >= 33 ? 236.0 : 158.0, high * .28);
+    final wide = MediaQuery.sizeOf(context).width;
+    // Long words get the screen, and the moon goes down between the buttons.
+    final long = d.arabic.length >= 80;
+    final moon = long
+        ? (wide < 360 ? 60.0 : 78.0)
+        : math.min(
+            d.times >= 33 ? 236.0 : 158.0,
+            high * (high < 600 ? .22 : .28),
+          );
+    final status = full
+        ? context.l10n.full
+        : said > 0
+        ? context.l10n.moreLeft(digits(d.times - said))
+        : d.times == 1
+        ? context.l10n.onceTap
+        : context.l10n.timesN(digits(d.times));
+    final of = context.l10n.saidOfTimes(digits(said), digits(d.times));
+    final button = Center(
+      child: Semantics(
+        button: true,
+        label: context.l10n.countOne,
+        value: of,
+        child: Press(
+          key: const Key('moon'),
+          onTap: _tap,
+          child: AnimatedContainer(
+            duration: Duration(milliseconds: still ? 0 : 500),
+            curve: Curves.easeInOut,
+            width: moon,
+            height: moon,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: part),
+              duration: Duration(milliseconds: still ? 0 : 420),
+              curve: Curves.easeOutCubic,
+              builder: (_, p, _) => _CountingMoon(part: p, ring: _ring),
+            ),
+          ),
+        ),
+      ),
+    );
+    // The narrow buttons beside the small moon have room for one word.
+    final undo = OutlineButton(
+      long ? context.l10n.undo : context.l10n.undoOne,
+      onTap: _undo,
+      pad: 8,
+    );
+    final next = GoldButton(
+      i + 1 < _set.duas.length ? context.l10n.next : context.l10n.finish,
+      onTap: _next,
+    );
     return Padding(
       padding: EdgeInsets.fromLTRB(
         24,
@@ -152,107 +190,120 @@ class _CounterScreenState extends State<CounterScreen>
           const SizedBox(height: 12),
           Expanded(
             child: LaylCard(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-              child: AnimatedSwitcher(
-                duration: Duration(milliseconds: still ? 0 : 450),
-                switchInCurve: const Interval(.3, 1, curve: Curves.easeOut),
-                switchOutCurve: const Interval(.6, 1),
-                child: _Words(
-                  key: ValueKey(i),
-                  dua: d,
-                  size: math.max(18, size),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          ArchBox(
-            // A short screen keeps its room for the words.
-            shoulder: high < 700 ? 40 : 110,
-            radius: 24,
-            inner: 8,
-            hero: true,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(16, high < 700 ? 12 : 30, 16, 10),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  Center(
-                    child: Semantics(
-                      button: true,
-                      label: context.l10n.countOne,
-                      value: context.l10n.saidOfTimes(
-                        digits(said),
-                        digits(d.times),
-                      ),
-                      child: Press(
-                        key: const Key('moon'),
-                        onTap: _tap,
-                        child: AnimatedContainer(
-                          duration: Duration(milliseconds: still ? 0 : 500),
-                          curve: Curves.easeInOut,
-                          width: moon,
-                          height: moon,
-                          child: TweenAnimationBuilder<double>(
-                            tween: Tween(end: part),
-                            duration: Duration(milliseconds: still ? 0 : 420),
-                            curve: Curves.easeOutCubic,
-                            builder: (_, p, _) =>
-                                _CountingMoon(part: p, ring: _ring),
+                  AnimatedSwitcher(
+                    duration: Duration(milliseconds: still ? 0 : 450),
+                    switchInCurve: const Interval(.3, 1, curve: Curves.easeOut),
+                    switchOutCurve: const Interval(.6, 1),
+                    child: _Words(key: ValueKey(i), dua: d),
+                  ),
+                  // Long words fade out at the foot: there is more below.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 28,
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [c.card.withValues(alpha: 0), c.card],
                           ),
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    digits(said),
-                    key: const Key('count'),
-                    textAlign: TextAlign.center,
-                    style: T.number(
-                      56,
-                      color: c.ink,
-                      weight: FontWeight.w300,
-                      height: 1,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    full
-                        ? context.l10n.full
-                        : said > 0
-                        ? context.l10n.moreLeft(digits(d.times - said))
-                        : d.times == 1
-                        ? context.l10n.onceTap
-                        : context.l10n.timesN(digits(d.times)),
-                    textAlign: TextAlign.center,
-                    style: T.body(16, color: c.soft),
-                  ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: OutlineButton(
-                  context.l10n.undoOne,
-                  onTap: _undo,
-                  pad: 8,
+          const SizedBox(height: 10),
+          if (long)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(child: undo),
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: wide < 360 ? 104 : 148,
+                  child: ArchBox(
+                    shoulder: 58,
+                    radius: 20,
+                    inner: 6,
+                    hero: true,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 30, 8, 8),
+                      child: Column(
+                        children: [
+                          button,
+                          const SizedBox(height: 4),
+                          Text(
+                            full ? context.l10n.full : of,
+                            key: const Key('count'),
+                            textAlign: TextAlign.center,
+                            style: T.number(
+                              17,
+                              color: c.ink,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: next),
+              ],
+            )
+          else ...[
+            ArchBox(
+              // A short screen keeps its room for the words.
+              shoulder: high < 700 ? 40 : 110,
+              radius: 24,
+              inner: 8,
+              hero: true,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16, high < 700 ? 12 : 30, 16, 10),
+                child: Column(
+                  children: [
+                    button,
+                    const SizedBox(height: 10),
+                    Text(
+                      digits(said),
+                      key: const Key('count'),
+                      textAlign: TextAlign.center,
+                      style: T.number(
+                        56,
+                        color: c.ink,
+                        weight: FontWeight.w300,
+                        height: 1,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      status,
+                      textAlign: TextAlign.center,
+                      style: T.body(16, color: c.soft),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 2,
-                child: GoldButton(
-                  i + 1 < _set.duas.length
-                      ? context.l10n.next
-                      : context.l10n.finish,
-                  onTap: _next,
-                ),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(child: undo),
+                const SizedBox(width: 12),
+                Expanded(flex: 2, child: next),
+              ],
+            ),
+          ],
         ],
       ),
     );
@@ -260,9 +311,8 @@ class _CounterScreenState extends State<CounterScreen>
 }
 
 class _Words extends StatelessWidget {
-  const _Words({super.key, required this.dua, required this.size});
+  const _Words({super.key, required this.dua});
   final Dua dua;
-  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -276,14 +326,9 @@ class _Words extends StatelessWidget {
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                bismillahApart(dua.arabic),
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
-                locale: const Locale('ar'),
-                style: T.arabic(size, color: c.ink),
-              ),
+              ArabicWords(dua.arabic, ayat: dua.ayat),
               const SizedBox(height: 6),
               Text(
                 dua.said.tx,
@@ -302,7 +347,7 @@ class _Words extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: T.body(14, color: c.muted),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 24),
             ],
           ),
         ),

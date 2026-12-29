@@ -6,6 +6,7 @@ import 'package:sunnah/data/cities.dart';
 import 'package:sunnah/data/location_repository.dart';
 import 'package:sunnah/data/prayers.dart';
 import 'package:sunnah/data/reminders.dart';
+import 'package:sunnah/data/quran.dart';
 import 'package:sunnah/data/settings.dart';
 
 import 'pages.dart';
@@ -109,10 +110,10 @@ void main() {
     expect(find.text('2 of 6'), findsOneWidget);
     await tap(find.text('Next'));
     await tap(find.byKey(const Key('moon')));
-    expect(count(), '1');
-    expect(find.text('2 more'), findsOneWidget);
-    await tap(find.text('Undo one'));
-    expect(count(), '0');
+    // Long words have the small moon, which says how many of how many.
+    expect(count(), '1 of 3');
+    await tap(find.text('Undo'));
+    expect(count(), '0 of 3');
     await tap(find.byKey(const Key('moon')));
     // Leaving keeps the count.
     await tap(find.bySemanticsLabel('Back'));
@@ -123,7 +124,7 @@ void main() {
         matching: find.text('Evening dhikr'),
       ),
     );
-    expect(count(), '1');
+    expect(count(), '1 of 3');
     for (var i = 0; i < 3; i++) {
       await tap(find.text('Next'));
     }
@@ -848,7 +849,7 @@ void main() {
     await tap(find.byKey(const Key('group-in-the-prayer')));
     expect(find.text('18 duas'), findsOneWidget);
     await tap(find.byKey(const Key('dua-q-fatiha')));
-    expect(find.textContaining('\n'), findsWidgets);
+    expect(find.textContaining(ayahMark(7)), findsOneWidget);
     await shoot(t, 'day-dua-fatiha');
     await tap(find.bySemanticsLabel('Back'));
     await tap(find.bySemanticsLabel('Back'));
@@ -875,7 +876,7 @@ void main() {
     await shoot(t, 'day-dua-search');
     await tap(find.byKey(const Key('dua-rain')));
     expect(find.text('Bukhari 1032'), findsOneWidget);
-    expect(find.textContaining('Waiting for a scholar'), findsOneWidget);
+    expect(find.textContaining('ask an alem'), findsOneWidget);
     await tap(find.text('Save'));
     expect(find.text('Saved. Remove'), findsOneWidget);
     expect(SettingsRepository(store).load().savedDuas, ['rain']);

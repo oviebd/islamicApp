@@ -104,6 +104,7 @@ const pages = <String, (String, Settings)>{
   'dua-group': ('/duas/illness-and-loss', Settings(onboarded: true)),
   'dua-one': ('/dua/sick-heal', Settings(onboarded: true)),
   'dua-longest': ('/dua/travel', Settings(onboarded: true, arabicSize: 4)),
+  'dua-fatiha-big': ('/dua/q-fatiha', Settings(onboarded: true, arabicSize: 4)),
   'dua-quran': ('/dua/q-prayer', Settings(onboarded: true)),
   'report-dua': ('/report?dua=thanks', Settings(onboarded: true)),
   'prayer-fajr': ('/prayer/fajr', Settings(onboarded: true)),

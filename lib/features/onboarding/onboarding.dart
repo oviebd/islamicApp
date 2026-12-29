@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_clock.dart';
 import '../../core/theme/layl.dart';
 import '../../core/widgets/arch.dart';
+import '../../core/widgets/ask_alem.dart';
 import '../../core/widgets/controls.dart';
 import '../../core/widgets/line_icon.dart';
 import '../../core/widgets/moon_disc.dart';
@@ -136,93 +137,120 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context), safe = MediaQuery.paddingOf(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        24,
-        math.max(54, safe.top + 8),
-        24,
-        math.max(50, safe.bottom + 18),
+    final words = <Widget>[
+      const SizedBox(height: 24),
+      Rise(
+        order: 0,
+        child: Text(
+          context.l10n.welcomeTitle,
+          textAlign: TextAlign.center,
+          style: T.display(38, color: c.ink, height: 1.12),
+        ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: LayoutBuilder(
-              builder: (_, box) {
-                final size = math.min(190.0, box.maxHeight * .5);
-                if (size < 80) return const SizedBox();
-                return HeroArch(
-                  shoulder: math.min(200, box.maxHeight * .42),
-                  star: 40,
-                  padding: EdgeInsets.zero,
-                  child: CustomPaint(
-                    painter: KhatamPainter(c.goldline, radius: size * .68),
-                    child: SizedBox(
-                      height: box.maxHeight,
-                      child: Center(
-                        child: AnimatedBuilder(
-                          animation: _float,
-                          builder: (_, child) => Transform.translate(
-                            offset: Offset(
-                              0,
-                              5 - 10 * Curves.easeInOut.transform(_float.value),
+      const SizedBox(height: 14),
+      Rise(
+        order: 1,
+        child: Text(
+          context.l10n.welcomeSub,
+          textAlign: TextAlign.center,
+          style: T.body(17, color: c.soft, height: 1.45),
+        ),
+      ),
+      const SizedBox(height: 14),
+      const Rise(order: 1, child: AskAlem(centred: true)),
+      const SizedBox(height: 24),
+      Rise(
+        order: 2,
+        child: GoldButton(
+          context.l10n.begin,
+          onTap: () => _next(context, '/location'),
+        ),
+      ),
+      const SizedBox(height: 14),
+      Rise(
+        order: 3,
+        child: Text(
+          context.l10n.noAccount,
+          textAlign: TextAlign.center,
+          style: T.body(14, color: c.soft),
+        ),
+      ),
+    ];
+    final edge = EdgeInsets.fromLTRB(
+      24,
+      math.max(54, safe.top + 8),
+      24,
+      math.max(50, safe.bottom + 18),
+    );
+    // A phone on its side has no room for the arch, so the words scroll.
+    return LayoutBuilder(
+      builder: (_, all) => all.maxHeight < 500
+          ? SingleChildScrollView(
+              padding: edge,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: words,
+              ),
+            )
+          : Padding(
+              padding: edge,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (_, box) {
+                        final size = math.min(190.0, box.maxHeight * .5);
+                        if (size < 80) return const SizedBox();
+                        return HeroArch(
+                          shoulder: math.min(200, box.maxHeight * .42),
+                          star: 40,
+                          padding: EdgeInsets.zero,
+                          child: CustomPaint(
+                            painter: KhatamPainter(
+                              c.goldline,
+                              radius: size * .68,
                             ),
-                            child: child,
-                          ),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(color: c.glow, blurRadius: 60),
-                              ],
+                            child: SizedBox(
+                              height: box.maxHeight,
+                              child: Center(
+                                child: AnimatedBuilder(
+                                  animation: _float,
+                                  builder: (_, child) => Transform.translate(
+                                    offset: Offset(
+                                      0,
+                                      5 -
+                                          10 *
+                                              Curves.easeInOut.transform(
+                                                _float.value,
+                                              ),
+                                    ),
+                                    child: child,
+                                  ),
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: c.glow,
+                                          blurRadius: 60,
+                                        ),
+                                      ],
+                                    ),
+                                    child: MoonDisc(size: size, pale: c.isDay),
+                                  ),
+                                ),
+                              ),
                             ),
-                            child: MoonDisc(size: size, pale: c.isDay),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
                   ),
-                );
-              },
+                  ...words,
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 24),
-          Rise(
-            order: 0,
-            child: Text(
-              context.l10n.welcomeTitle,
-              textAlign: TextAlign.center,
-              style: T.display(38, color: c.ink, height: 1.12),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Rise(
-            order: 1,
-            child: Text(
-              context.l10n.welcomeSub,
-              textAlign: TextAlign.center,
-              style: T.body(17, color: c.soft, height: 1.45),
-            ),
-          ),
-          const SizedBox(height: 30),
-          Rise(
-            order: 2,
-            child: GoldButton(
-              context.l10n.begin,
-              onTap: () => _next(context, '/location'),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Rise(
-            order: 3,
-            child: Text(
-              context.l10n.noAccount,
-              textAlign: TextAlign.center,
-              style: T.body(14, color: c.soft),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
