@@ -199,7 +199,7 @@ class _SunnahAppState extends State<SunnahApp> with WidgetsBindingObserver {
               Look.night => false,
             },
             builder: (_, day) => MaterialApp.router(
-              title: 'SunnahAmal: Prayer Times',
+              title: 'Sunnah Amol',
               debugShowCheckedModeBanner: false,
               routerConfig: _router,
               locale: _localeOf(s),

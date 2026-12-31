@@ -45,7 +45,7 @@ class SourcesScreen extends StatelessWidget {
               title: l.openLicences,
               onTap: () => showLicensePage(
                 context: context,
-                applicationName: 'SunnahAmal: Prayer Times',
+                applicationName: 'Sunnah Amol : Prayer Time',
                 useRootNavigator: true,
               ),
             ),

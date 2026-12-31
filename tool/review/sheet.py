@@ -282,7 +282,7 @@ def review(headers, widths, rows, arabic):
 pages = [review(h, w, r, a) for _, h, w, r, a in sheets]
 
 start = [
-    [cell('A1', 'SunnahAmal — scholar review', TITLE)],
+    [cell('A1', 'Sunnah Amol — scholar review', TITLE)],
     [cell('A2', 'Each sheet lists what the app says or does. In the yellow '
           '"Decision" column choose Approved or Not approved; leave it empty '
           'if not yet reviewed. Write corrections in "Note from reviewer".', BODY)],

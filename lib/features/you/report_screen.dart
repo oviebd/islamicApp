@@ -52,13 +52,13 @@ class _ReportScreenState extends State<ReportScreen> {
     final a = widget.about;
     final ok = await context.read<ShareRepository>().text(
       [
-        'SunnahAmal, error report',
+        'Sunnah Amol, error report',
         'About: ${a?.name ?? 'The app'}',
         if (a != null) 'Sources: ${a.sources}',
         'What looks wrong: $_kind',
         if (_note.trim().isNotEmpty) _note.trim(),
       ].join('\n'),
-      subject: 'SunnahAmal: ${a?.name ?? 'error report'}',
+      subject: 'Sunnah Amol: ${a?.name ?? 'error report'}',
     );
     if (ok && mounted) setState(() => _sent = true);
   }

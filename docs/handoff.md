@@ -26,7 +26,7 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Early and jamaah reminders, and daily suhoor and iftar, also on 28 December 2026.** `lib/data/jamaah.dart` holds the times of a mosque, `planReminders` the rules, `lib/features/fasting/fast_times.dart` the card. The jamaah numbers of older versions were made up by the app, so those that were never changed load as not set. Analyze and 811 tests pass. On an iPhone 17 simulator the phone took all 60 and an early reminder arrived. On an Android emulator all 300 were taken, in 5 seconds on a debug build; every change of a setting plans them again, so watch the smoothness on a real phone and lower `PhoneReminders.limit` if it stutters. Arrival on Android and on any real phone was not checked.
 
-**Now, waiting moments, special days and the iPhone widget, on 28 December 2026** (`plan-now-and-month.md`). `lib/data/waits.dart`, `special_days.dart` and `now.dart` hold the rules. The minutes of the waiting moments are not reviewed. The Android widgets drew themselves on an emulator. The iPhone widget (`ios/SunnahWidget/`, App Group `group.com.ashtoy.sunnah`) was built and placed on an iPhone 17 simulator, small and medium. A real iPhone needs a signing team with that App Group for both `com.ashtoy.sunnah` and `com.ashtoy.sunnah.widget`. It has no Lock Screen size and its stars cannot be tapped.
+**Now, waiting moments, special days and the iPhone widget, on 28 December 2026** (`plan-now-and-month.md`). `lib/data/waits.dart`, `special_days.dart` and `now.dart` hold the rules. The minutes of the waiting moments are not reviewed. The Android widgets drew themselves on an emulator. The iPhone widget (`ios/SunnahWidget/`, App Group `group.com.habiburrahmanovie.sunnahamol`) was built and placed on an iPhone 17 simulator, small and medium. A real iPhone needs a signing team with that App Group for both `com.habiburrahmanovie.sunnahamol` and `com.habiburrahmanovie.sunnahamol.widget`. It has no Lock Screen size and its stars cannot be tapped.
 
 **Tablet layout, first part, on 28 December 2026.** `lib/core/widgets/room.dart` decides by the window; the rules are in `screens.md` under Tablets. Built: the side rail, Today and Prayer. Every other screen is one column of 640 beside the rail; Welcome, Counter and Moon still stretch over the whole window. Still to build: the two-column layouts of the other screens, and a word for "phone" that suits a tablet. With it, the calendar now moves to the next Hijri day at Maghrib, as Today did.
 
@@ -126,7 +126,7 @@ Everything is in `docs/design/`; its `README.md` explains the parts. For what is
 ## 11. Open decisions, for the owner
 
 - Which two schools launch first (Hanafi and Shafi'i were suggested), and who reviews them.
-- The app name is **SunnahAmal: Prayer Times** (28 December 2026). `com.ashtoy.sunnah` is still a working id, fixed at the first store upload.
+- Decided on 31 December 2026: the store name is **Sunnah Amol : Prayer Time**, the name under the icon is **Sunnah Amol**, and the id is `com.habiburrahmanovie.sunnahamol` on both platforms. The id is fixed for good at the first store upload.
 - The address for error reports.
 - Pro price, reciter audio and translation licences.
 - The morning wording of the opening dua (Muslim 2723) needs a reviewer.

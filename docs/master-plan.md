@@ -110,7 +110,7 @@ Each phase is one pull request with screenshots.
 
 ## 9. Defaults I will use unless you say otherwise
 
-- Package id `com.ashtoy.sunnah`, working name "Sunnah". Both can change until the first store upload.
+- Package id `com.habiburrahmanovie.sunnahamol`, working name "Sunnah". Both can change until the first store upload.
 - iOS 16.1 and later (needed for Live Activity). Android 8 and later.
 - English first, ready for right-to-left languages.
 - No server and no account in version 1.

@@ -34,7 +34,7 @@ struct Saved: Decodable {
   let amols: [Amol]
 
   static func load() -> Saved? {
-    let text = UserDefaults(suiteName: "group.com.ashtoy.sunnah")?.string(forKey: "data")
+    let text = UserDefaults(suiteName: "group.com.habiburrahmanovie.sunnahamol")?.string(forKey: "data")
     guard let data = text?.data(using: .utf8) else { return nil }
     return try? JSONDecoder().decode(Saved.self, from: data)
   }

@@ -1,6 +1,6 @@
 # Store listing and ASO
 
-Everything to paste into App Store Connect and Google Play Console for **SunnahAmal: Prayer Times**, and what must be true before it goes live.
+Everything to paste into App Store Connect and Google Play Console for **Sunnah Amol : Prayer Time**, and what must be true before it goes live.
 Written 28 December 2026 from the code in this repository and the store rules of that day.
 
 Texts to paste are in grey boxes. The first line above each box gives the field and its limit. All were counted; count again after any change.
@@ -21,7 +21,7 @@ These can block the release or make the listing untrue. The texts below are read
 | 8 | **Backup.** Android copies app data to the person's Google account unless `android:allowBackup` is off, and it is not set. iPhone backups include it too | So the listing never says "nothing leaves your phone". The welcome screen and settings do say it stays on the phone. Turn Android backup off, or soften those words | Both |
 | 9 | **Privacy manifest** for the app and its widget. Both use `UserDefaults` with the App Group directly, and neither has a `PrivacyInfo.xcprivacy` | Apple asks for a declared reason for this API and can refuse the upload | Apple |
 | 10 | **A test on real phones**: reminders on time, alarm, widget stars, location, Android release build | The handoff says none was tested. The listing promises all of them | Both |
-| 11 | Name under the icon is the full "SunnahAmal: Prayer Times", which a home screen cuts off | Use `SunnahAmal` there. The store title stays long | Both |
+| 11 | ~~Name under the icon was too long~~ Done on 31 December 2026: it is `Sunnah Amol` | The store title stays long | Both |
 
 **Time is short.** Ramadan is expected around 8 February 2027 and is when people look for this app. If number 6 applies, start the closed test by about 10 January: 14 days, then roughly a week for Google.
 
@@ -29,7 +29,7 @@ These can block the release or make the listing untrue. The texts below are read
 
 > Know the prayer now, and be ready for tomorrow.
 
-Most prayer apps lead with adhan, Qibla and Quran, and many new ones also say "ad-free". SunnahAmal should not lead with those. What sets it apart:
+Most prayer apps lead with adhan, Qibla and Quran, and many new ones also say "ad-free". Sunnah Amol should not lead with those. What sets it apart:
 
 1. **The evening before.** It tells you about a White Day, a Monday fast or Ashura while there is still time to prepare.
 2. **Small deeds with their sources.** Each of the app's amols shows its reference and how it was graded.
@@ -77,7 +77,7 @@ How each store reads them:
 **App name** (30)
 
 ```text max=30
-SunnahAmal: Prayer Times
+Sunnah Amol : Prayer Time
 ```
 
 **Subtitle** (30)
@@ -109,10 +109,10 @@ See which prayer time it is, when suhoor ends and when iftar is. The evening bef
 ```text max=4000
 Know which prayer time it is now, and be ready for the good days ahead.
 
-SunnahAmal brings prayer times, dua, dhikr, a Hijri calendar and small daily deeds together in one calm place. It works without an account and without internet, and it has no ads.
+Sunnah Amol brings prayer times, dua, dhikr, a Hijri calendar and small daily deeds together in one calm place. It works without an account and without internet, and it has no ads.
 
 THE EVENING BEFORE
-White Days, Ashura, the Day of Arafah, and Mondays and Thursdays if you fast them. These days are easy to miss. SunnahAmal reminds you the evening before, while there is still time to make your intention and plan suhoor.
+White Days, Ashura, the Day of Arafah, and Mondays and Thursdays if you fast them. These days are easy to miss. Sunnah Amol reminds you the evening before, while there is still time to make your intention and plan suhoor.
 
 PRAYER TIMES
 • The prayer now, when its time ends, and what comes next
@@ -172,7 +172,7 @@ No account, no ads and no tracking. We do not receive your location, your deeds 
 **What's New.** The first version has no such field. Use this for the first update:
 
 ```text max=4000
-Thank you for using SunnahAmal and for telling us what to improve.
+Thank you for using Sunnah Amol and for telling us what to improve.
 
 This update fixes problems you reported and makes reminders and widgets steadier.
 
@@ -204,13 +204,13 @@ sunnah,namaz,salah,salaat,ramadan,sehri,iftar,roza,fasting,hijri,dhikr,tasbeeh,m
 **App name** (30)
 
 ```text max=30
-SunnahAmal: Prayer Times
+Sunnah Amol : Prayer Time
 ```
 
 To test, because Play has no subtitle and the title carries more weight:
 
 ```text max=30
-SunnahAmal: Prayer Times & Dua
+Sunnah Amol: Prayer Time & Dua
 ```
 
 **Short description** (80)
@@ -228,12 +228,12 @@ See the prayer now, and hear about special days the evening before.
 **Full description** (4000)
 
 ```text max=4000
-SunnahAmal shows you which prayer time it is now, and reminds you of special days the evening before, while there is still time to prepare.
+Sunnah Amol shows you which prayer time it is now, and reminds you of special days the evening before, while there is still time to prepare.
 
 Prayer times, dua, dhikr, a Hijri calendar and small daily deeds, together in one calm app. It works offline. No account, no ads.
 
 A REMINDER THE EVENING BEFORE
-White Days, Ashura, the Day of Arafah, the last ten nights of Ramadan, and Mondays and Thursdays if you fast them. SunnahAmal tells you after Maghrib the day before, so you can make your intention and plan suhoor.
+White Days, Ashura, the Day of Arafah, the last ten nights of Ramadan, and Mondays and Thursdays if you fast them. Sunnah Amol tells you after Maghrib the day before, so you can make your intention and plan suhoor.
 
 PRAYER TIMES FOR YOUR CITY
 • The current prayer, when it ends and what comes next
@@ -293,7 +293,7 @@ Swap the scholar sentence after signing, as in section 4.
 **Release notes for version 1** (500)
 
 ```text max=500
-The first version of SunnahAmal.
+The first version of Sunnah Amol.
 
 • Prayer times with six methods, matched to your mosque
 • Suhoor and iftar times every day
@@ -313,7 +313,7 @@ Both stores take Bangla: "Bangla" at Apple, `bn-BD` at Play. A Bangla speaker sh
 **App name** (30), both stores
 
 ```text max=30
-SunnahAmal: নামাজের সময়
+Sunnah Amol : নামাজের সময়
 ```
 
 **Apple subtitle** (30)
@@ -345,7 +345,7 @@ SunnahAmal: নামাজের সময়
 ```text max=4000
 এখন কোন নামাজের ওয়াক্ত চলছে, আর সামনে কোন বিশেষ দিন আসছে, এক জায়গায় দেখুন।
 
-SunnahAmal-এ আছে নামাজের সময়, দোয়া, যিকির, হিজরি ক্যালেন্ডার আর ছোট ছোট আমল। ইন্টারনেট ছাড়াই চলে। অ্যাকাউন্ট লাগে না, বিজ্ঞাপন নেই।
+Sunnah Amol-এ আছে নামাজের সময়, দোয়া, যিকির, হিজরি ক্যালেন্ডার আর ছোট ছোট আমল। ইন্টারনেট ছাড়াই চলে। অ্যাকাউন্ট লাগে না, বিজ্ঞাপন নেই।
 
 আগের সন্ধ্যায় রিমাইন্ডার
 আইয়ামে বীজ, সোমবার ও বৃহস্পতিবারের রোজা, আশুরা, আরাফার দিন। আগের দিন মাগরিবের পর অ্যাপ জানিয়ে দেয়, যেন নিয়ত আর সেহরির প্রস্তুতি নিতে পারেন।
@@ -402,14 +402,14 @@ SunnahAmal-এ আছে নামাজের সময়, দোয়া, �
 | Data | **Data Not Collected** | **No data collected, no data shared.** The form is still required |
 | Sign-in for review | Not needed | Not needed |
 | Copyright | 2027 and the legal name of the owner | |
-| Bundle id | `com.ashtoy.sunnah`, fixed for good at the first upload | Same |
+| Bundle id | `com.habiburrahmanovie.sunnahamol`, fixed for good at the first upload | Same |
 
 "Collected" means sent off the device to you or a partner. The app has no server, analytics or ad kit, so the answers above hold. **They change the day any is added.**
 
 **Notes for App Review** (4000)
 
 ```text max=4000
-SunnahAmal helps Muslims know the current prayer time and prepare for special days of the Hijri calendar. There is no account, server, ad or in-app purchase. All features work offline.
+Sunnah Amol helps Muslims know the current prayer time and prepare for special days of the Hijri calendar. There is no account, server, ad or in-app purchase. All features work offline.
 
 HOW TO TRY IT
 1. Tap Begin. Allow location, or search for a city such as London.
@@ -446,9 +446,9 @@ Two short pages. Put the same two links in both stores and in the app under You.
 
 Fill in the brackets. This is a draft, not legal advice.
 
-> **Privacy policy of SunnahAmal.** Last changed: [date]
+> **Privacy policy of Sunnah Amol.** Last changed: [date]
 >
-> SunnahAmal is made by [legal name]. We do not collect personal data. The app has no account, no ads, no analytics and no server of ours.
+> Sunnah Amol is made by [legal name]. We do not collect personal data. The app has no account, no ads, no analytics and no server of ours.
 >
 > **Location.** If you allow it, the app reads your approximate location on your phone to work out prayer times and the moon. You can pick a city instead. We do not receive it.
 >
@@ -658,4 +658,4 @@ Each month: drop keywords that bring no one, look at new search words in Apple A
 
 **Sources, read on 28 December 2026:** [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [App Store search](https://developer.apple.com/app-store/search/) · [Product page](https://developer.apple.com/app-store/product-page/) · [In-App Events](https://developer.apple.com/app-store/in-app-events/) · [App privacy](https://developer.apple.com/app-store/app-privacy-details/) · [Apple screenshots](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [Apple languages](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) · [Play metadata](https://support.google.com/googleplay/android-developer/answer/9898842) · [Play pictures](https://support.google.com/googleplay/android-developer/answer/9866151) · [Play permissions](https://support.google.com/googleplay/android-developer/answer/16558241) · [Play data safety](https://support.google.com/googleplay/android-developer/answer/10787469) · [Play testing](https://support.google.com/googleplay/android-developer/answer/14151465)
 
-A search for "SunnahAmal" in both stores found no app of that name. Only App Store Connect can say if the name is free, and this was not a trademark check.
+A search for "SunnahAmal" in both stores found no app of that name. That was the earlier name; "Sunnah Amol" has not been searched yet. Only App Store Connect can say if the name is free, and this was not a trademark check.

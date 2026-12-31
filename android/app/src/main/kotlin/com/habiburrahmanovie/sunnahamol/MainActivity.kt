@@ -1,4 +1,4 @@
-package com.ashtoy.sunnah
+package com.habiburrahmanovie.sunnahamol
 
 import android.content.pm.ApplicationInfo
 import io.flutter.embedding.android.FlutterActivity

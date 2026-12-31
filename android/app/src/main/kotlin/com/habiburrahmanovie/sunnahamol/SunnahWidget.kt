@@ -1,4 +1,4 @@
-package com.ashtoy.sunnah
+package com.habiburrahmanovie.sunnahamol
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -31,8 +31,8 @@ abstract class SunnahWidget(private val wide: Boolean) : AppWidgetProvider() {
     }
 
     companion object {
-        private const val TAP = "com.ashtoy.sunnah.TAP"
-        private const val REFRESH = "com.ashtoy.sunnah.REFRESH"
+        private const val TAP = "com.habiburrahmanovie.sunnahamol.TAP"
+        private const val REFRESH = "com.habiburrahmanovie.sunnahamol.REFRESH"
         private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
         fun refreshAll(c: Context) {

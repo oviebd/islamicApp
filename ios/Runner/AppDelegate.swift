@@ -24,7 +24,7 @@ import WidgetKit
     ).setMethodCallHandler { call, result in
       switch call.method {
       case "save":
-        UserDefaults(suiteName: "group.com.ashtoy.sunnah")?.set(call.arguments, forKey: "data")
+        UserDefaults(suiteName: "group.com.habiburrahmanovie.sunnahamol")?.set(call.arguments, forKey: "data")
         WidgetCenter.shared.reloadAllTimelines()
         result(nil)
       case "taps":
