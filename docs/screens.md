@@ -68,7 +68,7 @@ Rest         You > Pause > Today (paused)
 | Morning and evening dhikr | 20 minutes after Fajr and after Asr | On |
 | Sleep dhikr | Bedtime chosen by the person | Off |
 | Short dhikr | 1 to 3 times a day, evenly between Duha and Isha, never in a waiting moment | Off |
-| Dua of the moment | At iftar on a fasting day, the new moon, the last ten nights | Off |
+| Special days (one switch) | A note on the morning of a Friday or a dated day, the evening before, and the dua at iftar, the new moon and the last ten nights | On |
 | After sunrise (ishraq) | 20 minutes after sunrise | Off |
 | 12 rakahs of sunnah | 5 minutes after Fajr begins | Off |
 | Friday, the last hour | 60 minutes before Maghrib | On |
@@ -89,11 +89,13 @@ Say what the app does in one breath, then get out of the way.
 
 **Shows**
 
+- Language at the top: Phone, English, বাংলা
 - A rising moon and one sentence
 - One button, no sign-up
 
 **Actions**
 
+- Language: the app turns at once
 - Begin: go to Location
 
 **Rules and states**
@@ -229,7 +231,7 @@ Answer three questions in two seconds: what is next, what are my amols, what mus
 - In the ring: the time now, the current prayer and its end, and the countdown to the next event (iftar, suhoor, or a prayer)
 - When suhoor ends and when iftar is, every day. After Maghrib, those of tomorrow
 - Your amols that belong to today, with a star to complete each
-- Special today: the dated amols of this day, the rarest first. Three, then all on a tap
+- Today's amols, one list: first those of the weekday or date, marked "Special" (three, then all on a tap), then the person's own
 - Tomorrow, with one action
 
 **Actions**
@@ -541,7 +543,7 @@ Find any amol and add it.
 
 - 102 amols from the review document and the four zikr sets, by kind, offline
 - Search by English or Bangla name or by reference. Filters: daily, weekly, monthly, yearly, on occasion
-- A dated amol says "Shows by itself" and has no plus
+- An amol of a weekday or date says "Shows by itself" and has no plus. Only daily amols, the weekly fast and own amols have one
 - Each with its time and strength
 
 **Actions**
@@ -614,23 +616,26 @@ Open the right words for this hour.
 
 #### Counter
 
-One dua at a time. The moon fills as you count.
+One dua at a time, to read and learn, with a small button that counts. (Changed on 1 January 2027, at the owner's wish; the design picture still shows the large moon.)
 
 **Shows**
 
-- Arabic, transliteration, meaning, source
-- The count and what is left
-- Long words get most of the screen and scroll; the moon is then small, between Undo and Next, with "1 of 3" under it. Short dhikr keeps the large moon
+- The words take most of the screen and scroll. The Arabic is set from the right; under it, from the left, how it sounds and what it means
+- Words of the Quran go ayah by ayah, each with its own sound and meaning (`lib/data/ayah_meanings.dart`). A dua of a hadith stays whole
+- The source, and the note on the Bangla letters, once at the end
+- What is left, with "Previous" beside it after the first dua, and under it one row: Undo one, the round button with the count and a ring that fills, Next
 
 **Actions**
 
-- Tap anywhere on the moon: count one
+- Tap the round button: count one
 - Undo one
 - Next dua: moves on, also before the count is full
+- Previous dua: goes back. Every dua keeps its own count
 
 **Rules and states**
 
 - Reaching the target moves on by itself
+- After a count the words go back to the top
 - Text size follows Settings
 - Leaving keeps the count
 
@@ -691,6 +696,7 @@ Show what stayed regular. Never a broken streak.
 
 - Seven days by your amols, as stars
 - One kind sentence in words
+- Language: Phone, English, বাংলা
 - Doors to the rest of You
 
 **Actions**

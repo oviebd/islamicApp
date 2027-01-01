@@ -42,6 +42,10 @@ Written by the Claude session that planned, designed and built the app in the cl
 
 **Noorani look, 1 January 2027.** Arabic is drawn with the DigitalKhatt IndoPak font (OFL, a pre-release), with Amiri behind it for the marks it lacks. The Quran texts are now the Indo-Pak ones of DigitalKhatt (MIT), cut by `tool/indopak.py`; ayah numbers in al-Fatiha follow that print. The paragraphs above that name QuranEnc describe the older text. Checked the same day on the iPhone 17 simulator and the Pixel 9 emulator: all 134 distinct texts drawn one by one, and the dua, counter, tasbih, settings, Fajr step and istikhara screens. No broken, missing or clipped letters seen. Never on a real phone.
 
+**Counter redesign, 1 January 2027.** The counter shows the words ayah by ayah for the Quran (Arabic right, sound and meaning left) and counts with a small round button in place of the large moon. The meanings per ayah are Rowwad's from QuranEnc, footnote marks removed; a test checks that they join to the meanings already shown. The free counter and the Dua pages did not change. In the morning and evening sets the three suras are three steps, three times each; in the sleep set they stay one step, as Bukhari 5017 has them read together.
+
+**Automatic amols, 1 January 2027.** Decided by the owner. Only daily amols, the weekly fast and own amols are picked and reminded one by one. Friday and dated amols show by themselves in Today's list, above the person's own, marked "Special". One switch (`special`) gives one note on the morning of a special day (a month-long one only on its first day), the evening-before notes and the duas of the moment; the separate switches for Friday, Ashura and the rest are gone, and the hour-of-dua reminder no longer has its own time. Amols for an occasion (travel, illness and so on) and the two monthly ones with no date are only read. The home-screen widget and "This week" still show only the picked ones. The design pictures show the older lists.
+
 ## 2. Never tested
 
 - **iPhone:** only the first four screens, on an early version, in a simulator. Everything after School is new there.

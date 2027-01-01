@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:equatable/equatable.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -160,7 +162,9 @@ class DayFacts extends Equatable {
     if (own[id] case final d?) return d.contains(weekday);
     final a = findAmol(id);
     if (a == null) return true;
-    if (a.byItself) return a.fallsOn(a.night ? tonight ?? hijri : hijri);
+    if (a.dates.isNotEmpty) {
+      return a.fallsOn(a.night ? tonight ?? hijri : hijri);
+    }
     if (a.kind == AmolKind.fast && (hijri.noFasting || hijri.isRamadan)) {
       return false;
     }
@@ -177,6 +181,8 @@ class DayFacts extends Equatable {
       if (tonight case final n?)
         for (final a in amolsOn(n))
           if (a.night) a,
+      for (final a in amols)
+        if (a.byItself && a.days.contains(weekday)) a,
     ];
     final weekly = mine.contains('fasting') && has('fasting');
     final fast = weekly
@@ -188,7 +194,7 @@ class DayFacts extends Equatable {
             (a.kind != AmolKind.fast || a == fast) &&
             !rests(a))
           a,
-    ]..sort((a, b) => a.span.compareTo(b.span));
+    ]..sort((a, b) => max(a.span, 1).compareTo(max(b.span, 1)));
   }
 
   @override

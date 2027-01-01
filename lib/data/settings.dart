@@ -134,8 +134,7 @@ class Settings extends Equatable {
     this.look = Look.auto,
     this.reminders = const {
       'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'evening-before', //
-      'morning', 'evening', 'fasting', 'white-days', 'friday', 'hour', //
-      'ashura', 'shaban', 'ten', 'shawwal', 'dhul', 'arafah',
+      'morning', 'evening', 'fasting', 'special',
     },
     this.suhoorAlarm = false,
     this.suhoorLead = 45,
@@ -354,8 +353,7 @@ class Settings extends Equatable {
       retired: ids(j['retired'], d.retired),
       own: own,
       look: pick(Look.values, j['look'], d.look),
-      reminders:
-          (j['reminders'] as List?)?.cast<String>().toSet() ?? d.reminders,
+      reminders: _reminders(j['reminders'] as List?) ?? d.reminders,
       suhoorAlarm: j['suhoorAlarm'] as bool? ?? d.suhoorAlarm,
       suhoorLead: j['suhoorLead'] as int? ?? d.suhoorLead,
       earlyLead: lead(j['earlyLead'], d.earlyLead),
@@ -379,6 +377,18 @@ class Settings extends Equatable {
       poses: j['poses'] as bool? ?? d.poses,
       language: pick(AppLanguage.values, j['language'], d.language),
     );
+  }
+
+  /// Special days had a switch each before. They have one together now.
+  static Set<String>? _reminders(List? saved) {
+    if (saved == null) return null;
+    final all = saved.cast<String>().toSet();
+    const old = {
+      'white-days', 'friday', 'salawat', 'hour', 'ashura', 'shaban', 'ten', //
+      'shawwal', 'dhul', 'arafah', 'dua-now',
+    };
+    final had = all.any(old.contains);
+    return {...all.difference(old), if (had) 'special'};
   }
 
   @override

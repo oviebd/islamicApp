@@ -157,7 +157,7 @@ List<Reminder> planReminders(
       );
     }
     // The dua of the moment, at the moments that come once in a while.
-    if (on('dua-now')) {
+    if (on('special')) {
       if (facts.isFastDay) {
         add(
           ReminderKind.quiet,
@@ -217,32 +217,22 @@ List<Reminder> planReminders(
         );
       }
     }
-    if (facts.isFriday) {
-      if (on('friday')) {
-        add(
-          ReminderKind.quiet,
-          d.dhuhr.subtract(const Duration(hours: 2)),
-          tr.fridayGhusl,
-          tr.fridayGhuslBody(hm(d.dhuhr)),
-          '/amol/friday',
-        );
-      }
-      if (on('salawat')) {
+    // One note for all that a special day brings. What lasts a whole month is
+    // told on its first day only, and the night has the evening before.
+    if (on('special')) {
+      final today = [
+        for (final a in facts.byItself(s.mine))
+          if (!a.night && (a.span < 28 || a.startsOn(facts.hijri))) a.title,
+      ];
+      if (today.isNotEmpty) {
         add(
           ReminderKind.quiet,
           d.sunrise.add(const Duration(minutes: 40)),
-          tr.itIsFriday,
-          tr.moreSalawat,
-          '/free',
-        );
-      }
-      if (on('hour')) {
-        add(
-          ReminderKind.quiet,
-          d.maghrib.subtract(const Duration(hours: 1)),
-          tr.acceptedHour,
-          tr.askForNeed(hm(d.maghrib)),
-          '/amol/hour',
+          tr.specialNoteTitle,
+          today.length <= 3
+              ? today.join(', ')
+              : tr.andMore(today.take(2).join(', '), digits(today.length - 2)),
+          '/today',
         );
       }
     }
@@ -392,7 +382,7 @@ List<Reminder> _fit(List<Reminder> all, int room, DateTime now) {
     return (title: tr.ramadanTomorrow, body: tr.sighting, opens: '/fasting');
   }
   if (h.isRamadan) {
-    if (h.day < 21 || h.day.isEven || !on('ten')) return null;
+    if (h.day < 21 || h.day.isEven || !on('special')) return null;
     final n = digits(h.day);
     return (
       title: tr.nightOf(
@@ -406,7 +396,7 @@ List<Reminder> _fit(List<Reminder> all, int room, DateTime now) {
       opens: '/amol/ten',
     );
   }
-  if (h.month == 12 && on('arafah')) {
+  if (h.month == 12 && on('special')) {
     if (h.day == 8) {
       return (
         title: tr.arafahTwoDays,
@@ -422,27 +412,29 @@ List<Reminder> _fit(List<Reminder> all, int room, DateTime now) {
       );
     }
   }
-  if (h.month == 12 && h.day == 1 && on('dhul')) {
+  if (h.month == 12 && h.day == 1 && on('special')) {
     return (title: tr.dhulStarts, body: tr.dhulBody, opens: '/amol/dhul');
   }
-  if (h.isAshura && on('ashura')) {
+  if (h.isAshura && on('special')) {
     return (
       title: h.day == 10 ? tr.tomorrowAshura : tr.tomorrowBeforeAshura,
       body: suhoor ?? tr.fastBoth,
       opens: '/amol/ashura',
     );
   }
-  if (h.month == 8 && h.day == 1 && on('shaban')) {
+  if (h.month == 8 && h.day == 1 && on('special')) {
     return (title: tr.shabanStarts, body: tr.shabanBody, opens: '/amol/shaban');
   }
-  if (h.month == 10 && h.day == 2 && on('shawwal')) {
+  if (h.month == 10 && h.day == 2 && on('special')) {
     return (
       title: tr.shawwalTitle,
       body: tr.shawwalBody,
       opens: '/amol/shawwal',
     );
   }
-  if (d.isFastDay && d.fastReasons.any(on)) {
+  // The weekly fast has its own switch, the great days share one.
+  if (d.isFastDay &&
+      d.fastReasons.any((id) => on(id == 'fasting' ? id : 'special'))) {
     return (
       title: h.day == 13 && d.isWhiteDay
           ? tr.whiteStart
@@ -452,14 +444,14 @@ List<Reminder> _fit(List<Reminder> all, int room, DateTime now) {
     );
   }
   // Nobody picks the White Days, so everyone hears of them, once.
-  if (h.day == 13 && d.isWhiteDay && !d.resting && on('white-days')) {
+  if (h.day == 13 && d.isWhiteDay && !d.resting && on('special')) {
     return (
       title: tr.whiteStart,
       body: tr.whiteStartBody(h.monthName),
       opens: '/amol/white-days',
     );
   }
-  if (d.isFriday && (on('friday') || asked == true)) {
+  if (d.isFriday && (on('special') || asked == true)) {
     return (
       title: tr.tomorrowFriday,
       body: tr.tomorrowFridayBody,

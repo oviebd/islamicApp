@@ -36,15 +36,6 @@ class SettingsScreen extends StatelessWidget {
       ),
       children: [
         const SizedBox(height: 20),
-        Text(l.language, style: head()),
-        const SizedBox(height: 8),
-        Segments(
-          // Each language is named in its own letters.
-          labels: [l.languagePhone, 'English', 'বাংলা'],
-          index: AppLanguage.values.indexOf(s.language),
-          onChanged: (i) => bloc.add(LanguageChosen(AppLanguage.values[i])),
-        ),
-        const SizedBox(height: 16),
         Text(l.settingsLook, style: head()),
         const SizedBox(height: 8),
         Segments(

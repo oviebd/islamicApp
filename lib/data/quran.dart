@@ -37,39 +37,44 @@ enum Bismillah {
   first,
 }
 
-const _quls = [
-  Sura(
-    1,
-    [4, 2, 4, 5],
-    name: 'Al-Ikhlas',
-    number: 112,
-    bismillah: Bismillah.above,
-  ),
-  Sura(
-    1,
-    [4, 4, 5, 5, 5],
-    name: 'Al-Falaq',
-    number: 113,
-    bismillah: Bismillah.above,
-  ),
-  Sura(
-    1,
-    [4, 2, 2, 4, 5, 3],
-    name: 'An-Nas',
-    number: 114,
-    bismillah: Bismillah.above,
-  ),
-];
+const _ikhlas = Sura(
+  1,
+  [4, 2, 4, 5],
+  name: 'Al-Ikhlas',
+  number: 112,
+  bismillah: Bismillah.above,
+);
+const _falaq = Sura(
+  1,
+  [4, 4, 5, 5, 5],
+  name: 'Al-Falaq',
+  number: 113,
+  bismillah: Bismillah.above,
+);
+const _nas = Sura(
+  1,
+  [4, 2, 2, 4, 5, 3],
+  name: 'An-Nas',
+  number: 114,
+  bismillah: Bismillah.above,
+);
+
+const _quls = [_ikhlas, _falaq, _nas];
 
 /// The three suras said together.
 const quls = _quls;
 
+/// Each of them where it is said by itself, under its name.
+const ikhlasOnly = [_ikhlas];
+const falaqOnly = [_falaq];
+const nasOnly = [_nas];
+
 const kursi = [
-  Sura(255, [50]),
+  Sura(255, [50], number: 2),
 ];
 
 const endOfBaqarah = [
-  Sura(285, [27, 49]),
+  Sura(285, [27, 49], number: 2),
 ];
 
 /// The duas that are words of the Quran, by their id.

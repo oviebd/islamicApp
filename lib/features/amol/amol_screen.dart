@@ -146,16 +146,19 @@ class AmolScreen extends StatelessWidget {
         const SizedBox(height: 10),
         Group(
           children: [
-            if (a.remind.isNotEmpty)
+            // What comes by itself is reminded of with the special days.
+            if (a.remind.isNotEmpty && (a.canPick || a.byItself))
               LinkRow(
                 leading: const IconNiche(LaylIcons.bell),
                 title: l.remindMe,
-                sub: own && !mine
+                sub: a.byItself
+                    ? l.comesItself
+                    : own && !mine
                     ? l.restsUntil
                     : own
                     ? a.remind
                     : a.remind.tx,
-                trailing: a.reminds && (mine || !own)
+                trailing: a.reminds && a.canPick && (mine || !own)
                     ? LaylSwitch(
                         key: const Key('remind'),
                         on: s.reminders.contains(id),

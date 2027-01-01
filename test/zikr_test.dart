@@ -55,7 +55,7 @@ void main() {
       expect(b.state.of('after-asr'), const ZikrCount(0, 2));
       b.add(const DuaPassed('after-asr'));
       await pumpEventQueue();
-      expect(b.state.of('after-asr'), const ZikrCount(1));
+      expect(b.state.of('after-asr'), const ZikrCount(1, 0, {0: 2}));
       expect(b.state.of('after-maghrib'), const ZikrCount());
       expect(b.state.part('after-asr'), closeTo(1 / 6, 1e-9));
     });
@@ -86,6 +86,29 @@ void main() {
       expect(b.state.free, 2);
     });
 
+    test('going back and forth loses no count, also when closed', () async {
+      final store = MemoryStore();
+      final a = await open(store);
+      a
+        ..add(const DuaBack('evening'))
+        ..add(const Counted('evening'))
+        ..add(const DuaPassed('evening'))
+        ..add(const DuaPassed('evening'))
+        ..add(const Counted('evening'))
+        ..add(const DuaBack('evening'))
+        ..add(const DuaBack('evening'));
+      await pumpEventQueue();
+      expect(a.state.of('evening'), const ZikrCount(0, 1, {2: 1}));
+      await a.close();
+      final b = await open(store);
+      expect(b.state, a.state);
+      b
+        ..add(const DuaPassed('evening'))
+        ..add(const DuaPassed('evening'));
+      await pumpEventQueue();
+      expect(b.state.of('evening'), const ZikrCount(2, 1, {0: 1}));
+    });
+
     test('a finished set starts again, a half-said one goes on', () async {
       final b = await open(MemoryStore());
       b
@@ -97,7 +120,7 @@ void main() {
         b.add(const DuaPassed('evening'));
       }
       await pumpEventQueue();
-      expect(b.state.of('evening').dua, 6);
+      expect(b.state.of('evening').dua, 8);
       expect(b.state.part('evening'), 1);
       b.add(const SetOpened('evening'));
       await pumpEventQueue();

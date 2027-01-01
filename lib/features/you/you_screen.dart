@@ -11,6 +11,7 @@ import '../../data/day_view.dart';
 import '../../data/settings.dart';
 import '../clock/day_cubit.dart';
 import '../review/review_cubit.dart';
+import '../settings/language_picker.dart';
 import '../settings/look_button.dart';
 import '../settings/settings_bloc.dart';
 import 'past_days.dart';
@@ -217,6 +218,13 @@ class _YouState extends State<_You> {
           textAlign: TextAlign.center,
           style: T.body(17, color: c.ink, height: 1.5),
         ),
+        const SizedBox(height: 14),
+        Text(
+          l.language,
+          style: T.body(16, color: c.ink, weight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        const LanguagePicker(),
         const SizedBox(height: 14),
         Group(
           children: [

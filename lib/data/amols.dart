@@ -81,11 +81,21 @@ class Amol {
   /// Has a reminder of its own.
   final bool reminds;
 
-  /// Tied to dates: shown on its days, never picked.
-  bool get byItself => dates.isNotEmpty;
+  /// Tied to dates or to a weekday: shown on its days, never picked. The weekly
+  /// fast is not, because only the person knows whether they keep it.
+  bool get byItself =>
+      dates.isNotEmpty || (days.isNotEmpty && kind != AmolKind.fast);
 
-  /// Can be put on the list.
-  bool get canPick => !byItself && kind != AmolKind.note;
+  /// Can be put on the list, and reminded of: what is done every day, the
+  /// weekly fast, and the person's own.
+  bool get canPick =>
+      kind == AmolKind.own ||
+      (!byItself &&
+          kind != AmolKind.note &&
+          (season == Season.daily || id == 'fasting'));
+
+  /// Whether [h] is the first of its days.
+  bool startsOn(HijriDate h) => dates.any((d) => d.holds(h) && h.day == d.from);
 
   /// Goes on during a pause.
   bool get staysInPause => kind == AmolKind.zikr || kind == AmolKind.words;

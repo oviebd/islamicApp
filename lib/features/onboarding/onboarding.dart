@@ -24,6 +24,7 @@ import '../prayers/adjust_screen.dart';
 import '../prayers/prayers_screen.dart' show prayerIcon;
 import '../reminders/reminder_cubit.dart';
 import '../settings/hijri_card.dart';
+import '../settings/language_picker.dart';
 import '../settings/settings_bloc.dart';
 import 'place_bloc.dart';
 import '../../l10n/l10n.dart';
@@ -189,7 +190,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
               padding: edge,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: words,
+                children: [const LanguagePicker(), ...words],
               ),
             )
           : Padding(
@@ -197,6 +198,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const LanguagePicker(),
+                  const SizedBox(height: 12),
                   Expanded(
                     child: LayoutBuilder(
                       builder: (_, box) {

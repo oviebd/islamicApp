@@ -128,7 +128,7 @@ void main() {
     await shot('13-zikr');
     await tap(find.byKey(const Key('set-after')));
     for (var i = 0; i < 2; i++) {
-      await tap(find.byKey(const Key('moon')));
+      await tap(find.byKey(const Key('count-one')));
     }
     await shot('14-counter');
     await back();

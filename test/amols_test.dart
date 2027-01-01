@@ -55,12 +55,17 @@ void main() {
     }
   });
 
-  test('dated amols are never picked, all others can be', () {
+  test('only what is done every day can be picked, and the weekly fast', () {
     expect(amolById('white-days').canPick, isFalse);
     expect(amolById('arafah').canPick, isFalse);
-    // Monthly, but with no date to show it on.
-    expect(amolById('a058').canPick, isTrue);
-    expect(amolById('a060').canPick, isTrue);
+    // Friday comes by itself.
+    expect(amolById('friday').canPick, isFalse);
+    expect(amolById('friday').byItself, isTrue);
+    expect(amolById('fasting').canPick, isTrue);
+    expect(amolById('witr').canPick, isTrue);
+    // With no day to show them on, and not for every day.
+    expect(amolById('a058').canPick, isFalse);
+    expect(amolById('a091').canPick, isFalse);
     expect(firstAmols, hasLength(6));
     expect(firstAmols.every((a) => a.canPick), isTrue);
     expect(const Settings().mine.every((id) => amolById(id).canPick), isTrue);
@@ -99,7 +104,9 @@ void main() {
     expect(shown(1, 21), ['white-days']);
     expect(shown(1, 21, mine: ['fasting']), isEmpty);
     // Friday is not on the Monday and Thursday list.
-    expect(shown(1, 22, mine: ['fasting']), ['white-days']);
+    expect(shown(1, 22, mine: ['fasting']), [
+      'friday', 'salawat', 'hour', 'a053', 'a054', 'a055', 'white-days', //
+    ]);
     expect(shown(1, 26), ['shaban']);
     expect(facts(1, 21).isFastDay, isFalse);
     expect(facts(1, 22, mine: ['fasting']).fastReasons, ['white-days']);

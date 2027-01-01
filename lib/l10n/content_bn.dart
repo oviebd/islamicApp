@@ -1575,4 +1575,33 @@ const contentBn = <String, String>{
   'Short dhikr': 'ছোট যিকির',
   'Eid, Hajj and Umrah': 'ঈদ, হজ ও উমরা',
   'Surahs and verses': 'সূরা ও আয়াত',
+  // The Quran, ayah by ayah.
+  'Allah: none has the right to be worshiped except Him, the Ever-Living, All-Sustaining. Neither drowsiness nor sleep overtakes Him. To Him belongs all that is in the heavens and all that is on earth. Who is there that can intercede with Him except with His permission? He knows what was before them and what will be after them, while they encompass nothing of His knowledge, except what He wills. His Kursī [i.e., footstool] extends over the heavens and earth, and the safeguarding of both does not weary Him, for He is the Most High, the Most Great.': 'আল্লাহ, তিনি ছাড়া কোনো সত্য ইলাহ নেই। তিনি চিরঞ্জীব, সর্বসত্তার রক্ষণাবেক্ষণকারী, ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না, নিদ্রাও না। আসমানসমূহে যা রয়েছে ও জমিনে যা রয়েছে, সবই তাঁর । এমন কে আছে , যে তাঁর অনুমতি ব্যতীত তাঁর কাছে সুপারিশ করতে পারে ? তাদের সামনে ও পেছনে যা কিছু আছে, তিনি তা সবই জানেন। আর তিনি যা ইচ্ছে করেন তা ছাড়া তারা তাঁর জ্ঞানের কোনো কিছুকেই আয়ত্ত করতে পারে না। তাঁর ‘কুরসী’ আসমানসমূহ ও জমিনকে পরিব্যাপ্ত করে আছে। আর এ দুটোর রক্ষণাবেক্ষণ তাঁকে ক্লান্ত-পরিশ্রান্ত করে না। আর তিনি সুউচ্চ সুমহান।',
+  'The Messenger believes in what has been sent down to him from his Lord, as do the believers. All of them believe in Allah, His angels, His Books, and His messengers, [saying], “We make no distinction between any of His messengers.” And they say, “We hear and obey. Grant us Your forgiveness, our Lord, and to You is the [final] destination.”': 'রাসূল (মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম)-এর ওপর তাঁর রবের পক্ষ থেকে যা নাযিল করা হয়েছে, তিনি তাতে ঈমান এনেছেন; আর মুমিনরাও ঈমান এনেছেন। তাদের প্রত্যেকেই আল্লাহ, তাঁর ফিরিশতাগণ, তাঁর কিতাবসমূহ এবং তাঁর রাসূলগণের ওপর ঈমান এনেছেন। (তারা বলে:) আমরা তাঁর কোনো রাসূলের মধ্যে তারতম্য করি না। আর তারা বলে: আমরা শুনেছি ও আনুগত্য করেছি। হে আমাদের রব! আমরা আপনার ক্ষমা প্রার্থনা করি, আর আপনার কাছেই আমাদের প্রত্যাবর্তন।',
+  'Allah does not burden any soul beyond its capacity. In its favor is what it has earned, and against it is what it has incurred. “Our Lord, do not hold us accountable if we forget or fall into error. Our Lord, do not place on us a burden like the one You placed on those before us. Our Lord, do not burden us with that which we cannot bear. Pardon us, forgive us, and have mercy on us. You are our Protector, so give us victory over the disbelieving people.”': 'আল্লাহ কখনোই কাউকে তার সাধ্যাতীত কোনো দায়িত্ব চাপিয়ে দেন না। সে ভালো যা কিছু উপার্জন করে তার প্রতিফল তারই, আর মন্দ যা কামাই করে তার প্রতিফলও তার উপরই বর্তায়। ‘হে আমাদের রব! যদি আমরা কিছু ভুলে যাই অথবা ভুল করি তবে আপনি আমাদেরকে পাকড়াও করবেন না। ‘হে আমাদের রব! আমাদের পূর্ববর্তীগণের উপর যেমন বোঝা চাপিয়ে দিয়েছিলেন, আমাদের উপর তেমন বোঝা চাপিয়ে দিবেন না। হে আমাদের রব! আপনি আমাদেরকে এমন কিছু বহন করাবেন না যার সামর্থ্য আমাদের নাই। আমাদের গুনাহসমূহ মোচন করুন, আমাদেরকে ক্ষমা করুন এবং আমাদের প্রতি দয়া করুন। আপনিই তো আমাদের অভিভাবক। অতএব, কাফির সম্প্রদায়ের বিরুদ্ধে আমাদেরকে সাহায্য করুন।’',
+  'Say, “He is Allah, the One;':
+      'হে রাসূল! তুমি বলো: তিনিই আল্লাহ, এক-অদ্বিতীয়।',
+  'Allah, the Eternal Refuge.':
+      'আল্লাহ কারো মুখাপেক্ষী নন, সকলেই তাঁর মুখাপেক্ষী।',
+  'He neither begets nor is He begotten,':
+      'তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেয়া হয়নি।',
+  'and there is none comparable to Him.”': 'আর তাঁর সমতুল্য-সদৃশ কেউ নেই।',
+  'Say, “I seek refuge with the Lord of the daybreak,':
+      'হে রাসূল! বলো: ‘আমি আশ্রয় প্রার্থনা করছি প্রভাতের রবের কাছে,',
+  'from the harm of all that He has created;':
+      '(আল্লাহর নিকট আশ্রয় চাচ্ছি) তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে,',
+  'from the harm of darkening [night] when it spreads around,':
+      'আরও (আশ্রয় চাচ্ছি) রাতের অন্ধকারের অনিষ্ট থেকে যখন তা গভীর হয়,',
+  'from the harm of the sorceresses who blow on knots,':
+      'আর গিরায় ফুঁ-দানকারী নারীদের অনিষ্ট থেকে,',
+  'and from the harm of the envier when he envies.”':
+      'এবং (আশ্রয় চাচ্ছি) হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।’',
+  'Say, “I seek refuge with the Lord of mankind,':
+      'হে রাসূল! বলো: ‘আমি আশ্রয় চাই মানুষের রবের কাছে,',
+  'the Sovereign of mankind,': '(আশ্রয় চাই) মানুষের অধিপতির কাছে,',
+  'the God of mankind,': '(আশ্রয় চাই) মানুষের ইলাহ’র (সত্য উপাস্যের) কাছে,',
+  'from the harm of the retreating whisperer,': '(আরও আশ্রয় চাই) কুমন্ত্রণাদাতা শয়তানের অনিষ্ট থেকে, যে (কুমন্ত্রণা দিয়ে) দ্রুত আত্মগোপন করে।',
+  'who whispers into the hearts of mankind,':
+      'যে মানুষের অন্তরে কুমন্ত্রণা দেয়,',
+  'from among jinn and mankind.”': '(মানুষের অন্তরে কুমন্ত্রণা দানকারী শয়তান) জিনদের মধ্য থেকেও হতে পারে এবং মানুষের মধ্য থেকেও।’',
 };

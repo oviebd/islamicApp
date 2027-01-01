@@ -101,35 +101,40 @@ void main() {
         matching: find.text('Evening dhikr'),
       ),
     );
-    expect(find.text('1 of 6'), findsOneWidget);
-    await tap(find.byKey(const Key('moon')));
+    expect(find.text('1 of 8'), findsOneWidget);
+    await tap(find.byKey(const Key('count-one')));
     expect(find.text('Full'), findsOneWidget);
     // Full moves on by itself.
     await t.pump(const Duration(seconds: 1));
     await t.pumpAndSettle();
-    expect(find.text('2 of 6'), findsOneWidget);
+    expect(find.text('2 of 8'), findsOneWidget);
+    // Back to the one before, still full, and forward again.
+    await tap(find.byKey(const Key('previous')));
+    expect(find.text('1 of 8'), findsOneWidget);
+    expect(count(), '1');
+    expect(find.byKey(const Key('previous')), findsNothing);
     await tap(find.text('Next'));
-    await tap(find.byKey(const Key('moon')));
-    // Long words have the small moon, which says how many of how many.
-    expect(count(), '1 of 3');
-    await tap(find.text('Undo'));
-    expect(count(), '0 of 3');
-    await tap(find.byKey(const Key('moon')));
+    await tap(find.text('Next'));
+    await tap(find.byKey(const Key('count-one')));
+    expect(count(), '1');
+    await tap(find.text('Undo one'));
+    expect(count(), '0');
+    await tap(find.byKey(const Key('count-one')));
     // Leaving keeps the count.
     await tap(find.bySemanticsLabel('Back'));
-    expect(find.text('2 of 6 said, carry on'), findsOneWidget);
+    expect(find.text('2 of 8 said, carry on'), findsOneWidget);
     await tap(
       find.descendant(
         of: find.byKey(const Key('amol-evening')),
         matching: find.text('Evening dhikr'),
       ),
     );
-    expect(count(), '1 of 3');
-    for (var i = 0; i < 3; i++) {
+    expect(count(), '1');
+    for (var i = 0; i < 5; i++) {
       await tap(find.text('Next'));
     }
     for (var i = 0; i < 42; i++) {
-      await t.tap(find.byKey(const Key('moon')));
+      await t.tap(find.byKey(const Key('count-one')));
       await t.pump();
     }
     await t.pumpAndSettle();
@@ -179,7 +184,7 @@ void main() {
     // A tapped reminder opens its screen, with Today behind it.
     phone.tapped!('/count/evening');
     await t.pumpAndSettle();
-    expect(find.text('1 of 6'), findsOneWidget);
+    expect(find.text('1 of 8'), findsOneWidget);
     await tap(find.bySemanticsLabel('Back'));
     expect(find.text('Your amols for today'), findsOneWidget);
   });
@@ -330,8 +335,7 @@ void main() {
     }
 
     await openApp(t, store: store, settings: s);
-    expect(find.text('Special today'), findsOneWidget);
-    expect(find.text('First White Day'), findsOneWidget);
+    expect(find.textContaining('Special · First White Day'), findsOneWidget);
     await shoot(t, 'day-today-special');
     await tap(find.bySemanticsLabel(RegExp('Mark White Days fast.* done')));
     expect(store.read('done:2027-01-21'), '["white-days"]');
@@ -355,7 +359,8 @@ void main() {
     await openApp(t, settings: s, start: '/all');
     expect(find.byKey(const Key('open-white-days')), findsOneWidget);
     expect(find.byKey(const Key('add-white-days')), findsNothing);
-    expect(find.byKey(const Key('add-a058')), findsOneWidget);
+    expect(find.byKey(const Key('add-a058')), findsNothing);
+    expect(find.byKey(const Key('add-a008')), findsOneWidget);
     await t.enterText(find.byKey(const Key('amol-search')), 'আশুরা');
     await t.pumpAndSettle();
     expect(find.byKey(const Key('open-ashura')), findsOneWidget);
@@ -379,7 +384,7 @@ void main() {
 
   testWidgets('Today in Ramadan shows a few, and all on a tap', (t) async {
     await openApp(t, now: DateTime.utc(2027, 2, 28, 15));
-    expect(find.text('Special today'), findsOneWidget);
+    expect(find.textContaining('Special · '), findsWidgets);
     await shoot(t, 'day-today-ramadan');
     final more = find.textContaining('Show all');
     await t.ensureVisible(more);
@@ -523,6 +528,27 @@ void main() {
     await tap(find.byKey(const Key('city-dhaka')));
     await tap(find.text('Continue'));
     expect(find.text('Dhaka'), findsOneWidget);
+  });
+
+  testWidgets('language: chosen at the first open, and changed on You', (
+    t,
+  ) async {
+    final store = MemoryStore();
+    await openApp(t, settings: first, store: store);
+    await t.tap(find.text('বাংলা'));
+    await t.pumpAndSettle();
+    expect(find.text('The Sunnah,\non time'), findsNothing);
+    expect(SettingsRepository(store).load().language, AppLanguage.bangla);
+
+    await openApp(t, store: store, start: '/you');
+    await t.ensureVisible(find.text('English'));
+    await t.tap(find.text('English'));
+    await t.pumpAndSettle();
+    expect(SettingsRepository(store).load().language, AppLanguage.english);
+    expect(find.text('This week'), findsOneWidget);
+
+    await openApp(t, store: store, start: '/settings');
+    expect(find.text('Language'), findsNothing);
   });
 
   testWidgets('week: stars of past days can be corrected', (t) async {
@@ -1082,8 +1108,9 @@ void main() {
     await openApp(t, reminders: phone, start: '/centre');
     await tap(find.byKey(const Key('dhikr-times-2')));
     expect(phone.planned.any((r) => r.kind == ReminderKind.dhikr), isTrue);
-    await tap(find.byKey(const Key('remind-dua-now')));
     expect(phone.planned.any((r) => r.title == 'Dua at iftar'), isTrue);
+    await tap(find.byKey(const Key('remind-special')));
+    expect(phone.planned.any((r) => r.title == 'Dua at iftar'), isFalse);
     await shoot(t, 'day-centre-now');
   });
 

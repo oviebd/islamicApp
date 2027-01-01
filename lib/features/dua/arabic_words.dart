@@ -25,29 +25,15 @@ class ArabicWords extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Layl.of(context);
-    final size = _chosen(context);
 
-    TextStyle style(double s, Color color) =>
-        T.arabic(s, color: color, height: 2).copyWith(wordSpacing: s * .14);
-
-    // The number stays on the line of the last word of its ayah.
-    List<InlineSpan> spans((String, int?) a, double s) => [
-      TextSpan(text: a.$1),
-      if (a.$2 case final n?) ...[
-        const TextSpan(text: '\u00a0'),
-        TextSpan(
-          text: ayahMark(n),
-          style: TextStyle(fontSize: s * .72, color: c.gold, wordSpacing: 0),
-        ),
-      ],
-    ];
-
-    Widget line(List<InlineSpan> children, TextStyle s) => Text.rich(
-      TextSpan(children: children),
-      textAlign: TextAlign.center,
-      textDirection: TextDirection.rtl,
-      locale: const Locale('ar'),
-      style: s,
+    Widget line(
+      (String, int?) first,
+      List<(String, int?)> rest, {
+      bool small = false,
+    }) => ArabicLine(
+      [first, ...rest],
+      small: small,
+      color: small ? c.soft : null,
     );
 
     return Column(
@@ -69,16 +55,64 @@ class ArabicWords extends StatelessWidget {
               textAlign: TextAlign.center,
               style: T.body(15, color: c.gold, weight: FontWeight.w600),
             ),
-          if (p.opening case final o?)
-            line(spans(o, size), style(size * .66, c.soft)),
-          line([
-            for (final (j, a) in p.ayat.indexed) ...[
-              if (j > 0) const TextSpan(text: ' '),
-              ...spans(a, size),
-            ],
-          ], style(size, c.ink)),
+          if (p.opening case final o?) line(o, const [], small: true),
+          line(p.ayat.first, p.ayat.sublist(1)),
         ],
       ],
+    );
+  }
+}
+
+/// Ayat, or any words, on lines of their own, in the chosen size. Each ayah
+/// number stays on the line of the last word of its ayah.
+class ArabicLine extends StatelessWidget {
+  const ArabicLine(
+    this.ayat, {
+    super.key,
+    this.small = false,
+    this.color,
+    this.align = TextAlign.center,
+  });
+
+  /// The words and the number of each ayah.
+  final List<(String, int?)> ayat;
+
+  /// For the Bismillah before a sura.
+  final bool small;
+  final Color? color;
+  final TextAlign align;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final size = _chosen(context);
+    final s = small ? size * .66 : size;
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (final (j, a) in ayat.indexed) ...[
+            if (j > 0) const TextSpan(text: ' '),
+            TextSpan(text: a.$1),
+            if (a.$2 case final n?) ...[
+              const TextSpan(text: '\u00a0'),
+              TextSpan(
+                text: ayahMark(n),
+                style: TextStyle(
+                  fontSize: size * .72,
+                  color: c.gold,
+                  wordSpacing: 0,
+                ),
+              ),
+            ],
+          ],
+        ],
+      ),
+      textAlign: align,
+      textDirection: TextDirection.rtl,
+      locale: const Locale('ar'),
+      style: T
+          .arabic(s, color: color ?? c.ink, height: 2)
+          .copyWith(wordSpacing: s * .14),
     );
   }
 }
@@ -119,14 +153,16 @@ class SaidWords extends StatelessWidget {
 
 /// The limits of the Bangla letters, said where they are shown.
 class SoundsNote extends StatelessWidget {
-  const SoundsNote({super.key});
+  const SoundsNote({super.key, this.align = TextAlign.center});
+
+  final TextAlign align;
 
   @override
   Widget build(BuildContext context) {
     if (context.l10n.localeName != 'bn') return const SizedBox.shrink();
     return Text(
       context.l10n.soundsNote,
-      textAlign: TextAlign.center,
+      textAlign: align,
       style: T.body(13, color: Layl.of(context).muted),
     );
   }

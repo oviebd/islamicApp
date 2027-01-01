@@ -95,7 +95,7 @@ void main() {
     await tap(find.byKey(const Key('tab-/today')));
     await tap(find.byKey(const Key('look')));
     await tap(find.byKey(const Key('now-dhikr')));
-    expect(find.byKey(const Key('moon')), findsOne);
+    expect(find.byKey(const Key('count-one')), findsOne);
     expect(t.getRect(rail).right, 0);
     expect(tabs.any(lit), isFalse);
     await tap(find.bySemanticsLabel('Back'));

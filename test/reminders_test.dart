@@ -17,15 +17,17 @@ void main() {
   final repo = PrayerRepository();
   List<Reminder> plan(Settings s, [DateTime? now]) =>
       planReminders(now ?? afternoon, s, repo);
-  // Friday morning has a reminder of its own; these tests are about evenings.
-  List<Reminder> eves(Settings s, [DateTime? now]) =>
-      plan(s, now).where((r) => r.title != 'Friday ghusl (full bath)').toList();
+  // The note of a special morning and the duas have times of their own; these
+  // tests are about evenings.
+  List<Reminder> eves(Settings s, [DateTime? now]) => plan(s, now)
+      .where(
+        (r) =>
+            r.title != "Today's special amols" && !r.opens.startsWith('/dua'),
+      )
+      .toList();
   const only = Settings(
     onboarded: true,
-    reminders: {
-      'evening-before', 'fasting', 'white-days', 'friday', 'shaban', 'ten', //
-      'ashura', 'arafah', 'dhul', 'shawwal',
-    },
+    reminders: {'evening-before', 'fasting', 'special'},
   );
 
   test('soonest first, all in the future, no more than sixty', () {
@@ -311,7 +313,7 @@ void main() {
       DateTime.utc(2027, 3, 8, 12),
       DateTime.utc(2027, 5, 15, 12),
     ]) {
-      final p = plan(only.copyWith(suhoorAlarm: true), eve);
+      final p = eves(only.copyWith(suhoorAlarm: true), eve);
       expect(p.first.title, 'Tomorrow is Eid');
     }
   });
@@ -323,7 +325,7 @@ void main() {
   });
 
   test('the great days of the year are told the evening before', () {
-    String on(DateTime eve) => plan(only, eve).first.title;
+    String on(DateTime eve) => eves(only, eve).first.title;
     expect(
       on(DateTime.utc(2027, 5, 13, 12)),
       'The Day of Arafah is in two days',
@@ -334,6 +336,43 @@ void main() {
       on(DateTime.utc(2027, 2, 27, 12)),
       'Tonight is the night of the 21st',
     );
+  });
+
+  group('special days', () {
+    List<Reminder> notes(Settings s, [DateTime? now]) =>
+        plan(s, now).where((r) => r.title == "Today's special amols").toList();
+
+    test('are told in one note on the morning of the day', () {
+      final p = notes(only);
+      // The White Days from the 13th, and Friday with all that it brings.
+      expect((p[0].at.day, p[0].opens), (22, '/today'));
+      expect(p[0].body, endsWith('and 5 more'));
+      expect(p[1].at.day, 23);
+      expect(p.map((r) => r.at.day).toSet(), hasLength(p.length));
+    });
+
+    test('a month of fasting is told on its first day only', () {
+      // Sha’ban began on 9 January; its 13th is today.
+      expect(
+        notes(only).where((r) => r.body.contains('Fasting in Sha’ban')),
+        isEmpty,
+      );
+    });
+
+    test('have one switch', () {
+      expect(notes(only.copyWith(reminders: {'evening-before'})), isEmpty);
+    });
+
+    test('the switches of before become that one', () {
+      final s = Settings.fromJson({
+        'reminders': ['isha', 'friday', 'ashura', 'dua-now'],
+      });
+      expect(s.reminders, {'isha', 'special'});
+      final off = Settings.fromJson({
+        'reminders': ['isha'],
+      });
+      expect(off.reminders, {'isha'});
+    });
   });
 
   test('one day can be asked for, or silenced', () {

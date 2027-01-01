@@ -39,6 +39,12 @@ class DuaPassed extends ZikrEvent {
   final String slot;
 }
 
+/// Returns to the dua before.
+class DuaBack extends ZikrEvent {
+  const DuaBack(this.slot);
+  final String slot;
+}
+
 class FreeCounted extends ZikrEvent {
   const FreeCounted();
 }
@@ -59,11 +65,22 @@ class FreeReset extends ZikrEvent {
 
 /// Where a set stands: which dua, and how often it was said.
 class ZikrCount extends Equatable {
-  const ZikrCount([this.dua = 0, this.said = 0]);
+  const ZikrCount([this.dua = 0, this.said = 0, this.kept = const {}]);
   final int dua, said;
 
+  /// The counts of the other duas of the set, so that going back and forth
+  /// loses none.
+  final Map<int, int> kept;
+
+  /// The same set, standing at dua [to].
+  ZikrCount at(int to) {
+    final all = {...kept, if (said > 0) dua: said};
+    final there = all.remove(to) ?? 0;
+    return ZikrCount(to, there, all);
+  }
+
   @override
-  List<Object?> get props => [dua, said];
+  List<Object?> get props => [dua, said, kept];
 }
 
 class ZikrState extends Equatable {
@@ -117,7 +134,12 @@ class ZikrState extends Equatable {
 
   Map<String, dynamic> toJson() => {
     'sets': {
-      for (final e in sets.entries) e.key: [e.value.dua, e.value.said],
+      for (final e in sets.entries)
+        e.key: [
+          e.value.dua,
+          e.value.said,
+          {for (final k in e.value.kept.entries) '${k.key}': k.value},
+        ],
     },
     'phrase': phrase,
     'target': target,
@@ -132,6 +154,12 @@ class ZikrState extends Equatable {
         e.key as String: ZikrCount(
           (e.value as List)[0] as int,
           (e.value as List)[1] as int,
+          {
+            // A count saved before this was kept has no third part.
+            if ((e.value as List).length > 2)
+              for (final k in ((e.value as List)[2] as Map).entries)
+                int.parse(k.key as String): k.value as int,
+          },
         ),
     },
     phrase: j['phrase'] as int,
@@ -163,17 +191,22 @@ class ZikrBloc extends Bloc<ZikrEvent, ZikrState> {
     on<Counted>((e, emit) {
       final c = state.of(e.slot), duas = ZikrState.setOf(e.slot).duas;
       if (c.dua >= duas.length || c.said >= duas[c.dua].times) return null;
-      return _put(emit, e.slot, ZikrCount(c.dua, c.said + 1));
+      return _put(emit, e.slot, ZikrCount(c.dua, c.said + 1, c.kept));
     });
     on<CountUndone>((e, emit) {
       final c = state.of(e.slot);
       if (c.said == 0) return null;
-      return _put(emit, e.slot, ZikrCount(c.dua, c.said - 1));
+      return _put(emit, e.slot, ZikrCount(c.dua, c.said - 1, c.kept));
     });
     on<DuaPassed>((e, emit) {
       final c = state.of(e.slot);
       if (c.dua >= ZikrState.setOf(e.slot).duas.length) return null;
-      return _put(emit, e.slot, ZikrCount(c.dua + 1));
+      return _put(emit, e.slot, c.at(c.dua + 1));
+    });
+    on<DuaBack>((e, emit) {
+      final c = state.of(e.slot);
+      if (c.dua == 0) return null;
+      return _put(emit, e.slot, c.at(c.dua - 1));
     });
     on<FreeCounted>((e, emit) {
       if (state.freeFull) return null;

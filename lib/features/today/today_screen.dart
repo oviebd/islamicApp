@@ -101,20 +101,13 @@ class TodayScreen extends StatelessWidget {
           ],
         ),
       ),
-      Rise(
-        order: 0,
-        child: Group(
-          columns: columns,
-          children: [for (final id in s.mine) _TodayAmol(id)],
-        ),
-      ),
+      _DayAmols(columns: columns),
       if (s.mine.isEmpty)
         OutlineButton(
           l.addAmol,
           icon: LaylIcons.plus,
           onTap: () => context.push('/all'),
         ),
-      _ByItself(columns: columns),
       const SizedBox(height: 14),
       _Tomorrow(view: v, settings: s),
       _Ahead(view: v),
@@ -336,7 +329,10 @@ class _PrayerArches extends StatelessWidget {
 
 /// One amol of today, with its star.
 class _TodayAmol extends StatelessWidget {
-  _TodayAmol(this.id) : super(key: ValueKey(id));
+  _TodayAmol(this.id, {this.special = false}) : super(key: ValueKey(id));
+
+  /// It is here because of the date.
+  final bool special;
   final String id;
 
   @override
@@ -350,17 +346,18 @@ class _TodayAmol extends StatelessWidget {
     final all = id == 'fasting' && v.facts.has(id)
         ? {id, ...v.facts.fastReasons}
         : {slot};
+    final line = amolLine(
+      id,
+      v,
+      s,
+      done: done,
+      next: nextDayOf(id, v.today.date, s),
+      said: a.kind == AmolKind.zikr ? zikr.of(slot).dua : 0,
+    );
     return _AmolRow(
       key: Key('amol-$id'),
       title: amolTitle(id, v, s),
-      sub: amolLine(
-        id,
-        v,
-        s,
-        done: done,
-        next: nextDayOf(id, v.today.date, s),
-        said: a.kind == AmolKind.zikr ? zikr.of(slot).dua : 0,
-      ),
+      sub: special ? '${context.l10n.specialTag} · $line' : line,
       done: done,
       resting: v.facts.rests(a),
       onTick: () {
@@ -380,47 +377,40 @@ class _TodayAmol extends StatelessWidget {
 /// The prayers that have a window on the Voluntary screen.
 const _voluntary = {'tahajjud', 'witr', 'duha', 'rawatib'};
 
-/// What belongs to this date. Nobody has to pick it.
-class _ByItself extends StatefulWidget {
-  const _ByItself({required this.columns});
+/// The amols of today in one list: first what belongs to this date, which
+/// nobody has to pick, then what the person chose.
+class _DayAmols extends StatefulWidget {
+  const _DayAmols({required this.columns});
   final int columns;
 
   @override
-  State<_ByItself> createState() => _ByItselfState();
+  State<_DayAmols> createState() => _DayAmolsState();
 }
 
-class _ByItselfState extends State<_ByItself> {
+class _DayAmolsState extends State<_DayAmols> {
   static const _few = 3;
   bool _all = false;
 
   @override
   Widget build(BuildContext context) {
-    final c = Layl.of(context);
     final facts = context.watch<DayCubit>().state.facts;
     final mine = context.watch<SettingsBloc>().state.mine;
-    final list = facts.byItself(mine);
-    if (list.isEmpty) return const SizedBox();
+    final special = facts.byItself(mine);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 18, bottom: 10),
-          child: Text(
-            context.l10n.specialToday,
-            style: T.display(20, color: c.ink, height: 1.2),
+        if (special.isNotEmpty)
+          Rise(
+            order: 0,
+            child: Group(
+              columns: widget.columns,
+              children: [
+                for (final a in special.take(_all ? special.length : _few))
+                  _TodayAmol(a.id, special: true),
+              ],
+            ),
           ),
-        ),
-        Rise(
-          order: 1,
-          child: Group(
-            columns: widget.columns,
-            children: [
-              for (final a in list.take(_all ? list.length : _few))
-                _TodayAmol(a.id),
-            ],
-          ),
-        ),
-        if (list.length > _few)
+        if (special.length > _few)
           Align(
             alignment: Alignment.centerLeft,
             child: Transform.translate(
@@ -428,12 +418,21 @@ class _ByItselfState extends State<_ByItself> {
               child: TextLink(
                 _all
                     ? context.l10n.showFewer
-                    : context.l10n.showAll(digits(list.length)),
+                    : context.l10n.showAll(digits(special.length)),
                 size: 14,
                 onTap: () => setState(() => _all = !_all),
               ),
             ),
+          )
+        else if (special.isNotEmpty)
+          const SizedBox(height: 10),
+        Rise(
+          order: 1,
+          child: Group(
+            columns: widget.columns,
+            children: [for (final id in mine) _TodayAmol(id)],
           ),
+        ),
       ],
     );
   }
@@ -626,7 +625,7 @@ class _Ahead extends StatelessWidget {
     final today = DateTime.utc(t.year, t.month, t.day);
     final next = DateTime.utc(t.year, t.month, t.day + 1);
     final list = specialDays(today, today.add(const Duration(days: 120)), s)
-        // Tonight's are already under "Special today".
+        // Tonight's are already among today's.
         .where(
           (d) =>
               d.first.isAfter(today) &&

@@ -71,7 +71,7 @@ class SpecialDay extends Equatable {
 List<SpecialDay> specialDays(DateTime from, DateTime to, Settings s) {
   final dated = [
     for (final a in amols)
-      if (a.byItself && a.kind != AmolKind.note) a,
+      if (a.dates.isNotEmpty && a.kind != AmolKind.note) a,
   ];
   final open = <String, DateTime>{};
   final runs = <(DateTime, DateTime), List<Amol>>{};

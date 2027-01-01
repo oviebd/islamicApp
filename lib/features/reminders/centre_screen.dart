@@ -172,9 +172,7 @@ class CentreScreen extends StatelessWidget {
                 onTap: () => bloc.add(const SuhoorAlarmToggled()),
               ),
             ),
-            row('friday', l.fridayGhusl, l.twoHoursBefore),
-            row('hour', l.fridayHour, l.hourBefore),
-            row('salawat', l.salawatFriday, l.fridayMorning),
+            row('special', l.specialAmols, l.specialAmolsSub),
           ],
         ),
         SectionHead(l.prayersHead),
@@ -225,11 +223,6 @@ class CentreScreen extends StatelessWidget {
               onChosen: (n) => bloc.add(DhikrTimesChosen(n)),
             ),
           ],
-        ),
-        SectionHead(l.duas),
-        Group(
-          joined: true,
-          children: [row('dua-now', l.duaMoment, l.duaMomentSub)],
         ),
         if (own.isNotEmpty) ...[
           SectionHead(l.yours),

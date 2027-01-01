@@ -22,8 +22,6 @@ void main() {
         ('large text', const Size(390, 844), 1.3),
         ('phone on its side', const Size(844, 390), 1.0),
       ]) {
-        // The counter does not fit a phone on its side yet.
-        if (size.width > size.height && path.startsWith('/count')) continue;
         testWidgets('$name on a $label', (t) async {
           await openApp(
             t,
