@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/layl.dart';
+import '../../data/pronounce.dart';
 import '../../data/quran.dart';
 import '../../l10n/content.dart';
 import '../../l10n/l10n.dart';
@@ -78,6 +79,55 @@ class ArabicWords extends StatelessWidget {
           ], style(size, c.ink)),
         ],
       ],
+    );
+  }
+}
+
+/// How the Arabic sounds, in the letters of the app's language. In Bangla a
+/// short note on its limits stands under it.
+class SaidWords extends StatelessWidget {
+  const SaidWords(
+    this.arabic, {
+    super.key,
+    this.ayat = const [],
+    this.noted = true,
+  });
+
+  final String arabic;
+  final List<Sura> ayat;
+
+  /// False where the page puts [SoundsNote] elsewhere.
+  final bool noted;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Layl.of(context);
+    final bangla = context.l10n.localeName == 'bn';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          soundOf(arabic, ayat, bangla: bangla),
+          textAlign: TextAlign.center,
+          style: T.body(16, color: c.ink, weight: FontWeight.w600, height: 1.6),
+        ),
+        if (noted) ...[const SizedBox(height: 4), const SoundsNote()],
+      ],
+    );
+  }
+}
+
+/// The limits of the Bangla letters, said where they are shown.
+class SoundsNote extends StatelessWidget {
+  const SoundsNote({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (context.l10n.localeName != 'bn') return const SizedBox.shrink();
+    return Text(
+      context.l10n.soundsNote,
+      textAlign: TextAlign.center,
+      style: T.body(13, color: Layl.of(context).muted),
     );
   }
 }

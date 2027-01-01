@@ -22,6 +22,8 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		A47C2BF852793444BF240ADD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D23456B7DEF73545C2D47DF /* Foundation.framework */; };
 		D0A8918B9018C98846B6254B /* SunnahWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8DBDAB22605227E4B626DAE0 /* SunnahWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B10C00111CF9000F007C117D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10C00121CF9000F007C117D /* PrivacyInfo.xcprivacy */; };
+		B10C00131CF9000F007C117D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10C00141CF9000F007C117D /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,6 +101,8 @@
 		E6C181566D403F5BFCAEAFA0 /* SunnahWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SunnahWidget.entitlements; sourceTree = "<group>"; };
 		EBE31A1D7E9A04A6BE0303FE /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		FBA0A213C0F113149CBBFC5D /* SunnahWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SunnahWidget.swift; sourceTree = "<group>"; };
+		B10C00121CF9000F007C117D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B10C00141CF9000F007C117D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -187,6 +191,7 @@
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				B10C00021CF9000F007C117D /* InfoPlist.strings */,
+				B10C00121CF9000F007C117D /* PrivacyInfo.xcprivacy */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
 				97C147021CF9000F007C117D /* Info.plist */,
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
@@ -227,6 +232,7 @@
 			isa = PBXGroup;
 			children = (
 				FBA0A213C0F113149CBBFC5D /* SunnahWidget.swift */,
+				B10C00141CF9000F007C117D /* PrivacyInfo.xcprivacy */,
 				EBE31A1D7E9A04A6BE0303FE /* Info.plist */,
 				E6C181566D403F5BFCAEAFA0 /* SunnahWidget.entitlements */,
 			);
@@ -360,6 +366,7 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				B10C00011CF9000F007C117D /* InfoPlist.strings in Resources */,
+				B10C00111CF9000F007C117D /* PrivacyInfo.xcprivacy in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -368,6 +375,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B10C00131CF9000F007C117D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

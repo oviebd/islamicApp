@@ -22,7 +22,8 @@ class SourcesScreen extends StatelessWidget {
       (l.dataStars, 'd3-celestial, BSD'),
       (l.dataMoonPicture, 'NASA’s Scientific Visualization Studio'),
       (l.dataCities, 'GeoNames, CC BY 4.0'),
-      (l.dataQuranText, 'QuranEnc.com'),
+      (l.dataQuranText, 'DigitalKhatt, MIT'),
+      (l.dataArabicFont, 'DigitalKhatt IndoPak, Amiri, OFL'),
       (l.dataQuranMeaning, l.quranMeaningSource),
     ];
     return ScreenBody(

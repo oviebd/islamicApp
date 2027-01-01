@@ -133,7 +133,7 @@ class PrayerPage extends StatelessWidget {
           SchoolsDiffer(g.differ),
         ],
         const SizedBox(height: 14),
-        const ContentNote(),
+        ContentNote(sounds: g.words.isNotEmpty),
         const SizedBox(height: 20),
         Group(
           children: [

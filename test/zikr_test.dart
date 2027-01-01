@@ -31,7 +31,7 @@ void main() {
       }
     }
     expect([
-      for (final f in freePhrases) [f.$1, f.$2],
+      for (final f in freePhrases) [f.$1, f.$2, f.$3],
     ], j['free']);
   });
 

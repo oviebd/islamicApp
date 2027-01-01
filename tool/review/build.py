@@ -14,7 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from questions import PARTS, QUESTIONS  # noqa: E402
 from texts import texts  # noqa: E402
 
-DATE = '২৮ ডিসেম্বর ২০২৬'
+DATE = '১ জানুয়ারি ২০২৭'
 root = pathlib.Path(__file__).resolve().parents[2]
 out = root / 'build/review'
 raw = (out / 'data.json').read_bytes()
@@ -204,7 +204,7 @@ for k, (t, s) in PARTS.items():
 
 page = f'''<!doctype html><html lang="bn"><meta charset="utf-8"><title>নামাজের নির্দেশনা: আলেমের পর্যালোচনার জন্য</title>
 <style>
-@font-face{{font-family:Amiri;src:url({(root / "assets/fonts/Amiri.ttf").as_uri()})}}
+@font-face{{font-family:IndoPak;src:url({(root / "assets/fonts/DigitalKhattIndoPak.otf").as_uri()})}}
 @page{{size:A4;margin:16mm 15mm 17mm;@bottom-left{{content:"সংস্করণ {mark}";font:8pt "Kohinoor Bangla";color:#667}}@bottom-right{{content:counter(page) " / " counter(pages);font:8pt "Helvetica Neue";color:#667}}}}
 *{{box-sizing:border-box}}
 body{{font:10.5pt/1.55 "Helvetica Neue","Kohinoor Bangla",sans-serif;color:#17203f;margin:0;padding-right:.4mm;-webkit-print-color-adjust:exact}}
@@ -229,7 +229,7 @@ table{{border-collapse:collapse;width:100%}} .lines{{margin:1mm 0 2.5mm}} .lines
 .way{{display:grid;grid-template-columns:66mm 1fr 20mm;gap:4mm;align-items:center;border-top:1px solid #dfe4f0;padding:2mm 0;break-inside:avoid}} .way.finger{{grid-template-columns:86mm 1fr 20mm}}
 .wi{{display:flex}} .wi>img{{max-width:100%;max-height:26mm}} .fr{{flex:1;text-align:center;min-width:0}} .fr img{{width:100%}} .fr small{{display:block;font-size:7.5pt}} .wh{{margin-top:5mm;font-size:13pt}}
 .schools{{margin-top:3mm;font-size:9pt;line-height:1.4}} .schools th,.schools td{{border:1px solid #cfd6e8;padding:2mm;text-align:left;vertical-align:top;width:18%}} .schools th:first-child{{width:10%}} .schools .bx{{margin-top:2mm;height:16mm}} .schools tr{{break-inside:avoid}}
-.ar{{font:17pt/1.9 Amiri}} .box{{border:1.5px solid #17203f;border-radius:10px;padding:4mm 5mm;margin:5mm 0}} .box li{{margin-bottom:1.5mm}} ol,ul{{margin:0;padding-left:6mm}}
+.ar{{font:17pt/1.9 IndoPak}} .box{{border:1.5px solid #17203f;border-radius:10px;padding:4mm 5mm;margin:5mm 0}} .box li{{margin-bottom:1.5mm}} ol,ul{{margin:0;padding-left:6mm}}
 .sign td,.sign th{{border:1px solid #9aa4c0;padding:2mm 3mm;height:14mm;text-align:left;font-size:9.5pt}} .toc td{{padding:1.2mm 0;border-top:1px solid #dfe4f0}}
 </style>
 <h1>নামাজের নির্দেশনা<br>আলেমের পর্যালোচনার জন্য</h1>

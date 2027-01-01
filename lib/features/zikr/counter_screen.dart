@@ -330,11 +330,7 @@ class _Words extends StatelessWidget {
             children: [
               ArabicWords(dua.arabic, ayat: dua.ayat),
               const SizedBox(height: 6),
-              Text(
-                dua.said.tx,
-                textAlign: TextAlign.center,
-                style: T.body(16, color: c.ink, weight: FontWeight.w600),
-              ),
+              SaidWords(dua.arabic, ayat: dua.ayat),
               const SizedBox(height: 4),
               Text(
                 dua.meaning.tx,

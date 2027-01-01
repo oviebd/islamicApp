@@ -613,7 +613,7 @@ O Allah, You are forgiving and love to forgive, so forgive me.
 
 ### Good in both worlds
 
-<div dir="rtl" lang="ar">رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ</div>
+<div dir="rtl" lang="ar">رَبَّنَا͏ٓ اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ</div>
 
 Our Lord, give us good in this world and good in the next, and keep us from the punishment of the Fire.
 
@@ -623,7 +623,7 @@ Our Lord, give us good in this world and good in the next, and keep us from the 
 
 ### Staying guided
 
-<div dir="rtl" lang="ar">رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ</div>
+<div dir="rtl" lang="ar">رَبَّنَا لَا تُزِغْ قُلُوْبَنَا بَعْدَ اِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَّدُنْكَ رَحْمَةًۚ اِنَّكَ اَنْتَ الْوَهَّابُ</div>
 
 Our Lord, do not let our hearts turn after You guided us, and give us mercy from You. You are the Giver.
 
@@ -633,7 +633,7 @@ Our Lord, do not let our hearts turn after You guided us, and give us mercy from
 
 ### The dua of Adam and Hawwa
 
-<div dir="rtl" lang="ar">رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ</div>
+<div dir="rtl" lang="ar">رَبَّنَا ظَلَمْنَا͏ٓ اَنْفُسَنَاࣝ وَاِنْ لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُوْنَنَّ مِنَ الْخٰسِرِيْنَ</div>
 
 Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on us, we will be among the losers.
 
@@ -643,7 +643,7 @@ Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on 
 
 ### Prayer and family
 
-<div dir="rtl" lang="ar">رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِيۚ رَبَّنَا وَتَقَبَّلۡ دُعَآءِ رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ</div>
+<div dir="rtl" lang="ar">رَبِّ اجْعَلْنِيْ مُقِيْمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّتِيْࣗۖ رَبَّنَا وَتَقَبَّلْ دُعَا࢜ءِ رَبَّنَا اغْفِرْ لِيْ وَلِوَالِدَيَّ وَلِلْمُو͏ٔ͏ْمِنِيْنَ يَوْمَ يَقُوْمُ الْحِسَابُ</div>
 
 My Lord, make me one who keeps up prayer, and my children too. Our Lord, accept my dua. Our Lord, forgive me, my parents and the believers on the day of reckoning.
 
@@ -653,7 +653,7 @@ My Lord, make me one who keeps up prayer, and my children too. Our Lord, accept 
 
 ### For your parents
 
-<div dir="rtl" lang="ar">رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا</div>
+<div dir="rtl" lang="ar">رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِيْ صَغِيْرًاؕ</div>
 
 My Lord, have mercy on them as they raised me when I was small.
 
@@ -663,7 +663,7 @@ My Lord, have mercy on them as they raised me when I was small.
 
 ### Before something hard
 
-<div dir="rtl" lang="ar">رَبِّ ٱشۡرَحۡ لِي صَدۡرِي وَيَسِّرۡ لِيٓ أَمۡرِي وَٱحۡلُلۡ عُقۡدَةٗ مِّن لِّسَانِي يَفۡقَهُواْ قَوۡلِي</div>
+<div dir="rtl" lang="ar">رَبِّ اشْرَحْ لِيْ صَدْرِيْۙ وَيَسِّرْ لِيْٓ اَمْرِيْۙ وَاحْلُلْ عُقْدَةً مِّنْ لِّسَانِيْۙ يَفْقَهُوْا قَوْلِيْࣕ</div>
 
 My Lord, open my heart, make my task easy, and untie the knot in my tongue, so they understand what I say.
 
@@ -673,7 +673,7 @@ My Lord, open my heart, make my task easy, and untie the knot in my tongue, so t
 
 ### For knowledge
 
-<div dir="rtl" lang="ar">رَّبِّ زِدۡنِي عِلۡمٗا</div>
+<div dir="rtl" lang="ar">رَّبِّ زِدْنِيْ عِلْمًا</div>
 
 My Lord, increase me in knowledge.
 
@@ -683,7 +683,7 @@ My Lord, increase me in knowledge.
 
 ### For spouse and children
 
-<div dir="rtl" lang="ar">رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا</div>
+<div dir="rtl" lang="ar">رَبَّنَا هَبْ لَنَا مِنْ اَزْوَاجِنَا وَذُرِّيّٰتِنَا قُرَّةَ اَعْيُنٍ وَّاجْعَلْنَا لِلْمُتَّقِيْنَ اِمَامًا</div>
 
 Our Lord, give us joy in our spouses and children, and make us an example for those who are mindful of You.
 
@@ -693,7 +693,7 @@ Our Lord, give us joy in our spouses and children, and make us an example for th
 
 ### Trust
 
-<div dir="rtl" lang="ar">حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِيلُ</div>
+<div dir="rtl" lang="ar">حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ</div>
 
 Allah is enough for us, and He is the best to rely on.
 
@@ -1177,7 +1177,7 @@ Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Praise
 
 ### Ayat al-Kursi
 
-<div dir="rtl" lang="ar">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءٖ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ</div>
+<div dir="rtl" lang="ar">اَللّٰهُ لَا͏ٓ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ࣢ۚ لَا تَاْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌؕ لَهٗ مَا فِي السَّمٰوٰتِ وَمَا فِي الْاَرْضِؕ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖؕ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَا࢜ءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـٔ͏ُوْدُهٗ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ</div>
 
 Allah: none has the right to be worshiped except Him, the Ever-Living, All-Sustaining. Neither drowsiness nor sleep overtakes Him. To Him belongs all that is in the heavens and all that is on earth. Who is there that can intercede with Him except with His permission? He knows what was before them and what will be after them, while they encompass nothing of His knowledge, except what He wills. His Kursī [i.e., footstool] extends over the heavens and earth, and the safeguarding of both does not weary Him, for He is the Most High, the Most Great. (Rowwad Translation Center)
 
@@ -1187,7 +1187,7 @@ Allah: none has the right to be worshiped except Him, the Ever-Living, All-Susta
 
 ### The last two verses of al-Baqarah
 
-<div dir="rtl" lang="ar">ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدٖ مِّن رُّسُلِهِۦۚ وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ</div>
+<div dir="rtl" lang="ar">اٰمَنَ الرَّسُوْلُ بِمَا͏ٓ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُو͏ٔ͏ْمِنُوْنَؕ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰ࢜ىِٕكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖࣞ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِّنْ رُّسُلِهٖࣞ وَقَالُوْا سَمِعْنَا وَاَطَعْنَاࣗؗ غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَصِيْرُ لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَاؕ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْؕ رَبَّنَا لَا تُو͏ٔ͏َاخِذْنَا͏ٓ اِنْ نَّسِيْنَا͏ٓ اَوْ اَخْطَاْنَاۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا͏ٓ اِصْرًا كَمَا حَمَلْتَهٗ عَلَي الَّذِيْنَ مِنْ قَبْلِنَاۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖۚ وَاعْفُ عَنَّاࣟ وَاغْفِرْ لَنَاࣟ وَارْحَمْنَاࣟ اَنْتَ مَوْلٰىنَا فَانْصُرْنَا عَلَي الْقَوْمِ الْكٰفِرِيْنَ</div>
 
 The Messenger believes in what has been sent down to him from his Lord, as do the believers. All of them believe in Allah, His angels, His Books, and His messengers, [saying], “We make no distinction between any of His messengers.” And they say, “We hear and obey. Grant us Your forgiveness, our Lord, and to You is the [final] destination.” Allah does not burden any soul beyond its capacity. In its favor is what it has earned, and against it is what it has incurred. “Our Lord, do not hold us accountable if we forget or fall into error. Our Lord, do not place on us a burden like the one You placed on those before us. Our Lord, do not burden us with that which we cannot bear. Pardon us, forgive us, and have mercy on us. You are our Protector, so give us victory over the disbelieving people.”
 
@@ -1197,7 +1197,7 @@ The Messenger believes in what has been sent down to him from his Lord, as do th
 
 ### Al-Kafirun
 
-<div dir="rtl" lang="ar">قُلۡ يَٰٓأَيُّهَا ٱلۡكَٰفِرُونَ لَآ أَعۡبُدُ مَا تَعۡبُدُونَ وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ</div>
+<div dir="rtl" lang="ar">قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَۙ لَا͏ٓ اَعْبُدُ مَا تَعْبُدُوْنَۙ وَلَا͏ٓ اَنْتُمْ عٰبِدُوْنَ مَا͏ٓ اَعْبُدُۚ وَلَا͏ٓ اَنَا عَابِدٌ مَّا عَبَدْتُّمْۙ وَلَا͏ٓ اَنْتُمْ عٰبِدُوْنَ مَا͏ٓ اَعْبُدُؕ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ</div>
 
 Say, “O disbelievers, I do not worship what you worship, nor do you worship what I worship. Never will I worship what you have worshiped, nor will you ever worship what I worship. You have your religion and I have my religion.”
 
@@ -1207,7 +1207,7 @@ Say, “O disbelievers, I do not worship what you worship, nor do you worship wh
 
 ### Al-Ikhlas
 
-<div dir="rtl" lang="ar">قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ</div>
+<div dir="rtl" lang="ar">قُلْ هُوَ اللّٰهُ اَحَدٌۚ اَللّٰهُ الصَّمَدُۚ لَمْ يَلِدْ࣢ۙ وَلَمْ يُوْلَدْۙ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ</div>
 
 Say, “He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is He begotten, and there is none comparable to Him.”
 
@@ -1217,7 +1217,7 @@ Say, “He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor i
 
 ### Al-Falaq
 
-<div dir="rtl" lang="ar">قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</div>
+<div dir="rtl" lang="ar">قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِۙ مِنْ شَرِّ مَا خَلَقَۙ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِۙ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ</div>
 
 Say, “I seek refuge with the Lord of the daybreak, from the harm of all that He has created; from the harm of darkening [night] when it spreads around, from the harm of the sorceresses who blow on knots, and from the harm of the envier when he envies.”
 
@@ -1227,7 +1227,7 @@ Say, “I seek refuge with the Lord of the daybreak, from the harm of all that H
 
 ### An-Nas
 
-<div dir="rtl" lang="ar">قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ</div>
+<div dir="rtl" lang="ar">قُلْ اَعُوْذُ بِرَبِّ النَّاسِۙ مَلِكِ النَّاسِۙ اِلٰهِ النَّاسِۙ مِنْ شَرِّ الْوَسْوَاسِ࣢ۙ الْخَنَّاسِࣕۙ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِۙ مِنَ الْجِنَّةِ وَالنَّاسِ</div>
 
 Say, “I seek refuge with the Lord of mankind, the Sovereign of mankind, the God of mankind, from the harm of the retreating whisperer, who whispers into the hearts of mankind, from among jinn and mankind.”
 

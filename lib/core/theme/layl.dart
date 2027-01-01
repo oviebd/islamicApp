@@ -248,7 +248,8 @@ class T {
 
   static TextStyle arabic(double size, {Color? color, double height = 1.75}) =>
       TextStyle(
-        fontFamily: 'Amiri',
+        fontFamily: 'IndoPak',
+        fontFamilyFallback: const ['Amiri'],
         fontSize: size,
         height: height,
         color: color,

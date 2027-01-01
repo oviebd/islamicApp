@@ -132,6 +132,7 @@ Future<void> loadFonts() async {
         ];
   T.asApple = true;
   for (final (family, files) in [
+    ('IndoPak', [File('assets/fonts/DigitalKhattIndoPak.otf')]),
     ('Amiri', [File('assets/fonts/Amiri.ttf')]),
     ('CupertinoSystemText', own),
     ('CupertinoSystemDisplay', own),

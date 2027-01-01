@@ -45,6 +45,10 @@ flutter:
     - assets/images/
     - assets/data/
   fonts:
+    - family: IndoPak
+      fonts:
+        - asset: assets/fonts/DigitalKhattIndoPak.otf
+    # Only for the commas and dots the font above does not have.
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri.ttf

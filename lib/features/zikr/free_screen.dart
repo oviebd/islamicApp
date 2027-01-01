@@ -75,7 +75,20 @@ class FreeScreen extends StatelessWidget {
         const SizedBox(height: 16),
         LaylCard(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-          child: ArabicWords(freePhrases[z.phrase].$2),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ArabicWords(freePhrases[z.phrase].$2),
+              SaidWords(freePhrases[z.phrase].$2, noted: false),
+              const SizedBox(height: 8),
+              Text(
+                freePhrases[z.phrase].$3.cite,
+                textAlign: TextAlign.center,
+                style: T.body(14, color: c.muted),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
         const SizedBox(height: 14),
         ArchBox(
@@ -138,6 +151,8 @@ class FreeScreen extends StatelessWidget {
             ),
           ),
         ),
+        const SizedBox(height: 10),
+        const SoundsNote(),
       ],
     );
   }

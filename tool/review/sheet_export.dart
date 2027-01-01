@@ -124,14 +124,14 @@ void main() {
         for (final d in prayerWords) dua(d, 'Said in prayer'),
       ],
       'zikr': [
-        for (final (i, (name, arabic)) in freePhrases.indexed)
+        for (final (i, (name, arabic, source)) in freePhrases.indexed)
           {
             'id': 'free-${i + 1}',
             'set': two('Free counter'),
             'said': name,
             'arabic': arabic,
             'meaning': ['', ''],
-            'source': '',
+            'source': source,
             'times': '',
           },
         for (final s in zikrSets)

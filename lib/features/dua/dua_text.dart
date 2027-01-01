@@ -58,6 +58,8 @@ class DuaText extends StatelessWidget {
         ],
         ArabicWords(dua.arabic, ayat: dua.ayat),
         const SizedBox(height: 10),
+        SaidWords(dua.arabic, ayat: dua.ayat),
+        const SizedBox(height: 10),
         if (hero) ...[
           Center(child: Container(width: 60, height: 1, color: c.goldline)),
           const SizedBox(height: 12),
@@ -116,11 +118,17 @@ class DuaText extends StatelessWidget {
 
 /// Stands under every page of duas and prayers.
 class ContentNote extends StatelessWidget {
-  const ContentNote({super.key});
+  const ContentNote({super.key, this.sounds = true});
+
+  /// Whether the page has Arabic, so also the letters under it.
+  final bool sounds;
 
   @override
   Widget build(BuildContext context) => Text(
-    context.l10n.translationFrom,
+    [
+      context.l10n.translationFrom,
+      if (sounds) context.l10n.soundsHelp,
+    ].join('\n'),
     style: T.body(14, color: Layl.of(context).muted),
   );
 }

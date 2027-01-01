@@ -138,7 +138,7 @@ class _HowScreenState extends State<HowScreen> {
             style: T.body(15, color: c.gold, weight: FontWeight.w600),
           ),
         const SizedBox(height: 4),
-        const ContentNote(),
+        ContentNote(sounds: s.words.isNotEmpty),
       ],
     );
   }

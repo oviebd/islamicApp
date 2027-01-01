@@ -1,6 +1,6 @@
 // Where the ayat of the Quran texts end, as counts of words, so the Arabic is
-// never retyped. The counts were compared with the Uthmani text of
-// api.alquran.cloud on 29 December 2026.
+// never retyped. The text is the Indo-Pak one of DigitalKhatt, and the counts
+// are the ones tool/indopak.py printed on 1 January 2027.
 
 import 'duas.dart';
 
@@ -33,7 +33,7 @@ enum Bismillah {
   /// Read before the sura, and not one of its ayat.
   above,
 
-  /// The first ayah itself, as in al-Fatiha.
+  /// Read first and given no number, as this text prints al-Fatiha.
   first,
 }
 
@@ -89,7 +89,7 @@ const duaAyat = {
     Sura(1, [4, 2, 2, 4, 5, 3], bismillah: Bismillah.above),
   ],
   'q-fatiha': [
-    Sura(1, [4, 4, 2, 3, 4, 3, 9], bismillah: Bismillah.first),
+    Sura(1, [4, 4, 2, 3, 4, 3, 4, 5], bismillah: Bismillah.first),
   ],
   'q-good': [
     Sura(201, [11]),
@@ -157,7 +157,11 @@ Passage _passage(String line, Sura s) {
   var at = 0;
   final ayat = <(String, int?)>[
     for (final (i, n) in s.words.indexed)
-      (words.sublist(at, at += n).join(' '), s.ayah + i),
+      (
+        words.sublist(at, at += n).join(' '),
+        // The Bismillah of al-Fatiha stands before its first ayah.
+        s.bismillah == Bismillah.first ? s.ayah + i - 1 : s.ayah + i,
+      ),
   ];
   assert(at == words.length);
   return Passage(
@@ -165,7 +169,7 @@ Passage _passage(String line, Sura s) {
     opening: switch (s.bismillah) {
       Bismillah.none => null,
       Bismillah.above => (bismillah, null),
-      Bismillah.first => ayat.removeAt(0),
+      Bismillah.first => (ayat.removeAt(0).$1, null),
     },
     ayat: ayat,
   );
